@@ -125,17 +125,7 @@ ClassFuse is built with:
 
 ---
 
-## How It Works
 
-ClassFuse intentionally keeps the core transformation simple.
-
-The input is trimmed and consecutive whitespace — including line breaks, tabs, and multiple spaces — is normalized into a single space.
-
-Conceptually:
-
-```js
-const output = input.trim().replace(/\s+/g, " ");
-```
 
 No unnecessary transformation of your Tailwind utilities.
 
