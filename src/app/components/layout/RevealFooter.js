@@ -208,7 +208,7 @@ export default function RevealFooter() {
                                     lg:text-[42px]
                                 "
                             >
-                                Clean when you need it.
+                                Clean the mess.
 
                                 <span
                                     className="
@@ -216,7 +216,7 @@ export default function RevealFooter() {
                                         text-white/35
                                     "
                                 >
-                                    Ordered when you want it.
+                                    Dedupe. Order when you want.
                                 </span>
                             </h2>
 
@@ -234,9 +234,9 @@ export default function RevealFooter() {
                                 "
                             >
                                 Turn multiline Tailwind utilities
-                                into one clean class string.
-                                Keep your original order or apply
-                                Tailwind order when you want it.
+                                into one clean class string. Remove
+                                duplicate utilities automatically,
+                                then order only when you want to.
                             </p>
                         </div>
 
@@ -507,7 +507,7 @@ export default function RevealFooter() {
                             </div>
 
                             {/* =========================================
-                                CLEAN
+                                CLEAN / DEDUPE / ORDER
                             ========================================= */}
 
                             <div
@@ -553,7 +553,40 @@ export default function RevealFooter() {
                                         uppercase
                                         tracking-[0.12em]
 
+                                        text-brand-lime/45
+                                    "
+                                >
+                                    dedupe
+                                </span>
+
+                                <span
+                                    className="
+                                        hidden
+
+                                        font-mono
+                                        text-[11px]
+
+                                        text-white/15
+
+                                        lg:inline
+                                    "
+                                >
+                                    /
+                                </span>
+
+                                <span
+                                    className="
+                                        hidden
+
+                                        font-mono
+                                        text-[12px]
+                                        font-semibold
+                                        uppercase
+                                        tracking-[0.12em]
+
                                         text-white/25
+
+                                        lg:inline
                                     "
                                 >
                                     order?
@@ -706,7 +739,7 @@ export default function RevealFooter() {
                                     />
                                 </span>
 
-                                Preserve by default.
+                                Duplicates removed.
                                 Order on demand.
                             </div>
                         </div>

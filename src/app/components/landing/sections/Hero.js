@@ -30,6 +30,7 @@ const codeLines = [
     "flex",
     "bg-white",
     "justify-between",
+    "px-5", // deliberate duplicate
     "py-3",
     "border",
 ];
@@ -366,10 +367,9 @@ export default function Hero() {
                             sm:text-[16px]
                         "
                     >
-                        Paste multiline Tailwind classes.
-                        ClassFuse turns them into one clean line
-                        and, when you want it, sorts utilities into
-                        Tailwind&apos;s recommended order.
+                        Paste multiline Tailwind classes. ClassFuse cleans
+                        whitespace, removes duplicates, and optionally sorts
+                        utilities into Tailwind&apos;s recommended order.
                     </motion.p>
 
                     {/* =================================================
@@ -404,6 +404,10 @@ export default function Hero() {
                     >
                         <FeatureMicrocopy>
                             Whitespace cleaned
+                        </FeatureMicrocopy>
+
+                        <FeatureMicrocopy>
+                            Duplicates removed
                         </FeatureMicrocopy>
 
                         <FeatureMicrocopy>
@@ -615,7 +619,7 @@ export default function Hero() {
                             sm:text-[11px]
                         "
                     >
-                        No signup. No setup. Clean, order, copy.
+                        No signup. No setup. Clean, dedupe, order, copy.
                     </motion.p>
                 </motion.div>
 
@@ -764,6 +768,7 @@ function FuseField() {
         "ml-[21%]",
         "ml-[44%]",
         "ml-[9%]",
+        "ml-[31%]",
         "ml-[34%]",
         "ml-[18%]",
     ];
@@ -776,6 +781,7 @@ function FuseField() {
         "text-[#A66C00] dark:text-brand-gold",
         "text-[#317A27] dark:text-brand-green",
         "text-[#557E13] dark:text-brand-lime-green",
+        "text-[#9A6B00] dark:text-brand-yellow",
         "text-[#317A27] dark:text-brand-green",
         "text-[#2D7025] dark:text-brand-deep-green",
     ];
@@ -1037,14 +1043,14 @@ function FuseField() {
                     flex-col
                     justify-center
 
-                    gap-3
+                    gap-2.5
 
                     pl-[7%]
 
-                    sm:gap-4
+                    sm:gap-3
                     sm:pl-[8%]
 
-                    lg:gap-5
+                    lg:gap-4
                 "
             >
                 {codeLines.map((line, index) => (
@@ -1180,22 +1186,40 @@ function FuseField() {
                         Clean result
                     </div>
 
-                    {/* NEW USP */}
+                    <div className="flex items-center gap-2">
+                        <motion.div
+                            initial={{ opacity: 0, x: 5 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 1.2, duration: 0.45 }}
+                            className="
+                                flex items-center gap-1.5 rounded-full
+                                border border-[#39852C]/20 bg-[#39852C]/[0.07]
+                                px-2 py-1 font-mono text-[8px] font-semibold
+                                uppercase tracking-[0.1em] text-[#317A27]
+                                dark:border-brand-green/20 dark:bg-brand-green/[0.06]
+                                dark:text-brand-green
+                            "
+                        >
+                            <FiCheck aria-hidden="true" className="text-[9px]" />
+                            Duplicates removed
+                        </motion.div>
 
-                    <motion.div
-                        initial={{
-                            opacity: 0,
-                            x: 5,
-                        }}
-                        animate={{
-                            opacity: 1,
-                            x: 0,
-                        }}
-                        transition={{
-                            delay: 1.3,
-                            duration: 0.45,
-                        }}
-                        className="
+                        {/* NEW USP */}
+
+                        <motion.div
+                            initial={{
+                                opacity: 0,
+                                x: 5,
+                            }}
+                            animate={{
+                                opacity: 1,
+                                x: 0,
+                            }}
+                            transition={{
+                                delay: 1.3,
+                                duration: 0.45,
+                            }}
+                            className="
                             flex
                             items-center
                             gap-1.5
@@ -1222,19 +1246,20 @@ function FuseField() {
                             dark:bg-brand-lime/[0.07]
                             dark:text-brand-lime
                         "
-                    >
-                        <span
-                            className="
+                        >
+                            <span
+                                className="
                                 h-1
                                 w-1
                                 rounded-full
 
                                 bg-current
                             "
-                        />
+                            />
 
-                        Tailwind order available
-                    </motion.div>
+                            Tailwind order available
+                        </motion.div>
+                    </div>
                 </div>
 
                 {/* CLEAN OUTPUT */}
