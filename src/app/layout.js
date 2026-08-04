@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://classfuse.dev"),
+  metadataBase: new URL("https://class-fuse.vercel.app"),
 
   /* ============================================================
      BASIC SEO
@@ -103,7 +103,7 @@ export const metadata = {
 
     images: [
       {
-        url: "/images/og-image.png",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "ClassFuse Tailwind CSS Formatter and Class Sorter",
@@ -127,7 +127,7 @@ export const metadata = {
     description:
       "Turn multiline Tailwind classes into one clean line. Preserve your order or apply Tailwind ordering on demand.",
 
-    images: ["/images/og-image.png"],
+    images: ["/og-image.png"],
   },
 
   /* ============================================================
@@ -165,7 +165,7 @@ export const metadata = {
         sizes: "512x512",
       },
       {
-        url: "/images/classfuze.png",
+        url: "/web-app-manifest-512x512.png",
         type: "image/png",
       },
     ],
