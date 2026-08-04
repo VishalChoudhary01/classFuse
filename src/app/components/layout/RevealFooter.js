@@ -2,10 +2,12 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
+
 import {
     FiArrowUpRight,
     FiGithub,
 } from "react-icons/fi";
+
 import { LuLinkedin } from "react-icons/lu";
 
 import logo from "../../../../public/images/classfuze-logo.png";
@@ -25,14 +27,15 @@ export default function RevealFooter() {
                 className="
                     pointer-events-none
 
-                    h-[520px]
+                    h-[680px]
 
-                    sm:h-[500px]
+                    sm:h-[560px]
                     lg:h-[470px]
 
                     -z-10
                 "
             />
+
 
             {/* =====================================================
                 FOOTER
@@ -46,14 +49,14 @@ export default function RevealFooter() {
                     right-0
                     z-0
 
-                    h-[520px]
+                    h-[680px]
 
                     overflow-hidden
 
                     bg-[#0B0D0A]
                     text-white
 
-                    sm:h-[500px]
+                    sm:h-[560px]
                     lg:h-[470px]
                 "
             >
@@ -71,12 +74,12 @@ export default function RevealFooter() {
                         flex-col
 
                         px-5
-                        pb-6
-                        pt-12
+                        pb-5
+                        pt-8
 
                         sm:px-8
                         sm:pb-7
-                        sm:pt-14
+                        sm:pt-12
 
                         lg:px-10
                         lg:pb-8
@@ -94,7 +97,9 @@ export default function RevealFooter() {
                         className="
                             grid
                             grid-cols-1
-                            gap-10
+                            gap-7
+
+                            sm:gap-9
 
                             lg:grid-cols-[1.25fr_0.75fr]
                             lg:gap-20
@@ -188,13 +193,14 @@ export default function RevealFooter() {
                                 </div>
                             </motion.a>
 
+
                             {/* =========================================
                                 STATEMENT
                             ========================================= */}
 
                             <h2
                                 className="
-                                    mt-8
+                                    mt-6
                                     max-w-[620px]
 
                                     text-[30px]
@@ -204,7 +210,9 @@ export default function RevealFooter() {
 
                                     text-white
 
+                                    sm:mt-8
                                     sm:text-[36px]
+
                                     lg:text-[42px]
                                 "
                             >
@@ -240,6 +248,7 @@ export default function RevealFooter() {
                             </p>
                         </div>
 
+
                         {/* =============================================
                             RIGHT
                         ============================================= */}
@@ -269,7 +278,6 @@ export default function RevealFooter() {
                                         label: "How it works",
                                         href: "/#how-it-works",
                                     },
-                            
                                     {
                                         label: "FAQ",
                                         href: "/#faq",
@@ -313,6 +321,7 @@ export default function RevealFooter() {
                                     >
                                         GitHub
                                     </FooterExternalLink>
+
                                     <FooterExternalLink
                                         href="https://www.linkedin.com/in/vishal-kumar-choudhary-frontend-developer/"
                                         icon={
@@ -326,6 +335,7 @@ export default function RevealFooter() {
                         </div>
                     </div>
 
+
                     {/* =================================================
                         CENTER WORKFLOW MOTIF
                     ================================================= */}
@@ -333,7 +343,9 @@ export default function RevealFooter() {
                     <div
                         className="
                             mt-auto
-                            pt-8
+                            pt-6
+
+                            sm:pt-8
                         "
                     >
                         <div
@@ -417,9 +429,11 @@ export default function RevealFooter() {
                                                 transition={{
                                                     duration:
                                                         2.5,
+
                                                     delay:
                                                         index *
                                                         0.15,
+
                                                     repeat:
                                                         Infinity,
                                                 }}
@@ -437,6 +451,7 @@ export default function RevealFooter() {
                                     )}
                                 </div>
                             </div>
+
 
                             {/* =========================================
                                 TRANSFORM
@@ -469,9 +484,12 @@ export default function RevealFooter() {
                                     }}
                                     transition={{
                                         duration: 2.5,
+
                                         repeat:
                                             Infinity,
-                                        ease: "easeInOut",
+
+                                        ease:
+                                            "easeInOut",
                                     }}
                                     className="
                                         flex h-7
@@ -505,6 +523,7 @@ export default function RevealFooter() {
                                     "
                                 />
                             </div>
+
 
                             {/* =========================================
                                 CLEAN / DEDUPE / ORDER
@@ -593,6 +612,7 @@ export default function RevealFooter() {
                                 </span>
                             </div>
 
+
                             {/* =========================================
                                 ONE LINE
                             ========================================= */}
@@ -619,6 +639,7 @@ export default function RevealFooter() {
                                     }}
                                     transition={{
                                         duration: 1,
+
                                         ease: [
                                             0.22,
                                             1,
@@ -658,6 +679,7 @@ export default function RevealFooter() {
                             </div>
                         </div>
 
+
                         {/* =============================================
                             BOTTOM
                         ============================================= */}
@@ -666,19 +688,22 @@ export default function RevealFooter() {
                             className="
                                 flex
                                 flex-col
-                                gap-3
+                                gap-2
 
-                                pt-5
+                                pt-4
 
                                 sm:flex-row
                                 sm:items-center
                                 sm:justify-between
+                                sm:gap-3
+                                sm:pt-5
                             "
                         >
                             <p
                                 className="
                                     font-mono
                                     text-[10px]
+                                    leading-4
                                     tracking-[0.04em]
 
                                     text-white/40
@@ -697,6 +722,7 @@ export default function RevealFooter() {
 
                                     font-mono
                                     text-[10px]
+                                    leading-4
 
                                     text-white/40
                                 "
@@ -707,6 +733,7 @@ export default function RevealFooter() {
 
                                         flex h-1.5
                                         w-1.5
+                                        shrink-0
                                     "
                                 >
                                     <span
@@ -734,13 +761,14 @@ export default function RevealFooter() {
                                             rounded-full
 
                                             bg-brand-green
-                                            
                                         "
                                     />
                                 </span>
 
-                                Duplicates removed.
-                                Order on demand.
+                                <span>
+                                    Duplicates removed.
+                                    Order on demand.
+                                </span>
                             </div>
                         </div>
                     </div>
@@ -935,6 +963,7 @@ function FooterBackground() {
                 "
             />
 
+
             {/* BRAND GLOW */}
 
             <div
@@ -971,6 +1000,7 @@ function FooterBackground() {
                 "
             />
 
+
             {/* HUGE CLASSNAME */}
 
             <div
@@ -989,14 +1019,17 @@ function FooterBackground() {
                     font-semibold
                     tracking-[-0.08em]
 
-                    text-white/[0.012]
+                    text-white/[0.008]
 
                     sm:text-[190px]
+                    sm:text-white/[0.012]
+
                     lg:text-[260px]
                 "
             >
                 className
             </div>
+
 
             {/* TOP REFLECTION */}
 
