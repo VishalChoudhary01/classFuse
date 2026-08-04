@@ -1,34 +1,66 @@
 import { NextResponse } from "next/server";
-import { createSorter } from "prettier-plugin-tailwindcss/sorter";
+
+import {
+    createSorter,
+} from "prettier-plugin-tailwindcss/sorter";
+
+import {
+    twMerge,
+} from "tailwind-merge";
 
 export const runtime = "nodejs";
 
 let sorterPromise = null;
 
+/* =========================================================
+   SORTER
+========================================================= */
+
 function getSorter() {
     if (!sorterPromise) {
-        sorterPromise = createSorter({
-            base: process.cwd(),
+        sorterPromise =
+            createSorter({
+                base: process.cwd(),
 
-            // Your Tailwind v4 entry stylesheet
-            stylesheetPath: "./src/app/globals.css",
+                // Tailwind v4 entry stylesheet
+                stylesheetPath:
+                    "./src/app/globals.css",
 
-            preserveWhitespace: false,
-            preserveDuplicates: false,
-        });
+                preserveWhitespace:
+                    false,
+
+                preserveDuplicates:
+                    false,
+            });
     }
 
     return sorterPromise;
 }
 
-export async function POST(request) {
+/* =========================================================
+   POST
+========================================================= */
+
+export async function POST(
+    request
+) {
     try {
-        const body = await request.json();
+        const body =
+            await request.json();
 
         const classes =
-            typeof body.classes === "string"
+            typeof body.classes ===
+                "string"
                 ? body.classes.trim()
                 : "";
+
+        const removeDuplicates =
+            body.removeDuplicates ===
+            true;
+
+        /* =================================================
+           EMPTY INPUT
+        ================================================= */
 
         if (!classes) {
             return NextResponse.json({
@@ -36,26 +68,50 @@ export async function POST(request) {
             });
         }
 
-        const sorter = await getSorter();
+        /* =================================================
+           STEP 1
+           TAILWIND ORDER
+        ================================================= */
+
+        const sorter =
+            await getSorter();
 
         const [sorted] =
             sorter.sortClassAttributes([
                 classes,
             ]);
 
+        /* =================================================
+           STEP 2
+           OPTIONAL CONFLICT RESOLUTION
+
+           Important:
+           We only do this when the user
+           explicitly enables the option.
+        ================================================= */
+
+        const output =
+            removeDuplicates
+                ? twMerge(sorted)
+                : sorted;
+
+        /* =================================================
+           RESPONSE
+        ================================================= */
+
         return NextResponse.json({
-            output: sorted,
+            output,
         });
     } catch (error) {
         console.error(
-            "[ClassFuse] Tailwind sorting failed:",
+            "[ClassFuse] Tailwind formatting failed:",
             error
         );
 
         return NextResponse.json(
             {
                 error:
-                    "Unable to sort Tailwind classes.",
+                    "Unable to format Tailwind classes.",
             },
             {
                 status: 500,

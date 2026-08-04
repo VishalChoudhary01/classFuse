@@ -5,6 +5,7 @@ const nextConfig = {
   serverExternalPackages: [
     "prettier",
     "prettier-plugin-tailwindcss",
+    "tailwind-merge",
   ],
 
   outputFileTracingIncludes: {

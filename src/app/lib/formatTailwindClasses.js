@@ -1,11 +1,26 @@
 export function normalizeClasses(input) {
+    if (typeof input !== "string") {
+        return "";
+    }
+
     return input
         .trim()
         .replace(/\s+/g, " ");
 }
 
+/**
+ * Apply Tailwind ordering.
+ *
+ * removeDuplicates:
+ * false -> only sort
+ * true  -> sort + resolve conflicting
+ *          Tailwind utilities
+ */
 export async function sortTailwindClasses(
-    input
+    input,
+    {
+        removeDuplicates = false,
+    } = {}
 ) {
     const normalized =
         normalizeClasses(input);
@@ -26,13 +41,14 @@ export async function sortTailwindClasses(
 
             body: JSON.stringify({
                 classes: normalized,
+                removeDuplicates,
             }),
         }
     );
 
     if (!response.ok) {
         throw new Error(
-            "Unable to sort Tailwind classes."
+            "Unable to format Tailwind classes."
         );
     }
 
