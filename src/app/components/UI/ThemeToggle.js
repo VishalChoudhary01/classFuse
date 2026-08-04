@@ -161,6 +161,9 @@ export default function ThemeToggle() {
                     }}
                     className="
                         pointer-events-none
+                        
+                        dark:border-[#3B423B]
+                        dark:bg-[#252A25]
 
                         absolute
                         left-[4px]
@@ -178,8 +181,6 @@ export default function ThemeToggle() {
 
                         shadow-[0_2px_7px_rgba(28,40,24,0.18)]
 
-                        dark:border-[#3B423B]
-                        dark:bg-[#252A25]
 
                         dark:shadow-[0_2px_8px_rgba(0,0,0,0.5)]
 
