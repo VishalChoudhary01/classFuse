@@ -6,6 +6,7 @@ import {
     FiArrowUpRight,
     FiGithub,
 } from "react-icons/fi";
+import { LuLinkedin } from "react-icons/lu";
 
 import logo from "../../../../public/images/classfuze-logo.png";
 
@@ -262,7 +263,7 @@ export default function RevealFooter() {
                                 links={[
                                     {
                                         label: "Formatter",
-                                        href: "/app",
+                                        href: "/tool",
                                     },
                                     {
                                         label: "How it works",
@@ -279,13 +280,14 @@ export default function RevealFooter() {
                                 ]}
                             />
 
+
                             {/* ELSEWHERE */}
 
                             <div>
                                 <div
                                     className="
                                         font-mono
-                                        text-[8px]
+                                        text-[13px]
                                         font-semibold
                                         uppercase
                                         tracking-[0.14em]
@@ -307,12 +309,20 @@ export default function RevealFooter() {
                                     "
                                 >
                                     <FooterExternalLink
-                                        href="https://github.com/"
+                                        href="https://github.com/VishalChoudhary01"
                                         icon={
                                             <FiGithub />
                                         }
                                     >
                                         GitHub
+                                    </FooterExternalLink>
+                                    <FooterExternalLink
+                                        href="https://www.linkedin.com/in/vishal-kumar-choudhary-frontend-developer/"
+                                        icon={
+                                            <LuLinkedin />
+                                        }
+                                    >
+                                        Linkedin
                                     </FooterExternalLink>
                                 </div>
                             </div>
@@ -363,12 +373,12 @@ export default function RevealFooter() {
                                         shrink-0
 
                                         font-mono
-                                        text-[8px]
+                                        text-[10px]
                                         font-semibold
                                         uppercase
                                         tracking-[0.12em]
 
-                                        text-white/20
+                                        text-white/40
                                     "
                                 >
                                     multiline
@@ -403,7 +413,7 @@ export default function RevealFooter() {
                                                     opacity:
                                                         [
                                                             0.2,
-                                                            0.55,
+                                                            0.85,
                                                             0.2,
                                                         ],
                                                 }}
@@ -516,7 +526,7 @@ export default function RevealFooter() {
                                 <span
                                     className="
                                         font-mono
-                                        text-[8px]
+                                        text-[12px]
                                         font-semibold
                                         uppercase
                                         tracking-[0.12em]
@@ -530,7 +540,7 @@ export default function RevealFooter() {
                                 <span
                                     className="
                                         font-mono
-                                        text-[9px]
+                                        text-[11px]
 
                                         text-white/15
                                     "
@@ -541,7 +551,7 @@ export default function RevealFooter() {
                                 <span
                                     className="
                                         font-mono
-                                        text-[8px]
+                                        text-[12px]
                                         font-semibold
                                         uppercase
                                         tracking-[0.12em]
@@ -638,10 +648,10 @@ export default function RevealFooter() {
                             <p
                                 className="
                                     font-mono
-                                    text-[8px]
+                                    text-[10px]
                                     tracking-[0.04em]
 
-                                    text-white/20
+                                    text-white/40
                                 "
                             >
                                 © {year} ClassFuse.
@@ -656,9 +666,9 @@ export default function RevealFooter() {
                                     gap-2
 
                                     font-mono
-                                    text-[8px]
+                                    text-[10px]
 
-                                    text-white/20
+                                    text-white/40
                                 "
                             >
                                 <span
@@ -694,6 +704,7 @@ export default function RevealFooter() {
                                             rounded-full
 
                                             bg-brand-green
+                                            
                                         "
                                     />
                                 </span>
@@ -723,7 +734,7 @@ function FooterColumn({
             <div
                 className="
                     font-mono
-                    text-[8px]
+                    text-[13px]
                     font-semibold
                     uppercase
                     tracking-[0.14em]
