@@ -10,10 +10,14 @@ import {
     FiSun,
     FiZap,
     FiSliders,
+    FiLayers,
 } from "react-icons/fi";
 
 /* =============================================================
    DEMO DATA
+
+   Intentionally contains duplicate utilities so the UI can
+   demonstrate ClassFuse's duplicate cleanup.
 ============================================================= */
 
 const multiline = [
@@ -24,25 +28,48 @@ const multiline = [
     "w-[65vw]",
     "rounded-full",
     "bg-red-500",
+    "absolute",
     "blur-[80px]",
     "max-md:-right-[55%]",
     "[&>span]:text-white",
+    "rounded-full",
 ];
 
+/* =============================================================
+   DEDUPLICATION
+
+   Keeps the FIRST occurrence of every utility.
+
+   Input:
+   flex px-4 flex gap-4 px-4
+
+   Output:
+   flex px-4 gap-4
+============================================================= */
+
+function removeDuplicates(classes) {
+    return [...new Set(classes)];
+}
+
+const uniqueClasses = removeDuplicates(multiline);
+
 /*
-    Default ClassFuse result.
+    Default ClassFuse result:
 
-    Important:
-    We only remove whitespace/newlines here.
-    The original utility order stays exactly the same.
+    1. whitespace normalized
+    2. duplicate utilities removed
+    3. remaining utility order preserved
 */
-const cleanClasses = multiline.join(" ");
+
+const cleanClasses = uniqueClasses.join(" ");
 
 /*
-    Demo result representing the Tailwind Order action.
+    Demo result representing the optional Tailwind Order action.
 
-    In the real editor, use your actual sorting function.
+    In the real editor, replace this with your actual
+    Tailwind sorting function.
 */
+
 const orderedClasses = [
     "absolute",
     "-right-[20%]",
@@ -57,6 +84,9 @@ const orderedClasses = [
 ];
 
 const orderedClassString = orderedClasses.join(" ");
+
+const duplicateCount =
+    multiline.length - uniqueClasses.length;
 
 /* =============================================================
    MAIN SECTION
@@ -238,7 +268,7 @@ export default function BentoFeatures() {
                             }}
                             className="
                                 mt-6
-                                max-w-[650px]
+                                max-w-[680px]
 
                                 text-[14px]
                                 leading-7
@@ -250,9 +280,10 @@ export default function BentoFeatures() {
                             "
                         >
                             Paste messy Tailwind classes and get one
-                            clean line instantly. Your original order
-                            stays untouched unless you choose Tailwind
-                            order.
+                            clean line instantly. Extra whitespace and
+                            duplicate utilities disappear while your
+                            remaining class order stays untouched —
+                            unless you choose Tailwind order.
                         </motion.p>
                     </div>
                 </div>
@@ -348,16 +379,14 @@ export default function BentoFeatures() {
                         lg:grid-cols-3
                     "
                 >
-                    <SmallFeature
-                        index="01"
-                        title="No signup"
-                        description="Open ClassFuse, paste your classes, and start formatting."
-                    />
+                    {/* NEW — DUPLICATE REMOVAL */}
+
+                    <DuplicateFeature />
 
                     <SmallFeature
                         index="02"
                         title="Tailwind-friendly"
-                        description="Variants, arbitrary values, and your original utility order stay intact."
+                        description="Variants, arbitrary values, and the remaining utility order stay intact."
                     />
 
                     <ThemeFeature />
@@ -401,9 +430,7 @@ function FeatureCard({
             className={`
                 group
                 relative
-
                 overflow-hidden
-
                 rounded-[20px]
 
                 border
@@ -434,10 +461,8 @@ function FeatureCard({
                 aria-hidden="true"
                 className="
                     pointer-events-none
-
                     absolute
                     inset-[1px]
-
                     rounded-[19px]
 
                     ring-1
@@ -455,12 +480,12 @@ function FeatureCard({
 /* =============================================================
    LARGE WORKFLOW
 
-   Real product behaviour:
-
-   multiline input
-          ↓
-   automatic one-line output
-          ↓
+   multiline
+       ↓
+   remove duplicates
+       ↓
+   one clean line
+       ↓
    optional Tailwind order
 ============================================================= */
 
@@ -530,7 +555,7 @@ function WorkflowDemo() {
                     <p
                         className="
                             mt-2
-                            max-w-[460px]
+                            max-w-[480px]
 
                             text-[13px]
                             leading-6
@@ -539,8 +564,9 @@ function WorkflowDemo() {
                             dark:text-dark-foreground-muted
                         "
                     >
-                        Multiline becomes one line instantly.
-                        Tailwind ordering stays optional.
+                        Whitespace and duplicate utilities
+                        disappear automatically. Tailwind
+                        ordering stays optional.
                     </p>
                 </div>
 
@@ -642,9 +668,7 @@ function WorkflowDemo() {
                                 className="
                                     h-1.5
                                     w-1.5
-
                                     rounded-full
-
                                     bg-brand-lime
                                 "
                             />
@@ -674,7 +698,7 @@ function WorkflowDemo() {
                                 dark:text-dark-foreground-subtle
                             "
                         >
-                            input
+                            {multiline.length} utilities
                         </span>
                     </div>
 
@@ -700,61 +724,108 @@ function WorkflowDemo() {
                             "
                         >
                             {multiline.map(
-                                (item, index) => (
-                                    <motion.span
-                                        key={`${item}-${index}`}
-                                        initial={{
-                                            opacity: 0,
-                                            x: -8,
-                                        }}
-                                        whileInView={{
-                                            opacity: 1,
-                                            x: 0,
-                                        }}
-                                        viewport={{
-                                            once: true,
-                                        }}
-                                        transition={{
-                                            duration: 0.3,
-                                            delay:
-                                                index *
-                                                0.025,
-                                        }}
-                                        className={`
-                                            w-fit
+                                (item, index) => {
+                                    const isDuplicate =
+                                        multiline.indexOf(
+                                            item
+                                        ) !== index;
 
-                                            font-mono
-                                            text-[10px]
-                                            font-medium
+                                    return (
+                                        <motion.span
+                                            key={`${item}-${index}`}
+                                            initial={{
+                                                opacity: 0,
+                                                x: -8,
+                                            }}
+                                            whileInView={{
+                                                opacity: 1,
+                                                x: 0,
+                                            }}
+                                            viewport={{
+                                                once: true,
+                                            }}
+                                            transition={{
+                                                duration: 0.3,
+                                                delay:
+                                                    index *
+                                                    0.025,
+                                            }}
+                                            className={`
+                                                flex
+                                                w-fit
+                                                items-center
+                                                gap-2
 
-                                            ${index === 0
-                                                ? "ml-8 text-[#9A6B00] dark:text-brand-gold"
-                                                : index === 1
-                                                    ? "text-[#667D00] dark:text-brand-lime"
-                                                    : index === 2
-                                                        ? "ml-4 text-[#557E13] dark:text-brand-lime-green"
-                                                        : index %
-                                                            3 ===
-                                                            0
-                                                            ? "ml-7 text-[#317A27] dark:text-brand-green"
-                                                            : index %
-                                                                2 ===
-                                                                0
-                                                                ? "ml-3 text-[#667D00] dark:text-brand-lime"
-                                                                : "text-[#53604E] dark:text-dark-foreground-muted"
-                                            }
-                                        `}
-                                    >
-                                        {item}
-                                    </motion.span>
-                                )
+                                                font-mono
+                                                text-[10px]
+                                                font-medium
+
+                                                ${isDuplicate
+                                                    ? `
+                                                            text-[#A06B00]
+                                                            line-through
+                                                            decoration-[#A06B00]/45
+
+                                                            dark:text-brand-gold
+                                                            dark:decoration-brand-gold/40
+                                                        `
+                                                    : index ===
+                                                        0
+                                                        ? "ml-8 text-[#9A6B00] dark:text-brand-gold"
+                                                        : index ===
+                                                            1
+                                                            ? "text-[#667D00] dark:text-brand-lime"
+                                                            : index ===
+                                                                2
+                                                                ? "ml-4 text-[#557E13] dark:text-brand-lime-green"
+                                                                : index %
+                                                                    3 ===
+                                                                    0
+                                                                    ? "ml-7 text-[#317A27] dark:text-brand-green"
+                                                                    : index %
+                                                                        2 ===
+                                                                        0
+                                                                        ? "ml-3 text-[#667D00] dark:text-brand-lime"
+                                                                        : "text-[#53604E] dark:text-dark-foreground-muted"
+                                                }
+                                            `}
+                                        >
+                                            {item}
+
+                                            {isDuplicate && (
+                                                <span
+                                                    className="
+                                                        rounded-full
+
+                                                        border
+                                                        border-[#D9CDA8]
+
+                                                        px-1.5
+                                                        py-0.5
+
+                                                        text-[6px]
+                                                        uppercase
+                                                        tracking-[0.08em]
+
+                                                        text-[#8A6A14]
+
+                                                        dark:border-brand-gold/15
+                                                        dark:text-brand-gold/70
+                                                    "
+                                                >
+                                                    duplicate
+                                                </span>
+                                            )}
+                                        </motion.span>
+                                    );
+                                }
                             )}
                         </div>
                     </div>
                 </div>
 
                 {/* =================================================
-                    ONE-LINE OUTPUT
+                    CLEAN OUTPUT
                 ================================================= */}
 
                 <div
@@ -805,7 +876,11 @@ function WorkflowDemo() {
                         >
                             <motion.span
                                 animate={{
-                                    scale: [1, 1.25, 1],
+                                    scale: [
+                                        1,
+                                        1.25,
+                                        1,
+                                    ],
                                     opacity: [
                                         0.65,
                                         1,
@@ -840,7 +915,7 @@ function WorkflowDemo() {
                                     dark:text-brand-green
                                 "
                             >
-                                One-line
+                                Clean output
                             </span>
 
                             <span
@@ -883,7 +958,6 @@ function WorkflowDemo() {
                                 gap-1.5
 
                                 rounded-md
-
                                 border
 
                                 px-2.5
@@ -935,7 +1009,7 @@ function WorkflowDemo() {
                         </motion.button>
                     </div>
 
-                    {/* OUTPUT CONTENT */}
+                    {/* OUTPUT */}
 
                     <div
                         className="
@@ -988,7 +1062,6 @@ function WorkflowDemo() {
                                         classfuse-scrollbar
 
                                         max-h-[130px]
-
                                         overflow-auto
 
                                         pb-2
@@ -1018,20 +1091,54 @@ function WorkflowDemo() {
                         <div
                             className="
                                 mt-auto
+
+                                flex
+                                flex-wrap
+                                items-center
+                                gap-x-3
+                                gap-y-1
+
                                 pt-4
                             "
                         >
+                            <span
+                                className="
+                                    flex
+                                    items-center
+                                    gap-1.5
+
+                                    font-mono
+                                    text-[8px]
+                                    font-medium
+
+                                    text-[#347629]
+                                    dark:text-brand-green
+                                "
+                            >
+                                <FiCheck className="text-[9px]" />
+
+                                {duplicateCount} duplicates removed
+                            </span>
+
+                            <span
+                                className="
+                                    text-[8px]
+                                    text-foreground-subtle
+                                    dark:text-dark-foreground-subtle
+                                "
+                            >
+                                •
+                            </span>
+
                             <AnimatePresence mode="wait">
                                 {ordered ? (
-                                    <motion.div
+                                    <motion.span
                                         key="ordered-status"
                                         initial={{
                                             opacity: 0,
-                                            y: 4,
                                         }}
                                         animate={{
                                             opacity: 1,
-                                            y: 0,
                                         }}
                                         exit={{
                                             opacity: 0,
@@ -1043,19 +1150,18 @@ function WorkflowDemo() {
 
                                             font-mono
                                             text-[8px]
-                                            font-medium
 
                                             text-[#347629]
                                             dark:text-brand-green
                                         "
                                     >
-                                        <FiCheck className="text-[9px]" />
+                                        <FiCheck />
 
                                         Tailwind order applied
-                                    </motion.div>
+                                    </motion.span>
                                 ) : (
-                                    <motion.div
-                                        key="original-status"
+                                    <motion.span
+                                        key="preserved-status"
                                         initial={{
                                             opacity: 0,
                                         }}
@@ -1077,25 +1183,23 @@ function WorkflowDemo() {
                                             dark:text-dark-foreground-subtle
                                         "
                                     >
-                                        <FiCheck className="text-[9px]" />
+                                        <FiCheck />
 
-                                        Original order preserved
-                                    </motion.div>
+                                        Remaining order preserved
+                                    </motion.span>
                                 )}
                             </AnimatePresence>
                         </div>
                     </div>
 
-                    {/* BOTTOM ACCENT */}
-
                     <motion.div
                         animate={{
                             scaleX: ordered
                                 ? 1
-                                : 0.28,
+                                : 0.45,
                             opacity: ordered
                                 ? 1
-                                : 0.45,
+                                : 0.55,
                         }}
                         transition={{
                             duration: 0.5,
@@ -1148,6 +1252,17 @@ function WorkflowDemo() {
 
                 <FiArrowRight className="text-[9px]" />
 
+                <span
+                    className="
+                        text-[#668000]
+                        dark:text-brand-lime
+                    "
+                >
+                    Deduplicate
+                </span>
+
+                <FiArrowRight className="text-[9px]" />
+
                 <span>One line</span>
 
                 <FiArrowRight className="text-[9px]" />
@@ -1171,6 +1286,7 @@ function WorkflowDemo() {
 
 /* =============================================================
    INSTANT FEATURE
+   Smooth infinite background scan
 ============================================================= */
 
 function InstantFeature() {
@@ -1186,6 +1302,10 @@ function InstantFeature() {
                 p-6
             "
         >
+            {/* =================================================
+                HEADER
+            ================================================= */}
+
             <div
                 className="
                     flex
@@ -1237,12 +1357,15 @@ function InstantFeature() {
                 />
             </div>
 
+            {/* =================================================
+                LIVE CONVERSION PREVIEW
+            ================================================= */}
+
             <div
                 className="
                     relative
 
                     mt-8
-
                     overflow-hidden
 
                     rounded-lg
@@ -1259,33 +1382,139 @@ function InstantFeature() {
                     dark:bg-black/15
                 "
             >
-                <motion.div
-                    animate={{
-                        x: ["-5%", "105%"],
-                    }}
-                    transition={{
-                        duration: 2.5,
-                        repeat: Infinity,
-                        repeatDelay: 1.2,
-                        ease: [0.22, 1, 0.36, 1],
-                    }}
+                {/* =============================================
+                    SMOOTH INFINITE SCANNER
+
+                    Important:
+                    - Two glows instead of one
+                    - Both travel together
+                    - Linear movement
+                    - No repeatDelay
+                    - Second glow fills the reset gap
+                ============================================= */}
+
+                <div
+                    aria-hidden="true"
                     className="
+                        pointer-events-none
+
                         absolute
-                        bottom-0
-                        top-0
+                        inset-0
 
-                        w-12
+                        overflow-hidden
+                    "
+                >
+                    <motion.div
+                        animate={{
+                            x: ["0%", "-50%"],
+                        }}
+                        transition={{
+                            duration: 5,
+                            repeat: Infinity,
+                            ease: "linear",
+                        }}
+                        className="
+                            absolute
+                            inset-y-0
+                            left-0
 
-                        bg-gradient-to-r
-                        from-transparent
-                        via-brand-lime/[0.08]
-                        to-transparent
+                            flex
+                            w-[200%]
+                        "
+                    >
+                        {/* FIRST LOOP */}
+
+                        <div
+                            className="
+                                relative
+                                h-full
+                                w-1/2
+                                shrink-0
+                            "
+                        >
+                            <div
+                                className="
+                                    absolute
+                                    inset-y-0
+                                    left-[-15%]
+
+                                    w-[30%]
+
+                                    bg-gradient-to-r
+                                    from-transparent
+                                    via-brand-lime/[0.08]
+                                    to-transparent
+
+                                    blur-[2px]
+                                "
+                            />
+                        </div>
+
+                        {/* SECOND IDENTICAL LOOP */}
+
+                        <div
+                            className="
+                                relative
+                                h-full
+                                w-1/2
+                                shrink-0
+                            "
+                        >
+                            <div
+                                className="
+                                    absolute
+                                    inset-y-0
+                                    left-[-15%]
+
+                                    w-[30%]
+
+                                    bg-gradient-to-r
+                                    from-transparent
+                                    via-brand-lime/[0.08]
+                                    to-transparent
+
+                                    blur-[2px]
+                                "
+                            />
+                        </div>
+                    </motion.div>
+                </div>
+
+                {/* =============================================
+                    SUBTLE STATIC CENTER GLOW
+
+                    Keeps the field from feeling completely
+                    empty between moving highlights.
+                ============================================= */}
+
+                <div
+                    aria-hidden="true"
+                    className="
+                        pointer-events-none
+
+                        absolute
+                        inset-y-0
+                        left-[14%]
+
+                        w-[20%]
+
+                        bg-brand-lime/[0.015]
+
+                        blur-xl
+
+                        dark:bg-brand-lime/[0.012]
                     "
                 />
+
+                {/* =============================================
+                    CLASS STRING
+                ============================================= */}
 
                 <div
                     className="
                         classfuse-scrollbar
+
+                        relative z-10
 
                         overflow-x-auto
                         overflow-y-hidden
@@ -1381,7 +1610,6 @@ function OrderFeature() {
                         gap-3
 
                         rounded-lg
-
                         border
 
                         px-3
@@ -1444,7 +1672,7 @@ function OrderFeature() {
                 >
                     {ordered
                         ? "Utilities reordered."
-                        : "Original order preserved by default."}
+                        : "Cleaned order preserved by default."}
                 </p>
             </div>
         </div>
@@ -1617,7 +1845,260 @@ function CopyFeature() {
 }
 
 /* =============================================================
-   SMALL FEATURES
+   DUPLICATE FEATURE
+
+   Replaces the old "No signup" card.
+============================================================= */
+
+function DuplicateFeature() {
+    const before = [
+        "px-5",
+        "flex",
+        "px-5",
+        "gap-4",
+        "flex",
+    ];
+
+    const after = [
+        "px-5",
+        "flex",
+        "gap-4",
+    ];
+
+    return (
+        <motion.article
+            initial={{
+                opacity: 0,
+                y: 12,
+            }}
+            whileInView={{
+                opacity: 1,
+                y: 0,
+            }}
+            viewport={{
+                once: true,
+                amount: 0.4,
+            }}
+            whileHover={{
+                y: -2,
+            }}
+            transition={{
+                duration: 0.45,
+                ease: [0.22, 1, 0.36, 1],
+            }}
+            className="
+                relative
+
+                min-h-[150px]
+
+                overflow-hidden
+
+                rounded-[18px]
+
+                border
+                border-[#DCE2D8]
+
+                bg-[#F0F3ED]
+
+                p-6
+
+                dark:border-dark-border
+                dark:bg-dark-editor
+            "
+        >
+            <CardGrid />
+
+            <div
+                className="
+                    relative z-10
+
+                    flex
+                    h-full
+                    flex-col
+                "
+            >
+                <div
+                    className="
+                        flex
+                        items-start
+                        justify-between
+                        gap-4
+                    "
+                >
+                    <div>
+                        <span
+                            className="
+                                font-mono
+                                text-[8px]
+                                font-semibold
+
+                                text-[#668000]
+                                dark:text-brand-lime
+                            "
+                        >
+                            01
+                        </span>
+
+                        <h3
+                            className="
+                                mt-4
+
+                                text-[17px]
+                                font-semibold
+                                tracking-[-0.025em]
+
+                                text-foreground
+                                dark:text-dark-foreground
+                            "
+                        >
+                            One utility. One time.
+                        </h3>
+                    </div>
+
+                    <FiLayers
+                        className="
+                            mt-1
+                            text-[15px]
+
+                            text-[#667D00]
+                            dark:text-brand-lime
+                        "
+                    />
+                </div>
+
+                {/* MINI BEFORE / AFTER */}
+
+                <div
+                    className="
+                        mt-5
+
+                        flex
+                        flex-wrap
+                        items-center
+                        gap-2
+
+                        font-mono
+                        text-[8px]
+                    "
+                >
+                    <div
+                        className="
+                            flex
+                            flex-wrap
+                            gap-1
+                        "
+                    >
+                        {before.map(
+                            (item, index) => {
+                                const duplicate =
+                                    before.indexOf(
+                                        item
+                                    ) !== index;
+
+                                return (
+                                    <span
+                                        key={`${item}-${index}`}
+                                        className={`
+                                            rounded
+                                            border
+                                            px-1.5
+                                            py-1
+
+                                            ${duplicate
+                                                ? `
+                                                        border-[#DDCDA3]
+                                                        text-[#96700B]
+                                                        line-through
+
+                                                        dark:border-brand-gold/15
+                                                        dark:text-brand-gold/70
+                                                    `
+                                                : `
+                                                        border-[#D4DCD0]
+                                                        text-foreground-muted
+
+                                                        dark:border-dark-border
+                                                        dark:text-dark-foreground-muted
+                                                    `
+                                            }
+                                        `}
+                                    >
+                                        {item}
+                                    </span>
+                                );
+                            }
+                        )}
+                    </div>
+
+                    <FiArrowRight
+                        className="
+                            shrink-0
+
+                            text-[#668000]
+                            dark:text-brand-lime
+                        "
+                    />
+
+                    <div
+                        className="
+                            flex
+                            flex-wrap
+                            gap-1
+                        "
+                    >
+                        {after.map((item) => (
+                            <span
+                                key={item}
+                                className="
+                                    rounded
+
+                                    border
+                                    border-[#C9D9C3]
+
+                                    bg-[#E3ECE0]
+
+                                    px-1.5
+                                    py-1
+
+                                    text-[#347629]
+
+                                    dark:border-brand-green/15
+                                    dark:bg-brand-green/[0.06]
+                                    dark:text-brand-green
+                                "
+                            >
+                                {item}
+                            </span>
+                        ))}
+                    </div>
+                </div>
+
+                <div
+                    className="
+                        mt-4
+
+                        flex
+                        items-center
+                        gap-1.5
+
+                        font-mono
+                        text-[8px]
+
+                        text-[#347629]
+                        dark:text-brand-green
+                    "
+                >
+                    <FiCheck />
+
+                    Duplicates removed automatically
+                </div>
+            </div>
+        </motion.article>
+    );
+}
+
+/* =============================================================
+   SMALL FEATURE
 ============================================================= */
 
 function SmallFeature({
@@ -1721,10 +2202,6 @@ function SmallFeature({
    THEME FEATURE
 ============================================================= */
 
-/* =============================================================
-   THEME FEATURE
-============================================================= */
-
 function ThemeFeature() {
     return (
         <motion.article
@@ -1776,8 +2253,6 @@ function ThemeFeature() {
                     gap-6
                 "
             >
-                {/* CONTENT */}
-
                 <div>
                     <span
                         className="
@@ -1822,74 +2297,54 @@ function ThemeFeature() {
                     </p>
                 </div>
 
-                {/* =====================================================
-    THEME TOGGLE PREVIEW
-===================================================== */}
-
                 <div
                     className="
-        relative
+                        relative
 
-        flex
-        h-12
-        w-[84px]
-        shrink-0
-        items-center
-        justify-between
+                        flex
+                        h-12
+                        w-[84px]
+                        shrink-0
+                        items-center
+                        justify-between
 
-        overflow-hidden
-        rounded-full
+                        overflow-hidden
+                        rounded-full
 
-        border
-        border-[#C9D1C5]
+                        border
+                        border-[#C9D1C5]
 
-        bg-[#DDE4D9]
+                        bg-[#DDE4D9]
 
-        px-[10px]
+                        px-[10px]
 
-        shadow-[inset_0_1px_2px_rgba(28,40,24,0.08)]
+                        shadow-[inset_0_1px_2px_rgba(28,40,24,0.08)]
 
-        dark:border-[#303630]
-        dark:bg-[#0B0E0B]
-    "
+                        dark:border-[#303630]
+                        dark:bg-[#0B0E0B]
+                    "
                 >
-                    {/* SUN */}
-
                     <FiSun
                         className="
-            relative
-            z-10
+                            relative z-10
 
-            text-[14px]
+                            text-[14px]
 
-            text-[#7A8376]
-
-            dark:text-[#626862]
-        "
+                            text-[#7A8376]
+                            dark:text-[#626862]
+                        "
                     />
-
-                    {/* MOON */}
 
                     <FiMoon
                         className="
-            relative
-            z-10
+                            relative z-10
 
-            text-[14px]
+                            text-[14px]
 
-            text-[#667D00]
-
-            dark:text-brand-lime
-        "
+                            text-[#667D00]
+                            dark:text-brand-lime
+                        "
                     />
-
-                    {/* =================================================
-        SOLID MOVING KNOB
-
-        IMPORTANT:
-        z-20 keeps the knob ABOVE the icons.
-        No opacity / transparent background.
-    ================================================= */}
 
                     <motion.span
                         animate={{
@@ -1901,27 +2356,27 @@ function ThemeFeature() {
                             ease: "easeInOut",
                         }}
                         className="
-            absolute
-            left-[5px]
-            z-20
+                            absolute
+                            left-[5px]
+                            z-20
 
-            h-[38px]
-            w-[38px]
+                            h-[38px]
+                            w-[38px]
 
-            rounded-full
+                            rounded-full
 
-            border
-            border-[#C3CCC0]
+                            border
+                            border-[#C3CCC0]
 
-            bg-[#F4F7F2]
+                            bg-[#F4F7F2]
 
-            shadow-[0_2px_8px_rgba(28,40,24,0.18)]
+                            shadow-[0_2px_8px_rgba(28,40,24,0.18)]
 
-            dark:border-[#3B423B]
-            dark:bg-[#242924]
+                            dark:border-[#3B423B]
+                            dark:bg-[#242924]
 
-            dark:shadow-[0_2px_10px_rgba(0,0,0,0.5)]
-        "
+                            dark:shadow-[0_2px_10px_rgba(0,0,0,0.5)]
+                        "
                     />
                 </div>
             </div>

@@ -17,14 +17,21 @@ const faqs = [
         question:
             "What exactly does ClassFuse change?",
         answer:
-            "By default, ClassFuse only normalizes whitespace. It removes extra spaces, tabs, and line breaks to turn multiline Tailwind utilities into one clean string while preserving your original class order. Tailwind ordering is optional and only runs when you choose it.",
+            "ClassFuse normalizes whitespace and removes duplicate utilities, turning multiline Tailwind classes into one clean string while preserving your original class order. Tailwind ordering stays optional and only runs when you choose it.",
+    },
+    {
+        id: "duplicates",
+        question:
+            "Does ClassFuse remove duplicate utilities?",
+        answer:
+            "Yes. If the same utility appears more than once, ClassFuse removes the duplicate occurrence so the final className stays clean and copy-ready. Your remaining utilities keep their original order unless you explicitly choose Tailwind ordering.",
     },
     {
         id: "reorder",
         question:
             "Does ClassFuse reorder my Tailwind classes?",
         answer:
-            "Not automatically. Your original utility order is preserved by default. If you want a standardized order, use Tailwind order to explicitly reorder the utilities.",
+            "Not automatically. After whitespace cleanup and duplicate removal, your remaining utility order is preserved by default. If you want a standardized sequence, choose Tailwind order explicitly.",
     },
     {
         id: "complex-syntax",
@@ -38,16 +45,16 @@ const faqs = [
         question:
             "Is ClassFuse useful with AI-generated code?",
         answer:
-            "Yes. Coding agents often generate JSX with long className values spread across multiple lines. Paste them into ClassFuse to get one clean string, optionally apply Tailwind order, then copy the result back into your component.",
+            "Yes. Coding agents often generate JSX with long className values spread across multiple lines and can repeat utilities while editing. Paste them into ClassFuse to clean the whitespace, remove duplicates, optionally apply Tailwind order, then copy the result back into your component.",
     },
     {
         id: "account",
         question:
             "Do I need an account to use ClassFuse?",
         answer:
-            "No. ClassFuse is designed to stay immediate: open the tool, paste your classes, clean or order them when needed, copy the result, and get back to building.",
+            "No. ClassFuse is designed to stay immediate: open the tool, paste your classes, clean and dedupe them, optionally order them, copy the result, and get back to building.",
     },
-];;
+];
 
 /* =============================================================
    FAQ
@@ -271,9 +278,9 @@ export default function FAQ() {
                             "
                         >
                             ClassFuse stays intentionally
-                            focused. Clean your classes,
-                            order them when you want,
-                            then get back to building.
+                            focused. Clean the whitespace,
+                            remove duplicates, order when you
+                            want, then get back to building.
                         </motion.p>
 
                         {/* SMALL TECH NOTE */}
@@ -355,6 +362,17 @@ export default function FAQ() {
                                 </span>
 
                                 <span>clean</span>
+
+                                <span
+                                    className="
+            text-[#668000]
+            dark:text-brand-lime
+        "
+                                >
+                                    →
+                                </span>
+
+                                <span>dedupe</span>
 
                                 <span
                                     className="

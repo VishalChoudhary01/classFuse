@@ -53,10 +53,29 @@ const floatingClasses = [
             "right-[4%] bottom-[14%]",
         rotate: 5,
     },
+    {
+        value: "flex ×2",
+        position:
+            "left-[20%] bottom-[7%]",
+        rotate: 2,
+        duplicate: true,
+    },
+    {
+        value: "items-center ×2",
+        position:
+            "right-[20%] bottom-[7%]",
+        rotate: -2,
+        duplicate: true,
+    },
 ];
+
+const pastedClasses =
+    "flex items-center flex justify-between gap-4 rounded-xl items-center dark:bg-zinc-950";
 
 const finalClasses =
     "flex items-center justify-between gap-4 rounded-xl dark:bg-zinc-950";
+
+const duplicateCount = 2;
 
 /* =============================================================
    FINAL CTA
@@ -471,10 +490,10 @@ export default function FinalCTA() {
                             "
                         >
                             Paste messy multiline Tailwind
-                            classes. Get one clean string,
-                            optionally apply Tailwind order,
-                            copy it, and get back to your
-                            component.
+                            classes. ClassFuse cleans the whitespace,
+                            removes duplicate utilities, optionally
+                            applies Tailwind order, and gives you one
+                            copy-ready className.
                         </motion.p>
 
                         {/* =========================================
@@ -588,7 +607,7 @@ export default function FinalCTA() {
                                             dark:text-brand-green
                                         "
                                     >
-                                        Clean output
+                                        Clean + deduped output
                                     </span>
                                 </div>
 
@@ -601,7 +620,75 @@ export default function FinalCTA() {
                                         dark:text-dark-foreground-subtle
                                     "
                                 >
-                                    6 utilities · 1 line
+                                    6 unique utilities · 2 duplicates removed · 1 line
+                                </span>
+                            </div>
+
+                            {/* DUPLICATE REMOVAL PROOF */}
+
+                            <div
+                                className="
+                                    mb-3
+
+                                    flex
+                                    flex-wrap
+                                    items-center
+                                    gap-2
+
+                                    font-mono
+                                    text-[8px]
+
+                                    text-foreground-subtle
+                                    dark:text-dark-foreground-subtle
+                                "
+                            >
+                                <span
+                                    className="
+                                        rounded-md
+                                        border
+                                        border-[#D8DFD4]
+                                        bg-white/25
+
+                                        px-2
+                                        py-1
+
+                                        dark:border-white/[0.05]
+                                        dark:bg-white/[0.015]
+                                    "
+                                >
+                                    {pastedClasses}
+                                </span>
+
+                                <FiArrowRight className="shrink-0 opacity-40" />
+
+                                <span
+                                    className="
+                                        flex
+                                        shrink-0
+                                        items-center
+                                        gap-1.5
+
+                                        rounded-md
+
+                                        border
+                                        border-[#CEDBC9]
+
+                                        bg-[#E6EDE2]/75
+
+                                        px-2
+                                        py-1
+
+                                        font-semibold
+
+                                        text-[#347629]
+
+                                        dark:border-brand-green/15
+                                        dark:bg-brand-green/[0.05]
+                                        dark:text-brand-green
+                                    "
+                                >
+                                    <FiCheck className="text-[9px]" />
+                                    {duplicateCount} duplicates removed
                                 </span>
                             </div>
 
@@ -700,6 +787,12 @@ export default function FinalCTA() {
 
                             <WorkflowStep>
                                 Clean
+                            </WorkflowStep>
+
+                            <FiArrowRight className="opacity-40" />
+
+                            <WorkflowStep>
+                                Dedupe
                             </WorkflowStep>
 
                             <FiArrowRight className="opacity-40" />
@@ -867,7 +960,7 @@ export default function FinalCTA() {
                             </SupportItem>
 
                             <SupportItem>
-                                Your order by default
+                                Duplicates removed
                             </SupportItem>
                         </motion.div>
                     </div>
@@ -933,6 +1026,7 @@ function FloatingClass({
     position,
     rotate,
     index,
+    duplicate = false,
 }) {
     return (
         <motion.div
@@ -998,9 +1092,6 @@ function FloatingClass({
                 rounded-lg
 
                 border
-                border-[#D5DDD1]
-
-                bg-[#F7F9F5]/75
 
                 px-3
                 py-2
@@ -1009,14 +1100,31 @@ function FloatingClass({
                 text-[9px]
                 font-semibold
 
-                text-[#667361]
-
                 shadow-sm
                 backdrop-blur-md
 
-                dark:border-white/[0.06]
-                dark:bg-white/[0.025]
-                dark:text-dark-foreground-muted
+                ${duplicate
+                    ? `
+                            border-[#E1C8C2]
+                            bg-[#F3E7E4]/75
+                            text-[#9A5A50]
+                            line-through
+
+                            dark:border-[#D98A7E]/15
+                            dark:bg-[#D98A7E]/[0.05]
+                            dark:text-[#D98A7E]
+                        `
+                    : `
+                            border-[#D5DDD1]
+                            bg-[#F7F9F5]/75
+                            text-[#667361]
+
+                            dark:border-white/[0.06]
+                            dark:bg-white/[0.025]
+                            dark:text-dark-foreground-muted
+                        `
+                }
+
                 dark:shadow-none
 
                 lg:text-[10px]

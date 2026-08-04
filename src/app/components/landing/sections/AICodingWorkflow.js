@@ -30,7 +30,12 @@ const multilineClasses = [
     "items-center",
     "min-h-screen",
     "flex",
+    "px-6",
+    "justify-center",
+    "flex",
 ];
+
+const uniqueClasses = [...new Set(multilineClasses)];
 
 const orderedClasses = [
     "relative",
@@ -46,6 +51,7 @@ const orderedClasses = [
 ];
 
 const oneLineClasses = orderedClasses.join(" ");
+const duplicateCount = multilineClasses.length - uniqueClasses.length;
 
 /* =============================================================
    MAIN SECTION
@@ -269,10 +275,10 @@ export default function AICodingWorkflow() {
                             "
                         >
                             AI coding tools often return long Tailwind
-                            class lists spread across multiple lines.
-                            ClassFuse turns them into one clean string —
-                            and can order the utilities when you want a
-                            more consistent className.
+                            class lists spread across multiple lines — sometimes
+                            with repeated utilities. ClassFuse collapses the
+                            whitespace, removes duplicate classes, and can order
+                            the result into a more consistent className.
                         </motion.p>
                     </div>
                 </div>
@@ -366,7 +372,7 @@ export default function AICodingWorkflow() {
                             <FiCheck className="text-[11px]" />
                         </span>
 
-                        Same utilities. Cleaner handoff.
+                        Same intent. Cleaner handoff.
                     </div>
 
                     <p
@@ -379,7 +385,7 @@ export default function AICodingWorkflow() {
                             dark:text-dark-foreground-subtle
                         "
                     >
-                        Clean the whitespace · Order when you want
+                        Clean whitespace · Remove duplicates · Order when you want
                     </p>
                 </motion.div>
             </div>
@@ -608,7 +614,7 @@ function AgentOutput() {
                     {multilineClasses.map(
                         (className, index) => (
                             <AgentCodeLine
-                                key={className}
+                                key={`${className}-${index}`}
                                 className={className}
                                 index={index}
                             />
@@ -679,7 +685,7 @@ function AgentOutput() {
                         dark:text-dark-foreground-subtle
                     "
                 >
-                    10 utilities
+                    {multilineClasses.length} utilities
                 </span>
             </div>
 
@@ -707,6 +713,9 @@ function AgentCodeLine({
         "ml-10",
         "ml-6",
         "ml-14",
+        "ml-4",
+        "ml-12",
+        "ml-7",
     ];
 
     const colors = [
@@ -719,6 +728,9 @@ function AgentCodeLine({
         "text-[#9A6B00] dark:text-brand-gold",
         "text-[#557E13] dark:text-brand-lime-green",
         "text-[#317A27] dark:text-brand-green",
+        "text-[#2D7025] dark:text-brand-deep-green",
+        "text-[#317A27] dark:text-brand-green",
+        "text-[#667D00] dark:text-brand-lime",
         "text-[#2D7025] dark:text-brand-deep-green",
     ];
 
@@ -1009,7 +1021,7 @@ function FuseConnector() {
 }
 
 /* =============================================================
-   RESULT — CLEAN + TAILWIND ORDER
+   RESULT — CLEAN + DEDUPE + TAILWIND ORDER
 ============================================================= */
 
 function CleanOutput() {
@@ -1153,7 +1165,7 @@ function CleanOutput() {
                 >
                     <FiCheck className="text-[10px]" />
 
-                    Ordered
+                    Cleaned
                 </span>
             </div>
 
@@ -1205,6 +1217,7 @@ function CleanOutput() {
                         className="
                             flex
                             items-center
+                            gap-1
 
                             rounded-md
 
@@ -1219,23 +1232,8 @@ function CleanOutput() {
                             dark:bg-white/[0.025]
                         "
                     >
-                        <span
-                            className="
-                                px-2
-                                py-1
-
-                                font-mono
-                                text-[8px]
-                                font-semibold
-                                uppercase
-                                tracking-[0.08em]
-
-                                text-foreground-subtle
-                                dark:text-dark-foreground-subtle
-                            "
-                        >
-                            Clean
-                        </span>
+                        <ResultModeStep>Clean</ResultModeStep>
+                        <ResultModeStep>Dedupe</ResultModeStep>
 
                         <span
                             className="
@@ -1370,6 +1368,119 @@ function CleanOutput() {
                     />
                 </motion.div>
 
+                {/* DEDUPE PROOF */}
+
+                <motion.div
+                    initial={{
+                        opacity: 0,
+                        y: 8,
+                    }}
+                    whileInView={{
+                        opacity: 1,
+                        y: 0,
+                    }}
+                    viewport={{
+                        once: true,
+                    }}
+                    transition={{
+                        duration: 0.5,
+                        delay: 0.55,
+                        ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="
+                        mt-4
+
+                        flex
+                        flex-wrap
+                        items-center
+                        gap-2
+
+                        font-mono
+                        text-[8px]
+                        font-medium
+                    "
+                >
+                    <span
+                        className="
+                            rounded-full
+                            border
+                            border-[#E1C8C2]
+                            bg-[#F3E7E4]
+
+                            px-2
+                            py-1
+
+                            text-[#9A5A50]
+
+                            line-through
+
+                            dark:border-[#D98A7E]/15
+                            dark:bg-[#D98A7E]/[0.06]
+                            dark:text-[#D98A7E]
+                        "
+                    >
+                        px-6
+                    </span>
+
+                    <span
+                        className="
+                            rounded-full
+                            border
+                            border-[#E1C8C2]
+                            bg-[#F3E7E4]
+
+                            px-2
+                            py-1
+
+                            text-[#9A5A50]
+
+                            line-through
+
+                            dark:border-[#D98A7E]/15
+                            dark:bg-[#D98A7E]/[0.06]
+                            dark:text-[#D98A7E]
+                        "
+                    >
+                        justify-center
+                    </span>
+
+                    <span
+                        className="
+                            rounded-full
+                            border
+                            border-[#E1C8C2]
+                            bg-[#F3E7E4]
+
+                            px-2
+                            py-1
+
+                            text-[#9A5A50]
+
+                            line-through
+
+                            dark:border-[#D98A7E]/15
+                            dark:bg-[#D98A7E]/[0.06]
+                            dark:text-[#D98A7E]
+                        "
+                    >
+                        flex
+                    </span>
+
+                    <span
+                        className="
+                            flex
+                            items-center
+                            gap-1.5
+
+                            text-[#347629]
+                            dark:text-brand-green
+                        "
+                    >
+                        <FiCheck className="text-[9px]" />
+                        {duplicateCount} duplicates removed
+                    </span>
+                </motion.div>
+
                 {/* META */}
 
                 <div
@@ -1385,8 +1496,10 @@ function CleanOutput() {
                     <div
                         className="
                             flex
+                            flex-wrap
                             items-center
-                            gap-2
+                            gap-x-2
+                            gap-y-1
 
                             font-mono
                             text-[9px]
@@ -1396,7 +1509,28 @@ function CleanOutput() {
                         "
                     >
                         <span>
-                            10 utilities · 1 line
+                            {orderedClasses.length} unique utilities · 1 line
+                        </span>
+
+                        <span
+                            aria-hidden="true"
+                            className="
+                                h-1
+                                w-1
+                                rounded-full
+
+                                bg-[#39852C]
+                                dark:bg-brand-green
+                            "
+                        />
+
+                        <span
+                            className="
+                                text-[#347629]
+                                dark:text-brand-green
+                            "
+                        >
+                            {duplicateCount} duplicates removed
                         </span>
 
                         <span
@@ -1501,12 +1635,34 @@ function CleanOutput() {
                 >
                     <FiCheck className="text-[10px]" />
 
-                    Clean, ordered, and ready to paste
+                    Whitespace cleaned · Duplicates removed · Tailwind ordered
                 </div>
             </div>
 
             <WorkspaceHighlight />
         </motion.div>
+    );
+}
+
+function ResultModeStep({ children }) {
+    return (
+        <span
+            className="
+                px-2
+                py-1
+
+                font-mono
+                text-[8px]
+                font-semibold
+                uppercase
+                tracking-[0.08em]
+
+                text-foreground-subtle
+                dark:text-dark-foreground-subtle
+            "
+        >
+            {children}
+        </span>
     );
 }
 

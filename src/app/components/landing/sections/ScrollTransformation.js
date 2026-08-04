@@ -26,7 +26,12 @@ const INPUT_CLASSES = [
     "border-zinc-200",
     "gap-4",
     "border",
+    "px-5",
+    "flex",
+    "gap-4",
 ];
+
+const DEDUPED_CLASSES = [...new Set(INPUT_CLASSES)];
 
 const ORDERED_CLASSES = [
     "flex",
@@ -44,6 +49,7 @@ const ORDERED_CLASSES = [
 ];
 
 const INPUT_STRING = INPUT_CLASSES.join(" ");
+const DEDUPED_STRING = DEDUPED_CLASSES.join(" ");
 const ORDERED_STRING = ORDERED_CLASSES.join(" ");
 
 /* =============================================================
@@ -70,19 +76,19 @@ export default function ScrollTransformation() {
 
     const storyOneOpacity = useTransform(
         progress,
-        [0, 0.16, 0.25],
+        [0, 0.14, 0.22],
         [1, 1, 0]
     );
 
     const storyTwoOpacity = useTransform(
         progress,
-        [0.2, 0.3, 0.44, 0.52],
+        [0.18, 0.27, 0.39, 0.47],
         [0, 1, 1, 0]
     );
 
     const storyThreeOpacity = useTransform(
         progress,
-        [0.47, 0.57, 0.71, 0.79],
+        [0.43, 0.52, 0.64, 0.72],
         [0, 1, 1, 0]
     );
 
@@ -97,82 +103,90 @@ export default function ScrollTransformation() {
     */
     const storyFourOpacity = useTransform(
         progress,
-        [0.74, 0.86],
+        [0.68, 0.79],
         [0, 1]
     );
 
     /* =========================================================
-       STATE 01 — MULTILINE
+       STATE 01 — MULTILINE INPUT
     ========================================================= */
 
     const multilineOpacity = useTransform(
         progress,
-        [0, 0.34, 0.46],
+        [0, 0.27, 0.36],
         [1, 1, 0]
     );
 
     const multilineBlur = useTransform(
         progress,
-        [0.34, 0.46],
+        [0.27, 0.36],
         ["blur(0px)", "blur(7px)"]
     );
 
     /* =========================================================
-       STATE 02 — CLEAN ONE LINE
+       STATE 02 — WHITESPACE CLEANED
     ========================================================= */
 
     const cleanOpacity = useTransform(
         progress,
-        [0.38, 0.48, 0.6, 0.68],
+        [0.29, 0.38, 0.48, 0.56],
         [0, 1, 1, 0]
     );
 
     const cleanY = useTransform(
         progress,
-        [0.38, 0.48],
+        [0.29, 0.38],
         [14, 0]
     );
 
     const cleanBlur = useTransform(
         progress,
-        [0.38, 0.48, 0.63, 0.68],
-        [
-            "blur(7px)",
-            "blur(0px)",
-            "blur(0px)",
-            "blur(6px)",
-        ]
+        [0.29, 0.38, 0.51, 0.56],
+        ["blur(7px)", "blur(0px)", "blur(0px)", "blur(6px)"]
     );
 
     /* =========================================================
-       STATE 03 / FINAL — ORDERED RESULT
+       STATE 03 — DUPLICATES REMOVED
+    ========================================================= */
 
-       IMPORTANT FIX:
-       Previous version:
-       [0.61, 0.7, 0.8, 0.86]
-       [0,    1,   1,   0]
+    const dedupeOpacity = useTransform(
+        progress,
+        [0.52, 0.60, 0.70, 0.77],
+        [0, 1, 1, 0]
+    );
 
-       That last `0` removed the editor result.
+    const dedupeY = useTransform(
+        progress,
+        [0.52, 0.60],
+        [14, 0]
+    );
 
-       New version:
-       It enters and then stays at opacity 1.
+    const dedupeBlur = useTransform(
+        progress,
+        [0.52, 0.60, 0.72, 0.77],
+        ["blur(7px)", "blur(0px)", "blur(0px)", "blur(6px)"]
+    );
+
+    /* =========================================================
+       STATE 04 — TAILWIND ORDER / FINAL
+       Enters once and remains visible until the section exits.
     ========================================================= */
 
     const orderingOpacity = useTransform(
         progress,
-        [0.61, 0.7],
+        [0.73, 0.82],
         [0, 1]
     );
 
     const orderingY = useTransform(
         progress,
-        [0.61, 0.7],
+        [0.73, 0.82],
         [14, 0]
     );
 
     const orderingBlur = useTransform(
         progress,
-        [0.61, 0.7],
+        [0.73, 0.82],
         ["blur(7px)", "blur(0px)"]
     );
 
@@ -184,13 +198,13 @@ export default function ScrollTransformation() {
 
     const successOpacity = useTransform(
         progress,
-        [0.82, 0.9],
+        [0.90, 0.96],
         [0, 1]
     );
 
     const successY = useTransform(
         progress,
-        [0.82, 0.9],
+        [0.90, 0.96],
         [8, 0]
     );
 
@@ -200,7 +214,7 @@ export default function ScrollTransformation() {
             id="how-it-works"
             className="
                 relative
-                h-[300svh]
+                h-[360svh]
 
                 bg-background
                 dark:bg-dark-background
@@ -450,7 +464,7 @@ export default function ScrollTransformation() {
                                     lg:text-[48px]
                                 "
                             >
-                                Then order them
+                                Remove repeats.
 
                                 <span
                                     className="
@@ -460,7 +474,7 @@ export default function ScrollTransformation() {
                                         w-fit
                                     "
                                 >
-                                    like Tailwind.
+                                    Keep the intent.
 
                                     <span
                                         aria-hidden="true"
@@ -494,9 +508,9 @@ export default function ScrollTransformation() {
                                     sm:text-[15px]
                                 "
                             >
-                                Use Tailwind ordering when you want a
-                                predictable utility sequence instead of
-                                manually reorganizing a long className.
+                                ClassFuse detects repeated utilities and
+                                removes the extra copies, leaving one clean
+                                instance of each repeated class.
                             </p>
                         </motion.div>
 
@@ -530,7 +544,7 @@ export default function ScrollTransformation() {
                                     lg:text-[48px]
                                 "
                             >
-                                Clean when you need it.
+                                Then order it
 
                                 <span
                                     className="
@@ -541,7 +555,7 @@ export default function ScrollTransformation() {
                                         dark:text-dark-foreground-muted
                                     "
                                 >
-                                    Ordered when you want it.
+                                    like Tailwind.
                                 </span>
                             </h2>
 
@@ -559,9 +573,9 @@ export default function ScrollTransformation() {
                                     sm:text-[15px]
                                 "
                             >
-                                One copy-ready Tailwind class string.
-                                Less cleanup between generated code and
-                                the component you&apos;re actually building.
+                                Your deduplicated utilities are arranged
+                                into a predictable Tailwind-style sequence,
+                                ready to copy back into your component.
                             </p>
                         </motion.div>
                     </div>
@@ -912,10 +926,141 @@ export default function ScrollTransformation() {
                                 </motion.div>
 
                                 {/* =====================================
-                                    STATE 03 / FINAL — ORDERED
+                                    STATE 03 — DUPLICATES REMOVED
+                                ===================================== */}
 
-                                    This state now remains mounted and
-                                    visible through progress === 1.
+                                <motion.div
+                                    style={{
+                                        opacity: dedupeOpacity,
+                                        y: dedupeY,
+                                        filter: dedupeBlur,
+                                    }}
+                                    className="
+                                        absolute
+                                        inset-x-6
+                                        top-1/2
+
+                                        -translate-y-1/2
+
+                                        sm:inset-x-8
+                                    "
+                                >
+                                    <div
+                                        className="
+                                            mb-5
+                                            flex
+                                            items-center
+                                            justify-between
+                                            gap-4
+                                        "
+                                    >
+                                        <ResultLabel>
+                                            Duplicates detected
+                                        </ResultLabel>
+
+                                        <span
+                                            className="
+                                                hidden
+                                                font-mono
+                                                text-[9px]
+                                                font-medium
+                                                text-foreground-subtle
+                                                dark:text-dark-foreground-subtle
+                                                sm:block
+                                            "
+                                        >
+                                            {INPUT_CLASSES.length - DEDUPED_CLASSES.length} removed
+                                        </span>
+                                    </div>
+
+                                    <DuplicateSurface />
+
+                                    <div
+                                        className="
+                                            my-5
+                                            flex
+                                            items-center
+                                            gap-3
+                                        "
+                                    >
+                                        <div className="h-px flex-1 bg-border dark:bg-dark-border" />
+
+                                        <div
+                                            className="
+                                                flex
+                                                h-7
+                                                w-7
+                                                items-center
+                                                justify-center
+                                                rounded-full
+                                                border
+                                                border-brand-lime/20
+                                                bg-brand-lime/[0.06]
+                                                font-mono
+                                                text-[13px]
+                                                text-[#557E13]
+                                                dark:text-brand-lime
+                                            "
+                                        >
+                                            ↓
+                                        </div>
+
+                                        <div className="h-px flex-1 bg-border dark:bg-dark-border" />
+                                    </div>
+
+                                    <div className="mb-3 flex items-center justify-between">
+                                        <span
+                                            className="
+                                                font-mono
+                                                text-[8px]
+                                                font-semibold
+                                                uppercase
+                                                tracking-[0.12em]
+                                                text-[#347629]
+                                                dark:text-brand-green
+                                            "
+                                        >
+                                            Unique utilities
+                                        </span>
+
+                                        <span
+                                            className="
+                                                font-mono
+                                                text-[8px]
+                                                text-foreground-subtle
+                                                dark:text-dark-foreground-subtle
+                                            "
+                                        >
+                                            {DEDUPED_CLASSES.length} remain
+                                        </span>
+                                    </div>
+
+                                    <ResultSurface
+                                        value={DEDUPED_STRING}
+                                        success
+                                    />
+
+                                    <div
+                                        className="
+                                            mt-4
+                                            flex
+                                            flex-wrap
+                                            items-center
+                                            gap-x-5
+                                            gap-y-2
+                                        "
+                                    >
+                                        <ResultCheck>duplicates removed</ResultCheck>
+                                        <ResultCheck>first occurrence kept</ResultCheck>
+                                        <ResultCheck>syntax preserved</ResultCheck>
+                                    </div>
+                                </motion.div>
+
+                                {/* =====================================
+                                    STATE 04 / FINAL — ORDERED
+
+                                    This state remains visible through
+                                    progress === 1.
                                 ===================================== */}
 
                                 <motion.div
@@ -1001,12 +1146,12 @@ export default function ScrollTransformation() {
                                                 dark:text-dark-foreground-subtle
                                             "
                                         >
-                                            cleaned only
+                                            deduplicated
                                         </span>
                                     </div>
 
                                     <ResultSurface
-                                        value={INPUT_STRING}
+                                        value={DEDUPED_STRING}
                                         muted
                                     />
 
@@ -1139,7 +1284,7 @@ export default function ScrollTransformation() {
                                         "
                                     >
                                         <ResultCheck>
-                                            whitespace clean
+                                            duplicates removed
                                         </ResultCheck>
 
                                         <ResultCheck>
@@ -1344,29 +1489,31 @@ function ScatteredClass({
 function WorkflowStatus({ progress }) {
     const inputOpacity = useTransform(
         progress,
-        [0, 0.25, 0.34],
+        [0, 0.20, 0.29],
         [1, 1, 0]
     );
 
     const cleanOpacity = useTransform(
         progress,
-        [0.3, 0.4, 0.56, 0.64],
+        [0.25, 0.34, 0.47, 0.55],
+        [0, 1, 1, 0]
+    );
+
+    const dedupeOpacity = useTransform(
+        progress,
+        [0.51, 0.59, 0.69, 0.76],
         [0, 1, 1, 0]
     );
 
     const orderingOpacity = useTransform(
         progress,
-        [0.59, 0.68, 0.79, 0.86],
+        [0.72, 0.81, 0.90, 0.95],
         [0, 1, 1, 0]
     );
 
-    /*
-        READY is the final status.
-        It appears and stays visible.
-    */
     const readyOpacity = useTransform(
         progress,
-        [0.82, 0.9],
+        [0.92, 0.98],
         [0, 1]
     );
 
@@ -1376,64 +1523,41 @@ function WorkflowStatus({ progress }) {
     return (
         <>
             <motion.span
-                style={{
-                    opacity: inputOpacity,
-                }}
-                className={`
-                    ${base}
-
-                    text-foreground-subtle
-                    dark:text-dark-foreground-subtle
-                `}
+                style={{ opacity: inputOpacity }}
+                className={`${base} text-foreground-subtle dark:text-dark-foreground-subtle`}
             >
                 multiline
             </motion.span>
 
             <motion.span
-                style={{
-                    opacity: cleanOpacity,
-                }}
-                className={`
-                    ${base}
-
-                    text-[#557E13]
-                    dark:text-brand-lime
-                `}
+                style={{ opacity: cleanOpacity }}
+                className={`${base} text-[#557E13] dark:text-brand-lime`}
             >
                 <StatusDot />
-
                 clean
             </motion.span>
 
             <motion.span
-                style={{
-                    opacity: orderingOpacity,
-                }}
-                className={`
-                    ${base}
-
-                    text-[#557E13]
-                    dark:text-brand-lime
-                `}
+                style={{ opacity: dedupeOpacity }}
+                className={`${base} text-[#557E13] dark:text-brand-lime`}
             >
                 <StatusDot />
+                dedupe
+            </motion.span>
 
+            <motion.span
+                style={{ opacity: orderingOpacity }}
+                className={`${base} text-[#557E13] dark:text-brand-lime`}
+            >
+                <StatusDot />
                 ordering
             </motion.span>
 
             <motion.span
-                style={{
-                    opacity: readyOpacity,
-                }}
-                className={`
-                    ${base}
-
-                    text-[#347629]
-                    dark:text-brand-green
-                `}
+                style={{ opacity: readyOpacity }}
+                className={`${base} text-[#347629] dark:text-brand-green`}
             >
                 <StatusDot />
-
                 ready
             </motion.span>
         </>
@@ -1452,6 +1576,97 @@ function StatusDot() {
                 bg-current
             "
         />
+    );
+}
+
+/* =============================================================
+   DUPLICATE SURFACE
+============================================================= */
+
+function DuplicateSurface() {
+    const seen = new Set();
+
+    return (
+        <div
+            className="
+                relative
+                overflow-hidden
+                rounded-lg
+                border
+                border-[#D8DFD4]
+                bg-[#E8ECE5]/90
+                px-4
+                py-3
+                shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]
+                dark:border-white/[0.06]
+                dark:bg-black/20
+                dark:shadow-none
+            "
+        >
+            <div
+                className="
+                    classfuse-scrollbar
+                    overflow-x-auto
+                    overflow-y-hidden
+                    pb-1
+                    font-mono
+                    text-[11px]
+                    font-medium
+                    leading-7
+                    sm:text-[12px]
+                "
+            >
+                <div className="flex w-max items-center gap-2 whitespace-nowrap">
+                    {INPUT_CLASSES.map((utility, index) => {
+                        const duplicate = seen.has(utility);
+                        seen.add(utility);
+
+                        return (
+                            <span
+                                key={`${utility}-${index}`}
+                                className={
+                                    duplicate
+                                        ? "relative text-[#9A5A50] opacity-55 dark:text-[#D98A7E]"
+                                        : "text-[#455141] dark:text-dark-foreground"
+                                }
+                            >
+                                {utility}
+
+                                {duplicate && (
+                                    <>
+                                        <span
+                                            aria-hidden="true"
+                                            className="
+                                                absolute
+                                                left-0
+                                                top-1/2
+                                                h-px
+                                                w-full
+                                                -translate-y-1/2
+                                                bg-current
+                                            "
+                                        />
+
+                                        <span
+                                            className="
+                                                ml-1
+                                                align-middle
+                                                text-[7px]
+                                                font-semibold
+                                                uppercase
+                                                tracking-[0.08em]
+                                            "
+                                        >
+                                            duplicate
+                                        </span>
+                                    </>
+                                )}
+                            </span>
+                        );
+                    })}
+                </div>
+            </div>
+        </div>
     );
 }
 
