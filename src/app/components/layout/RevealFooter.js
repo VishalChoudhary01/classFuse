@@ -269,10 +269,7 @@ export default function RevealFooter() {
                                         label: "How it works",
                                         href: "/#how-it-works",
                                     },
-                                    {
-                                        label: "Syntax",
-                                        href: "/#syntax",
-                                    },
+                            
                                     {
                                         label: "FAQ",
                                         href: "/#faq",
@@ -615,7 +612,7 @@ export default function RevealFooter() {
                                         shrink-0
 
                                         font-mono
-                                        text-[8px]
+                                        text-[10px]
                                         font-semibold
                                         uppercase
                                         tracking-[0.12em]
