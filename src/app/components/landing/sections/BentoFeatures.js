@@ -1721,6 +1721,10 @@ function SmallFeature({
    THEME FEATURE
 ============================================================= */
 
+/* =============================================================
+   THEME FEATURE
+============================================================= */
+
 function ThemeFeature() {
     return (
         <motion.article
@@ -1744,11 +1748,8 @@ function ThemeFeature() {
             }}
             className="
                 relative
-
                 min-h-[150px]
-
                 overflow-hidden
-
                 rounded-[18px]
 
                 border
@@ -1775,6 +1776,8 @@ function ThemeFeature() {
                     gap-6
                 "
             >
+                {/* CONTENT */}
+
                 <div>
                     <span
                         className="
@@ -1819,54 +1822,78 @@ function ThemeFeature() {
                     </p>
                 </div>
 
+                {/* =====================================================
+    THEME TOGGLE PREVIEW
+===================================================== */}
+
                 <div
                     className="
-                        relative
+        relative
 
-                        flex h-12
-                        w-[78px]
-                        shrink-0
-                        items-center
-                        justify-between
+        flex
+        h-12
+        w-[84px]
+        shrink-0
+        items-center
+        justify-between
 
-                        rounded-full
+        overflow-hidden
+        rounded-full
 
-                        border
-                        border-[#D3DBCF]
+        border
+        border-[#C9D1C5]
 
-                        bg-[#E6ECE3]
+        bg-[#DDE4D9]
 
-                        px-2
+        px-[10px]
 
-                        dark:border-dark-border
-                        dark:bg-black/20
-                    "
+        shadow-[inset_0_1px_2px_rgba(28,40,24,0.08)]
+
+        dark:border-[#303630]
+        dark:bg-[#0B0E0B]
+    "
                 >
+                    {/* SUN */}
+
                     <FiSun
                         className="
-                            relative z-10
+            relative
+            z-10
 
-                            text-[13px]
+            text-[14px]
 
-                            text-[#9A6B00]
-                        "
+            text-[#7A8376]
+
+            dark:text-[#626862]
+        "
                     />
+
+                    {/* MOON */}
 
                     <FiMoon
                         className="
-                            relative z-10
+            relative
+            z-10
 
-                            text-[13px]
+            text-[14px]
 
-                            text-[#687564]
+            text-[#667D00]
 
-                            dark:text-brand-lime
-                        "
+            dark:text-brand-lime
+        "
                     />
+
+                    {/* =================================================
+        SOLID MOVING KNOB
+
+        IMPORTANT:
+        z-20 keeps the knob ABOVE the icons.
+        No opacity / transparent background.
+    ================================================= */}
 
                     <motion.span
                         animate={{
-                            x: [0, 30, 0],
+                            x: [0, 36, 0],
                         }}
                         transition={{
                             duration: 4,
@@ -1874,24 +1901,27 @@ function ThemeFeature() {
                             ease: "easeInOut",
                         }}
                         className="
-                            absolute
-                            left-[7px]
+            absolute
+            left-[5px]
+            z-20
 
-                            h-8
-                            w-8
+            h-[38px]
+            w-[38px]
 
-                            rounded-full
+            rounded-full
 
-                            border
-                            border-white/70
+            border
+            border-[#C3CCC0]
 
-                            bg-white/80
+            bg-[#F4F7F2]
 
-                            shadow-sm
+            shadow-[0_2px_8px_rgba(28,40,24,0.18)]
 
-                            dark:border-white/[0.05]
-                            dark:bg-[#202420]
-                        "
+            dark:border-[#3B423B]
+            dark:bg-[#242924]
+
+            dark:shadow-[0_2px_10px_rgba(0,0,0,0.5)]
+        "
                     />
                 </div>
             </div>
