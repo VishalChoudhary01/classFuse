@@ -95,21 +95,7 @@ export default function FinalCTA() {
         <section
             ref={sectionRef}
             id="get-started"
-            className="
-                relative
-                overflow-hidden
-
-                border-t
-                border-border
-                dark:border-dark-border
-
-                bg-background
-                dark:bg-dark-background
-
-                py-24
-                sm:py-28
-                lg:py-36
-            "
+            className="relative overflow-hidden border-t border-border dark:border-dark-border bg-background dark:bg-dark-background py-24 sm:py-28 lg:py-36 "
         >
             <SectionBackground
                 glowY={glowY}
