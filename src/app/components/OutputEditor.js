@@ -1008,10 +1008,10 @@ export default function OutputEditor({
 
                     <div
                         className="
+                        dark:text-dark-foreground-subtle
                             select-none
 
                             text-foreground-subtle
-                            dark:text-dark-foreground-subtle
                         "
                     >
                         Your one-line Tailwind
