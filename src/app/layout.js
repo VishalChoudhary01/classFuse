@@ -19,25 +19,50 @@ const geistMono = Geist_Mono({
 export const metadata = {
   metadataBase: new URL("https://classfuse.dev"),
 
+  /* ============================================================
+     BASIC SEO
+  ============================================================ */
+
   title: {
-    default: "ClassFuse — Tailwind CSS Class Formatter",
+    default: "ClassFuse — Tailwind CSS Formatter & Class Sorter",
     template: "%s | ClassFuse",
   },
 
   description:
-    "Convert multiline Tailwind CSS classes into a clean single line instantly. ClassFuse is a fast, free Tailwind CSS formatter built for developers.",
+    "Format multiline Tailwind CSS classes into one clean line and optionally sort utilities into Tailwind's recommended order. Fast, free, and built for developers.",
 
   keywords: [
+    /* Primary */
     "Tailwind CSS formatter",
-    "Tailwind CSS converter",
     "Tailwind class formatter",
-    "Tailwind class converter",
+    "Tailwind CSS class sorter",
+    "Tailwind class sorter",
+    "Tailwind CSS sorter",
+    "Tailwind class order",
+    "Tailwind CSS class order",
+
+    /* Formatting */
     "Tailwind multiline to single line",
     "Tailwind one line converter",
+    "Tailwind class converter",
+    "Tailwind CSS converter",
+    "format Tailwind classes",
+
+    /* Ordering */
+    "sort Tailwind classes",
+    "order Tailwind classes",
+    "Tailwind recommended class order",
+    "Tailwind utility class sorter",
+    "Tailwind class organizer",
+
+    /* Broader */
     "Tailwind utility classes",
     "Tailwind CSS tools",
     "Tailwind developer tools",
     "CSS class formatter",
+    "developer tools",
+
+    /* Brand */
     "ClassFuse",
   ],
 
@@ -54,17 +79,26 @@ export const metadata = {
 
   category: "developer tools",
 
+  /* ============================================================
+     CANONICAL
+  ============================================================ */
+
   alternates: {
     canonical: "/",
   },
 
+  /* ============================================================
+     OPEN GRAPH
+  ============================================================ */
+
   openGraph: {
-    title: "ClassFuse — Tailwind CSS Class Formatter",
+    title: "ClassFuse — Tailwind CSS Formatter & Class Sorter",
 
     description:
-      "Turn multiline Tailwind CSS classes into one clean line instantly. Fast, simple, and built for developers.",
+      "Clean multiline Tailwind classes into one line. Keep your original order or sort utilities into Tailwind order when you want it.",
 
     url: "/",
+
     siteName: "ClassFuse",
 
     images: [
@@ -72,24 +106,33 @@ export const metadata = {
         url: "/images/og-image.png",
         width: 1200,
         height: 630,
-        alt: "ClassFuse — Tailwind CSS Class Formatter",
+        alt: "ClassFuse Tailwind CSS Formatter and Class Sorter",
       },
     ],
 
     locale: "en_US",
+
     type: "website",
   },
+
+  /* ============================================================
+     TWITTER / X
+  ============================================================ */
 
   twitter: {
     card: "summary_large_image",
 
-    title: "ClassFuse — Tailwind CSS Class Formatter",
+    title: "ClassFuse — Tailwind CSS Formatter & Class Sorter",
 
     description:
-      "Convert multiline Tailwind CSS classes into one clean line instantly.",
+      "Turn multiline Tailwind classes into one clean line. Preserve your order or apply Tailwind ordering on demand.",
 
     images: ["/images/og-image.png"],
   },
+
+  /* ============================================================
+     SEARCH ENGINE CRAWLING
+  ============================================================ */
 
   robots: {
     index: true,
@@ -98,11 +141,16 @@ export const metadata = {
     googleBot: {
       index: true,
       follow: true,
+
       "max-image-preview": "large",
       "max-snippet": -1,
       "max-video-preview": -1,
     },
   },
+
+  /* ============================================================
+     ICONS
+  ============================================================ */
 
   icons: {
     icon: [
@@ -115,9 +163,6 @@ export const metadata = {
         url: "/web-app-manifest-512x512.png",
         type: "image/png",
         sizes: "512x512",
-      },
-      {
-        url: "/favicon.ico",
       },
       {
         url: "/images/classfuze.png",
@@ -134,14 +179,23 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`  ${geistSans.variable} ${geistMono.variable} h-full antialiased  `}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body
-        className="min-h-full bg-background dark:bg-dark-background font-sans text-foreground dark:text-dark-foreground transition-colors duration-300 "
+        className="
+          min-h-full
+          bg-background
+          font-sans
+          text-foreground
+          transition-colors
+          duration-300
+
+          dark:bg-dark-background
+          dark:text-dark-foreground
+        "
       >
         <ThemeProvider>
           <SmoothScroll>
-
             <div className="flex min-h-screen flex-col">
               <Navbar />
 

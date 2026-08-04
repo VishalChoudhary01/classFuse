@@ -9,7 +9,26 @@ import {
     useTransform,
 } from "motion/react";
 
-const classes = [
+/* =============================================================
+   DEMO DATA
+============================================================= */
+
+const INPUT_CLASSES = [
+    "px-5",
+    "dark:bg-zinc-950",
+    "items-center",
+    "rounded-xl",
+    "flex",
+    "dark:border-zinc-800",
+    "bg-white",
+    "justify-between",
+    "py-3",
+    "border-zinc-200",
+    "gap-4",
+    "border",
+];
+
+const ORDERED_CLASSES = [
     "flex",
     "items-center",
     "justify-between",
@@ -23,6 +42,13 @@ const classes = [
     "dark:border-zinc-800",
     "dark:bg-zinc-950",
 ];
+
+const INPUT_STRING = INPUT_CLASSES.join(" ");
+const ORDERED_STRING = ORDERED_CLASSES.join(" ");
+
+/* =============================================================
+   SECTION
+============================================================= */
 
 export default function ScrollTransformation() {
     const sectionRef = useRef(null);
@@ -39,70 +65,132 @@ export default function ScrollTransformation() {
     });
 
     /* =========================================================
-       COPY TRANSITIONS
+       STORY COPY
     ========================================================= */
 
-    const introOpacity = useTransform(
+    const storyOneOpacity = useTransform(
         progress,
-        [0, 0.16, 0.3],
+        [0, 0.16, 0.25],
         [1, 1, 0]
     );
 
-    const middleOpacity = useTransform(
+    const storyTwoOpacity = useTransform(
         progress,
-        [0.22, 0.38, 0.58, 0.7],
+        [0.2, 0.3, 0.44, 0.52],
         [0, 1, 1, 0]
     );
 
-    const finalOpacity = useTransform(
+    const storyThreeOpacity = useTransform(
         progress,
-        [0.65, 0.82],
+        [0.47, 0.57, 0.71, 0.79],
+        [0, 1, 1, 0]
+    );
+
+    /*
+        FINAL STORY STATE
+
+        Important:
+        No fade-out at the end.
+
+        Once this reaches opacity 1 it stays visible
+        until the sticky section naturally leaves.
+    */
+    const storyFourOpacity = useTransform(
+        progress,
+        [0.74, 0.86],
         [0, 1]
     );
 
     /* =========================================================
-       VISUAL TRANSFORMATION
+       STATE 01 — MULTILINE
     ========================================================= */
 
     const multilineOpacity = useTransform(
         progress,
-        [0, 0.62, 0.78],
+        [0, 0.34, 0.46],
         [1, 1, 0]
     );
 
     const multilineBlur = useTransform(
         progress,
-        [0.58, 0.78],
-        ["blur(0px)", "blur(8px)"]
+        [0.34, 0.46],
+        ["blur(0px)", "blur(7px)"]
     );
 
-    const finalLineOpacity = useTransform(
+    /* =========================================================
+       STATE 02 — CLEAN ONE LINE
+    ========================================================= */
+
+    const cleanOpacity = useTransform(
         progress,
-        [0.68, 0.84],
+        [0.38, 0.48, 0.6, 0.68],
+        [0, 1, 1, 0]
+    );
+
+    const cleanY = useTransform(
+        progress,
+        [0.38, 0.48],
+        [14, 0]
+    );
+
+    const cleanBlur = useTransform(
+        progress,
+        [0.38, 0.48, 0.63, 0.68],
+        [
+            "blur(7px)",
+            "blur(0px)",
+            "blur(0px)",
+            "blur(6px)",
+        ]
+    );
+
+    /* =========================================================
+       STATE 03 / FINAL — ORDERED RESULT
+
+       IMPORTANT FIX:
+       Previous version:
+       [0.61, 0.7, 0.8, 0.86]
+       [0,    1,   1,   0]
+
+       That last `0` removed the editor result.
+
+       New version:
+       It enters and then stays at opacity 1.
+    ========================================================= */
+
+    const orderingOpacity = useTransform(
+        progress,
+        [0.61, 0.7],
         [0, 1]
     );
 
-    const finalLineY = useTransform(
+    const orderingY = useTransform(
         progress,
-        [0.68, 0.84],
-        [12, 0]
+        [0.61, 0.7],
+        [14, 0]
     );
 
-    const finalLineBlur = useTransform(
+    const orderingBlur = useTransform(
         progress,
-        [0.68, 0.84],
-        ["blur(8px)", "blur(0px)"]
+        [0.61, 0.7],
+        ["blur(7px)", "blur(0px)"]
     );
+
+    /* =========================================================
+       FINAL SUCCESS BADGE
+
+       Also remains visible once entered.
+    ========================================================= */
 
     const successOpacity = useTransform(
         progress,
-        [0.84, 0.94],
+        [0.82, 0.9],
         [0, 1]
     );
 
     const successY = useTransform(
         progress,
-        [0.84, 0.94],
+        [0.82, 0.9],
         [8, 0]
     );
 
@@ -112,12 +200,16 @@ export default function ScrollTransformation() {
             id="how-it-works"
             className="
                 relative
-                h-[230svh]
+                h-[300svh]
 
                 bg-background
                 dark:bg-dark-background
             "
         >
+            {/* =================================================
+                STICKY VIEWPORT
+            ================================================= */}
+
             <div
                 className="
                     sticky
@@ -132,7 +224,8 @@ export default function ScrollTransformation() {
 
                 <div
                     className="
-                        relative z-10
+                        relative
+                        z-10
 
                         mx-auto
                         grid
@@ -168,9 +261,9 @@ export default function ScrollTransformation() {
                             relative
                             z-20
 
-                            min-h-[240px]
+                            min-h-[270px]
 
-                            lg:min-h-[320px]
+                            lg:min-h-[340px]
                         "
                     >
                         {/* EYEBROW */}
@@ -205,13 +298,13 @@ export default function ScrollTransformation() {
                             How it works
                         </div>
 
-                        {/* =================================================
+                        {/* =============================================
                             STORY 01
-                        ================================================= */}
+                        ============================================= */}
 
                         <motion.div
                             style={{
-                                opacity: introOpacity,
+                                opacity: storyOneOpacity,
                             }}
                             className="
                                 absolute
@@ -221,7 +314,7 @@ export default function ScrollTransformation() {
                         >
                             <h2
                                 className="
-                                    max-w-[500px]
+                                    max-w-[520px]
 
                                     text-[36px]
                                     font-semibold
@@ -232,7 +325,6 @@ export default function ScrollTransformation() {
                                     dark:text-dark-foreground
 
                                     sm:text-[44px]
-
                                     lg:text-[48px]
                                 "
                             >
@@ -254,7 +346,7 @@ export default function ScrollTransformation() {
                             <p
                                 className="
                                     mt-6
-                                    max-w-[430px]
+                                    max-w-[440px]
 
                                     text-[14px]
                                     leading-7
@@ -265,20 +357,19 @@ export default function ScrollTransformation() {
                                     sm:text-[15px]
                                 "
                             >
-                                Line breaks, tabs, and extra spaces
-                                make the class string look scattered.
-                                The utilities themselves are already
-                                fine.
+                                AI coding tools and generated components
+                                often leave Tailwind utilities spread
+                                across multiple lines, tabs, and spaces.
                             </p>
                         </motion.div>
 
-                        {/* =================================================
+                        {/* =============================================
                             STORY 02
-                        ================================================= */}
+                        ============================================= */}
 
                         <motion.div
                             style={{
-                                opacity: middleOpacity,
+                                opacity: storyTwoOpacity,
                             }}
                             className="
                                 absolute
@@ -288,7 +379,7 @@ export default function ScrollTransformation() {
                         >
                             <h2
                                 className="
-                                    max-w-[500px]
+                                    max-w-[520px]
 
                                     text-[36px]
                                     font-semibold
@@ -299,11 +390,10 @@ export default function ScrollTransformation() {
                                     dark:text-dark-foreground
 
                                     sm:text-[44px]
-
                                     lg:text-[48px]
                                 "
                             >
-                                ClassFuse removes
+                                First, clean
 
                                 <span className="block">
                                     the whitespace.
@@ -313,7 +403,7 @@ export default function ScrollTransformation() {
                             <p
                                 className="
                                     mt-6
-                                    max-w-[430px]
+                                    max-w-[440px]
 
                                     text-[14px]
                                     leading-7
@@ -324,19 +414,19 @@ export default function ScrollTransformation() {
                                     sm:text-[15px]
                                 "
                             >
-                                Nothing gets sorted. Nothing gets
-                                rewritten. The gaps simply collapse
-                                into one normal space.
+                                ClassFuse collapses line breaks, tabs,
+                                and extra spaces into one clean class
+                                string while preserving your utilities.
                             </p>
                         </motion.div>
 
-                        {/* =================================================
+                        {/* =============================================
                             STORY 03
-                        ================================================= */}
+                        ============================================= */}
 
                         <motion.div
                             style={{
-                                opacity: finalOpacity,
+                                opacity: storyThreeOpacity,
                             }}
                             className="
                                 absolute
@@ -346,7 +436,7 @@ export default function ScrollTransformation() {
                         >
                             <h2
                                 className="
-                                    max-w-[500px]
+                                    max-w-[520px]
 
                                     text-[36px]
                                     font-semibold
@@ -357,11 +447,10 @@ export default function ScrollTransformation() {
                                     dark:text-dark-foreground
 
                                     sm:text-[44px]
-
                                     lg:text-[48px]
                                 "
                             >
-                                Same utilities.
+                                Then order them
 
                                 <span
                                     className="
@@ -371,7 +460,7 @@ export default function ScrollTransformation() {
                                         w-fit
                                     "
                                 >
-                                    Cleaner handoff.
+                                    like Tailwind.
 
                                     <span
                                         aria-hidden="true"
@@ -394,7 +483,7 @@ export default function ScrollTransformation() {
                             <p
                                 className="
                                     mt-7
-                                    max-w-[430px]
+                                    max-w-[450px]
 
                                     text-[14px]
                                     leading-7
@@ -405,9 +494,74 @@ export default function ScrollTransformation() {
                                     sm:text-[15px]
                                 "
                             >
-                                One clean string, ready to copy back
-                                into the component you were already
-                                building.
+                                Use Tailwind ordering when you want a
+                                predictable utility sequence instead of
+                                manually reorganizing a long className.
+                            </p>
+                        </motion.div>
+
+                        {/* =============================================
+                            STORY 04 — FINAL / PERSISTENT
+                        ============================================= */}
+
+                        <motion.div
+                            style={{
+                                opacity: storyFourOpacity,
+                            }}
+                            className="
+                                absolute
+                                left-0
+                                top-10
+                            "
+                        >
+                            <h2
+                                className="
+                                    max-w-[530px]
+
+                                    text-[36px]
+                                    font-semibold
+                                    leading-[1.02]
+                                    tracking-[-0.045em]
+
+                                    text-foreground
+                                    dark:text-dark-foreground
+
+                                    sm:text-[44px]
+                                    lg:text-[48px]
+                                "
+                            >
+                                Clean when you need it.
+
+                                <span
+                                    className="
+                                        mt-1
+                                        block
+
+                                        text-foreground-muted
+                                        dark:text-dark-foreground-muted
+                                    "
+                                >
+                                    Ordered when you want it.
+                                </span>
+                            </h2>
+
+                            <p
+                                className="
+                                    mt-6
+                                    max-w-[440px]
+
+                                    text-[14px]
+                                    leading-7
+
+                                    text-foreground-muted
+                                    dark:text-dark-foreground-muted
+
+                                    sm:text-[15px]
+                                "
+                            >
+                                One copy-ready Tailwind class string.
+                                Less cleanup between generated code and
+                                the component you&apos;re actually building.
                             </p>
                         </motion.div>
                     </div>
@@ -425,15 +579,13 @@ export default function ScrollTransformation() {
                             items-center
 
                             sm:min-h-[500px]
-
                             lg:min-h-[620px]
                         "
                     >
                         <div className="relative w-full">
-
-                            {/* =============================================
+                            {/* =========================================
                                 EDITOR LABEL
-                            ============================================= */}
+                            ========================================= */}
 
                             <div
                                 className="
@@ -472,7 +624,7 @@ export default function ScrollTransformation() {
                                         "
                                     />
 
-                                    Whitespace
+                                    Tailwind workflow
                                 </div>
 
                                 <ScrollProgress
@@ -480,9 +632,9 @@ export default function ScrollTransformation() {
                                 />
                             </div>
 
-                            {/* =============================================
+                            {/* =========================================
                                 WORKSPACE
-                            ============================================= */}
+                            ========================================= */}
 
                             <div
                                 className="
@@ -506,13 +658,10 @@ export default function ScrollTransformation() {
                                     dark:shadow-none
 
                                     sm:min-h-[440px]
-
                                     lg:min-h-[500px]
                                 "
                             >
-                                {/* =========================================
-                                    INTERNAL GRID
-                                ========================================= */}
+                                {/* GRID */}
 
                                 <div
                                     aria-hidden="true"
@@ -534,9 +683,7 @@ export default function ScrollTransformation() {
                                     "
                                 />
 
-                                {/* =========================================
-                                    AMBIENT BRAND GLOW
-                                ========================================= */}
+                                {/* AMBIENT GLOW */}
 
                                 <div
                                     aria-hidden="true"
@@ -566,15 +713,17 @@ export default function ScrollTransformation() {
                                     "
                                 />
 
-                                {/* =========================================
+                                {/* =====================================
                                     TOP BAR
-                                ========================================= */}
+                                ===================================== */}
 
                                 <div
                                     className="
-                                        relative z-10
+                                        relative
+                                        z-20
 
-                                        flex h-11
+                                        flex
+                                        h-11
                                         items-center
                                         justify-between
 
@@ -591,8 +740,6 @@ export default function ScrollTransformation() {
                                         dark:bg-dark-surface-subtle
                                     "
                                 >
-                                    {/* LEFT */}
-
                                     <div
                                         className="
                                             flex
@@ -600,8 +747,6 @@ export default function ScrollTransformation() {
                                             gap-3
                                         "
                                     >
-                                        {/* WINDOW DOTS */}
-
                                         <div
                                             aria-hidden="true"
                                             className="
@@ -617,7 +762,6 @@ export default function ScrollTransformation() {
                                                     rounded-full
 
                                                     bg-[#BCC5B8]
-
                                                     dark:bg-white/15
                                                 "
                                             />
@@ -629,7 +773,6 @@ export default function ScrollTransformation() {
                                                     rounded-full
 
                                                     bg-[#BCC5B8]
-
                                                     dark:bg-white/15
                                                 "
                                             />
@@ -641,8 +784,6 @@ export default function ScrollTransformation() {
                                                     rounded-full
 
                                                     bg-brand-lime
-
-                                                    opacity-80
                                                 "
                                             />
                                         </div>
@@ -661,55 +802,19 @@ export default function ScrollTransformation() {
                                         </span>
                                     </div>
 
-                                    {/* STATUS */}
-
-                                    <motion.span
-                                        style={{
-                                            opacity:
-                                                successOpacity,
-                                        }}
-                                        className="
-                                            flex
-                                            items-center
-                                            gap-1.5
-
-                                            font-mono
-                                            text-[9px]
-                                            font-semibold
-                                            uppercase
-                                            tracking-[0.08em]
-
-                                            text-[#347629]
-
-                                            dark:text-brand-green
-                                        "
-                                    >
-                                        <span
-                                            className="
-                                                h-1
-                                                w-1
-
-                                                rounded-full
-
-                                                bg-current
-                                            "
-                                        />
-
-                                        normalized
-                                    </motion.span>
+                                    <WorkflowStatus
+                                        progress={progress}
+                                    />
                                 </div>
 
-                                {/* =========================================
-                                    MULTILINE CLASSES
-                                ========================================= */}
+                                {/* =====================================
+                                    STATE 01 — MULTILINE
+                                ===================================== */}
 
                                 <motion.div
                                     style={{
-                                        opacity:
-                                            multilineOpacity,
-
-                                        filter:
-                                            multilineBlur,
+                                        opacity: multilineOpacity,
+                                        filter: multilineBlur,
                                     }}
                                     className="
                                         absolute
@@ -722,42 +827,44 @@ export default function ScrollTransformation() {
                                         sm:p-8
                                     "
                                 >
-                                    {classes.map(
-                                        (
-                                            className,
-                                            index
-                                        ) => (
-                                            <CollapsingClass
-                                                key={
-                                                    className
-                                                }
-                                                className={
-                                                    className
-                                                }
-                                                index={
-                                                    index
-                                                }
-                                                progress={
-                                                    progress
-                                                }
+                                    <div
+                                        className="
+                                            mb-5
+
+                                            font-mono
+                                            text-[9px]
+                                            font-semibold
+                                            uppercase
+                                            tracking-[0.14em]
+
+                                            text-[#8A6400]
+                                            dark:text-brand-yellow
+                                        "
+                                    >
+                                        Multiline input
+                                    </div>
+
+                                    {INPUT_CLASSES.map(
+                                        (className, index) => (
+                                            <ScatteredClass
+                                                key={className}
+                                                className={className}
+                                                index={index}
+                                                progress={progress}
                                             />
                                         )
                                     )}
                                 </motion.div>
 
-                                {/* =========================================
-                                    FINAL RESULT
-                                ========================================= */}
+                                {/* =====================================
+                                    STATE 02 — CLEANED
+                                ===================================== */}
 
                                 <motion.div
                                     style={{
-                                        opacity:
-                                            finalLineOpacity,
-
-                                        y: finalLineY,
-
-                                        filter:
-                                            finalLineBlur,
+                                        opacity: cleanOpacity,
+                                        y: cleanY,
+                                        filter: cleanBlur,
                                     }}
                                     className="
                                         absolute
@@ -769,7 +876,97 @@ export default function ScrollTransformation() {
                                         sm:inset-x-8
                                     "
                                 >
-                                    {/* LABEL */}
+                                    <ResultLabel>
+                                        Whitespace normalized
+                                    </ResultLabel>
+
+                                    <div className="mt-5">
+                                        <ResultSurface
+                                            value={INPUT_STRING}
+                                        />
+                                    </div>
+
+                                    <div
+                                        className="
+                                            mt-4
+
+                                            flex
+                                            flex-wrap
+                                            items-center
+                                            gap-x-5
+                                            gap-y-2
+                                        "
+                                    >
+                                        <ResultCheck>
+                                            line breaks removed
+                                        </ResultCheck>
+
+                                        <ResultCheck>
+                                            extra spaces removed
+                                        </ResultCheck>
+
+                                        <ResultCheck>
+                                            order preserved
+                                        </ResultCheck>
+                                    </div>
+                                </motion.div>
+
+                                {/* =====================================
+                                    STATE 03 / FINAL — ORDERED
+
+                                    This state now remains mounted and
+                                    visible through progress === 1.
+                                ===================================== */}
+
+                                <motion.div
+                                    style={{
+                                        opacity: orderingOpacity,
+                                        y: orderingY,
+                                        filter: orderingBlur,
+                                    }}
+                                    className="
+                                        absolute
+                                        inset-x-6
+                                        top-1/2
+
+                                        -translate-y-1/2
+
+                                        sm:inset-x-8
+                                    "
+                                >
+                                    <div
+                                        className="
+                                            mb-5
+
+                                            flex
+                                            items-center
+                                            justify-between
+                                            gap-4
+                                        "
+                                    >
+                                        <ResultLabel>
+                                            Tailwind order
+                                        </ResultLabel>
+
+                                        <span
+                                            className="
+                                                hidden
+
+                                                font-mono
+                                                text-[9px]
+                                                font-medium
+
+                                                text-foreground-subtle
+                                                dark:text-dark-foreground-subtle
+
+                                                sm:block
+                                            "
+                                        >
+                                            {ORDERED_CLASSES.length} utilities
+                                        </span>
+                                    </div>
+
+                                    {/* BEFORE */}
 
                                     <div
                                         className="
@@ -777,166 +974,199 @@ export default function ScrollTransformation() {
 
                                             flex
                                             items-center
-                                            gap-2
-
-                                            font-mono
-                                            text-[9px]
-                                            font-semibold
-                                            uppercase
-                                            tracking-[0.14em]
-
-                                            text-[#347629]
-
-                                            dark:text-brand-green
+                                            justify-between
                                         "
                                     >
                                         <span
                                             className="
-                                                h-1
-                                                w-1
+                                                font-mono
+                                                text-[8px]
+                                                font-semibold
+                                                uppercase
+                                                tracking-[0.12em]
 
-                                                rounded-full
-
-                                                bg-current
+                                                text-foreground-subtle
+                                                dark:text-dark-foreground-subtle
                                             "
-                                        />
+                                        >
+                                            Before
+                                        </span>
 
-                                        One clean line
+                                        <span
+                                            className="
+                                                font-mono
+                                                text-[8px]
+
+                                                text-foreground-subtle
+                                                dark:text-dark-foreground-subtle
+                                            "
+                                        >
+                                            cleaned only
+                                        </span>
                                     </div>
 
-                                    {/* =====================================
-                                        RESULT SURFACE
-                                    ===================================== */}
+                                    <ResultSurface
+                                        value={INPUT_STRING}
+                                        muted
+                                    />
+
+                                    {/* TRANSFORMATION DIVIDER */}
 
                                     <div
                                         className="
-                                            relative
+                                            my-5
 
-                                            overflow-hidden
-
-                                            rounded-lg
-
-                                            border
-                                            border-[#D8DFD4]
-
-                                            bg-[#E8ECE5]/90
-
-                                            px-4
-                                            pt-3
-
-                                            shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]
-
-                                            dark:border-white/[0.06]
-                                            dark:bg-black/20
-                                            dark:shadow-none
+                                            flex
+                                            items-center
+                                            gap-3
                                         "
                                     >
                                         <div
                                             className="
-                                                classfuse-scrollbar
+                                                h-px
+                                                flex-1
 
-                                                overflow-x-auto
-                                                overflow-y-hidden
-
-                                                pb-3
-
-                                                font-mono
-                                                text-[12px]
-                                                font-medium
-                                                leading-7
-
-                                                text-[#455141]
-
-                                                dark:text-dark-foreground
-
-                                                sm:text-[13px]
+                                                bg-border
+                                                dark:bg-dark-border
                                             "
-                                        >
-                                            <div className="w-max whitespace-nowrap">
-                                                {classes.map(
-                                                    (
-                                                        className,
-                                                        index
-                                                    ) => (
-                                                        <span
-                                                            key={
-                                                                className
-                                                            }
-                                                        >
-                                                            {
-                                                                className
-                                                            }
-
-                                                            {index <
-                                                                classes.length -
-                                                                1
-                                                                ? " "
-                                                                : ""}
-                                                        </span>
-                                                    )
-                                                )}
-                                            </div>
-                                        </div>
-
-                                        {/* FADE EDGE */}
+                                        />
 
                                         <div
-                                            aria-hidden="true"
                                             className="
-                                                pointer-events-none
+                                                flex
+                                                h-7
+                                                w-7
+                                                items-center
+                                                justify-center
 
-                                                absolute
-                                                inset-y-0
-                                                right-0
+                                                rounded-full
 
-                                                w-12
+                                                border
+                                                border-brand-lime/20
 
-                                                bg-gradient-to-l
-                                                from-[#E8ECE5]
-                                                to-transparent
+                                                bg-brand-lime/[0.06]
 
-                                                dark:from-[#111311]
+                                                font-mono
+                                                text-[13px]
+
+                                                text-[#557E13]
+                                                dark:text-brand-lime
+                                            "
+                                        >
+                                            ↓
+                                        </div>
+
+                                        <div
+                                            className="
+                                                h-px
+                                                flex-1
+
+                                                bg-border
+                                                dark:bg-dark-border
                                             "
                                         />
                                     </div>
 
-                                    {/* BRAND RESULT LINE */}
+                                    {/* FINAL OUTPUT */}
 
-                                    <motion.div
-                                        style={{
-                                            scaleX:
-                                                finalLineOpacity,
-                                        }}
+                                    <div
                                         className="
-                                            mt-3
+                                            mb-3
 
-                                            h-px
-                                            w-full
-
-                                            origin-left
-
-                                            bg-brand-gradient
-
-                                            opacity-75
+                                            flex
+                                            items-center
+                                            justify-between
                                         "
+                                    >
+                                        <span
+                                            className="
+                                                font-mono
+                                                text-[8px]
+                                                font-semibold
+                                                uppercase
+                                                tracking-[0.12em]
+
+                                                text-[#347629]
+                                                dark:text-brand-green
+                                            "
+                                        >
+                                            ClassFuse output
+                                        </span>
+
+                                        <span
+                                            className="
+                                                flex
+                                                items-center
+                                                gap-1.5
+
+                                                font-mono
+                                                text-[8px]
+                                                font-medium
+
+                                                text-[#347629]
+                                                dark:text-brand-green
+                                            "
+                                        >
+                                            <span
+                                                className="
+                                                    h-1
+                                                    w-1
+
+                                                    rounded-full
+
+                                                    bg-current
+                                                "
+                                            />
+
+                                            ordered
+                                        </span>
+                                    </div>
+
+                                    <ResultSurface
+                                        value={ORDERED_STRING}
+                                        success
                                     />
+
+                                    <div
+                                        className="
+                                            mt-4
+
+                                            flex
+                                            flex-wrap
+                                            items-center
+                                            gap-x-5
+                                            gap-y-2
+                                        "
+                                    >
+                                        <ResultCheck>
+                                            whitespace clean
+                                        </ResultCheck>
+
+                                        <ResultCheck>
+                                            Tailwind ordered
+                                        </ResultCheck>
+
+                                        <ResultCheck>
+                                            syntax preserved
+                                        </ResultCheck>
+                                    </div>
                                 </motion.div>
 
-                                {/* =========================================
-                                    SUCCESS
-                                ========================================= */}
+                                {/* =====================================
+                                    READY TO COPY
+                                ===================================== */}
 
                                 <motion.div
                                     style={{
-                                        opacity:
-                                            successOpacity,
-
+                                        opacity: successOpacity,
                                         y: successY,
                                     }}
                                     className="
                                         absolute
                                         bottom-5
                                         right-5
+
+                                        z-30
 
                                         flex
                                         items-center
@@ -981,9 +1211,7 @@ export default function ScrollTransformation() {
                                     Ready to copy
                                 </motion.div>
 
-                                {/* =========================================
-                                    INNER HIGHLIGHT
-                                ========================================= */}
+                                {/* INNER HIGHLIGHT */}
 
                                 <div
                                     aria-hidden="true"
@@ -1011,91 +1239,78 @@ export default function ScrollTransformation() {
 }
 
 /* =============================================================
-   INDIVIDUAL COLLAPSING CLASS
+   SCATTERED INPUT CLASS
 ============================================================= */
 
-function CollapsingClass({
+function ScatteredClass({
     className,
     index,
     progress,
 }) {
-    const initialY = index * 30;
+    const initialY = index * 26;
 
     const y = useTransform(
         progress,
-        [0.08, 0.65],
-        [initialY, 0]
+        [0.05, 0.38],
+        [initialY, initialY - 4]
     );
 
     const xOffsets = [
-        0,
-        30,
-        12,
-        52,
-        22,
-        64,
-        18,
-        42,
         8,
-        55,
-        24,
-        70,
+        62,
+        28,
+        78,
+        4,
+        48,
+        18,
+        88,
+        34,
+        68,
+        14,
+        54,
     ];
 
     const x = useTransform(
         progress,
-        [0.08, 0.65],
-        [xOffsets[index] ?? 0, 0]
-    );
-
-    const blur = useTransform(
-        progress,
-        [0.08, 0.4, 0.65],
+        [0.05, 0.38],
         [
-            "blur(0px)",
-            "blur(0px)",
-            "blur(1px)",
+            xOffsets[index] ?? 0,
+            (xOffsets[index] ?? 0) * 0.7,
         ]
     );
 
     const opacity = useTransform(
         progress,
-        [0, 0.08, 0.65],
-        [0.82, 1, 0.92]
+        [0, 0.08],
+        [0.65, 1]
     );
-
-    /*
-        Slightly different shades create syntax-like variation
-        while remaining inside the ClassFuse brand system.
-    */
 
     const lightColors = [
         "#9A6B00",
-        "#A66C00",
-        "#667D00",
         "#557E13",
-        "#317A27",
-        "#2D7025",
-        "#667D00",
         "#347629",
+        "#667D00",
         "#A66C00",
-        "#557E13",
-        "#317A27",
         "#2D7025",
+        "#557E13",
+        "#347629",
+        "#9A6B00",
+        "#667D00",
+        "#317A27",
+        "#A66C00",
     ];
 
     return (
         <motion.div
             style={{
-                y,
                 x,
-                filter: blur,
+                y,
                 opacity,
             }}
             className="
                 absolute
                 left-6
-                top-7
+                top-[70px]
 
                 font-mono
                 text-[12px]
@@ -1119,6 +1334,333 @@ function CollapsingClass({
                 {className}
             </span>
         </motion.div>
+    );
+}
+
+/* =============================================================
+   WORKFLOW STATUS
+============================================================= */
+
+function WorkflowStatus({ progress }) {
+    const inputOpacity = useTransform(
+        progress,
+        [0, 0.25, 0.34],
+        [1, 1, 0]
+    );
+
+    const cleanOpacity = useTransform(
+        progress,
+        [0.3, 0.4, 0.56, 0.64],
+        [0, 1, 1, 0]
+    );
+
+    const orderingOpacity = useTransform(
+        progress,
+        [0.59, 0.68, 0.79, 0.86],
+        [0, 1, 1, 0]
+    );
+
+    /*
+        READY is the final status.
+        It appears and stays visible.
+    */
+    const readyOpacity = useTransform(
+        progress,
+        [0.82, 0.9],
+        [0, 1]
+    );
+
+    const base =
+        "absolute right-4 flex items-center gap-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.08em]";
+
+    return (
+        <>
+            <motion.span
+                style={{
+                    opacity: inputOpacity,
+                }}
+                className={`
+                    ${base}
+
+                    text-foreground-subtle
+                    dark:text-dark-foreground-subtle
+                `}
+            >
+                multiline
+            </motion.span>
+
+            <motion.span
+                style={{
+                    opacity: cleanOpacity,
+                }}
+                className={`
+                    ${base}
+
+                    text-[#557E13]
+                    dark:text-brand-lime
+                `}
+            >
+                <StatusDot />
+
+                clean
+            </motion.span>
+
+            <motion.span
+                style={{
+                    opacity: orderingOpacity,
+                }}
+                className={`
+                    ${base}
+
+                    text-[#557E13]
+                    dark:text-brand-lime
+                `}
+            >
+                <StatusDot />
+
+                ordering
+            </motion.span>
+
+            <motion.span
+                style={{
+                    opacity: readyOpacity,
+                }}
+                className={`
+                    ${base}
+
+                    text-[#347629]
+                    dark:text-brand-green
+                `}
+            >
+                <StatusDot />
+
+                ready
+            </motion.span>
+        </>
+    );
+}
+
+function StatusDot() {
+    return (
+        <span
+            className="
+                h-1
+                w-1
+
+                rounded-full
+
+                bg-current
+            "
+        />
+    );
+}
+
+/* =============================================================
+   RESULT LABEL
+============================================================= */
+
+function ResultLabel({ children }) {
+    return (
+        <div
+            className="
+                flex
+                items-center
+                gap-2
+
+                font-mono
+                text-[9px]
+                font-semibold
+                uppercase
+                tracking-[0.14em]
+
+                text-[#347629]
+                dark:text-brand-green
+            "
+        >
+            <span
+                className="
+                    h-1
+                    w-1
+
+                    rounded-full
+
+                    bg-current
+                "
+            />
+
+            {children}
+        </div>
+    );
+}
+
+/* =============================================================
+   RESULT SURFACE
+============================================================= */
+
+function ResultSurface({
+    value,
+    muted = false,
+    success = false,
+}) {
+    return (
+        <div
+            className={`
+                relative
+
+                overflow-hidden
+
+                rounded-lg
+
+                border
+
+                px-4
+                pt-3
+
+                ${success
+                    ? `
+                            border-[#B9D8AF]
+                            bg-[#E7EFE3]/90
+
+                            dark:border-brand-green/15
+                            dark:bg-brand-green/[0.045]
+                        `
+                    : `
+                            border-[#D8DFD4]
+                            bg-[#E8ECE5]/90
+
+                            dark:border-white/[0.06]
+                            dark:bg-black/20
+                        `
+                }
+
+                ${muted
+                    ? "opacity-65"
+                    : "opacity-100"
+                }
+
+                shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]
+
+                dark:shadow-none
+            `}
+        >
+            <div
+                className="
+                    classfuse-scrollbar
+
+                    overflow-x-auto
+                    overflow-y-hidden
+
+                    pb-3
+
+                    font-mono
+                    text-[11px]
+                    font-medium
+                    leading-7
+
+                    text-[#455141]
+                    dark:text-dark-foreground
+
+                    sm:text-[12px]
+                "
+            >
+                <div className="w-max whitespace-nowrap">
+                    {value}
+                </div>
+            </div>
+
+            {/* RIGHT FADE */}
+
+            <div
+                aria-hidden="true"
+                className={`
+                    pointer-events-none
+
+                    absolute
+                    inset-y-0
+                    right-0
+
+                    w-12
+
+                    bg-gradient-to-l
+
+                    ${success
+                        ? `
+                                from-[#E7EFE3]
+                                dark:from-[#101610]
+                            `
+                        : `
+                                from-[#E8ECE5]
+                                dark:from-[#111311]
+                            `
+                    }
+
+                    to-transparent
+                `}
+            />
+
+            {success && (
+                <div
+                    aria-hidden="true"
+                    className="
+                        absolute
+                        inset-x-0
+                        bottom-0
+
+                        h-px
+
+                        bg-brand-gradient
+
+                        opacity-70
+                    "
+                />
+            )}
+        </div>
+    );
+}
+
+/* =============================================================
+   RESULT CHECK
+============================================================= */
+
+function ResultCheck({ children }) {
+    return (
+        <span
+            className="
+                flex
+                items-center
+                gap-1.5
+
+                font-mono
+                text-[8px]
+                font-medium
+
+                text-foreground-subtle
+                dark:text-dark-foreground-subtle
+            "
+        >
+            <span
+                className="
+                    flex
+                    h-3.5
+                    w-3.5
+                    items-center
+                    justify-center
+
+                    rounded-full
+
+                    bg-brand-green/10
+
+                    text-[8px]
+
+                    text-[#347629]
+                    dark:text-brand-green
+                "
+            >
+                ✓
+            </span>
+
+            {children}
+        </span>
     );
 }
 
@@ -1199,7 +1741,7 @@ function SectionBackground({ progress }) {
     const glowX = useTransform(
         progress,
         [0, 1],
-        ["15%", "65%"]
+        ["15%", "68%"]
     );
 
     const glowOpacity = useTransform(
@@ -1269,7 +1811,7 @@ function SectionBackground({ progress }) {
                 "
             />
 
-            {/* WARM SECONDARY GLOW */}
+            {/* WARM GLOW */}
 
             <div
                 className="
@@ -1289,6 +1831,31 @@ function SectionBackground({ progress }) {
                     dark:bg-brand-yellow/[0.015]
                 "
             />
+
+            {/* DECORATIVE CODE MARK */}
+
+            <div
+                className="
+                    absolute
+                    -right-[3%]
+                    top-[16%]
+
+                    select-none
+
+                    font-mono
+                    text-[220px]
+                    font-semibold
+                    leading-none
+
+                    text-brand-lime/[0.018]
+
+                    dark:text-brand-lime/[0.012]
+
+                    lg:text-[360px]
+                "
+            >
+                &lt;/&gt;
+            </div>
 
             {/* TOP TRANSITION */}
 

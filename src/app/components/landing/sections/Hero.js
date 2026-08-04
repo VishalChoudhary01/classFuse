@@ -1,20 +1,48 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "motion/react";
-import { FiArrowDown, FiArrowRight } from "react-icons/fi";
+import {
+    FiArrowDown,
+    FiArrowRight,
+    FiCheck,
+} from "react-icons/fi";
 import { useRef } from "react";
 
+/* =============================================================
+   HERO DEMO DATA
+
+   Deliberately unordered.
+
+   This lets the visual communicate both ClassFuse modes:
+
+   1. Clean
+      Collapse multiline whitespace while preserving order.
+
+   2. Tailwind Order
+      Clean + arrange utilities using Tailwind's class order.
+============================================================= */
+
 const codeLines = [
-    "absolute",
-    "-right-[20%]",
-    "top-[8%]",
-    "h-[65vw]",
-    "w-[65vw]",
-    "rounded-full",
-    "bg-red-500",
-    "blur-[80px]",
-    "max-md:-right-[55%]",
+    "px-5",
+    "dark:bg-zinc-950",
+    "items-center",
+    "rounded-xl",
+    "flex",
+    "bg-white",
+    "justify-between",
+    "py-3",
+    "border",
 ];
+
+const cleanResult =
+    "px-5 dark:bg-zinc-950 items-center rounded-xl flex bg-white justify-between py-3 border";
+
+const sortedResult =
+    "flex items-center justify-between rounded-xl border bg-white px-5 py-3 dark:bg-zinc-950";
+
+/* =============================================================
+   CODE ENTRY
+============================================================= */
 
 const lineVariants = {
     hidden: {
@@ -36,6 +64,10 @@ const lineVariants = {
     }),
 };
 
+/* =============================================================
+   HERO
+============================================================= */
+
 export default function Hero() {
     const heroRef = useRef(null);
 
@@ -51,25 +83,25 @@ export default function Hero() {
     const copyY = useTransform(
         scrollYProgress,
         [0, 0.55],
-        [0, -35]
+        [0, -35],
     );
 
     const copyOpacity = useTransform(
         scrollYProgress,
         [0, 0.5],
-        [1, 0.25]
+        [1, 0.25],
     );
 
     const visualY = useTransform(
         scrollYProgress,
         [0, 1],
-        [0, -55]
+        [0, -55],
     );
 
     const scrollIndicatorOpacity = useTransform(
         scrollYProgress,
         [0, 0.18],
-        [1, 0]
+        [1, 0],
     );
 
     return (
@@ -96,7 +128,8 @@ export default function Hero() {
 
             <div
                 className="
-                    relative z-10
+                    relative
+                    z-10
 
                     mx-auto
                     grid
@@ -106,7 +139,6 @@ export default function Hero() {
 
                     grid-cols-1
                     items-center
-
                     gap-12
 
                     px-5
@@ -136,7 +168,8 @@ export default function Hero() {
                         opacity: copyOpacity,
                     }}
                     className="
-                        relative z-20
+                        relative
+                        z-20
 
                         mx-auto
                         w-full
@@ -186,7 +219,9 @@ export default function Hero() {
                             className="
                                 relative
 
-                                flex h-2 w-2
+                                flex
+                                h-2
+                                w-2
                                 items-center
                                 justify-center
                             "
@@ -194,12 +229,12 @@ export default function Hero() {
                             <span
                                 className="
                                     absolute
-                                    h-full w-full
+                                    h-full
+                                    w-full
 
                                     rounded-full
 
                                     bg-brand-lime/30
-
                                     blur-[2px]
                                 "
                             />
@@ -208,7 +243,8 @@ export default function Hero() {
                                 className="
                                     relative
 
-                                    h-1.5 w-1.5
+                                    h-1.5
+                                    w-1.5
 
                                     rounded-full
 
@@ -261,7 +297,7 @@ export default function Hero() {
                         Turn scattered classes{" "}
 
                         <span className="relative inline-block">
-                            into one clean line.
+                            into clean Tailwind.
 
                             <motion.span
                                 aria-hidden="true"
@@ -319,7 +355,7 @@ export default function Hero() {
                         }}
                         className="
                             mt-8
-                            max-w-[540px]
+                            max-w-[560px]
 
                             text-[15px]
                             leading-7
@@ -331,9 +367,53 @@ export default function Hero() {
                         "
                     >
                         Paste multiline Tailwind classes.
-                        ClassFuse removes the whitespace and
-                        gives you one clean, copy-ready string.
+                        ClassFuse turns them into one clean line
+                        and, when you want it, sorts utilities into
+                        Tailwind&apos;s recommended order.
                     </motion.p>
+
+                    {/* =================================================
+                        FEATURE MICRO ROW
+                    ================================================= */}
+
+                    <motion.div
+                        initial={{
+                            opacity: 0,
+                            y: 8,
+                            filter: "blur(4px)",
+                        }}
+                        animate={{
+                            opacity: 1,
+                            y: 0,
+                            filter: "blur(0px)",
+                        }}
+                        transition={{
+                            duration: 0.5,
+                            delay: 0.27,
+                            ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="
+                            mt-5
+
+                            flex
+                            flex-wrap
+                            items-center
+                            gap-x-4
+                            gap-y-2
+                        "
+                    >
+                        <FeatureMicrocopy>
+                            Whitespace cleaned
+                        </FeatureMicrocopy>
+
+                        <FeatureMicrocopy>
+                            Optional Tailwind order
+                        </FeatureMicrocopy>
+
+                        <FeatureMicrocopy>
+                            Syntax preserved
+                        </FeatureMicrocopy>
+                    </motion.div>
 
                     {/* =================================================
                         ACTIONS
@@ -350,7 +430,7 @@ export default function Hero() {
                         }}
                         transition={{
                             duration: 0.5,
-                            delay: 0.3,
+                            delay: 0.34,
                             ease: [0.22, 1, 0.36, 1],
                         }}
                         className="
@@ -379,7 +459,8 @@ export default function Hero() {
                                 group
                                 relative
 
-                                flex h-11
+                                flex
+                                h-11
                                 items-center
                                 justify-center
                                 gap-2
@@ -436,7 +517,8 @@ export default function Hero() {
                             <FiArrowRight
                                 aria-hidden="true"
                                 className="
-                                    relative z-10
+                                    relative
+                                    z-10
 
                                     text-[15px]
 
@@ -461,7 +543,8 @@ export default function Hero() {
                             className="
                                 group
 
-                                flex h-11
+                                flex
+                                h-11
                                 items-center
                                 gap-2
 
@@ -517,7 +600,7 @@ export default function Hero() {
                         }}
                         transition={{
                             duration: 0.5,
-                            delay: 0.42,
+                            delay: 0.46,
                         }}
                         className="
                             mt-5
@@ -532,7 +615,7 @@ export default function Hero() {
                             sm:text-[11px]
                         "
                     >
-                        No signup. No setup. Just paste and copy.
+                        No signup. No setup. Clean, order, copy.
                     </motion.p>
                 </motion.div>
 
@@ -603,7 +686,7 @@ export default function Hero() {
                         dark:text-dark-foreground-subtle
                     "
                 >
-                    Scroll to fuse
+                    Scroll to see the workflow
                 </span>
 
                 <motion.span
@@ -631,41 +714,69 @@ export default function Hero() {
 }
 
 /* =============================================================
+   SMALL FEATURE LABEL
+============================================================= */
+
+function FeatureMicrocopy({ children }) {
+    return (
+        <span
+            className="
+                flex
+                items-center
+                gap-1.5
+
+                font-mono
+                text-[9px]
+                font-medium
+                tracking-[-0.01em]
+
+                text-foreground-subtle
+                dark:text-dark-foreground-subtle
+
+                sm:text-[10px]
+            "
+        >
+            <FiCheck
+                aria-hidden="true"
+                className="
+                    text-[11px]
+
+                    text-[#39852C]
+                    dark:text-brand-green
+                "
+            />
+
+            {children}
+        </span>
+    );
+}
+
+/* =============================================================
    FUSE FIELD
 ============================================================= */
 
 function FuseField() {
     const offsets = [
         "ml-[3%]",
-        "ml-[20%]",
-        "ml-[8%]",
-        "ml-[31%]",
-        "ml-[15%]",
+        "ml-[30%]",
+        "ml-[13%]",
         "ml-[38%]",
-        "ml-[23%]",
-        "ml-[45%]",
-        "ml-[11%]",
+        "ml-[21%]",
+        "ml-[44%]",
+        "ml-[9%]",
+        "ml-[34%]",
+        "ml-[18%]",
     ];
-
-    /*
-        Light mode uses deeper versions of the brand palette.
-
-        Dark mode uses the brighter original logo colors.
-    */
 
     const colors = [
         "text-[#9A6B00] dark:text-brand-yellow",
-        "text-[#A66C00] dark:text-brand-gold",
-        "text-[#A66C00] dark:text-brand-gold",
-
         "text-[#667D00] dark:text-brand-lime",
-        "text-[#667D00] dark:text-brand-lime",
-
         "text-[#557E13] dark:text-brand-lime-green",
-
         "text-[#317A27] dark:text-brand-green",
+        "text-[#A66C00] dark:text-brand-gold",
         "text-[#317A27] dark:text-brand-green",
-
+        "text-[#557E13] dark:text-brand-lime-green",
+        "text-[#317A27] dark:text-brand-green",
         "text-[#2D7025] dark:text-brand-deep-green",
     ];
 
@@ -698,7 +809,7 @@ function FuseField() {
             "
         >
             {/* =====================================================
-                SUBTLE TOP BAR
+                TOP BAR
             ===================================================== */}
 
             <div
@@ -743,7 +854,6 @@ function FuseField() {
                         rounded-full
 
                         bg-[#B9C1B5]
-
                         dark:bg-white/20
                     "
                 />
@@ -755,7 +865,6 @@ function FuseField() {
                         rounded-full
 
                         bg-[#B9C1B5]
-
                         dark:bg-white/20
                     "
                 />
@@ -767,7 +876,6 @@ function FuseField() {
                         rounded-full
 
                         bg-brand-lime
-
                         opacity-80
                     "
                 />
@@ -789,7 +897,6 @@ function FuseField() {
                     tracking-[0.12em]
 
                     text-[#8A9486]
-
                     dark:text-white/30
                 "
             >
@@ -821,7 +928,7 @@ function FuseField() {
             />
 
             {/* =====================================================
-                AMBIENT BRAND LIGHT
+                AMBIENT LIGHT
             ===================================================== */}
 
             <div
@@ -851,8 +958,6 @@ function FuseField() {
                     dark:bg-brand-lime/[0.045]
                 "
             />
-
-            {/* SECONDARY WARM GLOW */}
 
             <div
                 aria-hidden="true"
@@ -918,14 +1023,14 @@ function FuseField() {
             />
 
             {/* =====================================================
-                CODE AREA
+                SCATTERED CODE
             ===================================================== */}
 
             <div
                 className="
                     absolute
                     inset-x-0
-                    bottom-[82px]
+                    bottom-[110px]
                     top-11
 
                     flex
@@ -944,7 +1049,7 @@ function FuseField() {
             >
                 {codeLines.map((line, index) => (
                     <motion.div
-                        key={line}
+                        key={`${line}-${index}`}
                         custom={index}
                         variants={lineVariants}
                         initial="hidden"
@@ -966,8 +1071,6 @@ function FuseField() {
                             lg:text-[14px]
                         `}
                     >
-                        {/* TOKEN DOT */}
-
                         <span
                             aria-hidden="true"
                             className="
@@ -994,7 +1097,7 @@ function FuseField() {
             </div>
 
             {/* =====================================================
-                BOTTOM RESULT SURFACE
+                RESULT SURFACE
             ===================================================== */}
 
             <motion.div
@@ -1024,54 +1127,117 @@ function FuseField() {
                     bg-[#E8ECE5]/95
 
                     px-[7%]
-                    py-3.5
+                    py-3
 
                     backdrop-blur-md
 
                     dark:border-white/[0.06]
-                    dark:bg-[#0C0E0C]/90
+                    dark:bg-[#0C0E0C]/95
 
                     sm:px-[8%]
                 "
             >
-                {/* LABEL */}
+                {/* RESULT HEADER */}
 
                 <div
                     className="
-                        mb-1.5
+                        mb-2
 
                         flex
                         items-center
-                        gap-2
-
-                        font-mono
-                        text-[9px]
-                        font-semibold
-                        uppercase
-                        tracking-[0.14em]
-
-                        text-[#657061]
-
-                        dark:text-white/35
+                        justify-between
+                        gap-4
                     "
                 >
-                    <span
+                    <div
                         className="
-                            h-1
-                            w-1
+                            flex
+                            items-center
+                            gap-2
+
+                            font-mono
+                            text-[9px]
+                            font-semibold
+                            uppercase
+                            tracking-[0.14em]
+
+                            text-[#657061]
+                            dark:text-white/35
+                        "
+                    >
+                        <span
+                            className="
+                                h-1
+                                w-1
+
+                                rounded-full
+
+                                bg-[#39852C]
+                                dark:bg-brand-green
+                            "
+                        />
+
+                        Clean result
+                    </div>
+
+                    {/* NEW USP */}
+
+                    <motion.div
+                        initial={{
+                            opacity: 0,
+                            x: 5,
+                        }}
+                        animate={{
+                            opacity: 1,
+                            x: 0,
+                        }}
+                        transition={{
+                            delay: 1.3,
+                            duration: 0.45,
+                        }}
+                        className="
+                            flex
+                            items-center
+                            gap-1.5
 
                             rounded-full
 
-                            bg-[#39852C]
+                            border
+                            border-[#91C826]/25
 
-                            dark:bg-brand-green
+                            bg-[#91C826]/10
+
+                            px-2
+                            py-1
+
+                            font-mono
+                            text-[8px]
+                            font-semibold
+                            uppercase
+                            tracking-[0.1em]
+
+                            text-[#557E13]
+
+                            dark:border-brand-lime/20
+                            dark:bg-brand-lime/[0.07]
+                            dark:text-brand-lime
                         "
-                    />
+                    >
+                        <span
+                            className="
+                                h-1
+                                w-1
+                                rounded-full
 
-                    One clean line
+                                bg-current
+                            "
+                        />
+
+                        Tailwind order available
+                    </motion.div>
                 </div>
 
-                {/* RESULT */}
+                {/* CLEAN OUTPUT */}
 
                 <div
                     className="
@@ -1095,11 +1261,7 @@ function FuseField() {
                         lg:text-[12px]
                     "
                 >
-                    absolute -right-[20%] top-[8%] h-[65vw]
-                    w-[65vw] rounded-full bg-red-500
-                    blur-[80px] max-md:-right-[55%]
-
-                    {/* FADE EDGE */}
+                    {cleanResult}
 
                     <div
                         aria-hidden="true"
@@ -1122,6 +1284,119 @@ function FuseField() {
                         "
                     />
                 </div>
+
+                {/* SORTED PREVIEW */}
+
+                <motion.div
+                    initial={{
+                        opacity: 0,
+                        height: 0,
+                        y: 4,
+                    }}
+                    animate={{
+                        opacity: 1,
+                        height: "auto",
+                        y: 0,
+                    }}
+                    transition={{
+                        duration: 0.55,
+                        delay: 1.55,
+                        ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="
+                        overflow-hidden
+                    "
+                >
+                    <div
+                        className="
+                            mt-2
+
+                            flex
+                            items-center
+                            gap-2
+
+                            border-t
+                            border-[#CFD7CB]/80
+
+                            pt-2
+
+                            dark:border-white/[0.05]
+                        "
+                    >
+                        <span
+                            className="
+                                shrink-0
+
+                                font-mono
+                                text-[8px]
+                                font-semibold
+                                uppercase
+                                tracking-[0.12em]
+
+                                text-[#557E13]
+
+                                dark:text-brand-lime
+                            "
+                        >
+                            Tailwind order
+                        </span>
+
+                        <FiArrowRight
+                            aria-hidden="true"
+                            className="
+                                shrink-0
+
+                                text-[10px]
+
+                                text-[#557E13]
+
+                                dark:text-brand-lime
+                            "
+                        />
+
+                        <div
+                            className="
+                                relative
+
+                                min-w-0
+                                overflow-hidden
+
+                                whitespace-nowrap
+
+                                font-mono
+                                text-[9px]
+                                font-medium
+
+                                text-[#394336]
+
+                                dark:text-dark-foreground
+
+                                sm:text-[10px]
+                            "
+                        >
+                            {sortedResult}
+
+                            <div
+                                aria-hidden="true"
+                                className="
+                                    pointer-events-none
+
+                                    absolute
+                                    inset-y-0
+                                    right-0
+
+                                    w-16
+
+                                    bg-gradient-to-l
+                                    from-[#E8ECE5]
+                                    to-transparent
+
+                                    dark:from-[#0C0E0C]
+                                "
+                            />
+                        </div>
+                    </div>
+                </motion.div>
 
                 {/* BRAND LINE */}
 
@@ -1152,9 +1427,7 @@ function FuseField() {
                 />
             </motion.div>
 
-            {/* =====================================================
-                INNER BORDER / HIGHLIGHT
-            ===================================================== */}
+            {/* INNER BORDER */}
 
             <div
                 aria-hidden="true"
@@ -1193,9 +1466,7 @@ function HeroBackground() {
                 overflow-hidden
             "
         >
-            {/* =====================================================
-                PAGE GRID
-            ===================================================== */}
+            {/* PAGE GRID */}
 
             <div
                 className="
@@ -1214,9 +1485,7 @@ function HeroBackground() {
                 "
             />
 
-            {/* =====================================================
-                LEFT WARM ATMOSPHERE
-            ===================================================== */}
+            {/* LEFT WARM ATMOSPHERE */}
 
             <div
                 className="
@@ -1237,9 +1506,7 @@ function HeroBackground() {
                 "
             />
 
-            {/* =====================================================
-                RIGHT BRAND ATMOSPHERE
-            ===================================================== */}
+            {/* RIGHT BRAND ATMOSPHERE */}
 
             <div
                 className="
@@ -1263,9 +1530,7 @@ function HeroBackground() {
                 "
             />
 
-            {/* =====================================================
-                BOTTOM FADE
-            ===================================================== */}
+            {/* BOTTOM FADE */}
 
             <div
                 className="

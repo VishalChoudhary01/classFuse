@@ -253,7 +253,7 @@ export default function Navbar() {
                     ============================================= */}
 
                     <motion.a
-                        href="https://github.com/"
+                        href="https://github.com/VishalChoudhary01"
                         target="_blank"
                         rel="noreferrer"
                         whileHover={{

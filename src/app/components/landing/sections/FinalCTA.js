@@ -10,8 +10,11 @@ import {
 import {
     FiArrowRight,
     FiCheck,
-    FiCopy,
 } from "react-icons/fi";
+
+/* =============================================================
+   FLOATING UTILITIES
+============================================================= */
 
 const floatingClasses = [
     {
@@ -54,6 +57,10 @@ const floatingClasses = [
 
 const finalClasses =
     "flex items-center justify-between gap-4 rounded-xl dark:bg-zinc-950";
+
+/* =============================================================
+   FINAL CTA
+============================================================= */
 
 export default function FinalCTA() {
     const sectionRef = useRef(null);
@@ -281,7 +288,9 @@ export default function FinalCTA() {
                             sm:px-8
                         "
                     >
-                        {/* STATUS */}
+                        {/* =========================================
+                            STATUS
+                        ========================================= */}
 
                         <motion.div
                             initial={{
@@ -335,7 +344,8 @@ export default function FinalCTA() {
                                 className="
                                     relative
 
-                                    flex h-1.5
+                                    flex
+                                    h-1.5
                                     w-1.5
                                 "
                             >
@@ -422,7 +432,7 @@ export default function FinalCTA() {
                                 xl:text-[76px]
                             "
                         >
-                            Your next{" "}
+                            Clean your next{" "}
 
                             <span
                                 className="
@@ -436,7 +446,7 @@ export default function FinalCTA() {
                             </span>
 
                             <span className="block">
-                                is one paste away.
+                                in one paste.
                             </span>
                         </motion.h2>
 
@@ -463,7 +473,7 @@ export default function FinalCTA() {
                             }}
                             className="
                                 mt-7
-                                max-w-[570px]
+                                max-w-[610px]
 
                                 text-[14px]
                                 leading-7
@@ -474,11 +484,11 @@ export default function FinalCTA() {
                                 sm:text-[15px]
                             "
                         >
-                            Paste the multiline
-                            Tailwind output. Get one
-                            clean string. Copy it back
-                            into your component and
-                            keep building.
+                            Paste messy multiline Tailwind
+                            classes. Get one clean string,
+                            optionally apply Tailwind order,
+                            copy it, and get back to your
+                            component.
                         </motion.p>
 
                         {/* =========================================
@@ -592,7 +602,7 @@ export default function FinalCTA() {
                                             dark:text-brand-green
                                         "
                                     >
-                                        Fused
+                                        Clean output
                                     </span>
                                 </div>
 
@@ -636,9 +646,7 @@ export default function FinalCTA() {
                                         sm:text-[11px]
                                     "
                                 >
-                                    {
-                                        finalClasses
-                                    }
+                                    {finalClasses}
                                 </div>
                             </div>
 
@@ -661,11 +669,72 @@ export default function FinalCTA() {
                         </motion.div>
 
                         {/* =========================================
+                            WORKFLOW HINT
+                        ========================================= */}
+
+                        <motion.div
+                            initial={{
+                                opacity: 0,
+                                y: 8,
+                            }}
+                            whileInView={{
+                                opacity: 1,
+                                y: 0,
+                            }}
+                            viewport={{
+                                once: true,
+                            }}
+                            transition={{
+                                duration: 0.5,
+                                delay: 0.22,
+                            }}
+                            className="
+                                mt-5
+
+                                flex
+                                flex-wrap
+                                items-center
+                                justify-center
+                                gap-2
+
+                                font-mono
+                                text-[8px]
+                                uppercase
+                                tracking-[0.08em]
+
+                                text-foreground-subtle
+                                dark:text-dark-foreground-subtle
+                            "
+                        >
+                            <WorkflowStep>
+                                Paste
+                            </WorkflowStep>
+
+                            <FiArrowRight className="opacity-40" />
+
+                            <WorkflowStep>
+                                Clean
+                            </WorkflowStep>
+
+                            <FiArrowRight className="opacity-40" />
+
+                            <WorkflowStep optional>
+                                Order if needed
+                            </WorkflowStep>
+
+                            <FiArrowRight className="opacity-40" />
+
+                            <WorkflowStep>
+                                Copy
+                            </WorkflowStep>
+                        </motion.div>
+
+                        {/* =========================================
                             CTA
                         ========================================= */}
 
                         <motion.a
-                            href="/app"
+                            href="/tool"
                             initial={{
                                 opacity: 0,
                                 y: 12,
@@ -685,16 +754,17 @@ export default function FinalCTA() {
                             }}
                             transition={{
                                 duration: 0.5,
-                                delay: 0.24,
+                                delay: 0.26,
                             }}
                             className="
                                 group
 
                                 relative
 
-                                mt-9
+                                mt-8
 
-                                flex h-12
+                                flex
+                                h-12
                                 items-center
                                 justify-center
                                 gap-2.5
@@ -767,7 +837,9 @@ export default function FinalCTA() {
                             />
                         </motion.a>
 
-                        {/* SUPPORTING */}
+                        {/* =========================================
+                            SUPPORTING
+                        ========================================= */}
 
                         <motion.div
                             initial={{
@@ -809,13 +881,60 @@ export default function FinalCTA() {
                             </SupportItem>
 
                             <SupportItem>
-                                Just paste &amp; copy
+                                Your order by default
                             </SupportItem>
                         </motion.div>
                     </div>
                 </div>
             </div>
         </section>
+    );
+}
+
+/* =============================================================
+   WORKFLOW STEP
+============================================================= */
+
+function WorkflowStep({
+    children,
+    optional = false,
+}) {
+    return (
+        <span
+            className={`
+                rounded-md
+
+                border
+
+                px-2
+                py-1
+
+                ${optional
+                    ? `
+                            border-[#CFD9C9]
+                            bg-[#E7ECE3]/60
+
+                            text-[#667361]
+
+                            dark:border-brand-lime/10
+                            dark:bg-brand-lime/[0.025]
+                            dark:text-dark-foreground-muted
+                        `
+                    : `
+                            border-[#D8DFD4]
+                            bg-white/25
+
+                            text-[#667361]
+
+                            dark:border-white/[0.05]
+                            dark:bg-white/[0.015]
+                            dark:text-dark-foreground-muted
+                        `
+                }
+            `}
+        >
+            {children}
+        </span>
     );
 }
 

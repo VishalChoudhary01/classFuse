@@ -8,12 +8,17 @@ import {
 import {
     FiCheck,
     FiClipboard,
+    FiSliders,
 } from "react-icons/fi";
 
 export default function OutputEditor({
     output,
     copied,
     handleCopy,
+
+    sortEnabled,
+    setSortEnabled,
+    isSorting,
 }) {
     const outputWords = output
         ? output.split(" ")
@@ -102,7 +107,7 @@ export default function OutputEditor({
                 `}
             >
                 {/* =================================================
-                    TITLE + HINT
+                    TITLE + STATUS
                 ================================================= */}
 
                 <div
@@ -121,9 +126,7 @@ export default function OutputEditor({
                             gap-2.5
                         "
                     >
-                        {/* =========================================
-                            BRAND GREEN OUTPUT DOT
-                        ========================================= */}
+                        {/* BRAND DOT */}
 
                         <motion.span
                             aria-hidden="true"
@@ -220,7 +223,10 @@ export default function OutputEditor({
                         HEADER MESSAGE
                     ============================================= */}
 
-                    <AnimatePresence mode="wait">
+                    <AnimatePresence
+                        mode="wait"
+                        initial={false}
+                    >
                         {copied ? (
                             <motion.span
                                 key="copied"
@@ -253,6 +259,69 @@ export default function OutputEditor({
                                 "
                             >
                                 Copied to clipboard
+                            </motion.span>
+                        ) : isSorting ? (
+                            <motion.span
+                                key="sorting"
+                                initial={{
+                                    opacity: 0,
+                                    x: -4,
+                                }}
+                                animate={{
+                                    opacity: 1,
+                                    x: 0,
+                                }}
+                                exit={{
+                                    opacity: 0,
+                                    x: -4,
+                                }}
+                                transition={{
+                                    duration: 0.16,
+                                }}
+                                className="
+                                    hidden
+                                    truncate
+
+                                    text-[11px]
+                                    font-medium
+
+                                    text-brand-deep-green
+                                    dark:text-brand-green
+
+                                    sm:block
+                                "
+                            >
+                                Applying Tailwind order...
+                            </motion.span>
+                        ) : sortEnabled ? (
+                            <motion.span
+                                key="sorted"
+                                initial={{
+                                    opacity: 0,
+                                }}
+                                animate={{
+                                    opacity: 1,
+                                }}
+                                exit={{
+                                    opacity: 0,
+                                }}
+                                transition={{
+                                    duration: 0.16,
+                                }}
+                                className="
+                                    hidden
+                                    truncate
+
+                                    text-[11px]
+                                    font-medium
+
+                                    text-brand-deep-green
+                                    dark:text-brand-green
+
+                                    sm:block
+                                "
+                            >
+                                Tailwind order enabled
                             </motion.span>
                         ) : (
                             <motion.span
@@ -288,181 +357,409 @@ export default function OutputEditor({
                 </div>
 
                 {/* =================================================
-                    COPY BUTTON
+                    ACTIONS
                 ================================================= */}
 
-                <motion.button
-                    type="button"
-                    disabled={!output}
-                    onClick={(event) => {
-                        event.stopPropagation();
-
-                        handleCopy();
-                    }}
-                    whileHover={
-                        output
-                            ? {
-                                y: -1,
-                            }
-                            : undefined
-                    }
-                    whileTap={
-                        output
-                            ? {
-                                scale: 0.96,
-                            }
-                            : undefined
-                    }
-                    transition={{
-                        duration: 0.15,
-                    }}
-                    aria-label={
-                        copied
-                            ? "Copied to clipboard"
-                            : "Copy one-line Tailwind classes"
-                    }
-                    className={`
+                <div
+                    className="
                         flex
-                        h-8
-                        min-w-[80px]
                         shrink-0
-
                         items-center
-                        justify-center
-                        gap-1.5
-
-                        rounded-md
-
-                        border
-
-                        px-3
-
-                        text-[11px]
-                        font-medium
-
-                        transition-colors
-                        duration-200
-
-                        focus-visible:outline-none
-                        focus-visible:ring-2
-                        focus-visible:ring-focus/40
-
-                        dark:focus-visible:ring-dark-focus/40
-
-                        ${!output
-                            ? `
-                                    cursor-not-allowed
-
-                                    border-border
-                                    dark:border-dark-border
-
-                                    bg-surface
-                                    dark:bg-dark-surface
-
-                                    text-foreground-subtle
-                                    dark:text-dark-foreground-subtle
-
-                                    opacity-60
-                                `
-                            : copied
-                                ? `
-                                    border-success-border
-                                    dark:border-dark-success-border
-
-                                    bg-success-soft
-                                    dark:bg-dark-success-soft
-
-                                    text-success
-                                    dark:text-dark-success
-                                `
-                                : `
-                                    border-border
-                                    dark:border-dark-border
-
-                                    bg-surface
-                                    dark:bg-dark-surface
-
-                                    text-foreground-muted
-                                    dark:text-dark-foreground-muted
-
-                                    hover:border-border-strong
-                                    hover:bg-surface-hover
-                                    hover:text-foreground
-
-                                    dark:hover:border-dark-border-strong
-                                    dark:hover:bg-dark-surface-hover
-                                    dark:hover:text-dark-foreground
-                                `
-                        }
-                    `}
+                        gap-2
+                    "
                 >
-                    <AnimatePresence
-                        mode="wait"
-                        initial={false}
+                    {/* =============================================
+                        TAILWIND ORDER
+                    ============================================= */}
+
+                    <motion.button
+                        type="button"
+                        disabled={!output}
+                        onClick={(event) => {
+                            event.stopPropagation();
+
+                            setSortEnabled(
+                                (current) =>
+                                    !current
+                            );
+                        }}
+                        whileHover={
+                            output
+                                ? {
+                                    y: -1,
+                                }
+                                : undefined
+                        }
+                        whileTap={
+                            output
+                                ? {
+                                    scale: 0.96,
+                                }
+                                : undefined
+                        }
+                        transition={{
+                            duration: 0.15,
+                        }}
+                        aria-pressed={
+                            sortEnabled
+                        }
+                        aria-label={
+                            sortEnabled
+                                ? "Disable Tailwind class ordering"
+                                : "Sort using Tailwind recommended order"
+                        }
+                        title={
+                            sortEnabled
+                                ? "Disable Tailwind order"
+                                : "Sort using Tailwind recommended order"
+                        }
+                        className={`
+                            hidden
+                            h-8
+
+                            shrink-0
+
+                            items-center
+                            justify-center
+                            gap-1.5
+
+                            rounded-md
+
+                            border
+
+                            px-2.5
+
+                            text-[11px]
+                            font-medium
+
+                            transition-colors
+                            duration-200
+
+                            focus-visible:outline-none
+                            focus-visible:ring-2
+                            focus-visible:ring-brand-green/20
+
+                            dark:focus-visible:ring-brand-green/20
+
+                            sm:flex
+
+                            ${sortEnabled
+                                ? `
+                                        border-brand-green/30
+
+                                        bg-brand-green/[0.08]
+
+                                        text-brand-deep-green
+
+                                        hover:border-brand-green/40
+                                        hover:bg-brand-green/[0.12]
+
+                                        dark:border-brand-green/25
+                                        dark:bg-brand-green/[0.08]
+                                        dark:text-brand-green
+
+                                        dark:hover:border-brand-green/35
+                                        dark:hover:bg-brand-green/[0.12]
+                                    `
+                                : `
+                                        border-border
+                                        dark:border-dark-border
+
+                                        bg-surface
+                                        dark:bg-dark-surface
+
+                                        text-foreground-muted
+                                        dark:text-dark-foreground-muted
+
+                                        hover:border-border-strong
+                                        hover:bg-surface-hover
+                                        hover:text-foreground
+
+                                        dark:hover:border-dark-border-strong
+                                        dark:hover:bg-dark-surface-hover
+                                        dark:hover:text-dark-foreground
+                                    `
+                            }
+
+                            disabled:pointer-events-none
+                            disabled:opacity-40
+                        `}
                     >
-                        {copied ? (
+                        {/* ICON */}
+
+                        <motion.span
+                            animate={{
+                                rotate: isSorting
+                                    ? 180
+                                    : 0,
+                            }}
+                            transition={{
+                                duration: 0.35,
+                                ease: "easeOut",
+                            }}
+                            className="
+                                flex
+                                items-center
+                                justify-center
+                            "
+                        >
+                            <FiSliders
+                                aria-hidden="true"
+                                className="text-[12px]"
+                            />
+                        </motion.span>
+
+                        {/* LABEL */}
+
+                        <AnimatePresence
+                            mode="wait"
+                            initial={false}
+                        >
                             <motion.span
-                                key="copied"
+                                key={
+                                    isSorting
+                                        ? "sorting"
+                                        : "order"
+                                }
                                 initial={{
                                     opacity: 0,
-                                    scale: 0.8,
+                                    y: 2,
                                 }}
                                 animate={{
                                     opacity: 1,
-                                    scale: 1,
+                                    y: 0,
                                 }}
                                 exit={{
                                     opacity: 0,
-                                    scale: 0.8,
+                                    y: -2,
                                 }}
                                 transition={{
-                                    duration: 0.15,
+                                    duration: 0.12,
                                 }}
-                                className="
-                                    flex
-                                    items-center
-                                    gap-1.5
-                                "
                             >
-                                <FiCheck
-                                    aria-hidden="true"
-                                />
-
-                                Copied
+                                {isSorting
+                                    ? "Sorting..."
+                                    : "Tailwind order"}
                             </motion.span>
-                        ) : (
-                            <motion.span
-                                key="copy"
-                                initial={{
-                                    opacity: 0,
-                                    scale: 0.8,
-                                }}
-                                animate={{
-                                    opacity: 1,
-                                    scale: 1,
-                                }}
-                                exit={{
-                                    opacity: 0,
-                                    scale: 0.8,
-                                }}
-                                transition={{
-                                    duration: 0.15,
-                                }}
-                                className="
-                                    flex
-                                    items-center
-                                    gap-1.5
-                                "
-                            >
-                                <FiClipboard
-                                    aria-hidden="true"
-                                />
+                        </AnimatePresence>
 
-                                Copy
-                            </motion.span>
-                        )}
-                    </AnimatePresence>
-                </motion.button>
+                        {/* ACTIVE DOT */}
+
+                        <AnimatePresence>
+                            {sortEnabled &&
+                                !isSorting && (
+                                    <motion.span
+                                        initial={{
+                                            opacity: 0,
+                                            scale: 0,
+                                        }}
+                                        animate={{
+                                            opacity: 1,
+                                            scale: 1,
+                                        }}
+                                        exit={{
+                                            opacity: 0,
+                                            scale: 0,
+                                        }}
+                                        transition={{
+                                            type: "spring",
+                                            stiffness: 500,
+                                            damping: 26,
+                                        }}
+                                        className="
+                                            ml-0.5
+
+                                            h-1.5
+                                            w-1.5
+
+                                            rounded-full
+
+                                            bg-brand-green
+
+                                            shadow-[0_0_6px_rgba(97,197,59,0.35)]
+                                        "
+                                    />
+                                )}
+                        </AnimatePresence>
+                    </motion.button>
+
+                    {/* =============================================
+                        COPY
+                    ============================================= */}
+
+                    <motion.button
+                        type="button"
+                        disabled={!output}
+                        onClick={(event) => {
+                            event.stopPropagation();
+
+                            handleCopy();
+                        }}
+                        whileHover={
+                            output
+                                ? {
+                                    y: -1,
+                                }
+                                : undefined
+                        }
+                        whileTap={
+                            output
+                                ? {
+                                    scale: 0.96,
+                                }
+                                : undefined
+                        }
+                        transition={{
+                            duration: 0.15,
+                        }}
+                        aria-label={
+                            copied
+                                ? "Copied to clipboard"
+                                : "Copy one-line Tailwind classes"
+                        }
+                        className={`
+                            flex
+                            h-8
+                            min-w-[80px]
+                            shrink-0
+
+                            items-center
+                            justify-center
+                            gap-1.5
+
+                            rounded-md
+
+                            border
+
+                            px-3
+
+                            text-[11px]
+                            font-medium
+
+                            transition-colors
+                            duration-200
+
+                            focus-visible:outline-none
+                            focus-visible:ring-2
+                            focus-visible:ring-focus/40
+
+                            dark:focus-visible:ring-dark-focus/40
+
+                            ${!output
+                                ? `
+                                        cursor-not-allowed
+
+                                        border-border
+                                        dark:border-dark-border
+
+                                        bg-surface
+                                        dark:bg-dark-surface
+
+                                        text-foreground-subtle
+                                        dark:text-dark-foreground-subtle
+
+                                        opacity-60
+                                    `
+                                : copied
+                                    ? `
+                                            border-success-border
+                                            dark:border-dark-success-border
+
+                                            bg-success-soft
+                                            dark:bg-dark-success-soft
+
+                                            text-success
+                                            dark:text-dark-success
+                                        `
+                                    : `
+                                            border-border
+                                            dark:border-dark-border
+
+                                            bg-surface
+                                            dark:bg-dark-surface
+
+                                            text-foreground-muted
+                                            dark:text-dark-foreground-muted
+
+                                            hover:border-border-strong
+                                            hover:bg-surface-hover
+                                            hover:text-foreground
+
+                                            dark:hover:border-dark-border-strong
+                                            dark:hover:bg-dark-surface-hover
+                                            dark:hover:text-dark-foreground
+                                        `
+                            }
+                        `}
+                    >
+                        <AnimatePresence
+                            mode="wait"
+                            initial={false}
+                        >
+                            {copied ? (
+                                <motion.span
+                                    key="copied"
+                                    initial={{
+                                        opacity: 0,
+                                        scale: 0.8,
+                                    }}
+                                    animate={{
+                                        opacity: 1,
+                                        scale: 1,
+                                    }}
+                                    exit={{
+                                        opacity: 0,
+                                        scale: 0.8,
+                                    }}
+                                    transition={{
+                                        duration: 0.15,
+                                    }}
+                                    className="
+                                        flex
+                                        items-center
+                                        gap-1.5
+                                    "
+                                >
+                                    <FiCheck
+                                        aria-hidden="true"
+                                    />
+
+                                    Copied
+                                </motion.span>
+                            ) : (
+                                <motion.span
+                                    key="copy"
+                                    initial={{
+                                        opacity: 0,
+                                        scale: 0.8,
+                                    }}
+                                    animate={{
+                                        opacity: 1,
+                                        scale: 1,
+                                    }}
+                                    exit={{
+                                        opacity: 0,
+                                        scale: 0.8,
+                                    }}
+                                    transition={{
+                                        duration: 0.15,
+                                    }}
+                                    className="
+                                        flex
+                                        items-center
+                                        gap-1.5
+                                    "
+                                >
+                                    <FiClipboard
+                                        aria-hidden="true"
+                                    />
+
+                                    Copy
+                                </motion.span>
+                            )}
+                        </AnimatePresence>
+                    </motion.button>
+                </div>
             </div>
 
             {/* =====================================================
@@ -561,6 +858,61 @@ export default function OutputEditor({
                 `}
             >
                 {/* =================================================
+                    SORTING OVERLAY
+                ================================================= */}
+
+                <AnimatePresence>
+                    {isSorting && (
+                        <motion.div
+                            initial={{
+                                opacity: 0,
+                            }}
+                            animate={{
+                                opacity: 1,
+                            }}
+                            exit={{
+                                opacity: 0,
+                            }}
+                            transition={{
+                                duration: 0.15,
+                            }}
+                            className="
+                                pointer-events-none
+
+                                absolute
+                                inset-x-0
+                                top-0
+                                z-10
+
+                                h-px
+
+                                overflow-hidden
+                            "
+                        >
+                            <motion.div
+                                initial={{
+                                    x: "-100%",
+                                }}
+                                animate={{
+                                    x: "300%",
+                                }}
+                                transition={{
+                                    duration: 1,
+                                    ease: "easeInOut",
+                                    repeat: Infinity,
+                                }}
+                                className="
+                                    h-full
+                                    w-1/3
+
+                                    bg-brand-green
+                                "
+                            />
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+
+                {/* =================================================
                     OUTPUT
                 ================================================= */}
 
@@ -603,15 +955,19 @@ export default function OutputEditor({
                                     variants={{
                                         hidden: {
                                             opacity: 0,
+
                                             filter:
                                                 "blur(5px)",
+
                                             y: 4,
                                         },
 
                                         visible: {
                                             opacity: 1,
+
                                             filter:
                                                 "blur(0px)",
+
                                             y: 0,
                                         },
                                     }}

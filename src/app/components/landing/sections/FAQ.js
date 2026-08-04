@@ -17,37 +17,37 @@ const faqs = [
         question:
             "What exactly does ClassFuse change?",
         answer:
-            "ClassFuse normalizes whitespace in your class string. Paste multiline Tailwind utilities and it collapses the extra spaces, tabs, and line breaks into one clean single-line string.",
+            "By default, ClassFuse only normalizes whitespace. It removes extra spaces, tabs, and line breaks to turn multiline Tailwind utilities into one clean string while preserving your original class order. Tailwind ordering is optional and only runs when you choose it.",
     },
     {
         id: "reorder",
         question:
             "Does ClassFuse reorder my Tailwind classes?",
         answer:
-            "No. ClassFuse preserves the order you provide. It doesn't sort, reorganize, or rewrite your utilities — it only cleans up the whitespace between them.",
+            "Not automatically. Your original utility order is preserved by default. If you want a standardized order, use Tailwind order to explicitly reorder the utilities.",
     },
     {
         id: "complex-syntax",
         question:
             "Does it work with arbitrary values and complex variants?",
         answer:
-            "Yes. Because ClassFuse doesn't rewrite your utilities, syntax such as -right-[20%], md:grid-cols-2, dark:bg-zinc-950, and [&>span]:text-white stays intact while the surrounding whitespace is normalized.",
+            "Yes. ClassFuse is built to handle real Tailwind syntax including arbitrary values, responsive variants, states, dark mode, and complex selectors such as -right-[20%], md:grid-cols-2, dark:bg-zinc-950, and [&>span]:text-white.",
     },
     {
         id: "ai-code",
         question:
             "Is ClassFuse useful with AI-generated code?",
         answer:
-            "Yes. Coding agents often generate JSX with long Tailwind className values spread across many lines. ClassFuse gives you a quick way to collapse that output into one clean string before moving it back into your component.",
+            "Yes. Coding agents often generate JSX with long className values spread across multiple lines. Paste them into ClassFuse to get one clean string, optionally apply Tailwind order, then copy the result back into your component.",
     },
     {
         id: "account",
         question:
             "Do I need an account to use ClassFuse?",
         answer:
-            "No. ClassFuse is designed to stay immediate: open the tool, paste your classes, copy the result, and get back to building.",
+            "No. ClassFuse is designed to stay immediate: open the tool, paste your classes, clean or order them when needed, copy the result, and get back to building.",
     },
-];
+];;
 
 /* =============================================================
    FAQ
@@ -270,10 +270,10 @@ export default function FAQ() {
                                 sm:text-[15px]
                             "
                         >
-                            ClassFuse is intentionally
-                            small. It does one job, so
-                            the answers should be
-                            straightforward too.
+                            ClassFuse stays intentionally
+                            focused. Clean your classes,
+                            order them when you want,
+                            then get back to building.
                         </motion.p>
 
                         {/* SMALL TECH NOTE */}
@@ -328,29 +328,55 @@ export default function FAQ() {
 
                             <div
                                 className="
-                                    mt-2
+        mt-2
 
-                                    font-mono
-                                    text-[10px]
-                                    leading-5
+        flex
+        flex-wrap
+        items-center
+        gap-2
 
-                                    text-foreground-subtle
-                                    dark:text-dark-foreground-subtle
-                                "
+        font-mono
+        text-[10px]
+        leading-5
+
+        text-foreground-subtle
+        dark:text-dark-foreground-subtle
+    "
                             >
-                                multiline
+                                <span>multiline</span>
+
                                 <span
                                     className="
-                                        mx-2
-
-                                        text-[#668000]
-
-                                        dark:text-brand-lime
-                                    "
+            text-[#668000]
+            dark:text-brand-lime
+        "
                                 >
                                     →
                                 </span>
-                                one clean line
+
+                                <span>clean</span>
+
+                                <span
+                                    className="
+            text-[#668000]
+            dark:text-brand-lime
+        "
+                                >
+                                    →
+                                </span>
+
+                                <span>order?</span>
+
+                                <span
+                                    className="
+            text-[#668000]
+            dark:text-brand-lime
+        "
+                                >
+                                    →
+                                </span>
+
+                                <span>copy</span>
                             </div>
                         </motion.div>
                     </div>

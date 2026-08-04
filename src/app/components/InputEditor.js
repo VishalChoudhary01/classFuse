@@ -571,8 +571,8 @@ export default function InputEditor({
                     aria-label="Multi-line Tailwind classes"
                     placeholder={`Paste Tailwind classes here...
 
+                        -right-[20%]
 absolute
--right-[20%]
 top-[8%]
 h-[65vw]
 w-[65vw]

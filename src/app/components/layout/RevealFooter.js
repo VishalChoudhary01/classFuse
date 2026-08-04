@@ -17,9 +17,6 @@ export default function RevealFooter() {
         <>
             {/* =====================================================
                 REVEAL SPACE
-
-                This creates the space the sticky footer needs.
-                The footer itself sits behind the page.
             ===================================================== */}
 
             <div
@@ -31,8 +28,8 @@ export default function RevealFooter() {
 
                     sm:h-[500px]
                     lg:h-[470px]
-                       -z-10
 
+                    -z-10
                 "
             />
 
@@ -185,12 +182,14 @@ export default function RevealFooter() {
                                             text-white/35
                                         "
                                     >
-                                        Tailwind class formatter
+                                        Tailwind class utility
                                     </div>
                                 </div>
                             </motion.a>
 
-                            {/* STATEMENT */}
+                            {/* =========================================
+                                STATEMENT
+                            ========================================= */}
 
                             <h2
                                 className="
@@ -208,23 +207,22 @@ export default function RevealFooter() {
                                     lg:text-[42px]
                                 "
                             >
-                                Less whitespace.
+                                Clean when you need it.
 
                                 <span
                                     className="
                                         block
-
                                         text-white/35
                                     "
                                 >
-                                    More building.
+                                    Ordered when you want it.
                                 </span>
                             </h2>
 
                             <p
                                 className="
                                     mt-4
-                                    max-w-[460px]
+                                    max-w-[500px]
 
                                     text-[12px]
                                     leading-6
@@ -234,10 +232,10 @@ export default function RevealFooter() {
                                     sm:text-[13px]
                                 "
                             >
-                                A tiny developer tool for
-                                turning multiline Tailwind CSS
-                                utilities into one clean,
-                                copy-ready class string.
+                                Turn multiline Tailwind utilities
+                                into one clean class string.
+                                Keep your original order or apply
+                                Tailwind order when you want it.
                             </p>
                         </div>
 
@@ -322,7 +320,7 @@ export default function RevealFooter() {
                     </div>
 
                     {/* =================================================
-                        CENTER BRAND MOTIF
+                        CENTER WORKFLOW MOTIF
                     ================================================= */}
 
                     <div
@@ -347,7 +345,9 @@ export default function RevealFooter() {
                                 py-4
                             "
                         >
-                            {/* MULTILINE */}
+                            {/* =========================================
+                                MULTILINE
+                            ========================================= */}
 
                             <div
                                 className="
@@ -431,7 +431,9 @@ export default function RevealFooter() {
                                 </div>
                             </div>
 
-                            {/* FUSE */}
+                            {/* =========================================
+                                TRANSFORM
+                            ========================================= */}
 
                             <div
                                 className="
@@ -497,7 +499,63 @@ export default function RevealFooter() {
                                 />
                             </div>
 
-                            {/* SINGLE LINE */}
+                            {/* =========================================
+                                CLEAN
+                            ========================================= */}
+
+                            <div
+                                className="
+                                    hidden
+                                    shrink-0
+                                    items-center
+                                    gap-2
+
+                                    md:flex
+                                "
+                            >
+                                <span
+                                    className="
+                                        font-mono
+                                        text-[8px]
+                                        font-semibold
+                                        uppercase
+                                        tracking-[0.12em]
+
+                                        text-brand-lime/45
+                                    "
+                                >
+                                    clean
+                                </span>
+
+                                <span
+                                    className="
+                                        font-mono
+                                        text-[9px]
+
+                                        text-white/15
+                                    "
+                                >
+                                    /
+                                </span>
+
+                                <span
+                                    className="
+                                        font-mono
+                                        text-[8px]
+                                        font-semibold
+                                        uppercase
+                                        tracking-[0.12em]
+
+                                        text-white/25
+                                    "
+                                >
+                                    order?
+                                </span>
+                            </div>
+
+                            {/* =========================================
+                                ONE LINE
+                            ========================================= */}
 
                             <div
                                 className="
@@ -640,7 +698,8 @@ export default function RevealFooter() {
                                     />
                                 </span>
 
-                                Multiline in. One line out.
+                                Preserve by default.
+                                Order on demand.
                             </div>
                         </div>
                     </div>
@@ -649,6 +708,7 @@ export default function RevealFooter() {
         </>
     );
 }
+
 
 /* =============================================================
    FOOTER COLUMN
@@ -731,6 +791,7 @@ function FooterColumn({
     );
 }
 
+
 /* =============================================================
    EXTERNAL LINK
 ============================================================= */
@@ -798,6 +859,7 @@ function FooterExternalLink({
         </motion.a>
     );
 }
+
 
 /* =============================================================
    BACKGROUND
@@ -879,7 +941,6 @@ function FooterBackground() {
                     -translate-x-1/2
 
                     select-none
-
                     whitespace-nowrap
 
                     font-mono
