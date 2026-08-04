@@ -26,22 +26,47 @@ export default function Formatter() {
     useState(false);
 
   /* =========================================================
-     SORT STATE
+     TAILWIND ORDER
   ========================================================= */
 
-  const [sortEnabled, setSortEnabled] =
-    useState(false);
+  const [
+    sortEnabled,
+    setSortEnabled,
+  ] = useState(false);
 
-  const [sortedOutput, setSortedOutput] =
-    useState("");
+  /* =========================================================
+     DUPLICATE / CONFLICT RESOLUTION
+  ========================================================= */
 
-  const [isSorting, setIsSorting] =
-    useState(false);
+  const [
+    removeDuplicates,
+    setRemoveDuplicates,
+  ] = useState(false);
 
-  const timeoutRef = useRef(null);
+  /* =========================================================
+     FORMATTED OUTPUT
+  ========================================================= */
+
+  const [
+    sortedOutput,
+    setSortedOutput,
+  ] = useState("");
+
+  const [
+    isSorting,
+    setIsSorting,
+  ] = useState(false);
+
+  const timeoutRef =
+    useRef(null);
 
   /* =========================================================
      NORMALIZE
+
+     This ONLY:
+     multiline -> one line
+
+     No Tailwind logic happens here.
   ========================================================= */
 
   const normalizedOutput =
@@ -55,20 +80,21 @@ export default function Formatter() {
      FINAL OUTPUT
   ========================================================= */
 
-  const output = sortEnabled
-    ? sortedOutput
-    : normalizedOutput;
+  const output =
+    sortEnabled
+      ? sortedOutput
+      : normalizedOutput;
 
   /* =========================================================
-     TAILWIND SORTING
+     TAILWIND PROCESSING
   ========================================================= */
 
   useEffect(() => {
     /*
-     * Sorting disabled:
+     * Tailwind order disabled.
      *
-     * immediately use normal ClassFuse
-     * multiline → one-line behavior.
+     * ClassFuse behaves as the simple
+     * multiline -> one-line formatter.
      */
 
     if (!sortEnabled) {
@@ -82,11 +108,12 @@ export default function Formatter() {
     }
 
     /*
-     * Nothing to sort.
+     * Nothing to process.
      */
 
     if (!normalizedOutput) {
       setSortedOutput("");
+
       setIsSorting(false);
 
       return;
@@ -95,62 +122,77 @@ export default function Formatter() {
     let cancelled = false;
 
     /*
-     * Small debounce prevents sending an API
-     * request after every single keystroke.
+     * Debounce API calls while typing.
      */
 
-    const timer = setTimeout(
-      async () => {
-        setIsSorting(true);
-
-        try {
-          const sorted =
-            await sortTailwindClasses(
-              normalizedOutput
-            );
-
-          if (!cancelled) {
-            setSortedOutput(
-              sorted
-            );
-          }
-        } catch (error) {
-          console.error(
-            "Tailwind sorting failed:",
-            error
+    const timer =
+      setTimeout(
+        async () => {
+          setIsSorting(
+            true
           );
 
-          /*
-           * Important:
-           *
-           * ClassFuse should NEVER become
-           * unusable because sorting failed.
-           */
+          try {
+            const formatted =
+              await sortTailwindClasses(
+                normalizedOutput,
+                {
+                  removeDuplicates,
+                }
+              );
 
-          if (!cancelled) {
-            setSortedOutput(
-              normalizedOutput
+            if (
+              !cancelled
+            ) {
+              setSortedOutput(
+                formatted
+              );
+            }
+          } catch (
+          error
+          ) {
+            console.error(
+              "Tailwind formatting failed:",
+              error
             );
+
+            /*
+             * Never make ClassFuse
+             * unusable because the
+             * Tailwind API failed.
+             */
+
+            if (
+              !cancelled
+            ) {
+              setSortedOutput(
+                normalizedOutput
+              );
+            }
+          } finally {
+            if (
+              !cancelled
+            ) {
+              setIsSorting(
+                false
+              );
+            }
           }
-        } finally {
-          if (!cancelled) {
-            setIsSorting(
-              false
-            );
-          }
-        }
-      },
-      200
-    );
+        },
+        200
+      );
 
     return () => {
       cancelled = true;
 
-      clearTimeout(timer);
+      clearTimeout(
+        timer
+      );
     };
   }, [
     normalizedOutput,
     sortEnabled,
+    removeDuplicates,
   ]);
 
   /* =========================================================
@@ -174,7 +216,9 @@ export default function Formatter() {
 
   const handleCopy =
     async () => {
-      if (!output) return;
+      if (!output) {
+        return;
+      }
 
       try {
         await navigator.clipboard.writeText(
@@ -192,9 +236,14 @@ export default function Formatter() {
         }
 
         timeoutRef.current =
-          setTimeout(() => {
-            setCopied(false);
-          }, 1400);
+          setTimeout(
+            () => {
+              setCopied(
+                false
+              );
+            },
+            1400
+          );
       } catch (error) {
         console.error(
           "Failed to copy:",
@@ -218,6 +267,10 @@ export default function Formatter() {
       }
     };
   }, []);
+
+  /* =========================================================
+     RENDER
+  ========================================================= */
 
   return (
     <>
@@ -252,7 +305,9 @@ export default function Formatter() {
         >
           <InputEditor
             input={input}
-            setInput={setInput}
+            setInput={
+              setInput
+            }
             classCount={
               classCount
             }
@@ -261,20 +316,17 @@ export default function Formatter() {
           <OutputEditor
             output={output}
             copied={copied}
-            handleCopy={
-              handleCopy
-            }
+            handleCopy={handleCopy}
 
-            sortEnabled={
-              sortEnabled
-            }
-            setSortEnabled={
-              setSortEnabled
-            }
-            isSorting={
-              isSorting
-            }
+            sortEnabled={sortEnabled}
+            setSortEnabled={setSortEnabled}
+
+            removeDuplicates={removeDuplicates}
+            setRemoveDuplicates={setRemoveDuplicates}
+
+            isSorting={isSorting}
           />
+          
         </div>
       </div>
 
