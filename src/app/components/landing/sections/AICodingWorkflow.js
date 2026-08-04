@@ -7,6 +7,7 @@ import {
     useSpring,
     useTransform,
 } from "motion/react";
+
 import {
     FiArrowRight,
     FiCheck,
@@ -14,7 +15,24 @@ import {
     FiCpu,
 } from "react-icons/fi";
 
+/* =============================================================
+   DATA
+============================================================= */
+
 const multilineClasses = [
+    "dark:bg-zinc-950",
+    "py-20",
+    "relative",
+    "px-6",
+    "justify-center",
+    "bg-background",
+    "overflow-hidden",
+    "items-center",
+    "min-h-screen",
+    "flex",
+];
+
+const orderedClasses = [
     "relative",
     "flex",
     "min-h-screen",
@@ -27,8 +45,11 @@ const multilineClasses = [
     "dark:bg-zinc-950",
 ];
 
-const oneLineClasses =
-    "relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-6 py-20 dark:bg-zinc-950";
+const oneLineClasses = orderedClasses.join(" ");
+
+/* =============================================================
+   MAIN SECTION
+============================================================= */
 
 export default function AICodingWorkflow() {
     const sectionRef = useRef(null);
@@ -247,18 +268,17 @@ export default function AICodingWorkflow() {
                                 sm:text-[15px]
                             "
                         >
-                            AI coding tools often return long
-                            Tailwind class lists spread across
-                            multiple lines. ClassFuse turns that
-                            output into one clean, copy-ready string
-                            without rewriting or reordering your
-                            utilities.
+                            AI coding tools often return long Tailwind
+                            class lists spread across multiple lines.
+                            ClassFuse turns them into one clean string —
+                            and can order the utilities when you want a
+                            more consistent className.
                         </motion.p>
                     </div>
                 </div>
 
                 {/* =================================================
-                    WORKFLOW VISUAL
+                    WORKFLOW
                 ================================================= */}
 
                 <motion.div
@@ -267,9 +287,7 @@ export default function AICodingWorkflow() {
                     }}
                     className="
                         relative
-
                         mt-16
-
                         lg:mt-24
                     "
                 >
@@ -330,14 +348,15 @@ export default function AICodingWorkflow() {
                     >
                         <span
                             className="
-                                flex h-5 w-5
+                                flex
+                                h-5
+                                w-5
                                 items-center
                                 justify-center
 
                                 rounded-full
 
                                 bg-[#DDEAD7]
-
                                 text-[#347629]
 
                                 dark:bg-brand-green/10
@@ -347,7 +366,7 @@ export default function AICodingWorkflow() {
                             <FiCheck className="text-[11px]" />
                         </span>
 
-                        Same classes in. Same classes out.
+                        Same utilities. Cleaner handoff.
                     </div>
 
                     <p
@@ -360,7 +379,7 @@ export default function AICodingWorkflow() {
                             dark:text-dark-foreground-subtle
                         "
                     >
-                        Only the whitespace changes.
+                        Clean the whitespace · Order when you want
                     </p>
                 </motion.div>
             </div>
@@ -369,7 +388,7 @@ export default function AICodingWorkflow() {
 }
 
 /* =============================================================
-   WORKFLOW VISUAL
+   WORKFLOW
 ============================================================= */
 
 function WorkflowVisual() {
@@ -382,28 +401,15 @@ function WorkflowVisual() {
                 grid-cols-1
 
                 items-stretch
-
                 gap-5
 
                 lg:grid-cols-[1fr_110px_1fr]
                 lg:gap-0
             "
         >
-            {/* =====================================================
-                01 — AI OUTPUT
-            ===================================================== */}
-
             <AgentOutput />
 
-            {/* =====================================================
-                02 — FUSE
-            ===================================================== */}
-
             <FuseConnector />
-
-            {/* =====================================================
-                03 — CLEAN RESULT
-            ===================================================== */}
 
             <CleanOutput />
         </div>
@@ -439,7 +445,6 @@ function AgentOutput() {
                 relative
 
                 min-h-[460px]
-
                 overflow-hidden
 
                 rounded-[20px]
@@ -481,13 +486,7 @@ function AgentOutput() {
                     dark:bg-dark-surface-subtle
                 "
             >
-                <div
-                    className="
-                        flex
-                        items-center
-                        gap-2.5
-                    "
-                >
+                <div className="flex items-center gap-2.5">
                     <span
                         className="
                             flex h-6 w-6
@@ -577,10 +576,10 @@ function AgentOutput() {
             <div
                 className="
                     relative z-10
-
                     p-6
-
+                    pb-16
                     sm:p-7
+                    sm:pb-16
                 "
             >
                 <div
@@ -591,7 +590,6 @@ function AgentOutput() {
                         text-[10px]
 
                         text-[#7A8576]
-
                         dark:text-dark-foreground-subtle
                     "
                 >
@@ -606,13 +604,7 @@ function AgentOutput() {
                     </span>
                 </div>
 
-                <div
-                    className="
-                        flex
-                        flex-col
-                        gap-3
-                    "
-                >
+                <div className="flex flex-col gap-3">
                     {multilineClasses.map(
                         (className, index) => (
                             <AgentCodeLine
@@ -672,7 +664,6 @@ function AgentOutput() {
                         text-[9px]
 
                         text-[#737E6F]
-
                         dark:text-dark-foreground-subtle
                     "
                 >
@@ -685,7 +676,6 @@ function AgentOutput() {
                         text-[9px]
 
                         text-[#8C9589]
-
                         dark:text-dark-foreground-subtle
                     "
                 >
@@ -757,7 +747,6 @@ function AgentCodeLine({
                 ${colors[index]}
 
                 relative
-
                 w-fit
 
                 font-mono
@@ -783,7 +772,6 @@ function AgentCodeLine({
                     rounded-full
 
                     bg-current
-
                     opacity-35
                 "
             />
@@ -825,7 +813,6 @@ function FuseConnector() {
                     -translate-x-1/2
 
                     bg-border
-
                     dark:bg-dark-border
 
                     lg:hidden
@@ -847,14 +834,13 @@ function FuseConnector() {
                     -translate-y-1/2
 
                     bg-border
-
                     dark:bg-dark-border
 
                     lg:block
                 "
             />
 
-            {/* ANIMATED BRAND LINE */}
+            {/* BRAND LINE */}
 
             <motion.div
                 initial={{
@@ -935,8 +921,6 @@ function FuseConnector() {
                     dark:shadow-[0_8px_30px_rgba(0,0,0,0.3)]
                 "
             >
-                {/* GLOW */}
-
                 <motion.span
                     animate={{
                         opacity: [0.2, 0.55, 0.2],
@@ -968,7 +952,6 @@ function FuseConnector() {
                         text-[17px]
 
                         text-[#557E13]
-
                         dark:text-brand-lime
 
                         lg:block
@@ -984,7 +967,6 @@ function FuseConnector() {
                         font-bold
 
                         text-[#557E13]
-
                         dark:text-brand-lime
 
                         lg:hidden
@@ -1027,7 +1009,7 @@ function FuseConnector() {
 }
 
 /* =============================================================
-   CLEAN OUTPUT
+   RESULT — CLEAN + TAILWIND ORDER
 ============================================================= */
 
 function CleanOutput() {
@@ -1056,7 +1038,6 @@ function CleanOutput() {
                 relative
 
                 min-h-[460px]
-
                 overflow-hidden
 
                 rounded-[20px]
@@ -1125,13 +1106,7 @@ function CleanOutput() {
                     dark:bg-white/[0.015]
                 "
             >
-                <div
-                    className="
-                        flex
-                        items-center
-                        gap-2
-                    "
-                >
+                <div className="flex items-center gap-2">
                     <span
                         className="
                             h-1.5
@@ -1140,7 +1115,6 @@ function CleanOutput() {
                             rounded-full
 
                             bg-[#39852C]
-
                             dark:bg-brand-green
                         "
                     />
@@ -1154,11 +1128,10 @@ function CleanOutput() {
                             tracking-[0.12em]
 
                             text-[#347629]
-
                             dark:text-brand-green
                         "
                     >
-                        Clean result
+                        ClassFuse result
                     </span>
                 </div>
 
@@ -1174,14 +1147,13 @@ function CleanOutput() {
                         uppercase
                         tracking-[0.08em]
 
-                        text-[#667361]
-
-                        dark:text-dark-foreground-subtle
+                        text-[#347629]
+                        dark:text-brand-green
                     "
                 >
                     <FiCheck className="text-[10px]" />
 
-                    Ready
+                    Ordered
                 </span>
             </div>
 
@@ -1197,27 +1169,104 @@ function CleanOutput() {
                     justify-center
 
                     p-6
-
                     sm:p-7
                 "
             >
+                {/* LABEL + MODE */}
+
                 <div
                     className="
                         mb-4
 
-                        font-mono
-                        text-[9px]
-                        font-semibold
-                        uppercase
-                        tracking-[0.13em]
-
-                        text-[#667361]
-
-                        dark:text-dark-foreground-subtle
+                        flex
+                        items-center
+                        justify-between
+                        gap-4
                     "
                 >
-                    className
+                    <div
+                        className="
+                            font-mono
+                            text-[9px]
+                            font-semibold
+                            uppercase
+                            tracking-[0.13em]
+
+                            text-[#667361]
+                            dark:text-dark-foreground-subtle
+                        "
+                    >
+                        className
+                    </div>
+
+                    {/* MODE */}
+
+                    <div
+                        className="
+                            flex
+                            items-center
+
+                            rounded-md
+
+                            border
+                            border-[#D1DDCD]
+
+                            bg-white/40
+
+                            p-0.5
+
+                            dark:border-white/[0.06]
+                            dark:bg-white/[0.025]
+                        "
+                    >
+                        <span
+                            className="
+                                px-2
+                                py-1
+
+                                font-mono
+                                text-[8px]
+                                font-semibold
+                                uppercase
+                                tracking-[0.08em]
+
+                                text-foreground-subtle
+                                dark:text-dark-foreground-subtle
+                            "
+                        >
+                            Clean
+                        </span>
+
+                        <span
+                            className="
+                                rounded-[4px]
+
+                                bg-[#DDEAD7]
+
+                                px-2
+                                py-1
+
+                                font-mono
+                                text-[8px]
+                                font-semibold
+                                uppercase
+                                tracking-[0.08em]
+
+                                text-[#347629]
+
+                                shadow-sm
+
+                                dark:bg-brand-lime/10
+                                dark:text-brand-lime
+                                dark:shadow-none
+                            "
+                        >
+                            Order
+                        </span>
+                    </div>
                 </div>
+
+                {/* OUTPUT */}
 
                 <motion.div
                     initial={{
@@ -1259,22 +1308,39 @@ function CleanOutput() {
                         dark:shadow-none
                     "
                 >
-                    <p
+                    {/* CUSTOM SCROLLBAR APPLIED HERE */}
+
+                    <div
                         className="
-                            font-mono
-                            text-[11px]
-                            font-medium
-                            leading-7
+                            classfuse-scrollbar
 
-                            text-[#3F4D3B]
+                            overflow-x-auto
+                            overflow-y-hidden
 
-                            dark:text-dark-foreground
-
-                            sm:text-[12px]
+                            pb-2
                         "
                     >
-                        {oneLineClasses}
-                    </p>
+                        <p
+                            className="
+                                min-w-max
+
+                                whitespace-nowrap
+
+                                font-mono
+                                text-[11px]
+                                font-medium
+                                leading-7
+
+                                text-[#3F4D3B]
+
+                                dark:text-dark-foreground
+
+                                sm:text-[12px]
+                            "
+                        >
+                            {oneLineClasses}
+                        </p>
+                    </div>
 
                     <motion.div
                         initial={{
@@ -1292,7 +1358,7 @@ function CleanOutput() {
                             ease: [0.22, 1, 0.36, 1],
                         }}
                         className="
-                            mt-4
+                            mt-3
 
                             h-px
                             w-full
@@ -1304,7 +1370,7 @@ function CleanOutput() {
                     />
                 </motion.div>
 
-                {/* COPY */}
+                {/* META */}
 
                 <div
                     className="
@@ -1318,20 +1384,49 @@ function CleanOutput() {
                 >
                     <div
                         className="
+                            flex
+                            items-center
+                            gap-2
+
                             font-mono
                             text-[9px]
 
                             text-[#788374]
-
                             dark:text-dark-foreground-subtle
                         "
                     >
-                        10 utilities · 1 line
+                        <span>
+                            10 utilities · 1 line
+                        </span>
+
+                        <span
+                            aria-hidden="true"
+                            className="
+                                h-1
+                                w-1
+                                rounded-full
+
+                                bg-[#39852C]
+                                dark:bg-brand-green
+                            "
+                        />
+
+                        <span
+                            className="
+                                text-[#347629]
+                                dark:text-brand-green
+                            "
+                        >
+                            Tailwind ordered
+                        </span>
                     </div>
 
                     <motion.div
                         whileHover={{
                             y: -1,
+                        }}
+                        whileTap={{
+                            scale: 0.97,
                         }}
                         className="
                             flex h-8
@@ -1401,13 +1496,12 @@ function CleanOutput() {
                         font-medium
 
                         text-[#347629]
-
                         dark:text-brand-green
                     "
                 >
                     <FiCheck className="text-[10px]" />
 
-                    Ready to paste back into your component
+                    Clean, ordered, and ready to paste
                 </div>
             </div>
 

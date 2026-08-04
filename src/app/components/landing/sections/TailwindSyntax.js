@@ -1,10 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-    AnimatePresence,
-    motion,
-} from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
     FiArrowRight,
     FiCheck,
@@ -23,7 +20,7 @@ const examples = [
         label: "Responsive",
         short: "md:",
         description:
-            "Responsive variants stay exactly where you wrote them.",
+            "Responsive variants stay intact through cleanup and optional ordering.",
         classes: [
             "grid",
             "grid-cols-1",
@@ -38,7 +35,7 @@ const examples = [
         label: "Arbitrary values",
         short: "[ ]",
         description:
-            "Bracket syntax and arbitrary values pass through untouched.",
+            "Bracket syntax and arbitrary values pass through safely and untouched.",
         classes: [
             "absolute",
             "-right-[20%]",
@@ -53,7 +50,7 @@ const examples = [
         label: "Selectors",
         short: "[&]",
         description:
-            "Complex selector variants remain part of the original string.",
+            "Complex selector variants remain intact as valid Tailwind utilities.",
         classes: [
             "[&>span]:text-white",
             "[&_svg]:size-4",
@@ -66,7 +63,7 @@ const examples = [
         label: "States",
         short: "hover:",
         description:
-            "Hover, focus, disabled, and group states keep their original order.",
+            "Hover, focus, disabled, and group variants stay intact.",
         classes: [
             "hover:bg-zinc-100",
             "focus-visible:outline-none",
@@ -81,7 +78,7 @@ const examples = [
         label: "Dark mode",
         short: "dark:",
         description:
-            "Dark variants remain intact alongside the rest of your utilities.",
+            "Dark-mode variants stay intact alongside the rest of your utilities.",
         classes: [
             "bg-white",
             "text-zinc-900",
@@ -92,14 +89,16 @@ const examples = [
     },
 ];
 
+/* =============================================================
+   MAIN SECTION
+============================================================= */
+
 export default function TailwindSyntax() {
-    const [activeId, setActiveId] =
-        useState("arbitrary");
+    const [activeId, setActiveId] = useState("arbitrary");
 
     const activeExample =
-        examples.find(
-            (example) => example.id === activeId
-        ) ?? examples[0];
+        examples.find((example) => example.id === activeId) ??
+        examples[0];
 
     return (
         <section
@@ -169,12 +168,7 @@ export default function TailwindSyntax() {
                         }}
                         transition={{
                             duration: 0.5,
-                            ease: [
-                                0.22,
-                                1,
-                                0.36,
-                                1,
-                            ],
+                            ease: [0.22, 1, 0.36, 1],
                         }}
                         className="
                             flex
@@ -233,12 +227,7 @@ export default function TailwindSyntax() {
                             }}
                             transition={{
                                 duration: 0.65,
-                                ease: [
-                                    0.22,
-                                    1,
-                                    0.36,
-                                    1,
-                                ],
+                                ease: [0.22, 1, 0.36, 1],
                             }}
                             className="
                                 max-w-[800px]
@@ -290,7 +279,7 @@ export default function TailwindSyntax() {
                             }}
                             className="
                                 mt-6
-                                max-w-[650px]
+                                max-w-[680px]
 
                                 text-[14px]
                                 leading-7
@@ -301,8 +290,8 @@ export default function TailwindSyntax() {
                                 sm:text-[15px]
                             "
                         >
-                            Real class strings aren&apos;t
-                            always{" "}
+                            Real class strings aren&apos;t always{" "}
+
                             <code
                                 className="
                                     font-mono
@@ -314,10 +303,11 @@ export default function TailwindSyntax() {
                             >
                                 flex items-center
                             </code>
-                            . ClassFuse keeps responsive
-                            variants, arbitrary values, states,
-                            selectors, and dark-mode utilities
-                            exactly where you put them.
+
+                            . ClassFuse keeps responsive variants,
+                            arbitrary values, states, selectors, and
+                            dark-mode utilities intact through cleanup
+                            and optional Tailwind ordering.
                         </motion.p>
                     </div>
                 </div>
@@ -412,27 +402,18 @@ export default function TailwindSyntax() {
                                 lg:hidden
                             "
                         >
-                            {examples.map(
-                                (example) => (
-                                    <SyntaxButton
-                                        key={
-                                            example.id
-                                        }
-                                        example={
-                                            example
-                                        }
-                                        active={
-                                            activeId ===
-                                            example.id
-                                        }
-                                        onClick={() =>
-                                            setActiveId(
-                                                example.id
-                                            )
-                                        }
-                                    />
-                                )
-                            )}
+                            {examples.map((example) => (
+                                <SyntaxButton
+                                    key={example.id}
+                                    example={example}
+                                    active={
+                                        activeId === example.id
+                                    }
+                                    onClick={() =>
+                                        setActiveId(example.id)
+                                    }
+                                />
+                            ))}
                         </div>
 
                         {/* DESKTOP */}
@@ -445,27 +426,18 @@ export default function TailwindSyntax() {
                                 lg:block
                             "
                         >
-                            {examples.map(
-                                (example) => (
-                                    <SyntaxButton
-                                        key={
-                                            example.id
-                                        }
-                                        example={
-                                            example
-                                        }
-                                        active={
-                                            activeId ===
-                                            example.id
-                                        }
-                                        onClick={() =>
-                                            setActiveId(
-                                                example.id
-                                            )
-                                        }
-                                    />
-                                )
-                            )}
+                            {examples.map((example) => (
+                                <SyntaxButton
+                                    key={example.id}
+                                    example={example}
+                                    active={
+                                        activeId === example.id
+                                    }
+                                    onClick={() =>
+                                        setActiveId(example.id)
+                                    }
+                                />
+                            ))}
                         </div>
 
                         {/* TRUST NOTE */}
@@ -511,9 +483,9 @@ export default function TailwindSyntax() {
                                     dark:text-dark-foreground
                                 "
                             >
-                                No sorting.
+                                Syntax stays intact.
                                 <br />
-                                No rewriting.
+                                Order stays your choice.
                             </p>
 
                             <p
@@ -527,8 +499,8 @@ export default function TailwindSyntax() {
                                     dark:text-dark-foreground-subtle
                                 "
                             >
-                                ClassFuse only normalizes
-                                whitespace.
+                                Clean by default. Tailwind order
+                                when you want it.
                             </p>
                         </div>
                     </div>
@@ -537,9 +509,7 @@ export default function TailwindSyntax() {
                         RIGHT WORKSPACE
                     ============================================= */}
 
-                    <SyntaxWorkspace
-                        example={activeExample}
-                    />
+                    <SyntaxWorkspace example={activeExample} />
                 </div>
 
                 {/* =================================================
@@ -571,17 +541,17 @@ export default function TailwindSyntax() {
                 >
                     <TrustItem
                         label="Input"
-                        value="Your original utilities"
+                        value="Real Tailwind syntax"
                     />
 
                     <TrustItem
-                        label="Processing"
-                        value="Whitespace only"
+                        label="Cleanup"
+                        value="Syntax stays intact"
                     />
 
                     <TrustItem
-                        label="Output"
-                        value="Same utilities · one line"
+                        label="Ordering"
+                        value="Optional · your choice"
                     />
                 </div>
             </div>
@@ -675,7 +645,8 @@ function SyntaxButton({
 
             <span
                 className={`
-                    flex h-8
+                    flex
+                    h-8
                     min-w-8
                     items-center
                     justify-center
@@ -749,14 +720,18 @@ function SyntaxButton({
 function SyntaxWorkspace({ example }) {
     const [copied, setCopied] = useState(false);
 
-    const result =
-        example.classes.join(" ");
+    /*
+     * This section demonstrates the default ClassFuse behavior:
+     * multiline -> one line while keeping Tailwind syntax intact.
+     *
+     * Tailwind ordering is intentionally not performed here because
+     * ordering is an optional action demonstrated elsewhere.
+     */
+    const result = example.classes.join(" ");
 
     const handleCopy = async () => {
         try {
-            await navigator.clipboard.writeText(
-                result
-            );
+            await navigator.clipboard.writeText(result);
 
             setCopied(true);
 
@@ -793,7 +768,8 @@ function SyntaxWorkspace({ example }) {
                 className="
                     relative z-10
 
-                    flex h-12
+                    flex
+                    h-12
                     items-center
                     justify-between
 
@@ -907,7 +883,7 @@ function SyntaxWorkspace({ example }) {
                         "
                     />
 
-                    Preserved
+                    Syntax safe
                 </div>
             </div>
 
@@ -936,12 +912,7 @@ function SyntaxWorkspace({ example }) {
                     }}
                     transition={{
                         duration: 0.28,
-                        ease: [
-                            0.22,
-                            1,
-                            0.36,
-                            1,
-                        ],
+                        ease: [0.22, 1, 0.36, 1],
                     }}
                     className="
                         relative z-10
@@ -1001,9 +972,7 @@ function SyntaxWorkspace({ example }) {
                                     dark:text-dark-foreground-muted
                                 "
                             >
-                                {
-                                    example.description
-                                }
+                                {example.description}
                             </p>
                         </div>
 
@@ -1016,10 +985,7 @@ function SyntaxWorkspace({ example }) {
                                 dark:text-dark-foreground-subtle
                             "
                         >
-                            {
-                                example.classes
-                                    .length
-                            }{" "}
+                            {example.classes.length}{" "}
                             utilities
                         </span>
                     </div>
@@ -1088,31 +1054,23 @@ function SyntaxWorkspace({ example }) {
                             "
                         >
                             {example.classes.map(
-                                (
-                                    className,
-                                    index
-                                ) => (
+                                (className, index) => (
                                     <motion.div
-                                        key={
-                                            className
-                                        }
+                                        key={className}
                                         initial={{
-                                            opacity:
-                                                0,
+                                            opacity: 0,
                                             x: -8,
                                             filter:
                                                 "blur(4px)",
                                         }}
                                         animate={{
-                                            opacity:
-                                                1,
+                                            opacity: 1,
                                             x: 0,
                                             filter:
                                                 "blur(0px)",
                                         }}
                                         transition={{
-                                            duration:
-                                                0.35,
+                                            duration: 0.35,
                                             delay:
                                                 index *
                                                 0.035,
@@ -1137,9 +1095,7 @@ function SyntaxWorkspace({ example }) {
                                             }
                                         `}
                                     >
-                                        {
-                                            className
-                                        }
+                                        {className}
                                     </motion.div>
                                 )
                             )}
@@ -1169,7 +1125,8 @@ function SyntaxWorkspace({ example }) {
 
                         <span
                             className="
-                                flex h-7
+                                flex
+                                h-7
                                 w-7
                                 items-center
                                 justify-center
@@ -1248,7 +1205,7 @@ function SyntaxWorkspace({ example }) {
                             >
                                 <FiCheck className="text-[9px]" />
 
-                                unchanged
+                                syntax intact
                             </span>
                         </div>
 
@@ -1353,9 +1310,7 @@ function SyntaxWorkspace({ example }) {
 
                             <motion.button
                                 type="button"
-                                onClick={
-                                    handleCopy
-                                }
+                                onClick={handleCopy}
                                 whileHover={{
                                     y: -1,
                                 }}
@@ -1363,7 +1318,8 @@ function SyntaxWorkspace({ example }) {
                                     scale: 0.95,
                                 }}
                                 className="
-                                    flex h-8
+                                    flex
+                                    h-8
                                     items-center
                                     gap-1.5
 
@@ -1392,27 +1348,20 @@ function SyntaxWorkspace({ example }) {
                                     dark:hover:bg-white/[0.06]
                                 "
                             >
-                                <AnimatePresence
-                                    mode="wait"
-                                >
+                                <AnimatePresence mode="wait">
                                     {copied ? (
                                         <motion.span
                                             key="copied"
                                             initial={{
-                                                opacity:
-                                                    0,
-                                                scale:
-                                                    0.8,
+                                                opacity: 0,
+                                                scale: 0.8,
                                             }}
                                             animate={{
-                                                opacity:
-                                                    1,
-                                                scale:
-                                                    1,
+                                                opacity: 1,
+                                                scale: 1,
                                             }}
                                             exit={{
-                                                opacity:
-                                                    0,
+                                                opacity: 0,
                                             }}
                                             className="
                                                 flex
@@ -1432,16 +1381,13 @@ function SyntaxWorkspace({ example }) {
                                         <motion.span
                                             key="copy"
                                             initial={{
-                                                opacity:
-                                                    0,
+                                                opacity: 0,
                                             }}
                                             animate={{
-                                                opacity:
-                                                    1,
+                                                opacity: 1,
                                             }}
                                             exit={{
-                                                opacity:
-                                                    0,
+                                                opacity: 0,
                                             }}
                                             className="
                                                 flex
@@ -1653,8 +1599,8 @@ function SectionBackground() {
             <div
                 className="
                     absolute
-                    right-[5%]
                     bottom-[5%]
+                    right-[5%]
 
                     h-[500px]
                     w-[500px]
