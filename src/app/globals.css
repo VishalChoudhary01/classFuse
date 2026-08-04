@@ -249,48 +249,125 @@
 }
 
 /* ========================================
+   CLASSFUSE — GLOBAL WEBSITE SCROLLBAR
+======================================== */
+
+/*
+  Firefox
+*/
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--brand-green) var(--background);
+}
+
+html.dark {
+  scrollbar-color: var(--brand-green) var(--dark-background);
+}
+
+
+/*
+  Chrome / Edge / Safari
+*/
+html::-webkit-scrollbar {
+  width: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+html::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--brand-lime),
+    var(--brand-green)
+  );
+
+  border: 3px solid var(--background);
+  border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-green);
+}
+
+
+/* ========================================
+   DARK MODE — GLOBAL SCROLLBAR
+======================================== */
+
+html.dark::-webkit-scrollbar-track {
+  background: var(--dark-background);
+}
+
+html.dark::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--brand-lime-green),
+    var(--brand-green)
+  );
+
+  border-color: var(--dark-background);
+}
+
+html.dark::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-lime-green);
+}
+
+
+/* ========================================
    EDITOR SCROLLBAR
 ======================================== */
 
 .classfuse-scrollbar {
-    scrollbar-width: thin;
-    scrollbar-color: var(--border-strong) transparent;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 .classfuse-scrollbar::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+  width: 8px;
+  height: 8px;
 }
 
 .classfuse-scrollbar::-webkit-scrollbar-track {
-    background: transparent;
+  background: transparent;
 }
 
 .classfuse-scrollbar::-webkit-scrollbar-thumb {
-    background: var(--border-strong);
-    border: 2px solid transparent;
-    background-clip: padding-box;
-    border-radius: 999px;
+  background: var(--border-strong);
+
+  border: 2px solid transparent;
+  background-clip: padding-box;
+
+  border-radius: 999px;
 }
 
 .classfuse-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: var(--foreground-subtle);
-    border: 2px solid transparent;
-    background-clip: padding-box;
+  background: var(--foreground-subtle);
+
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
+
+/* ========================================
+   EDITOR SCROLLBAR — DARK
+======================================== */
+
 .dark .classfuse-scrollbar {
-    scrollbar-color: var(--dark-border-strong) transparent;
+  scrollbar-color: var(--dark-border-strong) transparent;
 }
 
 .dark .classfuse-scrollbar::-webkit-scrollbar-thumb {
-    background: var(--dark-border-strong);
-    border: 2px solid transparent;
-    background-clip: padding-box;
+  background: var(--dark-border-strong);
+
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
 .dark .classfuse-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: var(--dark-foreground-subtle);
-    border: 2px solid transparent;
-    background-clip: padding-box;
+  background: var(--dark-foreground-subtle);
+
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
