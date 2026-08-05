@@ -122,7 +122,7 @@ export default function ThemeToggle() {
                         ],
                     },
                     {
-                        duration: 100,
+                        duration: 500,
 
                         easing: "cubic-bezier(0.4, 0, 0.2, 1)", 
 
