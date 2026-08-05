@@ -113,21 +113,24 @@ export default function Navbar() {
                     <div
                         className="flex items-center gap-2 "
                     >
+                        <span className="hidden md:block">
 
+                            <LinkButton
+                                href="https://github.com/VishalChoudhary01"
+                                external
+                                icon={FiGithub}
+                                ariaLabel="View ClassFuse on GitHub"
+                                title="GitHub"
+                                className="hidden sm:flex"
+                            >
+                                <span className="hidden md:inline">
+                                    GitHub
+                                </span>
 
-                        <LinkButton
-                            href="https://github.com/VishalChoudhary01"
-                            external
-                            icon={FiGithub}
-                            ariaLabel="View ClassFuse on GitHub"
-                            title="GitHub"
-                            className="hidden sm:flex"
-                        >
-                            <span className="hidden md:inline">
-                                GitHub
-                            </span>
+                            </LinkButton>
 
-                        </LinkButton>
+                        </span>
+
 
 
                         {/* DIVIDER */}
