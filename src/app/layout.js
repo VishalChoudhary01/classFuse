@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono,Exo_2 } from "next/font/google";
 
 import "./globals.css";
 
@@ -15,6 +15,11 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
+const brandLogo=Exo_2({
+  variable:"--font-brandLogo",
+  subsets:["latin"]
+})
 
 export const metadata = {
   metadataBase: new URL("https://class-fuse.vercel.app"),
@@ -179,19 +184,17 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${brandLogo.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body
         className="
-          min-h-full
-          bg-background
-          font-sans
-          text-foreground
-          transition-colors
-          duration-300
+           min-h-full
+    bg-background
+    font-sans
+    text-foreground
 
-          dark:bg-dark-background
-          dark:text-dark-foreground
+    dark:bg-dark-background
+    dark:text-dark-foreground
         "
       >
         <ThemeProvider>

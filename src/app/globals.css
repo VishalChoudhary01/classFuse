@@ -1,51 +1,72 @@
 @import "tailwindcss";
+
+/* ============================================================
+   DARK MODE
+
+   next-themes adds/removes the "dark" class on <html>.
+   This tells Tailwind v4 to use that class for dark:* variants.
+============================================================ */
+
 @custom-variant dark (&:where(.dark, .dark *));
+
+
+/* ============================================================
+   GLOBAL HTML
+============================================================ */
 
 html {
   scroll-behavior: smooth;
+
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--brand-green) var(--background);
 }
+
+
+/* ============================================================
+   DESIGN TOKENS
+============================================================ */
+
 :root {
 
+  /* ==========================================================
+     BRAND
+  ========================================================== */
+
   --brand-yellow: #FFD101;
---brand-gold: #FAB50E;
---brand-lime: #AED222;
---brand-lime-green: #91C826;
---brand-green: #61C53B;
---brand-deep-green: #5EBC3A;
+  --brand-gold: #FAB50E;
+  --brand-lime: #AED222;
+  --brand-lime-green: #91C826;
+  --brand-green: #61C53B;
+  --brand-deep-green: #5EBC3A;
 
---brand-gradient: linear-gradient(
-    90deg,
-    #FFD101 0%,
-    #FAB50E 25%,
-    #AED222 55%,
-    #61C53B 100%
-);
-
---brand-text-gold: #9A6700;
+  --brand-text-gold: #9A6700;
   --brand-text-lime: #647A0B;
   --brand-text-green: #397A2A;
   --brand-text-deep-green: #2F6B26;
 
-   --brand-gradient: linear-gradient(
+  --brand-gradient: linear-gradient(
     90deg,
     #FFD101 0%,
     #FAB50E 25%,
     #AED222 55%,
     #61C53B 100%
   );
-/* ========================================
+
+
+  /* ==========================================================
      BASE
-  ======================================== */
+  ========================================================== */
 
   --background: #f7f7f6;
   --dark-background: #0b0b0c;
 
 
-  /* ========================================
+  /* ==========================================================
      SURFACES
-  ======================================== */
+  ========================================================== */
 
   --surface: #fbfbfa;
   --dark-surface: #111113;
@@ -60,12 +81,15 @@ html {
   --dark-surface-elevated: #18181a;
 
 
-  /* ========================================
+  /* ==========================================================
      TYPOGRAPHY
-  ======================================== */
+  ========================================================== */
 
   --foreground: #20201f;
   --dark-foreground: #ededed;
+
+  --foreground-secondary: #484848;
+  --dark-foreground-secondary: #aca7a7;
 
   --foreground-muted: #6f706d;
   --dark-foreground-muted: #a1a1aa;
@@ -74,9 +98,9 @@ html {
   --dark-foreground-subtle: #71717a;
 
 
-  /* ========================================
+  /* ==========================================================
      BORDERS
-  ======================================== */
+  ========================================================== */
 
   --border: #e3e3e0;
   --dark-border: #27272a;
@@ -85,9 +109,9 @@ html {
   --dark-border-strong: #3f3f46;
 
 
-  /* ========================================
+  /* ==========================================================
      PRIMARY / INPUT ACCENT
-  ======================================== */
+  ========================================================== */
 
   --primary: #0284c7;
   --dark-primary: #38bdf8;
@@ -96,9 +120,9 @@ html {
   --dark-primary-soft: #082f49;
 
 
-  /* ========================================
+  /* ==========================================================
      SECONDARY / OUTPUT ACCENT
-  ======================================== */
+  ========================================================== */
 
   --secondary: #7c3aed;
   --dark-secondary: #a78bfa;
@@ -107,9 +131,9 @@ html {
   --dark-secondary-soft: #2e1065;
 
 
-  /* ========================================
+  /* ==========================================================
      SUCCESS
-  ======================================== */
+  ========================================================== */
 
   --success: #059669;
   --dark-success: #34d399;
@@ -121,9 +145,9 @@ html {
   --dark-success-border: #065f46;
 
 
-  /* ========================================
+  /* ==========================================================
      EDITOR
-  ======================================== */
+  ========================================================== */
 
   --editor: #fafaf9;
   --dark-editor: #101012;
@@ -132,40 +156,46 @@ html {
   --dark-editor-selection: #123b52;
 
 
-  /* ========================================
+  /* ==========================================================
      FOCUS
-  ======================================== */
+  ========================================================== */
 
   --focus: #0284c7;
   --dark-focus: #38bdf8;
-
 }
+
+
 
 @theme inline {
 
-/* brand */
-    --color-brand-yellow: var(--brand-yellow);
-    --color-brand-gold: var(--brand-gold);
-    --color-brand-lime: var(--brand-lime);
-    --color-brand-lime-green: var(--brand-lime-green);
-    --color-brand-green: var(--brand-green);
-    --color-brand-deep-green: var(--brand-deep-green);
+  /* ==========================================================
+     BRAND
+  ========================================================== */
 
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-lime: var(--brand-lime);
+  --color-brand-lime-green: var(--brand-lime-green);
+  --color-brand-green: var(--brand-green);
+  --color-brand-deep-green: var(--brand-deep-green);
 
   --color-brand-text-gold: var(--brand-text-gold);
   --color-brand-text-lime: var(--brand-text-lime);
   --color-brand-text-green: var(--brand-text-green);
   --color-brand-text-deep-green: var(--brand-text-deep-green);
 
-  
 
-   /* Base */
+  /* ==========================================================
+     BASE
+  ========================================================== */
 
   --color-background: var(--background);
   --color-dark-background: var(--dark-background);
 
 
-  /* Surfaces */
+  /* ==========================================================
+     SURFACES
+  ========================================================== */
 
   --color-surface: var(--surface);
   --color-dark-surface: var(--dark-surface);
@@ -180,10 +210,16 @@ html {
   --color-dark-surface-elevated: var(--dark-surface-elevated);
 
 
-  /* Typography */
+  /* ==========================================================
+     TYPOGRAPHY
+  ========================================================== */
 
   --color-foreground: var(--foreground);
   --color-dark-foreground: var(--dark-foreground);
+
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-dark-foreground-secondary: var(--dark-foreground-secondary);
+
 
   --color-foreground-muted: var(--foreground-muted);
   --color-dark-foreground-muted: var(--dark-foreground-muted);
@@ -192,7 +228,9 @@ html {
   --color-dark-foreground-subtle: var(--dark-foreground-subtle);
 
 
-  /* Borders */
+  /* ==========================================================
+     BORDERS
+  ========================================================== */
 
   --color-border: var(--border);
   --color-dark-border: var(--dark-border);
@@ -201,7 +239,9 @@ html {
   --color-dark-border-strong: var(--dark-border-strong);
 
 
-  /* Primary */
+  /* ==========================================================
+     PRIMARY
+  ========================================================== */
 
   --color-primary: var(--primary);
   --color-dark-primary: var(--dark-primary);
@@ -210,7 +250,9 @@ html {
   --color-dark-primary-soft: var(--dark-primary-soft);
 
 
-  /* Secondary */
+  /* ==========================================================
+     SECONDARY
+  ========================================================== */
 
   --color-secondary: var(--secondary);
   --color-dark-secondary: var(--dark-secondary);
@@ -219,7 +261,9 @@ html {
   --color-dark-secondary-soft: var(--dark-secondary-soft);
 
 
-  /* Success */
+  /* ==========================================================
+     SUCCESS
+  ========================================================== */
 
   --color-success: var(--success);
   --color-dark-success: var(--dark-success);
@@ -231,7 +275,9 @@ html {
   --color-dark-success-border: var(--dark-success-border);
 
 
-  /* Editor */
+  /* ==========================================================
+     EDITOR
+  ========================================================== */
 
   --color-editor: var(--editor);
   --color-dark-editor: var(--dark-editor);
@@ -240,38 +286,43 @@ html {
   --color-dark-editor-selection: var(--dark-editor-selection);
 
 
-  /* Focus */
+  /* ==========================================================
+     FOCUS
+  ========================================================== */
 
   --color-focus: var(--focus);
   --color-dark-focus: var(--dark-focus);
 
 
-  /* Fonts */
+  /* ==========================================================
+     FONTS
+  ========================================================== */
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-brandLogo: var(--font-brand-logo);
 }
 
-/* ========================================
-   CLASSFUSE — GLOBAL WEBSITE SCROLLBAR
-======================================== */
+
+/* ============================================================
+   GLOBAL WEBSITE SCROLLBAR
+============================================================ */
 
 /*
-  Firefox
+   Firefox — Dark
 */
-html {
-  scrollbar-width: thin;
-  scrollbar-color: var(--brand-green) var(--background);
-}
 
 html.dark {
-  scrollbar-color: var(--brand-green) var(--dark-background);
+  scrollbar-color:
+    var(--brand-green)
+    var(--dark-background);
 }
 
 
 /*
-  Chrome / Edge / Safari
+   Chrome / Edge / Safari
 */
+
 html::-webkit-scrollbar {
   width: 10px;
 }
@@ -296,9 +347,9 @@ html::-webkit-scrollbar-thumb:hover {
 }
 
 
-/* ========================================
-   DARK MODE — GLOBAL SCROLLBAR
-======================================== */
+/* ============================================================
+   GLOBAL WEBSITE SCROLLBAR — DARK
+============================================================ */
 
 html.dark::-webkit-scrollbar-track {
   background: var(--dark-background);
@@ -319,13 +370,16 @@ html.dark::-webkit-scrollbar-thumb:hover {
 }
 
 
-/* ========================================
+/* ============================================================
    EDITOR SCROLLBAR
-======================================== */
+============================================================ */
 
 .classfuse-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: var(--border-strong) transparent;
+
+  scrollbar-color:
+    var(--border-strong)
+    transparent;
 }
 
 .classfuse-scrollbar::-webkit-scrollbar {
@@ -354,12 +408,14 @@ html.dark::-webkit-scrollbar-thumb:hover {
 }
 
 
-/* ========================================
+/* ============================================================
    EDITOR SCROLLBAR — DARK
-======================================== */
+============================================================ */
 
 .dark .classfuse-scrollbar {
-  scrollbar-color: var(--dark-border-strong) transparent;
+  scrollbar-color:
+    var(--dark-border-strong)
+    transparent;
 }
 
 .dark .classfuse-scrollbar::-webkit-scrollbar-thumb {
@@ -374,4 +430,29 @@ html.dark::-webkit-scrollbar-thumb:hover {
 
   border: 2px solid transparent;
   background-clip: padding-box;
+}
+
+
+/* ============================================================
+   THEME VIEW TRANSITION
+
+   Used by ThemeToggle + document.startViewTransition().
+
+   Old page stays underneath.
+   New theme snapshot is rendered above it and its clip-path
+   is animated by ThemeToggle.
+============================================================ */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
 }
