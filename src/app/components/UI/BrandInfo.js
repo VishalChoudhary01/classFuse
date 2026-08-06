@@ -20,7 +20,7 @@ export default function BrandInfo() {
             <p
                 className="text-foreground-secondary dark:text-dark-foreground-secondary mt-0.5 hidden truncate text-[11px] font-normal tracking-[-0.01em] sm:block "
             >
-                Multiline in. Clean One line Tsilwind.
+                Multiline in. One line Clean Tsilwind.
             </p>
         </div>
     );

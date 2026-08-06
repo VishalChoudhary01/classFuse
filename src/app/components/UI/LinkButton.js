@@ -5,11 +5,20 @@ import { motion } from "motion/react";
 
 const MotionLink = motion.create(Link);
 
+const variants = {
+    default:
+        "h-9 border border-[#E2E6DF] bg-white px-3 text-xs font-medium text-[#657063] shadow-[0_1px_2px_rgba(24,33,22,0.03)] hover:border-[#CED6CA] hover:bg-[#F7F9F5] hover:text-[#182116] dark:border-dark-border dark:bg-dark-surface dark:text-dark-foreground-muted dark:hover:border-dark-border-strong dark:hover:bg-dark-surface-hover dark:hover:text-dark-foreground",
+
+    primary:
+        "h-14 border-0 bg-foreground px-6 text-[15px] font-semibold text-background shadow-sm hover:shadow-md dark:bg-dark-foreground dark:text-dark-background",
+};
+
 export default function LinkButton({
     href,
     children,
     icon: Icon,
     external = false,
+    variant = "default",
     className = "",
     ariaLabel,
     title,
@@ -23,7 +32,7 @@ export default function LinkButton({
             aria-label={ariaLabel}
             title={title}
             whileHover={{
-                y: -1,
+                y: variant === "primary" ? -2 : -1,
             }}
             whileTap={{
                 scale: 0.97,
@@ -31,17 +40,29 @@ export default function LinkButton({
             transition={{
                 duration: 0.16,
             }}
-            className={`inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[#E2E6DF] bg-white px-3 text-xs font-medium text-[#657063] shadow-[0_1px_2px_rgba(24,33,22,0.03)] transition-colors duration-200 hover:border-[#CED6CA] hover:bg-[#F7F9F5] hover:text-[#182116] focus-visible:ring-2 focus-visible:ring-focus/40 focus-visible:outline-none dark:border-dark-border dark:bg-dark-surface dark:text-dark-foreground-muted dark:hover:border-dark-border-strong dark:hover:bg-dark-surface-hover dark:hover:text-dark-foreground dark:focus-visible:ring-dark-focus/40 ${className} `}
+            className={`
+                group relative inline-flex items-center justify-center gap-2
+                overflow-hidden rounded-lg
+                transition-colors duration-200
+                focus-visible:outline-none focus-visible:ring-2
+                focus-visible:ring-focus/40
+                dark:focus-visible:ring-dark-focus/40
+
+                ${variants[variant]}
+                ${className}
+            `}
             {...props}
         >
             {Icon && (
                 <Icon
                     aria-hidden="true"
-                    className="text-[15px]"
+                    className="relative z-10 text-[15px]"
                 />
             )}
 
-            {children}
+            <span className="relative z-10">
+                {children}
+            </span>
         </MotionLink>
     );
 }
