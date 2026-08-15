@@ -130,20 +130,10 @@ export default function ThemeToggle() {
                 duration: 0.16,
             }}
 
-            aria-label={
-                isDark
-                    ? "Switch to light mode"
-                    : "Switch to dark mode"
-            }
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            title={isDark ? "Switch to light mode" : "Switch to dark mode"}
 
-            title={
-                isDark
-                    ? "Switch to light mode"
-                    : "Switch to dark mode"
-            }
-
-            className="relative flex h-9 w-[62px] shrink-0 cursor-pointer items-center justify-between overflow-hidden rounded-full border border-[#CBD4C7] bg-[#E2E8DE] px-[8px] shadow-[inset_0_1px_2px_rgba(28,40,24,0.08)] transition-[background-color,border-color,box-shadow] duration-200 hover:border-[#B9C5B4] focus-visible:ring-2 focus-visible:ring-focus/40 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 sm:h-10 sm:w-[68px] sm:px-[9px] dark:border-[#303630] dark:bg-[#0B0E0B] dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.35)] dark:hover:border-[#414941] dark:focus-visible:ring-dark-focus/40 "
-        >
+            className="relative flex h-9 w-[62px] shrink-0 cursor-pointer items-center justify-between overflow-hidden rounded-full border border-[#CBD4C7] bg-[#E2E8DE] px-[8px] shadow-[inset_0_1px_2px_rgba(28,40,24,0.08)] transition-[background-color,border-color,box-shadow] duration-200 hover:border-[#B9C5B4] focus-visible:ring-2 focus-visible:ring-focus/40 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 sm:h-10 sm:w-[68px] sm:px-[9px] dark:border-[#303630] dark:bg-[#0B0E0B] dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.35)] dark:hover:border-[#414941] dark:focus-visible:ring-dark-focus/40 " >
             {/* SUN */}
 
             <FiSun

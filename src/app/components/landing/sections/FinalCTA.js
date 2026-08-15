@@ -7,10 +7,7 @@ import {
     useSpring,
     useTransform,
 } from "motion/react";
-import {
-    FiArrowRight,
-    FiCheck,
-} from "react-icons/fi";
+import { FiArrowRight, FiCheck } from "react-icons/fi";
 
 /* =============================================================
    FLOATING UTILITIES
@@ -19,51 +16,43 @@ import {
 const floatingClasses = [
     {
         value: "flex",
-        position:
-            "left-[4%] top-[16%] sm:left-[8%]",
+        position: "left-[4%] top-[16%] sm:left-[8%]",
         rotate: -5,
     },
     {
         value: "items-center",
-        position:
-            "right-[5%] top-[13%] sm:right-[10%]",
+        position: "right-[5%] top-[13%] sm:right-[10%]",
         rotate: 4,
     },
     {
         value: "justify-between",
-        position:
-            "left-[1%] top-[42%] sm:left-[5%]",
+        position: "left-[1%] top-[42%] sm:left-[5%]",
         rotate: 3,
     },
     {
         value: "gap-4",
-        position:
-            "right-[3%] top-[40%] sm:right-[6%]",
+        position: "right-[3%] top-[40%] sm:right-[6%]",
         rotate: -4,
     },
     {
         value: "rounded-xl",
-        position:
-            "left-[7%] bottom-[15%]",
+        position: "left-[7%] bottom-[15%]",
         rotate: -3,
     },
     {
         value: "dark:bg-zinc-950",
-        position:
-            "right-[4%] bottom-[14%]",
+        position: "right-[4%] bottom-[14%]",
         rotate: 5,
     },
     {
         value: "flex ×2",
-        position:
-            "left-[20%] bottom-[7%]",
+        position: "left-[20%] bottom-[7%]",
         rotate: 2,
         duplicate: true,
     },
     {
         value: "items-center ×2",
-        position:
-            "right-[20%] bottom-[7%]",
+        position: "right-[20%] bottom-[7%]",
         rotate: -2,
         duplicate: true,
     },
@@ -77,6 +66,10 @@ const finalClasses =
 
 const duplicateCount = 2;
 
+const uniqueClassCount = finalClasses
+    .split(/\s+/)
+    .filter(Boolean).length;
+
 /* =============================================================
    FINAL CTA
 ============================================================= */
@@ -89,14 +82,11 @@ export default function FinalCTA() {
         offset: ["start end", "end start"],
     });
 
-    const progress = useSpring(
-        scrollYProgress,
-        {
-            stiffness: 90,
-            damping: 28,
-            mass: 0.45,
-        }
-    );
+    const progress = useSpring(scrollYProgress, {
+        stiffness: 90,
+        damping: 28,
+        mass: 0.45,
+    });
 
     const glowY = useTransform(
         progress,
@@ -114,15 +104,27 @@ export default function FinalCTA() {
         <section
             ref={sectionRef}
             id="get-started"
-            className="relative overflow-hidden border-t border-border dark:border-dark-border bg-background dark:bg-dark-background py-24 sm:py-28 lg:py-36 "
+            className="
+                relative
+                overflow-hidden
+                border-t
+                border-border
+                bg-background
+                py-24
+
+                dark:border-dark-border
+                dark:bg-dark-background
+
+                sm:py-28
+                lg:py-36
+            "
         >
-            <SectionBackground
-                glowY={glowY}
-            />
+            <SectionBackground glowY={glowY} />
 
             <div
                 className="
-                    relative z-10
+                    relative
+                    z-10
 
                     mx-auto
                     w-full
@@ -154,16 +156,10 @@ export default function FinalCTA() {
                     }}
                     transition={{
                         duration: 0.5,
-                        ease: [
-                            0.22,
-                            1,
-                            0.36,
-                            1,
-                        ],
+                        ease: [0.22, 1, 0.36, 1],
                     }}
                     className="
                         mx-auto
-
                         flex
                         w-fit
                         items-center
@@ -176,12 +172,13 @@ export default function FinalCTA() {
                         tracking-[0.16em]
 
                         text-foreground-muted
+
                         dark:text-dark-foreground-muted
                     "
                 >
                     <span
                         className="
-                            text-[#668000]
+                            text-[#5C7415]
                             dark:text-brand-lime
                         "
                     >
@@ -192,7 +189,6 @@ export default function FinalCTA() {
                         className="
                             h-px
                             w-7
-
                             bg-border-strong
                             dark:bg-dark-border-strong
                         "
@@ -210,19 +206,17 @@ export default function FinalCTA() {
                         relative
 
                         mt-12
-
                         min-h-[650px]
 
                         overflow-hidden
-
                         rounded-[28px]
 
                         border
-                        border-[#D8E0D4]
+                        border-[#D5DAD5]
 
-                        bg-[#F0F3ED]
+                        bg-[#F4F5F3]
 
-                        shadow-[0_30px_100px_rgba(24,33,22,0.07),inset_0_1px_0_rgba(255,255,255,0.95)]
+                        shadow-[0_30px_100px_rgba(24,33,22,0.065),inset_0_1px_0_rgba(255,255,255,0.9)]
 
                         dark:border-dark-border
                         dark:bg-dark-editor
@@ -243,28 +237,18 @@ export default function FinalCTA() {
                         aria-hidden="true"
                         className="
                             pointer-events-none
-
                             absolute
                             inset-0
-
                             hidden
-
                             md:block
                         "
                     >
                         {floatingClasses.map(
-                            (
-                                item,
-                                index
-                            ) => (
+                            (item, index) => (
                                 <FloatingClass
-                                    key={
-                                        item.value
-                                    }
+                                    key={`${item.value}-${index}`}
                                     {...item}
-                                    index={
-                                        index
-                                    }
+                                    index={index}
                                 />
                             )
                         )}
@@ -276,7 +260,8 @@ export default function FinalCTA() {
 
                     <div
                         className="
-                            relative z-20
+                            relative
+                            z-20
 
                             flex
                             min-h-[650px]
@@ -323,9 +308,9 @@ export default function FinalCTA() {
                                 rounded-full
 
                                 border
-                                border-[#CEDBC9]
+                                border-[#CBD4C9]
 
-                                bg-[#E6EDE2]/75
+                                bg-[#E9ECE8]/80
 
                                 px-3
                                 py-1.5
@@ -348,7 +333,6 @@ export default function FinalCTA() {
                             <span
                                 className="
                                     relative
-
                                     flex
                                     h-1.5
                                     w-1.5
@@ -364,7 +348,6 @@ export default function FinalCTA() {
                                         rounded-full
 
                                         bg-current
-
                                         opacity-30
                                     "
                                 />
@@ -394,14 +377,12 @@ export default function FinalCTA() {
                             initial={{
                                 opacity: 0,
                                 y: 20,
-                                filter:
-                                    "blur(7px)",
+                                filter: "blur(7px)",
                             }}
                             whileInView={{
                                 opacity: 1,
                                 y: 0,
-                                filter:
-                                    "blur(0px)",
+                                filter: "blur(0px)",
                             }}
                             viewport={{
                                 once: true,
@@ -410,12 +391,7 @@ export default function FinalCTA() {
                             transition={{
                                 duration: 0.7,
                                 delay: 0.05,
-                                ease: [
-                                    0.22,
-                                    1,
-                                    0.36,
-                                    1,
-                                ],
+                                ease: [0.22, 1, 0.36, 1],
                             }}
                             className="
                                 mt-7
@@ -428,12 +404,11 @@ export default function FinalCTA() {
                                 tracking-[-0.055em]
 
                                 text-foreground
+
                                 dark:text-dark-foreground
 
                                 sm:text-[56px]
-
                                 lg:text-[68px]
-
                                 xl:text-[76px]
                             "
                         >
@@ -478,26 +453,28 @@ export default function FinalCTA() {
                             }}
                             className="
                                 mt-7
+
                                 max-w-[610px]
 
                                 text-[14px]
                                 leading-7
 
                                 text-foreground-muted
+
                                 dark:text-dark-foreground-muted
 
                                 sm:text-[15px]
                             "
                         >
-                            Paste messy multiline Tailwind
-                            classes. ClassFuse cleans the whitespace,
-                            removes duplicate utilities, optionally
-                            applies Tailwind order, and gives you one
-                            copy-ready className.
+                            Paste a messy Tailwind className. ClassFuse
+                            cleans the whitespace, removes exact
+                            duplicate utilities, and optionally applies
+                            Tailwind order — without touching the rest
+                            of your component.
                         </motion.p>
 
                         {/* =========================================
-                            MINI RESULT
+                            MINI RESULT / CODE EDITOR
                         ========================================= */}
 
                         <motion.div
@@ -505,15 +482,13 @@ export default function FinalCTA() {
                                 opacity: 0,
                                 y: 15,
                                 scale: 0.98,
-                                filter:
-                                    "blur(5px)",
+                                filter: "blur(5px)",
                             }}
                             whileInView={{
                                 opacity: 1,
                                 y: 0,
                                 scale: 1,
-                                filter:
-                                    "blur(0px)",
+                                filter: "blur(0px)",
                             }}
                             viewport={{
                                 once: true,
@@ -522,12 +497,7 @@ export default function FinalCTA() {
                             transition={{
                                 duration: 0.65,
                                 delay: 0.18,
-                                ease: [
-                                    0.22,
-                                    1,
-                                    0.36,
-                                    1,
-                                ],
+                                ease: [0.22, 1, 0.36, 1],
                             }}
                             className="
                                 relative
@@ -538,26 +508,25 @@ export default function FinalCTA() {
                                 max-w-[660px]
 
                                 overflow-hidden
-
                                 rounded-xl
 
                                 border
-                                border-[#D1DBCD]
+                                border-[#CBD1CB]
 
-                                bg-[#E5EBE2]/85
+                                bg-[#ECEEEC]
 
                                 px-4
                                 pt-4
 
                                 text-left
 
-                                shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]
+                                shadow-[0_8px_30px_rgba(30,38,30,0.045),inset_0_1px_0_rgba(255,255,255,0.9)]
 
                                 backdrop-blur-md
 
-                                dark:border-white/[0.06]
-                                dark:bg-black/20
-                                dark:shadow-none
+                                dark:border-[#171C17]
+                                dark:bg-[#0D100D]
+                                dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.015)]
 
                                 sm:px-5
                             "
@@ -607,7 +576,7 @@ export default function FinalCTA() {
                                             dark:text-brand-green
                                         "
                                     >
-                                        Clean + deduped output
+                                        Clean + deduped className
                                     </span>
                                 </div>
 
@@ -617,11 +586,88 @@ export default function FinalCTA() {
                                         text-[8px]
 
                                         text-foreground-subtle
+
                                         dark:text-dark-foreground-subtle
                                     "
                                 >
-                                    6 unique utilities · 2 duplicates removed · 1 line
+                                    {uniqueClassCount} unique ·{" "}
+                                    {duplicateCount} duplicates removed
                                 </span>
+                            </div>
+
+                            {/* COMPONENT CONTEXT */}
+
+                            <div
+                                className="
+                                    mb-3
+
+                                    rounded-lg
+
+                                    border
+                                    border-[#D0D5D0]
+
+                                    bg-[#F7F8F7]
+
+                                    px-3
+                                    py-2.5
+
+                                    font-mono
+                                    text-[9px]
+                                    leading-5
+
+                                    shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]
+
+                                    dark:border-[#1A201A]
+                                    dark:bg-[#111511]
+                                    dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.015)]
+
+                                    sm:px-4
+                                "
+                            >
+                                <div
+                                    className="
+                                        text-[#687168]
+
+                                        dark:text-white/30
+                                    "
+                                >
+                                    <span className="text-[#557E13] dark:text-brand-lime">
+                                        &lt;
+                                    </span>
+
+                                    <span className="text-[#317A27] dark:text-brand-green">
+                                        motion.div
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <span className="text-[#347629] dark:text-brand-green">
+                                        className=
+                                    </span>
+
+                                    <span className="text-[#557E13] dark:text-brand-lime">
+                                        &quot;
+                                    </span>
+
+                                    <span className="text-[#303730] dark:text-dark-foreground">
+                                        {finalClasses}
+                                    </span>
+
+                                    <span className="text-[#557E13] dark:text-brand-lime">
+                                        &quot;
+                                    </span>
+                                </div>
+
+                                <div
+                                    className="
+                                        text-[#858C85]
+
+                                        dark:text-white/20
+                                    "
+                                >
+                                    initial={"{{ opacity: 0 }}"}{" "}
+                                    animate={"{{ opacity: 1 }}"}
+                                </div>
                             </div>
 
                             {/* DUPLICATE REMOVAL PROOF */}
@@ -639,21 +685,26 @@ export default function FinalCTA() {
                                     text-[8px]
 
                                     text-foreground-subtle
+
                                     dark:text-dark-foreground-subtle
                                 "
                             >
                                 <span
                                     className="
                                         rounded-md
+
                                         border
-                                        border-[#D8DFD4]
-                                        bg-white/25
+                                        border-[#D1D5D1]
+
+                                        bg-[#F5F6F5]
 
                                         px-2
                                         py-1
 
-                                        dark:border-white/[0.05]
-                                        dark:bg-white/[0.015]
+                                        text-[#626A62]
+
+                                        dark:border-[#1A201A]
+                                        dark:bg-[#111511]
                                     "
                                 >
                                     {pastedClasses}
@@ -671,9 +722,9 @@ export default function FinalCTA() {
                                         rounded-md
 
                                         border
-                                        border-[#CEDBC9]
+                                        border-[#C7D6C3]
 
-                                        bg-[#E6EDE2]/75
+                                        bg-[#E7EFE4]
 
                                         px-2
                                         py-1
@@ -682,12 +733,15 @@ export default function FinalCTA() {
 
                                         text-[#347629]
 
+                                        shadow-[0_1px_3px_rgba(52,118,41,0.05)]
+
                                         dark:border-brand-green/15
                                         dark:bg-brand-green/[0.05]
                                         dark:text-brand-green
                                     "
                                 >
                                     <FiCheck className="text-[9px]" />
+
                                     {duplicateCount} duplicates removed
                                 </span>
                             </div>
@@ -712,7 +766,7 @@ export default function FinalCTA() {
                                         text-[10px]
                                         font-medium
 
-                                        text-[#42503E]
+                                        text-[#303730]
 
                                         dark:text-dark-foreground
 
@@ -727,8 +781,7 @@ export default function FinalCTA() {
 
                             <motion.div
                                 style={{
-                                    scaleX:
-                                        lineScale,
+                                    scaleX: lineScale,
                                 }}
                                 className="
                                     h-px
@@ -776,6 +829,7 @@ export default function FinalCTA() {
                                 tracking-[0.08em]
 
                                 text-foreground-subtle
+
                                 dark:text-dark-foreground-subtle
                             "
                         >
@@ -837,19 +891,18 @@ export default function FinalCTA() {
                             }}
                             className="
                                 group
-
                                 relative
 
                                 mt-8
 
                                 flex
                                 h-12
+
                                 items-center
                                 justify-center
                                 gap-2.5
 
                                 overflow-hidden
-
                                 rounded-xl
 
                                 border
@@ -904,7 +957,8 @@ export default function FinalCTA() {
 
                             <FiArrowRight
                                 className="
-                                    relative z-10
+                                    relative
+                                    z-10
 
                                     text-[14px]
 
@@ -948,6 +1002,7 @@ export default function FinalCTA() {
                                 text-[8px]
 
                                 text-foreground-subtle
+
                                 dark:text-dark-foreground-subtle
                             "
                         >
@@ -960,7 +1015,7 @@ export default function FinalCTA() {
                             </SupportItem>
 
                             <SupportItem>
-                                Duplicates removed
+                                Component-safe
                             </SupportItem>
                         </motion.div>
                     </div>
@@ -982,7 +1037,6 @@ function WorkflowStep({
         <span
             className={`
                 rounded-md
-
                 border
 
                 px-2
@@ -990,9 +1044,8 @@ function WorkflowStep({
 
                 ${optional
                     ? `
-                            border-[#CFD9C9]
-                            bg-[#E7ECE3]/60
-
+                            border-[#CFD5CD]
+                            bg-[#E9ECE7]/75
                             text-[#667361]
 
                             dark:border-brand-lime/10
@@ -1000,12 +1053,11 @@ function WorkflowStep({
                             dark:text-dark-foreground-muted
                         `
                     : `
-                            border-[#D8DFD4]
-                            bg-white/25
-
+                            border-[#D6DAD6]
+                            bg-[#F3F4F3]
                             text-[#667361]
 
-                            dark:border-white/[0.05]
+                            dark:border-[#1A201A]
                             dark:bg-white/[0.015]
                             dark:text-dark-foreground-muted
                         `
@@ -1046,37 +1098,28 @@ function FloatingClass({
             animate={{
                 y: [
                     0,
-                    index % 2 === 0
-                        ? -7
-                        : 7,
+                    index % 2 === 0 ? -7 : 7,
                     0,
                 ],
             }}
             transition={{
                 opacity: {
                     duration: 0.6,
-                    delay:
-                        0.12 +
-                        index * 0.04,
+                    delay: 0.12 + index * 0.04,
                 },
 
                 scale: {
                     duration: 0.6,
-                    delay:
-                        0.12 +
-                        index * 0.04,
+                    delay: 0.12 + index * 0.04,
                 },
 
                 filter: {
                     duration: 0.6,
-                    delay:
-                        0.12 +
-                        index * 0.04,
+                    delay: 0.12 + index * 0.04,
                 },
 
                 y: {
-                    duration:
-                        4 + index * 0.25,
+                    duration: 4 + index * 0.25,
                     repeat: Infinity,
                     ease: "easeInOut",
                 },
@@ -1090,7 +1133,6 @@ function FloatingClass({
                 ${position}
 
                 rounded-lg
-
                 border
 
                 px-3
@@ -1105,8 +1147,8 @@ function FloatingClass({
 
                 ${duplicate
                     ? `
-                            border-[#E1C8C2]
-                            bg-[#F3E7E4]/75
+                            border-[#E2C9C4]
+                            bg-[#F5E9E6]/80
                             text-[#9A5A50]
                             line-through
 
@@ -1115,11 +1157,13 @@ function FloatingClass({
                             dark:text-[#D98A7E]
                         `
                     : `
-                            border-[#D5DDD1]
-                            bg-[#F7F9F5]/75
+                            border-[#D4D8D4]
+                            bg-[#F5F6F5]/85
                             text-[#667361]
 
-                            dark:border-white/[0.06]
+                            shadow-[0_3px_12px_rgba(30,38,30,0.035)]
+
+                            dark:border-[#1A201A]
                             dark:bg-white/[0.025]
                             dark:text-dark-foreground-muted
                         `
@@ -1189,12 +1233,12 @@ function StageBackground() {
                     absolute
                     inset-0
 
-                    opacity-[0.026]
+                    opacity-[0.024]
 
                     [background-image:linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)]
                     [background-size:46px_46px]
 
-                    text-[#53604E]
+                    text-[#5B625B]
 
                     dark:text-white
                     dark:opacity-[0.018]
@@ -1206,6 +1250,7 @@ function StageBackground() {
             <div
                 className="
                     absolute
+
                     left-1/2
                     top-1/2
 
@@ -1217,7 +1262,7 @@ function StageBackground() {
 
                     rounded-full
 
-                    bg-brand-lime/[0.055]
+                    bg-brand-lime/[0.035]
 
                     blur-[150px]
 
@@ -1233,6 +1278,7 @@ function StageBackground() {
             <div
                 className="
                     absolute
+
                     -left-[10%]
                     top-[10%]
 
@@ -1241,7 +1287,7 @@ function StageBackground() {
 
                     rounded-full
 
-                    bg-brand-yellow/[0.025]
+                    bg-brand-yellow/[0.02]
 
                     blur-[120px]
 
@@ -1254,6 +1300,7 @@ function StageBackground() {
             <div
                 className="
                     absolute
+
                     -right-[8%]
                     bottom-[5%]
 
@@ -1262,7 +1309,7 @@ function StageBackground() {
 
                     rounded-full
 
-                    bg-brand-green/[0.025]
+                    bg-brand-green/[0.022]
 
                     blur-[130px]
 
@@ -1275,6 +1322,7 @@ function StageBackground() {
             <div
                 className="
                     absolute
+
                     left-1/2
                     top-1/2
 
@@ -1304,6 +1352,7 @@ function StageBackground() {
             <div
                 className="
                     absolute
+
                     inset-x-16
                     top-0
 
@@ -1311,7 +1360,7 @@ function StageBackground() {
 
                     bg-gradient-to-r
                     from-transparent
-                    via-white/90
+                    via-black/[0.07]
                     to-transparent
 
                     dark:via-white/[0.05]
@@ -1367,6 +1416,7 @@ function SectionBackground({
                 }}
                 className="
                     absolute
+
                     left-1/2
 
                     h-[650px]

@@ -1,10 +1,9 @@
-import { Geist, Geist_Mono,Exo_2 } from "next/font/google";
+import { Geist, Geist_Mono, Exo_2 } from "next/font/google";
 
 import "./globals.css";
 
 import Navbar from "@/app/components/layout/Navbar";
-import { ThemeProvider } from "@/app/Provider/ThemeProvider";
-import SmoothScroll from "@/app/Provider/scrollProvider/SmoothScroll";
+import AppProvider from "./Provider/AppProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,9 +15,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const brandLogo=Exo_2({
-  variable:"--font-brandLogo",
-  subsets:["latin"]
+const brandLogo = Exo_2({
+  variable: "--font-brandLogo",
+  subsets: ["latin"]
 })
 
 export const metadata = {
@@ -187,27 +186,17 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${brandLogo.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body
-        className="
-           min-h-full
-    bg-background
-    font-sans
-    text-foreground
+        className="min-h-full bg-background font-sans text-foreground dark:bg-dark-background dark:text-dark-foreground " >
+        <AppProvider>
 
-    dark:bg-dark-background
-    dark:text-dark-foreground
-        "
-      >
-        <ThemeProvider>
-          <SmoothScroll>
-            <div className="flex min-h-screen flex-col">
-              <Navbar />
+          <div className="flex min-h-screen flex-col">
+            <Navbar />
 
-              <div className="flex-1">
-                {children}
-              </div>
+            <div className="flex-1">
+              {children}
             </div>
-          </SmoothScroll>
-        </ThemeProvider>
+          </div>
+        </AppProvider>
       </body>
     </html>
   );

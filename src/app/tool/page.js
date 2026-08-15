@@ -18,6 +18,8 @@ import {
   sortTailwindClasses,
 } from "@/app/lib/formatTailwindClasses";
 
+import GeminiBorder from "@/app/components/HOC/motion/GeminiBorder";
+
 export default function Formatter() {
   const [input, setInput] =
     useState("");
@@ -25,27 +27,16 @@ export default function Formatter() {
   const [copied, setCopied] =
     useState(false);
 
-  /* =========================================================
-     TAILWIND ORDER
-  ========================================================= */
 
   const [
     sortEnabled,
     setSortEnabled,
   ] = useState(false);
 
-  /* =========================================================
-     DUPLICATE / CONFLICT RESOLUTION
-  ========================================================= */
-
   const [
     removeDuplicates,
     setRemoveDuplicates,
   ] = useState(false);
-
-  /* =========================================================
-     FORMATTED OUTPUT
-  ========================================================= */
 
   const [
     sortedOutput,
@@ -60,14 +51,6 @@ export default function Formatter() {
   const timeoutRef =
     useRef(null);
 
-  /* =========================================================
-     NORMALIZE
-
-     This ONLY:
-     multiline -> one line
-
-     No Tailwind logic happens here.
-  ========================================================= */
 
   const normalizedOutput =
     useMemo(() => {
@@ -76,27 +59,12 @@ export default function Formatter() {
       );
     }, [input]);
 
-  /* =========================================================
-     FINAL OUTPUT
-  ========================================================= */
-
   const output =
     sortEnabled
       ? sortedOutput
       : normalizedOutput;
 
-  /* =========================================================
-     TAILWIND PROCESSING
-  ========================================================= */
-
   useEffect(() => {
-    /*
-     * Tailwind order disabled.
-     *
-     * ClassFuse behaves as the simple
-     * multiline -> one-line formatter.
-     */
-
     if (!sortEnabled) {
       setSortedOutput(
         normalizedOutput
@@ -106,10 +74,6 @@ export default function Formatter() {
 
       return;
     }
-
-    /*
-     * Nothing to process.
-     */
 
     if (!normalizedOutput) {
       setSortedOutput("");
@@ -121,16 +85,10 @@ export default function Formatter() {
 
     let cancelled = false;
 
-    /*
-     * Debounce API calls while typing.
-     */
-
     const timer =
       setTimeout(
         async () => {
-          setIsSorting(
-            true
-          );
+          setIsSorting(true);
 
           try {
             const formatted =
@@ -141,41 +99,25 @@ export default function Formatter() {
                 }
               );
 
-            if (
-              !cancelled
-            ) {
+            if (!cancelled) {
               setSortedOutput(
                 formatted
               );
             }
-          } catch (
-          error
-          ) {
+          } catch (error) {
             console.error(
               "Tailwind formatting failed:",
               error
             );
 
-            /*
-             * Never make ClassFuse
-             * unusable because the
-             * Tailwind API failed.
-             */
-
-            if (
-              !cancelled
-            ) {
+            if (!cancelled) {
               setSortedOutput(
                 normalizedOutput
               );
             }
           } finally {
-            if (
-              !cancelled
-            ) {
-              setIsSorting(
-                false
-              );
+            if (!cancelled) {
+              setIsSorting(false);
             }
           }
         },
@@ -184,10 +126,7 @@ export default function Formatter() {
 
     return () => {
       cancelled = true;
-
-      clearTimeout(
-        timer
-      );
+      clearTimeout(timer);
     };
   }, [
     normalizedOutput,
@@ -195,24 +134,14 @@ export default function Formatter() {
     removeDuplicates,
   ]);
 
-  /* =========================================================
-     CLASS COUNT
-  ========================================================= */
-
   const classCount =
     useMemo(() => {
       if (!output) {
         return 0;
       }
 
-      return output.split(
-        /\s+/
-      ).length;
+      return output.split(/\s+/).length;
     }, [output]);
-
-  /* =========================================================
-     COPY
-  ========================================================= */
 
   const handleCopy =
     async () => {
@@ -227,9 +156,7 @@ export default function Formatter() {
 
         setCopied(true);
 
-        if (
-          timeoutRef.current
-        ) {
+        if (timeoutRef.current) {
           clearTimeout(
             timeoutRef.current
           );
@@ -238,9 +165,7 @@ export default function Formatter() {
         timeoutRef.current =
           setTimeout(
             () => {
-              setCopied(
-                false
-              );
+              setCopied(false);
             },
             1400
           );
@@ -252,15 +177,9 @@ export default function Formatter() {
       }
     };
 
-  /* =========================================================
-     CLEANUP
-  ========================================================= */
-
   useEffect(() => {
     return () => {
-      if (
-        timeoutRef.current
-      ) {
+      if (timeoutRef.current) {
         clearTimeout(
           timeoutRef.current
         );
@@ -268,73 +187,71 @@ export default function Formatter() {
     };
   }, []);
 
-  /* =========================================================
-     RENDER
-  ========================================================= */
+  /*
+   * Border is active only after
+   * the user has entered something.
+   */
+  const hasInput =
+    input.trim().length > 0;
 
   return (
     <>
       <div
         className="
-                    min-h-[calc(100vh-64px)]
-
-                    bg-background
-                    dark:bg-dark-background
-
-                    transition-colors
-                    duration-300
-                "
+          min-h-[calc(100vh-64px)]
+          bg-background
+          dark:bg-dark-background
+          transition-colors
+          duration-300
+        "
       >
         <div
           className="
-                        mx-auto
-
-                        grid
-                        min-h-[calc(100vh-64px)]
-                        w-full
-                        max-w-[1900px]
-
-                        grid-cols-1
-                        gap-3
-
-                        p-3
-                        sm:p-4
-
-                        lg:grid-cols-2
-                    "
+            mx-auto
+            grid
+            min-h-[calc(100vh-64px)]
+            w-full
+            max-w-[1900px]
+            grid-cols-1
+            gap-3
+            p-3
+            sm:p-4
+            lg:grid-cols-2
+          "
         >
           <InputEditor
             input={input}
-            setInput={
-              setInput
-            }
-            classCount={
-              classCount
-            }
+            setInput={setInput}
+            classCount={classCount}
           />
 
-          <OutputEditor
-            output={output}
-            copied={copied}
-            handleCopy={handleCopy}
-
-            sortEnabled={sortEnabled}
-            setSortEnabled={setSortEnabled}
-
-            removeDuplicates={removeDuplicates}
-            setRemoveDuplicates={setRemoveDuplicates}
-
-            isSorting={isSorting}
-          />
-          
+          <GeminiBorder
+            active={hasInput}
+            continuous={false}
+          >
+            <OutputEditor
+              output={output}
+              copied={copied}
+              handleCopy={handleCopy}
+              sortEnabled={sortEnabled}
+              setSortEnabled={
+                setSortEnabled
+              }
+              removeDuplicates={
+                removeDuplicates
+              }
+              setRemoveDuplicates={
+                setRemoveDuplicates
+              }
+              isSorting={isSorting}
+            />
+          </GeminiBorder>
         </div>
       </div>
 
       <CopyToast
         copied={copied}
-        classCount={
-          classCount
-        }
+        classCount={classCount}
       />
     </>
   );

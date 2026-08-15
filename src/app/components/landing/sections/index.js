@@ -1,4 +1,4 @@
-import Hero from "./Hero";
+import Hero from "../sections/HeroSection/Hero";
 import ScrollTransformation from "./ScrollTransformation";
 import AICodingWorkflow from "./AICodingWorkflow";
 import BentoFeatures from "./BentoFeatures";

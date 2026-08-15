@@ -3,12 +3,24 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 
+import usePageTransition from "@/app/hooks/usePageTransition";
+
 const MotionLink = motion.create(Link);
 
 const variants = {
-    primary: ` border border-transparent bg-foreground dark:bg-dark-foreground text-background dark:text-dark-background shadow-sm hover:shadow-md `,
+    primary: `
+    border border-transparent
+    bg-foreground dark:bg-dark-foreground
+    text-background dark:text-dark-background
+    shadow-sm hover:shadow-md
+  `,
 
-    outline: ` border border-border dark:border-dark-border bg-transparent text-foreground dark:text-dark-foreground hover:bg-surface dark:hover:bg-dark-surface `,
+    outline: `
+    border border-border dark:border-dark-border
+    bg-transparent
+    text-foreground dark:text-dark-foreground
+    hover:bg-surface dark:hover:bg-dark-surface
+  `,
 };
 
 const iconHoverClasses = {
@@ -32,15 +44,42 @@ export default function CTALinkButton({
 
     ...props
 }) {
+    const { navigate, phase } = usePageTransition();
+
+    const handleNavigation = (event) => {
+        // Preserve browser behavior for Ctrl/Cmd/Shift/Alt + click
+        if (
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey
+        ) {
+            return;
+        }
+
+        event.preventDefault();
+
+        // Don't allow another navigation during transition
+        if (phase !== "idle") return;
+
+        navigate(href);
+    };
+
     const icon = Icon && (
         <Icon
             aria-hidden="true"
-            className={`relative z-10 shrink-0 text-[15px] transition-transform duration-200 ${iconHoverClasses[iconHover] ?? ""} `} />
+            className={`
+        relative z-10 shrink-0 text-[15px]
+        transition-transform duration-200
+        ${iconHoverClasses[iconHover] ?? ""}
+      `}
+        />
     );
 
     return (
         <MotionLink
             href={href}
+            onClick={handleNavigation}
             whileHover={{
                 y: -2,
             }}
@@ -51,12 +90,35 @@ export default function CTALinkButton({
                 duration: 0.2,
                 ease: "easeOut",
             }}
-            className={` group relative flex h-11 items-center justify-center gap-2 overflow-hidden rounded-lg px-5 text-[13px] font-semibold transition-[background-color,border-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/50 dark:focus-visible:ring-dark-focus/50 ${variants[variant] ?? variants.primary}   ${className} `}
-            {...props} >
+            className={`
+        group relative flex h-11
+        items-center justify-center gap-2
+        overflow-hidden rounded-lg px-5
+        text-[13px] font-semibold
+
+        transition-[background-color,border-color,box-shadow]
+        duration-200
+
+        focus-visible:outline-none
+        focus-visible:ring-2
+        focus-visible:ring-focus/50
+        dark:focus-visible:ring-dark-focus/50
+
+        ${variants[variant] ?? variants.primary}
+        ${className}
+      `}
+            {...props}
+        >
             {variant === "primary" && (
                 <span
                     aria-hidden="true"
-                    className="absolute inset-0 bg-brand-gradient opacity-0 transition-opacity duration-300 group-hover:opacity-100  "
+                    className="
+            absolute inset-0
+            bg-brand-gradient
+            opacity-0
+            transition-opacity duration-300
+            group-hover:opacity-100
+          "
                 />
             )}
 

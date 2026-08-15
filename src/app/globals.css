@@ -145,16 +145,48 @@ html {
   --dark-success-border: #065f46;
 
 
-  /* ==========================================================
-     EDITOR
-  ========================================================== */
+/* ==========================================================
+   EDITOR / CODE DEMOS
+========================================================== */
 
-  --editor: #fafaf9;
-  --dark-editor: #101012;
+--editor: #f2f2f0;
+--dark-editor: #101012;
 
-  --editor-selection: #dbeafe;
-  --dark-editor-selection: #123b52;
+--editor-surface: #e8e9e6;
+--dark-editor-surface: #121413;
 
+--editor-surface-subtle: #dedfdb;
+--dark-editor-surface-subtle: #171a18;
+
+--editor-surface-success: #e1e7df;
+--dark-editor-surface-success: #101610;
+
+--editor-border: #d9dbd6;
+--dark-editor-border: #202421;
+
+--editor-border-success: #c7d5c2;
+--dark-editor-border-success: #315a30;
+
+--editor-text: #30332f;
+--dark-editor-text: #dce7d8;
+
+--editor-text-muted: #686b65;
+--dark-editor-text-muted: #929b95;
+
+--editor-code-green: #2f6328;
+--dark-editor-code-green: #91c826;
+
+--editor-code-lime: #566b00;
+--dark-editor-code-lime: #aed222;
+
+--editor-code-gold: #8a6100;
+--dark-editor-code-gold: #fab50e;
+
+--editor-code-danger: #95594f;
+--dark-editor-code-danger: #d98a7e;
+
+--editor-success: #347629;
+--dark-editor-success: #61c53b;
 
   /* ==========================================================
      FOCUS
@@ -275,16 +307,51 @@ html {
   --color-dark-success-border: var(--dark-success-border);
 
 
-  /* ==========================================================
-     EDITOR
-  ========================================================== */
+/* ==========================================================
+   EDITOR / CODE DEMOS
+========================================================== */
 
-  --color-editor: var(--editor);
-  --color-dark-editor: var(--dark-editor);
+--color-editor: var(--editor);
+--color-dark-editor: var(--dark-editor);
 
-  --color-editor-selection: var(--editor-selection);
-  --color-dark-editor-selection: var(--dark-editor-selection);
+--color-editor-surface: var(--editor-surface);
+--color-dark-editor-surface: var(--dark-editor-surface);
 
+--color-editor-surface-subtle: var(--editor-surface-subtle);
+--color-dark-editor-surface-subtle: var(--dark-editor-surface-subtle);
+
+--color-editor-surface-success: var(--editor-surface-success);
+--color-dark-editor-surface-success: var(--dark-editor-surface-success);
+
+--color-editor-border: var(--editor-border);
+--color-dark-editor-border: var(--dark-editor-border);
+
+--color-editor-border-success: var(--editor-border-success);
+--color-dark-editor-border-success: var(--dark-editor-border-success);
+
+--color-editor-text: var(--editor-text);
+--color-dark-editor-text: var(--dark-editor-text);
+
+--color-editor-text-muted: var(--editor-text-muted);
+--color-dark-editor-text-muted: var(--dark-editor-text-muted);
+
+--color-editor-code-green: var(--editor-code-green);
+--color-dark-editor-code-green: var(--dark-editor-code-green);
+
+--color-editor-code-lime: var(--editor-code-lime);
+--color-dark-editor-code-lime: var(--dark-editor-code-lime);
+
+--color-editor-code-gold: var(--editor-code-gold);
+--color-dark-editor-code-gold: var(--dark-editor-code-gold);
+
+--color-editor-code-danger: var(--editor-code-danger);
+--color-dark-editor-code-danger: var(--dark-editor-code-danger);
+
+--color-editor-success: var(--editor-success);
+--color-dark-editor-success: var(--dark-editor-success);
+
+--color-editor-selection: var(--editor-selection);
+--color-dark-editor-selection: var(--dark-editor-selection);
 
   /* ==========================================================
      FOCUS
@@ -455,4 +522,101 @@ html.dark::-webkit-scrollbar-thumb:hover {
 
 ::view-transition-new(root) {
   z-index: 9999;
+}
+
+@property --gemini-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.gemini-border-wrapper {
+  --gemini-border-width: 2px;
+  --gemini-border-radius: 20px;
+
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+
+  border-radius: var(--gemini-border-radius);
+}
+
+.gemini-border-overlay {
+  position: absolute;
+  inset: 0;
+
+  border-radius: var(--gemini-border-radius);
+
+  padding: var(--gemini-border-width);
+
+  opacity: 0;
+
+  background: conic-gradient(
+    from var(--gemini-angle),
+
+    rgb(52 168 82 / 0) 10deg,
+    rgb(52 168 82 / 1) 38.9738deg,
+    rgb(255 211 20 / 1) 62.3678deg,
+    rgb(255 70 65 / 1) 87.0062deg,
+    rgb(49 134 255 / 1) 107.428deg,
+    rgb(49 134 255 / 0.5) 150deg,
+    rgb(49 134 255 / 0) 200deg,
+    rgb(52 168 82 / 0) 360deg
+  );
+
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+
+  -webkit-mask-composite: xor;
+
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+
+  mask-composite: exclude;
+
+  animation: none;
+  transition: opacity 180ms ease;
+}
+
+.gemini-border-overlay.is-active {
+  opacity: 1;
+
+  animation:
+    gemini-border-rotate
+    8s
+    cubic-bezier(0.2, 0, 0, 1)
+    infinite;
+}
+
+@keyframes gemini-border-rotate {
+  to {
+    --gemini-angle: 720deg;
+  }
+}
+
+.dark .gemini-border-wrapper {
+  --gemini-border-width: 1px;
+}
+
+.dark .gemini-border-overlay {
+  background: conic-gradient(
+    from var(--gemini-angle),
+
+    rgb(52 168 82 / 0) 10deg,
+    rgb(52 168 82 / 0.48) 38.9738deg,
+
+    rgb(255 211 20 / 0.38) 62.3678deg,
+
+    rgb(255 70 65 / 0.34) 87.0062deg,
+
+    rgb(49 134 255 / 0.40) 107.428deg,
+
+    rgb(49 134 255 / 0.24) 150deg,
+
+    rgb(49 134 255 / 0.10) 200deg,
+
+    rgb(52 168 82 / 0) 360deg
+  );
 }

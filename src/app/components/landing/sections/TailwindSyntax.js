@@ -9,6 +9,7 @@ import {
     FiCopy,
     FiShield,
 } from "react-icons/fi";
+import SyntaxButton from "../../UI/SyntaxButton";
 
 /* =============================================================
    EXAMPLES
@@ -123,7 +124,8 @@ export default function TailwindSyntax() {
 
             <div
                 className="
-                    relative z-10
+                    relative
+                    z-10
 
                     mx-auto
                     w-full
@@ -291,7 +293,6 @@ export default function TailwindSyntax() {
                             "
                         >
                             Real class strings aren&apos;t always{" "}
-
                             <code
                                 className="
                                     font-mono
@@ -303,11 +304,11 @@ export default function TailwindSyntax() {
                             >
                                 flex items-center
                             </code>
-
-                            . ClassFuse keeps responsive variants,
+                            . ClassFuse cleans whitespace and exact
+                            duplicates while keeping responsive variants,
                             arbitrary values, states, selectors, and
-                            dark-mode utilities intact through cleanup
-                            and optional Tailwind ordering.
+                            dark-mode utilities intact. Tailwind ordering
+                            stays optional.
                         </motion.p>
                     </div>
                 </div>
@@ -330,7 +331,7 @@ export default function TailwindSyntax() {
                         border
                         border-[#D9E0D5]
 
-                        bg-[#F0F3ED]
+                        bg-[#F4F5F2]
 
                         shadow-[0_24px_80px_rgba(24,33,22,0.06),inset_0_1px_0_rgba(255,255,255,0.9)]
 
@@ -353,7 +354,7 @@ export default function TailwindSyntax() {
                             border-b
                             border-[#D9E0D5]
 
-                            bg-[#F5F7F2]
+                            bg-[#F7F7F4]
 
                             p-3
 
@@ -406,12 +407,11 @@ export default function TailwindSyntax() {
                                 <SyntaxButton
                                     key={example.id}
                                     example={example}
-                                    active={
-                                        activeId === example.id
-                                    }
+                                    active={activeId === example.id}
                                     onClick={() =>
                                         setActiveId(example.id)
                                     }
+                                    layoutId="syntax-active-mobile"
                                 />
                             ))}
                         </div>
@@ -430,12 +430,11 @@ export default function TailwindSyntax() {
                                 <SyntaxButton
                                     key={example.id}
                                     example={example}
-                                    active={
-                                        activeId === example.id
-                                    }
+                                    active={activeId === example.id}
                                     onClick={() =>
                                         setActiveId(example.id)
                                     }
+                                    layoutId="syntax-active-desktop"
                                 />
                             ))}
                         </div>
@@ -452,7 +451,7 @@ export default function TailwindSyntax() {
                                 border
                                 border-[#DCE3D8]
 
-                                bg-white/35
+                                bg-white/45
 
                                 p-4
 
@@ -485,7 +484,7 @@ export default function TailwindSyntax() {
                             >
                                 Syntax stays intact.
                                 <br />
-                                Order stays your choice.
+                                Order stays optional.
                             </p>
 
                             <p
@@ -499,8 +498,8 @@ export default function TailwindSyntax() {
                                     dark:text-dark-foreground-subtle
                                 "
                             >
-                                Clean by default. Tailwind order
-                                when you want it.
+                                Clean first. Dedupe when enabled.
+                                Tailwind order when you want it.
                             </p>
                         </div>
                     </div>
@@ -563,155 +562,7 @@ export default function TailwindSyntax() {
    SYNTAX BUTTON
 ============================================================= */
 
-function SyntaxButton({
-    example,
-    active,
-    onClick,
-}) {
-    return (
-        <motion.button
-            type="button"
-            onClick={onClick}
-            whileTap={{
-                scale: 0.98,
-            }}
-            className={`
-                group
-                relative
 
-                flex
-                shrink-0
-                items-center
-                gap-3
-
-                overflow-hidden
-
-                rounded-lg
-
-                border
-
-                px-3
-                py-2.5
-
-                text-left
-
-                transition-colors
-                duration-200
-
-                lg:w-full
-
-                ${active
-                    ? `
-                            border-[#CCD8C8]
-                            bg-[#E8EEE5]
-
-                            dark:border-brand-lime/15
-                            dark:bg-brand-lime/[0.055]
-                        `
-                    : `
-                            border-transparent
-                            bg-transparent
-
-                            hover:border-[#DCE3D8]
-                            hover:bg-white/40
-
-                            dark:hover:border-dark-border
-                            dark:hover:bg-white/[0.025]
-                        `
-                }
-            `}
-        >
-            {/* ACTIVE INDICATOR */}
-
-            {active && (
-                <motion.span
-                    layoutId="syntax-active"
-                    className="
-                        absolute
-                        bottom-2
-                        left-0
-                        top-2
-
-                        w-[2px]
-
-                        rounded-full
-
-                        bg-brand-gradient
-                    "
-                />
-            )}
-
-            {/* CODE TOKEN */}
-
-            <span
-                className={`
-                    flex
-                    h-8
-                    min-w-8
-                    items-center
-                    justify-center
-
-                    rounded-md
-
-                    border
-
-                    px-1.5
-
-                    font-mono
-                    text-[9px]
-                    font-semibold
-
-                    ${active
-                        ? `
-                                border-[#CCD8C8]
-                                bg-white/60
-
-                                text-[#557E13]
-
-                                dark:border-brand-lime/10
-                                dark:bg-brand-lime/[0.05]
-                                dark:text-brand-lime
-                            `
-                        : `
-                                border-[#DCE2D8]
-                                bg-white/35
-
-                                text-[#727E6E]
-
-                                dark:border-dark-border
-                                dark:bg-white/[0.02]
-                                dark:text-dark-foreground-subtle
-                            `
-                    }
-                `}
-            >
-                {example.short}
-            </span>
-
-            <span
-                className={`
-                    whitespace-nowrap
-
-                    text-[11px]
-                    font-medium
-
-                    ${active
-                        ? `
-                                text-foreground
-                                dark:text-dark-foreground
-                            `
-                        : `
-                                text-foreground-muted
-                                dark:text-dark-foreground-muted
-                            `
-                    }
-                `}
-            >
-                {example.label}
-            </span>
-        </motion.button>
-    );
-}
 
 /* =============================================================
    SYNTAX WORKSPACE
@@ -727,6 +578,7 @@ function SyntaxWorkspace({ example }) {
      * Tailwind ordering is intentionally not performed here because
      * ordering is an optional action demonstrated elsewhere.
      */
+
     const result = example.classes.join(" ");
 
     const handleCopy = async () => {
@@ -755,7 +607,7 @@ function SyntaxWorkspace({ example }) {
 
                 overflow-hidden
 
-                bg-[#EDF1EA]
+                bg-[#F1F2EF]
 
                 dark:bg-[#101210]
             "
@@ -766,7 +618,8 @@ function SyntaxWorkspace({ example }) {
 
             <div
                 className="
-                    relative z-10
+                    relative
+                    z-10
 
                     flex
                     h-12
@@ -774,9 +627,9 @@ function SyntaxWorkspace({ example }) {
                     justify-between
 
                     border-b
-                    border-[#D9E0D5]
+                    border-[#D9DCD7]
 
-                    bg-[#F5F7F2]/90
+                    bg-[#F8F8F6]/90
 
                     px-4
 
@@ -809,7 +662,7 @@ function SyntaxWorkspace({ example }) {
 
                                 rounded-full
 
-                                bg-[#BBC5B7]
+                                bg-[#B8BDB6]
 
                                 dark:bg-white/15
                             "
@@ -822,7 +675,7 @@ function SyntaxWorkspace({ example }) {
 
                                 rounded-full
 
-                                bg-[#BBC5B7]
+                                bg-[#B8BDB6]
 
                                 dark:bg-white/15
                             "
@@ -846,7 +699,7 @@ function SyntaxWorkspace({ example }) {
                             text-[9px]
                             font-medium
 
-                            text-[#687564]
+                            text-[#687067]
 
                             dark:text-dark-foreground-subtle
                         "
@@ -883,7 +736,7 @@ function SyntaxWorkspace({ example }) {
                         "
                     />
 
-                    Syntax safe
+                    Syntax preserved
                 </div>
             </div>
 
@@ -915,7 +768,8 @@ function SyntaxWorkspace({ example }) {
                         ease: [0.22, 1, 0.36, 1],
                     }}
                     className="
-                        relative z-10
+                        relative
+                        z-10
 
                         p-5
 
@@ -932,7 +786,7 @@ function SyntaxWorkspace({ example }) {
                             gap-3
 
                             border-b
-                            border-[#D9E0D5]
+                            border-[#D9DCD7]
 
                             pb-6
 
@@ -990,9 +844,180 @@ function SyntaxWorkspace({ example }) {
                         </span>
                     </div>
 
-                    {/* =============================================
+                    {/* =================================================
+                        COMPONENT CONTEXT
+                    ================================================= */}
+
+                    <div
+                        className="
+                            mb-6
+
+                            rounded-xl
+
+                            border
+                            border-[#D9DDD7]
+
+                            bg-[#F8F8F5]
+
+                            px-4
+                            py-3
+
+                            shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]
+
+                            dark:border-white/[0.055]
+                            dark:bg-white/[0.02]
+                            dark:shadow-none
+                        "
+                    >
+                        <div
+                            className="
+                                flex
+                                flex-wrap
+                                items-center
+                                justify-between
+                                gap-2
+
+                                font-mono
+                                text-[8px]
+                                font-semibold
+                                uppercase
+                                tracking-[0.12em]
+                            "
+                        >
+                            <span
+                                className="
+                                    text-[#668000]
+                                    dark:text-brand-lime
+                                "
+                            >
+                                Works inside className
+                            </span>
+
+                            <span
+                                className="
+                                    text-foreground-subtle
+                                    dark:text-dark-foreground-subtle
+                                "
+                            >
+                                component-safe
+                            </span>
+                        </div>
+
+                        <div
+                            className="
+                                mt-2
+
+                                flex
+                                flex-wrap
+                                items-center
+
+                                gap-x-2
+                                gap-y-1
+
+                                font-mono
+                                text-[10px]
+                                leading-6
+
+                                text-[#4C5549]
+
+                                dark:text-dark-foreground
+                            "
+                        >
+                            <span className="text-[#557E13] dark:text-brand-lime">
+                                &lt;div
+                            </span>
+
+                            <span className="text-[#347629] dark:text-brand-green">
+                                className=
+                            </span>
+
+                            <span className="text-[#8A6400] dark:text-brand-gold">
+                                &quot;...&quot;
+                            </span>
+
+                            <span className="text-[#557E13] dark:text-brand-lime">
+                                /&gt;
+                            </span>
+
+                            <span
+                                className="
+                                    mx-1
+                                    text-foreground-subtle
+                                    dark:text-dark-foreground-subtle
+                                "
+                            >
+                                ·
+                            </span>
+
+                            <span className="text-[#557E13] dark:text-brand-lime">
+                                &lt;button
+                            </span>
+
+                            <span className="text-[#347629] dark:text-brand-green">
+                                className=
+                            </span>
+
+                            <span className="text-[#8A6400] dark:text-brand-gold">
+                                &quot;...&quot;
+                            </span>
+
+                            <span className="text-[#557E13] dark:text-brand-lime">
+                                /&gt;
+                            </span>
+
+                            <span
+                                className="
+                                    mx-1
+                                    text-foreground-subtle
+                                    dark:text-dark-foreground-subtle
+                                "
+                            >
+                                ·
+                            </span>
+
+                            <span className="text-[#557E13] dark:text-brand-lime">
+                                &lt;motion.div
+                            </span>
+
+                            <span className="text-[#347629] dark:text-brand-green">
+                                className=
+                            </span>
+
+                            <span className="text-[#8A6400] dark:text-brand-gold">
+                                &quot;...&quot;
+                            </span>
+
+                            <span className="text-[#557E13] dark:text-brand-lime">
+                                /&gt;
+                            </span>
+                        </div>
+
+                        <div
+                            className="
+                                mt-2
+
+                                flex
+                                flex-wrap
+                                items-center
+                                gap-x-2
+                                gap-y-1
+
+                                font-mono
+                                text-[8px]
+
+                                text-foreground-subtle
+                                dark:text-dark-foreground-subtle
+                            "
+                        >
+                            <FiCheck className="text-[#347629] dark:text-brand-green" />
+
+                            ClassFuse only cleans the className value.
+                        </div>
+                    </div>
+
+                    {/* =================================================
                         BEFORE
-                    ============================================= */}
+                    ================================================= */}
 
                     <div className="mt-7">
                         <div
@@ -1024,7 +1049,7 @@ function SyntaxWorkspace({ example }) {
                                     font-mono
                                     text-[8px]
 
-                                    text-[#8B9587]
+                                    text-[#8B918A]
                                     dark:text-dark-foreground-subtle
                                 "
                             >
@@ -1043,14 +1068,17 @@ function SyntaxWorkspace({ example }) {
                                 rounded-xl
 
                                 border
-                                border-[#D6DED2]
+                                border-[#D7DBD5]
 
-                                bg-[#E5EAE2]/80
+                                bg-[#E9EAE7]
 
                                 p-5
 
+                                shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]
+
                                 dark:border-white/[0.055]
                                 dark:bg-black/20
+                                dark:shadow-none
                             "
                         >
                             {example.classes.map(
@@ -1086,7 +1114,7 @@ function SyntaxWorkspace({ example }) {
                                             ${index %
                                                 3 ===
                                                 0
-                                                ? "text-[#9A6B00] dark:text-brand-gold"
+                                                ? "text-[#806000] dark:text-brand-gold"
                                                 : index %
                                                     3 ===
                                                     1
@@ -1102,7 +1130,9 @@ function SyntaxWorkspace({ example }) {
                         </div>
                     </div>
 
-                    {/* TRANSFORM DIVIDER */}
+                    {/* =================================================
+                        TRANSFORM DIVIDER
+                    ================================================= */}
 
                     <div
                         className="
@@ -1118,7 +1148,8 @@ function SyntaxWorkspace({ example }) {
                                 h-px
                                 flex-1
 
-                                bg-[#D8DFD4]
+                                bg-[#D8DBD5]
+
                                 dark:bg-dark-border
                             "
                         />
@@ -1134,15 +1165,18 @@ function SyntaxWorkspace({ example }) {
                                 rounded-full
 
                                 border
-                                border-[#CED9CA]
+                                border-[#D2D8CE]
 
-                                bg-[#F7F9F5]
+                                bg-[#FAFAF8]
 
                                 text-[#557E13]
+
+                                shadow-[0_2px_8px_rgba(30,40,28,0.04)]
 
                                 dark:border-dark-border
                                 dark:bg-[#171A17]
                                 dark:text-brand-lime
+                                dark:shadow-none
                             "
                         >
                             <FiArrowRight className="text-[11px]" />
@@ -1153,15 +1187,16 @@ function SyntaxWorkspace({ example }) {
                                 h-px
                                 flex-1
 
-                                bg-[#D8DFD4]
+                                bg-[#D8DBD5]
+
                                 dark:bg-dark-border
                             "
                         />
                     </div>
 
-                    {/* =============================================
+                    {/* =================================================
                         AFTER
-                    ============================================= */}
+                    ================================================= */}
 
                     <div>
                         <div
@@ -1218,14 +1253,17 @@ function SyntaxWorkspace({ example }) {
                                 rounded-xl
 
                                 border
-                                border-[#CBDAC7]
+                                border-[#C8D8C4]
 
-                                bg-[#E1E9DE]/90
+                                bg-[#EAF2E6]
 
                                 p-4
 
+                                shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]
+
                                 dark:border-brand-green/10
                                 dark:bg-brand-green/[0.025]
+                                dark:shadow-none
                             "
                         >
                             <div
@@ -1328,7 +1366,7 @@ function SyntaxWorkspace({ example }) {
                                     border
                                     border-[#CBD8C7]
 
-                                    bg-white/50
+                                    bg-white/60
 
                                     px-2.5
 
@@ -1337,13 +1375,16 @@ function SyntaxWorkspace({ example }) {
 
                                     text-[#40523A]
 
+                                    shadow-[0_2px_6px_rgba(30,40,28,0.035)]
+
                                     transition-colors
 
-                                    hover:bg-white/80
+                                    hover:bg-white/90
 
                                     dark:border-dark-border
                                     dark:bg-white/[0.035]
                                     dark:text-dark-foreground
+                                    dark:shadow-none
 
                                     dark:hover:bg-white/[0.06]
                                 "
@@ -1421,7 +1462,7 @@ function TrustItem({
     return (
         <div
             className="
-                bg-[#F3F6F0]
+                bg-[#F3F4F1]
 
                 px-5
                 py-4
@@ -1476,7 +1517,7 @@ function WorkspaceBackground() {
                     absolute
                     inset-0
 
-                    opacity-[0.028]
+                    opacity-[0.022]
 
                     [background-image:linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)]
                     [background-size:42px_42px]
@@ -1502,7 +1543,7 @@ function WorkspaceBackground() {
 
                     rounded-full
 
-                    bg-brand-lime/[0.04]
+                    bg-brand-lime/[0.025]
 
                     blur-[110px]
 

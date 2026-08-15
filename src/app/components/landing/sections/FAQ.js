@@ -6,6 +6,7 @@ import {
     motion,
 } from "motion/react";
 import { FiMinus, FiPlus } from "react-icons/fi";
+import ProcessNote from "./FAQ/ProcessNote";
 
 /* =============================================================
    FAQ DATA
@@ -285,118 +286,7 @@ export default function FAQ() {
 
                         {/* SMALL TECH NOTE */}
 
-                        <motion.div
-                            initial={{
-                                opacity: 0,
-                                y: 10,
-                            }}
-                            whileInView={{
-                                opacity: 1,
-                                y: 0,
-                            }}
-                            viewport={{
-                                once: true,
-                            }}
-                            transition={{
-                                duration: 0.5,
-                                delay: 0.16,
-                            }}
-                            className="
-                                mt-10
-
-                                hidden
-                                max-w-[380px]
-
-                                border-l
-                                border-[#C9D5C5]
-
-                                pl-4
-
-                                dark:border-dark-border-strong
-
-                                lg:block
-                            "
-                        >
-                            <div
-                                className="
-                                    font-mono
-                                    text-[8px]
-                                    font-semibold
-                                    uppercase
-                                    tracking-[0.12em]
-
-                                    text-[#668000]
-
-                                    dark:text-brand-lime
-                                "
-                            >
-                                The whole idea
-                            </div>
-
-                            <div
-                                className="
-        mt-2
-
-        flex
-        flex-wrap
-        items-center
-        gap-2
-
-        font-mono
-        text-[10px]
-        leading-5
-
-        text-foreground-subtle
-        dark:text-dark-foreground-subtle
-    "
-                            >
-                                <span>multiline</span>
-
-                                <span
-                                    className="
-            text-[#668000]
-            dark:text-brand-lime
-        "
-                                >
-                                    →
-                                </span>
-
-                                <span>clean</span>
-
-                                <span
-                                    className="
-            text-[#668000]
-            dark:text-brand-lime
-        "
-                                >
-                                    →
-                                </span>
-
-                                <span>dedupe</span>
-
-                                <span
-                                    className="
-            text-[#668000]
-            dark:text-brand-lime
-        "
-                                >
-                                    →
-                                </span>
-
-                                <span>order?</span>
-
-                                <span
-                                    className="
-            text-[#668000]
-            dark:text-brand-lime
-        "
-                                >
-                                    →
-                                </span>
-
-                                <span>copy</span>
-                            </div>
-                        </motion.div>
+                        <ProcessNote/>
                     </div>
 
                     {/* =================================================

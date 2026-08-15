@@ -11,16 +11,42 @@ import ThemeToggle from "@/app/components/UI/ThemeToggle";
 import Logo from "@/app/components/UI/Logo";
 import BrandInfo from "@/app/components/UI/BrandInfo";
 import LinkButton from "../UI/LinkButton";
+import usePageTransition from "@/app/hooks/usePageTransition";
+
+
+
 
 export default function Navbar() {
     const { scrollY } = useScroll();
 
     const [scrolled, setScrolled] = useState(false);
 
+    const { navigate, phase } = usePageTransition();
+
 
     useMotionValueEvent(scrollY, "change", (latest) => {
         setScrolled(latest > 20);
     });
+
+
+    const handleHomeNavigation = (event) => {
+        // Keep Ctrl/Cmd/Shift click behavior working
+        if (
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey
+        ) {
+            return;
+        }
+
+        event.preventDefault();
+
+        // Prevent clicking again during animation
+        if (phase !== "idle") return;
+
+        navigate("/");
+    };
 
     return (
         <motion.header
@@ -77,6 +103,7 @@ export default function Navbar() {
 
                     <Link
                         href="/"
+                        onClick={handleHomeNavigation}
                         aria-label="ClassFuse home"
                         className="group flex min-w-0 items-center gap-2.5"
                     >

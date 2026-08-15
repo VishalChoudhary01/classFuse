@@ -13,6 +13,7 @@ import {
 
 import { FiX } from "react-icons/fi";
 
+
 export default function InputEditor({
     input,
     setInput,
@@ -21,14 +22,18 @@ export default function InputEditor({
     const [isClearing, setIsClearing] =
         useState(false);
 
-    const clearTimeoutRef = useRef(null);
+    const clearTimeoutRef =
+        useRef(null);
+
 
     /* =========================================================
-        CLEAR
+       CLEAR
     ========================================================= */
 
     const handleClear = () => {
-        if (!input || isClearing) return;
+        if (!input || isClearing) {
+            return;
+        }
 
         setIsClearing(true);
 
@@ -45,8 +50,9 @@ export default function InputEditor({
             }, 160);
     };
 
+
     /* =========================================================
-        CLEANUP
+       CLEANUP
     ========================================================= */
 
     useEffect(() => {
@@ -58,6 +64,7 @@ export default function InputEditor({
             }
         };
     }, []);
+
 
     return (
         <motion.section
@@ -72,44 +79,49 @@ export default function InputEditor({
                 rounded-xl
 
                 border
-                border-border
-                dark:border-dark-border
+                border-editor-border
 
-                bg-surface
-                dark:bg-dark-surface
+                bg-editor
 
                 transition-colors
                 duration-300
 
+                dark:border-dark-editor-border
+                dark:bg-dark-editor
+
                 lg:min-h-0
             "
         >
+
             {/* =====================================================
                 HEADER
             ===================================================== */}
 
             <div
                 className="
-                    flex h-12
+                    flex
+                    h-12
                     shrink-0
                     items-center
                     justify-between
                     gap-3
 
                     border-b
-                    border-border
-                    dark:border-dark-border
+                    border-editor-border
 
-                    bg-surface-subtle
-                    dark:bg-dark-surface-subtle
+                    bg-editor-surface
 
                     pl-4
                     pr-2
 
                     transition-colors
                     duration-300
+
+                    dark:border-dark-editor-border
+                    dark:bg-dark-editor-surface
                 "
             >
+
                 {/* =================================================
                     TITLE
                 ================================================= */}
@@ -122,17 +134,17 @@ export default function InputEditor({
                         gap-2.5
                     "
                 >
-                    {/* BRAND STATUS DOT */}
+
+                    {/* BRAND STATUS */}
 
                     <span
                         aria-hidden="true"
                         className="
                             relative
-
-                            flex h-2
+                            flex
+                            h-2
                             w-2
                             shrink-0
-
                             items-center
                             justify-center
                         "
@@ -142,13 +154,11 @@ export default function InputEditor({
                         <span
                             className="
                                 absolute
-
                                 h-3
                                 w-3
-
                                 rounded-full
 
-                                bg-brand-lime/15
+                                bg-brand-lime-green/15
 
                                 blur-[3px]
 
@@ -161,21 +171,22 @@ export default function InputEditor({
                         <span
                             className="
                                 relative
-
                                 h-1.5
                                 w-1.5
-
                                 rounded-full
 
                                 bg-brand-lime-green
 
-                                shadow-[0_0_7px_rgba(145,200,38,0.28)]
+                                shadow-[0_0_7px_rgba(145,200,38,0.24)]
 
                                 dark:bg-brand-lime
-                                dark:shadow-[0_0_8px_rgba(174,210,34,0.22)]
+                                dark:shadow-[0_0_8px_rgba(174,210,34,0.18)]
                             "
                         />
                     </span>
+
+
+                    {/* TITLE */}
 
                     <h2
                         id="multiline-editor-title"
@@ -186,13 +197,15 @@ export default function InputEditor({
                             font-semibold
                             tracking-[-0.01em]
 
-                            text-foreground
-                            dark:text-dark-foreground
+                            text-editor-text
+
+                            dark:text-dark-editor-text
                         "
                     >
                         Multi-line
                     </h2>
                 </div>
+
 
                 {/* =================================================
                     RIGHT ACTIONS
@@ -206,6 +219,7 @@ export default function InputEditor({
                         gap-2
                     "
                 >
+
                     {/* =============================================
                         CLASS COUNT
                     ============================================= */}
@@ -214,11 +228,13 @@ export default function InputEditor({
                         {classCount > 0 && (
                             <motion.span
                                 key="class-count"
+
                                 initial={{
                                     opacity: 0,
                                     scale: 0.94,
                                     y: -2,
                                 }}
+
                                 animate={{
                                     opacity:
                                         isClearing
@@ -232,24 +248,25 @@ export default function InputEditor({
 
                                     y: 0,
                                 }}
+
                                 exit={{
                                     opacity: 0,
                                     scale: 0.94,
                                     y: -2,
                                 }}
+
                                 transition={{
                                     duration: 0.16,
                                     ease: "easeOut",
                                 }}
+
                                 className="
                                     rounded-md
 
                                     border
-                                    border-border
-                                    dark:border-dark-border
+                                    border-editor-border
 
-                                    bg-surface
-                                    dark:bg-dark-surface
+                                    bg-editor-surface-subtle
 
                                     px-2
                                     py-1
@@ -258,8 +275,11 @@ export default function InputEditor({
                                     font-medium
                                     leading-none
 
-                                    text-foreground-muted
-                                    dark:text-dark-foreground-muted
+                                    text-editor-text-muted
+
+                                    dark:border-dark-editor-border
+                                    dark:bg-dark-editor-surface-subtle
+                                    dark:text-dark-editor-text-muted
                                 "
                             >
                                 {classCount}{" "}
@@ -270,17 +290,21 @@ export default function InputEditor({
                         )}
                     </AnimatePresence>
 
+
                     {/* =============================================
                         CLEAR
                     ============================================= */}
 
                     <motion.button
                         type="button"
+
                         disabled={
                             !input ||
                             isClearing
                         }
+
                         onClick={handleClear}
+
                         whileHover={
                             input &&
                                 !isClearing
@@ -289,6 +313,7 @@ export default function InputEditor({
                                 }
                                 : undefined
                         }
+
                         whileTap={
                             input &&
                                 !isClearing
@@ -297,14 +322,17 @@ export default function InputEditor({
                                 }
                                 : undefined
                         }
+
                         transition={{
                             duration: 0.15,
                         }}
+
                         aria-label="Clear multi-line editor"
                         title="Clear editor"
-                        className="
-                            flex h-8
 
+                        className="
+                            flex
+                            h-8
                             items-center
                             justify-center
                             gap-1.5
@@ -312,40 +340,40 @@ export default function InputEditor({
                             rounded-md
 
                             border
-                            border-border
-                            dark:border-dark-border
+                            border-editor-border
 
-                            bg-surface
-                            dark:bg-dark-surface
+                            bg-editor-surface-subtle
 
                             px-2.5
 
                             text-[11px]
                             font-medium
 
-                            text-foreground-muted
-                            dark:text-dark-foreground-muted
+                            text-editor-text-muted
 
                             transition-colors
                             duration-200
 
-                            hover:border-border-strong
-                            hover:bg-surface-hover
-                            hover:text-foreground
-
-                            dark:hover:border-dark-border-strong
-                            dark:hover:bg-dark-surface-hover
-                            dark:hover:text-dark-foreground
+                            hover:border-editor-border-success
+                            hover:bg-editor-surface
+                            hover:text-editor-text
 
                             focus-visible:outline-none
-
                             focus-visible:ring-2
-                            focus-visible:ring-brand-lime/25
-
-                            dark:focus-visible:ring-brand-lime/20
+                            focus-visible:ring-brand-lime-green/20
 
                             disabled:pointer-events-none
                             disabled:opacity-40
+
+                            dark:border-dark-editor-border
+                            dark:bg-dark-editor-surface-subtle
+                            dark:text-dark-editor-text-muted
+
+                            dark:hover:border-dark-editor-border-success
+                            dark:hover:bg-dark-editor-surface
+                            dark:hover:text-dark-editor-text
+
+                            dark:focus-visible:ring-brand-lime/20
                         "
                     >
                         <motion.span
@@ -355,11 +383,15 @@ export default function InputEditor({
                                         ? 90
                                         : 0,
                             }}
+
                             transition={{
                                 duration: 0.16,
                                 ease: "easeOut",
                             }}
-                            className="flex"
+
+                            className="
+                                flex
+                            "
                         >
                             <FiX
                                 aria-hidden="true"
@@ -373,6 +405,7 @@ export default function InputEditor({
                     </motion.button>
                 </div>
             </div>
+
 
             {/* =====================================================
                 EDITOR
@@ -389,21 +422,19 @@ export default function InputEditor({
                     flex-1
 
                     bg-editor
-                    dark:bg-dark-editor
 
                     transition-colors
                     duration-300
 
+                    dark:bg-dark-editor
+
                     lg:min-h-0
                 "
             >
+
                 {/* =================================================
                     DOUBLE-CLICK TOOLTIP
                 ================================================= */}
-
-                {/* =================================================
-    DOUBLE-CLICK TOOLTIP
-================================================= */}
 
                 <AnimatePresence>
                     {input && !isClearing && (
@@ -413,114 +444,123 @@ export default function InputEditor({
                                 y: 4,
                                 scale: 0.97,
                             }}
+
                             animate={{
                                 opacity: 1,
                                 y: 0,
                                 scale: 1,
                             }}
+
                             exit={{
                                 opacity: 0,
                                 y: 4,
                                 scale: 0.97,
                             }}
+
                             transition={{
                                 duration: 0.18,
                                 ease: "easeOut",
                             }}
+
                             className="
-                pointer-events-none
+                                pointer-events-none
 
-                absolute
-                bottom-3
-                right-3
-                z-10
+                                absolute
+                                bottom-3
+                                right-3
 
-                flex
-                items-center
-                gap-2
+                                z-10
 
-                translate-y-1
+                                flex
+                                items-center
+                                gap-2
 
-                rounded-lg
+                                translate-y-1
 
-                border
-                border-brand-lime-green/25
-                dark:border-brand-lime/20
+                                rounded-lg
 
-                bg-brand-lime/[0.08]
-                dark:bg-brand-lime/[0.07]
+                                border
+                                border-editor-border-success
 
-                px-3
-                py-2
+                                bg-editor-surface-success
 
-                font-mono
-                text-[11.5px]
-                font-medium
-                leading-none
+                                px-3
+                                py-2
 
-                text-[#557716]
-                dark:text-brand-lime
+                                font-mono
+                                text-[11.5px]
+                                font-medium
+                                leading-none
 
-                opacity-0
+                                text-editor-success
 
-                shadow-[0_4px_18px_rgba(145,200,38,0.08)]
+                                opacity-0
 
-                backdrop-blur-xl
+                                shadow-[0_4px_18px_rgba(52,118,41,0.07)]
 
-                transition-all
-                duration-200
+                                backdrop-blur-xl
 
-                group-hover/editor:translate-y-0
-                group-hover/editor:opacity-100
+                                transition-all
+                                duration-200
 
-                group-focus-within/editor:translate-y-0
-                group-focus-within/editor:opacity-100
-            "
+                                group-hover/editor:translate-y-0
+                                group-hover/editor:opacity-100
+
+                                group-focus-within/editor:translate-y-0
+                                group-focus-within/editor:opacity-100
+
+                                dark:border-dark-editor-border-success
+                                dark:bg-dark-editor-surface-success
+                                dark:text-dark-editor-success
+
+                                dark:shadow-none
+                            "
                         >
+
                             {/* BRAND INDICATOR */}
 
                             <span
                                 aria-hidden="true"
                                 className="
-                    relative
-
-                    flex h-2
-                    w-2
-
-                    items-center
-                    justify-center
-                "
+                                    relative
+                                    flex
+                                    h-2
+                                    w-2
+                                    items-center
+                                    justify-center
+                                "
                             >
                                 <span
                                     className="
-                        absolute
+                                        absolute
+                                        h-2.5
+                                        w-2.5
 
-                        h-2.5
-                        w-2.5
+                                        rounded-full
 
-                        rounded-full
+                                        bg-editor-success/15
 
-                        bg-brand-lime-green/20
-                        dark:bg-brand-lime/15
+                                        blur-[2px]
 
-                        blur-[2px]
-                    "
+                                        dark:bg-dark-editor-success/15
+                                    "
                                 />
 
                                 <span
                                     className="
-                        relative
+                                        relative
+                                        h-1.5
+                                        w-1.5
 
-                        h-1.5
-                        w-1.5
+                                        rounded-full
 
-                        rounded-full
+                                        bg-editor-success
 
-                        bg-brand-lime-green
-                        dark:bg-brand-lime
-                    "
+                                        dark:bg-dark-editor-success
+                                    "
                                 />
                             </span>
+
 
                             <span>
                                 Double-click to clear
@@ -529,22 +569,26 @@ export default function InputEditor({
                     )}
                 </AnimatePresence>
 
+
                 {/* =================================================
                     TEXTAREA
                 ================================================= */}
 
                 <motion.textarea
                     data-lenis-prevent
+
                     value={input}
+
                     onChange={(event) =>
                         setInput(
-                            event.target
-                                .value
+                            event.target.value
                         )
                     }
+
                     onDoubleClick={
                         handleClear
                     }
+
                     animate={{
                         opacity:
                             isClearing
@@ -556,22 +600,27 @@ export default function InputEditor({
                                 ? "blur(2px)"
                                 : "blur(0px)",
 
-                        y: isClearing
-                            ? -2
-                            : 0,
+                        y:
+                            isClearing
+                                ? -2
+                                : 0,
                     }}
+
                     transition={{
                         duration: 0.16,
                         ease: "easeOut",
                     }}
+
                     spellCheck={false}
                     autoCapitalize="off"
                     autoCorrect="off"
                     autoFocus
+
                     aria-label="Multi-line Tailwind classes"
+
                     placeholder={`Paste Tailwind classes here...
 
-                        -right-[20%]
+-right-[20%]
 absolute
 top-[8%]
 h-[65vw]
@@ -581,6 +630,7 @@ bg-red-500
 blur-[80px]
 max-md:-right-[55%]
 [&>span]:text-white`}
+
                     className="
                         classfuse-scrollbar
 
@@ -600,24 +650,26 @@ max-md:-right-[55%]
                         leading-7
                         tracking-[-0.01em]
 
-                        text-foreground
-                        dark:text-dark-foreground
+                        text-editor-text
 
-                        caret-brand-lime-green
-                        dark:caret-brand-lime
+                        caret-editor-success
 
                         outline-none
 
-                        placeholder:text-foreground-subtle
-                        dark:placeholder:text-dark-foreground-subtle
+                        placeholder:text-editor-text-muted
 
                         selection:bg-brand-lime/20
-                        selection:text-foreground
-
-                        dark:selection:bg-brand-lime/15
-                        dark:selection:text-dark-foreground
+                        selection:text-editor-text
 
                         focus-visible:outline-none
+
+                        dark:text-dark-editor-text
+                        dark:caret-dark-editor-success
+
+                        dark:placeholder:text-dark-editor-text-muted
+
+                        dark:selection:bg-brand-lime/15
+                        dark:selection:text-dark-editor-text
 
                         lg:min-h-0
                     "

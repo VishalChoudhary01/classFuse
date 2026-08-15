@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-
 import {
     motion,
     useScroll,
@@ -9,29 +8,30 @@ import {
     useTransform,
 } from "motion/react";
 
-/* =============================================================
-   DEMO DATA
-============================================================= */
+import StoryParagraph from "./aboutSection/StoryParagraph";
+import StoryHeading from "./aboutSection/StoryHeading";
+import TransformArrow from "./aboutSection/TransformArrow";
+import ScatteredClass from "./aboutSection/ScatteredClass";
+import SectionBackground from "./aboutSection/SectionBackground";
+import ResultSurface from "./aboutSection/ResultSurface";
+import WorkflowStatus from "./aboutSection/WorkflowStatus";
+import ResultCheck from "./aboutSection/ResultCheck";
+import DuplicateSurface from "./aboutSection/DuplicateSurface";
+import ResultLabel from "./aboutSection/ResultLabel";
+import ScrollProgress from "./aboutSection/ScrollProgress";
 
-const INPUT_CLASSES = [
-    "px-5",
-    "dark:bg-zinc-950",
-    "items-center",
-    "rounded-xl",
-    "flex",
-    "dark:border-zinc-800",
-    "bg-white",
-    "justify-between",
-    "py-3",
-    "border-zinc-200",
-    "gap-4",
-    "border",
-    "px-5",
-    "flex",
-    "gap-4",
+import SectionTitle from "../../presentation/SectionTitle";
+
+import { INPUT_CLASSES } from "@/app/constants/howItWork";
+
+
+/* ============================================================
+   DATA
+============================================================ */
+
+const DEDUPED_CLASSES = [
+    ...new Set(INPUT_CLASSES),
 ];
-
-const DEDUPED_CLASSES = [...new Set(INPUT_CLASSES)];
 
 const ORDERED_CLASSES = [
     "flex",
@@ -48,163 +48,236 @@ const ORDERED_CLASSES = [
     "dark:bg-zinc-950",
 ];
 
-const INPUT_STRING = INPUT_CLASSES.join(" ");
-const DEDUPED_STRING = DEDUPED_CLASSES.join(" ");
-const ORDERED_STRING = ORDERED_CLASSES.join(" ");
+const DEDUPED_STRING =
+    DEDUPED_CLASSES.join(" ");
 
-/* =============================================================
-   SECTION
-============================================================= */
+const ORDERED_STRING =
+    ORDERED_CLASSES.join(" ");
+
+
+/* ============================================================
+   MAIN SECTION
+============================================================ */
 
 export default function ScrollTransformation() {
     const sectionRef = useRef(null);
 
-    const { scrollYProgress } = useScroll({
+    /* =========================================================
+       SCROLL PROGRESS
+
+       420svh gives the four processing stages enough room.
+    ========================================================= */
+
+    const {
+        scrollYProgress,
+    } = useScroll({
         target: sectionRef,
-        offset: ["start start", "end end"],
+        offset: [
+            "start start",
+            "end end",
+        ],
     });
 
-    const progress = useSpring(scrollYProgress, {
-        stiffness: 100,
-        damping: 28,
-        mass: 0.4,
-    });
+    const progress = useSpring(
+        scrollYProgress,
+        {
+            stiffness: 95,
+            damping: 26,
+            mass: 0.35,
+        }
+    );
+
 
     /* =========================================================
-       STORY COPY
+       STORY TIMING
     ========================================================= */
 
-    const storyOneOpacity = useTransform(
-        progress,
-        [0, 0.14, 0.22],
-        [1, 1, 0]
-    );
+    /* STATE 01 — MULTILINE */
 
-    const storyTwoOpacity = useTransform(
-        progress,
-        [0.18, 0.27, 0.39, 0.47],
-        [0, 1, 1, 0]
-    );
+    const storyOneOpacity =
+        useTransform(
+            progress,
+            [0, 0.13, 0.22],
+            [1, 1, 0]
+        );
 
-    const storyThreeOpacity = useTransform(
-        progress,
-        [0.43, 0.52, 0.64, 0.72],
-        [0, 1, 1, 0]
-    );
 
-    const storyFourOpacity = useTransform(
-        progress,
-        [0.68, 0.79],
-        [0, 1]
-    );
+    /* STATE 02 — CLEAN */
+
+    const storyTwoOpacity =
+        useTransform(
+            progress,
+            [0.18, 0.28, 0.40, 0.48],
+            [0, 1, 1, 0]
+        );
+
+
+    /* STATE 03 — DEDUPE */
+
+    const storyThreeOpacity =
+        useTransform(
+            progress,
+            [0.43, 0.53, 0.65, 0.73],
+            [0, 1, 1, 0]
+        );
+
+
+    /* STATE 04 — TAILWIND ORDER */
+
+    const storyFourOpacity =
+        useTransform(
+            progress,
+            [0.68, 0.79, 1],
+            [0, 1, 1]
+        );
+
 
     /* =========================================================
-       STATE 01 — MULTILINE
+       WORKSPACE STATE 01
+       MULTILINE
     ========================================================= */
 
-    const multilineOpacity = useTransform(
-        progress,
-        [0, 0.27, 0.36],
-        [1, 1, 0]
-    );
+    const multilineOpacity =
+        useTransform(
+            progress,
+            [0, 0.18, 0.27],
+            [1, 1, 0]
+        );
 
-    const multilineBlur = useTransform(
-        progress,
-        [0.27, 0.36],
-        ["blur(0px)", "blur(7px)"]
-    );
+    const multilineBlur =
+        useTransform(
+            progress,
+            [0.18, 0.27],
+            [
+                "blur(0px)",
+                "blur(7px)",
+            ]
+        );
+
+    const multilineY =
+        useTransform(
+            progress,
+            [0, 0.18],
+            [0, 0]
+        );
+
 
     /* =========================================================
-       STATE 02 — CLEAN
+       WORKSPACE STATE 02
+       CLEAN
     ========================================================= */
 
-    const cleanOpacity = useTransform(
-        progress,
-        [0.29, 0.38, 0.48, 0.56],
-        [0, 1, 1, 0]
-    );
+    const cleanOpacity =
+        useTransform(
+            progress,
+            [0.20, 0.30, 0.43, 0.51],
+            [0, 1, 1, 0]
+        );
 
-    const cleanY = useTransform(
-        progress,
-        [0.29, 0.38],
-        [14, 0]
-    );
+    const cleanY =
+        useTransform(
+            progress,
+            [0.20, 0.30],
+            [18, 0]
+        );
 
-    const cleanBlur = useTransform(
-        progress,
-        [0.29, 0.38, 0.51, 0.56],
-        [
-            "blur(7px)",
-            "blur(0px)",
-            "blur(0px)",
-            "blur(6px)",
-        ]
-    );
+    const cleanBlur =
+        useTransform(
+            progress,
+            [0.20, 0.30, 0.43, 0.51],
+            [
+                "blur(7px)",
+                "blur(0px)",
+                "blur(0px)",
+                "blur(7px)",
+            ]
+        );
+
 
     /* =========================================================
-       STATE 03 — DEDUPE
+       WORKSPACE STATE 03
+       DEDUPE
     ========================================================= */
 
-    const dedupeOpacity = useTransform(
-        progress,
-        [0.52, 0.60, 0.70, 0.77],
-        [0, 1, 1, 0]
-    );
+    const dedupeOpacity =
+        useTransform(
+            progress,
+            [0.45, 0.55, 0.68, 0.76],
+            [0, 1, 1, 0]
+        );
 
-    const dedupeY = useTransform(
-        progress,
-        [0.52, 0.60],
-        [14, 0]
-    );
+    const dedupeY =
+        useTransform(
+            progress,
+            [0.45, 0.55],
+            [18, 0]
+        );
 
-    const dedupeBlur = useTransform(
-        progress,
-        [0.52, 0.60, 0.72, 0.77],
-        [
-            "blur(7px)",
-            "blur(0px)",
-            "blur(0px)",
-            "blur(6px)",
-        ]
-    );
+    const dedupeBlur =
+        useTransform(
+            progress,
+            [0.45, 0.55, 0.68, 0.76],
+            [
+                "blur(7px)",
+                "blur(0px)",
+                "blur(0px)",
+                "blur(7px)",
+            ]
+        );
+
 
     /* =========================================================
-       STATE 04 — ORDER
+       WORKSPACE STATE 04
+       TAILWIND ORDER
     ========================================================= */
 
-    const orderingOpacity = useTransform(
-        progress,
-        [0.73, 0.82],
-        [0, 1]
-    );
+    const orderingOpacity =
+        useTransform(
+            progress,
+            [0.70, 0.80, 1],
+            [0, 1, 1]
+        );
 
-    const orderingY = useTransform(
-        progress,
-        [0.73, 0.82],
-        [14, 0]
-    );
+    const orderingY =
+        useTransform(
+            progress,
+            [0.70, 0.80],
+            [18, 0]
+        );
 
-    const orderingBlur = useTransform(
-        progress,
-        [0.73, 0.82],
-        ["blur(7px)", "blur(0px)"]
-    );
+    const orderingBlur =
+        useTransform(
+            progress,
+            [0.70, 0.80],
+            [
+                "blur(7px)",
+                "blur(0px)",
+            ]
+        );
+
 
     /* =========================================================
-       SUCCESS
+       READY STATE
     ========================================================= */
 
-    const successOpacity = useTransform(
-        progress,
-        [0.90, 0.96],
-        [0, 1]
-    );
+    const readyOpacity =
+        useTransform(
+            progress,
+            [0.92, 0.985],
+            [0, 1]
+        );
 
-    const successY = useTransform(
-        progress,
-        [0.90, 0.96],
-        [8, 0]
-    );
+    const readyY =
+        useTransform(
+            progress,
+            [0.92, 0.985],
+            [10, 0]
+        );
+
+
+    /* =========================================================
+       RENDER
+    ========================================================= */
 
     return (
         <section
@@ -212,15 +285,15 @@ export default function ScrollTransformation() {
             id="how-it-works"
             className="
                 relative
-                h-[360svh]
+                h-[420svh]
 
                 bg-background
                 dark:bg-dark-background
             "
         >
-            {/* =================================================
+            {/* =====================================================
                 STICKY VIEWPORT
-            ================================================= */}
+            ===================================================== */}
 
             <div
                 className="
@@ -229,11 +302,22 @@ export default function ScrollTransformation() {
 
                     flex
                     min-h-svh
+                    w-full
 
                     overflow-hidden
                 "
             >
-                <SectionBackground progress={progress} />
+                {/* =================================================
+                    BACKGROUND
+                ================================================= */}
+
+                <SectionBackground
+                    progress={progress}
+                />
+
+                {/* =================================================
+                    CONTENT GRID
+                ================================================= */}
 
                 <div
                     className="
@@ -248,25 +332,23 @@ export default function ScrollTransformation() {
                         max-w-[1600px]
 
                         grid-cols-1
-                        content-center
+                        items-center
 
-                        gap-5
+                        gap-6
 
                         px-5
-                        py-6
+                        py-8
 
-                        sm:gap-8
+                        sm:gap-10
                         sm:px-8
-                        sm:py-10
+                        sm:py-12
 
-                        lg:grid-cols-[0.75fr_1.25fr]
-                        lg:items-center
+                        lg:grid-cols-[0.72fr_1.28fr]
                         lg:gap-16
                         lg:px-10
                         lg:py-16
 
                         xl:px-14
-
                         2xl:px-16
                     "
                 >
@@ -279,60 +361,28 @@ export default function ScrollTransformation() {
                             relative
                             z-20
 
-                            min-h-[230px]
+                            min-h-[255px]
 
-                            sm:min-h-[270px]
-
-                            lg:min-h-[340px]
+                            sm:min-h-[290px]
+                            lg:min-h-[350px]
                         "
                     >
-                        {/* EYEBROW */}
+                        <SectionTitle
+                            titleNum="01"
+                            title="How it Works"
+                        />
 
-                        <div
-                            className="
-                                mb-5
-
-                                flex
-                                items-center
-                                gap-3
-
-                                font-mono
-                                text-[9px]
-                                font-semibold
-                                uppercase
-                                tracking-[0.16em]
-
-                                text-foreground-muted
-                                dark:text-dark-foreground-subtle
-
-                                sm:mb-7
-                                sm:text-[10px]
-                            "
-                        >
-                            <span
-                                className="
-                                    text-[#668000]
-                                    dark:text-brand-lime
-                                "
-                            >
-                                01
-                            </span>
-
-                            How it works
-                        </div>
-
-                        {/* =============================================
-                            STORY 01
-                        ============================================= */}
+                        {/* STORY 01 */}
 
                         <motion.div
                             style={{
-                                opacity: storyOneOpacity,
+                                opacity:
+                                    storyOneOpacity,
                             }}
                             className="
                                 absolute
                                 left-0
-                                top-8
+                                top-9
 
                                 sm:top-10
                             "
@@ -361,18 +411,18 @@ export default function ScrollTransformation() {
                             </StoryParagraph>
                         </motion.div>
 
-                        {/* =============================================
-                            STORY 02
-                        ============================================= */}
+
+                        {/* STORY 02 */}
 
                         <motion.div
                             style={{
-                                opacity: storyTwoOpacity,
+                                opacity:
+                                    storyTwoOpacity,
                             }}
                             className="
                                 absolute
                                 left-0
-                                top-8
+                                top-9
 
                                 sm:top-10
                             "
@@ -393,18 +443,18 @@ export default function ScrollTransformation() {
                             </StoryParagraph>
                         </motion.div>
 
-                        {/* =============================================
-                            STORY 03
-                        ============================================= */}
+
+                        {/* STORY 03 */}
 
                         <motion.div
                             style={{
-                                opacity: storyThreeOpacity,
+                                opacity:
+                                    storyThreeOpacity,
                             }}
                             className="
                                 absolute
                                 left-0
-                                top-8
+                                top-9
 
                                 sm:top-10
                             "
@@ -412,55 +462,31 @@ export default function ScrollTransformation() {
                             <StoryHeading>
                                 Remove repeats.
 
-                                <span
-                                    className="
-                                        relative
-
-                                        mt-1
-                                        block
-                                        w-fit
-                                    "
-                                >
+                                <span className="mt-1 block w-fit">
                                     Keep the intent.
-
-                                    <span
-                                        aria-hidden="true"
-                                        className="
-                                            absolute
-                                            -bottom-2
-                                            left-0
-
-                                            h-[2px]
-                                            w-full
-
-                                            rounded-full
-
-                                            bg-brand-gradient
-                                        "
-                                    />
                                 </span>
                             </StoryHeading>
 
-                            <StoryParagraph className="mt-6 sm:mt-7">
-                                ClassFuse detects repeated utilities
-                                and removes the extra copies,
-                                leaving one clean instance of each
-                                repeated class.
+                            <StoryParagraph className="mt-6">
+                                Remove repeated utilities without
+                                rewriting the rest of the component.
+                                Keep the className you intended —
+                                just without the unnecessary copies.
                             </StoryParagraph>
                         </motion.div>
 
-                        {/* =============================================
-                            STORY 04
-                        ============================================= */}
+
+                        {/* STORY 04 */}
 
                         <motion.div
                             style={{
-                                opacity: storyFourOpacity,
+                                opacity:
+                                    storyFourOpacity,
                             }}
                             className="
                                 absolute
                                 left-0
-                                top-8
+                                top-9
 
                                 sm:top-10
                             "
@@ -490,27 +516,28 @@ export default function ScrollTransformation() {
                         </motion.div>
                     </div>
 
+
                     {/* =================================================
-                        RIGHT — TRANSFORMATION
+                        RIGHT — WORKSPACE
                     ================================================= */}
 
                     <div
                         className="
                             relative
-
                             flex
-                            min-h-[380px]
+
+                            min-h-[390px]
                             items-center
 
                             sm:min-h-[500px]
-
-                            lg:min-h-[620px]
+                            lg:min-h-[610px]
                         "
                     >
                         <div className="relative w-full">
-                            {/* =========================================
+
+                            {/* =================================================
                                 WORKFLOW LABEL
-                            ========================================= */}
+                            ================================================= */}
 
                             <div
                                 className="
@@ -535,8 +562,8 @@ export default function ScrollTransformation() {
                                         uppercase
                                         tracking-[0.12em]
 
-                                        text-foreground-muted
-                                        dark:text-dark-foreground-subtle
+                                        text-editor-text-muted
+                                        dark:text-dark-editor-text-muted
 
                                         sm:text-[10px]
                                     "
@@ -545,11 +572,12 @@ export default function ScrollTransformation() {
                                         className="
                                             h-1.5
                                             w-1.5
+                                            shrink-0
 
                                             rounded-full
 
-                                            bg-[#A66C00]
-                                            dark:bg-brand-yellow
+                                            bg-editor-code-gold
+                                            dark:bg-dark-editor-code-gold
                                         "
                                     />
 
@@ -561,69 +589,74 @@ export default function ScrollTransformation() {
                                 />
                             </div>
 
-                            {/* =========================================
-                                WORKSPACE
-                            ========================================= */}
+
+                            {/* =================================================
+                                MAIN WORKSPACE
+                            ================================================= */}
 
                             <div
                                 className="
                                     relative
 
-                                    min-h-[350px]
+                                    min-h-[365px]
 
                                     overflow-hidden
 
                                     rounded-[18px]
 
                                     border
-                                    border-[#DCE2D8]
+                                    border-editor-border
 
-                                    bg-[#F0F3ED]
+                                    bg-editor-surface
 
-                                    shadow-[0_20px_70px_rgba(24,33,22,0.07),inset_0_1px_0_rgba(255,255,255,0.9)]
+                                    shadow-[0_20px_70px_rgba(24,33,22,0.045),inset_0_1px_0_rgba(255,255,255,0.75)]
 
-                                    dark:border-dark-border
+                                    dark:border-dark-editor-border
                                     dark:bg-dark-editor
                                     dark:shadow-none
 
-                                    sm:min-h-[440px]
+                                    sm:min-h-[450px]
                                     sm:rounded-[20px]
 
                                     lg:min-h-[500px]
                                 "
                             >
-                                {/* GRID */}
+                                {/* =================================================
+                                    GRID
+                                ================================================= */}
 
                                 <div
                                     aria-hidden="true"
                                     className="
                                         pointer-events-none
-
                                         absolute
                                         inset-0
 
-                                        opacity-[0.032]
+                                        opacity-[0.035]
 
                                         [background-image:linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)]
                                         [background-size:44px_44px]
 
-                                        text-[#53604E]
+                                        text-editor-text-muted
 
-                                        dark:text-white
-                                        dark:opacity-[0.018]
+                                        dark:text-dark-editor-text
+                                        dark:opacity-[0.025]
                                     "
                                 />
 
-                                {/* AMBIENT GLOW */}
+
+                                {/* =================================================
+                                    AMBIENT LIGHT
+                                ================================================= */}
 
                                 <div
                                     aria-hidden="true"
                                     className="
                                         pointer-events-none
-
                                         absolute
-                                        left-[60%]
-                                        top-[45%]
+
+                                        left-[55%]
+                                        top-[48%]
 
                                         h-[300px]
                                         w-[300px]
@@ -633,20 +666,21 @@ export default function ScrollTransformation() {
 
                                         rounded-full
 
-                                        bg-brand-lime/[0.055]
+                                        bg-brand-lime/[0.035]
 
-                                        blur-[100px]
+                                        blur-[105px]
 
-                                        dark:bg-brand-lime/[0.025]
+                                        dark:bg-brand-lime/[0.022]
 
-                                        sm:h-[400px]
-                                        sm:w-[400px]
+                                        sm:h-[420px]
+                                        sm:w-[420px]
                                     "
                                 />
 
-                                {/* =====================================
+
+                                {/* =================================================
                                     TOP BAR
-                                ===================================== */}
+                                ================================================= */}
 
                                 <div
                                     className="
@@ -659,16 +693,16 @@ export default function ScrollTransformation() {
                                         justify-between
 
                                         border-b
-                                        border-[#DCE2D8]
+                                        border-black/[0.04]
 
-                                        bg-[#F6F8F4]/90
+                                        bg-editor/[0.76]
 
                                         px-3
 
                                         backdrop-blur-sm
 
-                                        dark:border-dark-border
-                                        dark:bg-dark-surface-subtle
+                                        dark:border-white/[0.045]
+                                        dark:bg-dark-surface-subtle/[0.78]
 
                                         sm:h-11
                                         sm:px-4
@@ -684,16 +718,48 @@ export default function ScrollTransformation() {
                                         "
                                     >
                                         <div
-                                            aria-hidden="true"
                                             className="
                                                 flex
                                                 items-center
                                                 gap-1.5
                                             "
                                         >
-                                            <span className="h-1.5 w-1.5 rounded-full bg-[#BCC5B8] dark:bg-white/15" />
-                                            <span className="h-1.5 w-1.5 rounded-full bg-[#BCC5B8] dark:bg-white/15" />
-                                            <span className="h-1.5 w-1.5 rounded-full bg-brand-lime" />
+                                            <span
+                                                className="
+                                                    h-1.5
+                                                    w-1.5
+
+                                                    rounded-full
+
+                                                    bg-editor-border
+
+                                                    dark:bg-white/15
+                                                "
+                                            />
+
+                                            <span
+                                                className="
+                                                    h-1.5
+                                                    w-1.5
+
+                                                    rounded-full
+
+                                                    bg-editor-border
+
+                                                    dark:bg-white/15
+                                                "
+                                            />
+
+                                            <span
+                                                className="
+                                                    h-1.5
+                                                    w-1.5
+
+                                                    rounded-full
+
+                                                    bg-brand-lime
+                                                "
+                                            />
                                         </div>
 
                                         <span
@@ -702,8 +768,8 @@ export default function ScrollTransformation() {
                                                 text-[9px]
                                                 font-medium
 
-                                                text-[#6B7567]
-                                                dark:text-dark-foreground-subtle
+                                                text-editor-text-muted
+                                                dark:text-dark-editor-text-muted
 
                                                 sm:text-[10px]
                                             "
@@ -713,18 +779,28 @@ export default function ScrollTransformation() {
                                     </div>
 
                                     <WorkflowStatus
-                                        progress={progress}
+                                        progress={
+                                            progress
+                                        }
                                     />
                                 </div>
 
-                                {/* =====================================
-                                    STATE 01 — MULTILINE
-                                ===================================== */}
+
+                                {/* =================================================
+                                    STATE 01
+                                    MULTILINE
+                                ================================================= */}
 
                                 <motion.div
                                     style={{
-                                        opacity: multilineOpacity,
-                                        filter: multilineBlur,
+                                        opacity:
+                                            multilineOpacity,
+
+                                        filter:
+                                            multilineBlur,
+
+                                        y:
+                                            multilineY,
                                     }}
                                     className="
                                         absolute
@@ -748,8 +824,8 @@ export default function ScrollTransformation() {
                                             uppercase
                                             tracking-[0.14em]
 
-                                            text-[#8A6400]
-                                            dark:text-brand-yellow
+                                            text-editor-code-gold
+                                            dark:text-dark-editor-code-gold
 
                                             sm:mb-5
                                             sm:text-[9px]
@@ -758,31 +834,226 @@ export default function ScrollTransformation() {
                                         Multiline input
                                     </div>
 
-                                    {INPUT_CLASSES.map(
-                                        (className, index) => (
-                                            <ScatteredClass
-                                                key={`${className}-${index}`}
-                                                className={className}
-                                                index={index}
-                                                progress={progress}
-                                            />
-                                        )
-                                    )}
+
+                                    {/* =================================================
+                                        REAL COMPONENT CONTEXT
+                                    ================================================= */}
+
+                                    <div
+                                        className="
+                                            relative
+                                            overflow-hidden
+
+                                            rounded-lg
+
+                                            border
+                                            border-editor-border
+
+                                            bg-editor-surface-subtle
+
+                                            dark:border-dark-editor-border
+                                            dark:bg-dark-editor-surface-subtle
+                                        "
+                                    >
+                                        {/* COMPONENT OPENING */}
+
+                                        <div
+                                            className="
+                                                relative
+                                                z-10
+
+                                                flex
+                                                flex-wrap
+                                                items-center
+
+                                                gap-1.5
+
+                                                px-3
+                                                pt-3
+
+                                                font-mono
+                                                text-[8px]
+
+                                                text-editor-text-muted
+                                                dark:text-dark-editor-text-muted
+
+                                                sm:px-4
+                                                sm:pt-4
+                                                sm:text-[9px]
+                                            "
+                                        >
+                                            <span>
+                                                &lt;motion.div
+                                            </span>
+
+                                            <span
+                                                className="
+                                                    text-editor-code-lime
+                                                    dark:text-dark-editor-code-lime
+                                                "
+                                            >
+                                                className=
+                                            </span>
+
+                                            <span
+                                                className="
+                                                    text-editor-code-gold
+                                                    dark:text-dark-editor-code-gold
+                                                "
+                                            >
+                                                &quot;
+                                            </span>
+                                        </div>
+
+
+                                        {/* SCATTERED CLASSES */}
+
+                                        <div
+                                            className="
+                                                relative
+
+                                                h-[300px]
+
+                                                sm:h-[325px]
+                                            "
+                                        >
+                                            {INPUT_CLASSES.map(
+                                                (
+                                                    className,
+                                                    index
+                                                ) => (
+                                                    <ScatteredClass
+                                                        key={`${className}-${index}`}
+                                                        className={
+                                                            className
+                                                        }
+                                                        index={
+                                                            index
+                                                        }
+                                                        progress={
+                                                            progress
+                                                        }
+                                                    />
+                                                )
+                                            )}
+                                        </div>
+
+
+                                        {/* MOTION PROPS */}
+
+                                        <div
+                                            className="
+                                                relative
+                                                z-10
+
+                                                flex
+                                                flex-col
+                                                gap-1
+
+                                                border-t
+                                                border-editor-border
+
+                                                px-3
+                                                pb-3
+                                                pt-2
+
+                                                font-mono
+                                                text-[8px]
+                                                leading-5
+
+                                                text-editor-text-muted
+
+                                                dark:border-dark-editor-border
+                                                dark:text-dark-editor-text-muted
+
+                                                sm:px-4
+                                                sm:pb-4
+                                                sm:text-[9px]
+                                            "
+                                        >
+                                            <span>
+                                                &quot;
+                                            </span>
+
+                                            <span>
+                                                initial=
+                                                {"{{ opacity: 0 }}"}
+                                            </span>
+
+                                            <span>
+                                                animate=
+                                                {"{{ opacity: 1 }}"}
+                                            </span>
+
+                                            <span>
+                                                transition=
+                                                {"{{ duration: 0.4 }}"}
+                                            </span>
+
+                                            <span>
+                                                &gt;
+                                            </span>
+                                        </div>
+                                    </div>
+
+
+                                    {/* CONTEXT NOTE */}
+
+                                    <div
+                                        className="
+                                            mt-3
+
+                                            flex
+                                            items-center
+                                            gap-2
+
+                                            font-mono
+                                            text-[7px]
+                                            font-medium
+
+                                            text-editor-text-muted
+
+                                            dark:text-dark-editor-text-muted
+
+                                            sm:mt-4
+                                            sm:text-[8px]
+                                        "
+                                    >
+                                        <span
+                                            className="
+                                                h-1
+                                                w-1
+                                                shrink-0
+
+                                                rounded-full
+
+                                                bg-current
+                                            "
+                                        />
+
+                                        component props stay untouched
+                                    </div>
                                 </motion.div>
 
-                                {/* =====================================
-                                    STATE 02 — CLEAN
-                                ===================================== */}
+
+                                {/* =================================================
+                                    STATE 02
+                                    CLEAN
+                                ================================================= */}
 
                                 <motion.div
                                     style={{
-                                        opacity: cleanOpacity,
-                                        y: cleanY,
-                                        filter: cleanBlur,
+                                        opacity:
+                                            cleanOpacity,
+
+                                        y:
+                                            cleanY,
+
+                                        filter:
+                                            cleanBlur,
                                     }}
                                     className="
                                         absolute
-
                                         inset-x-4
                                         top-1/2
 
@@ -795,9 +1066,90 @@ export default function ScrollTransformation() {
                                         Whitespace normalized
                                     </ResultLabel>
 
-                                    <div className="mt-4 sm:mt-5">
+                                    {/* COMPONENT CONTEXT */}
+
+                                    <div
+                                        className="
+                                            mt-4
+
+                                            rounded-lg
+
+                                            border
+                                            border-editor-border
+
+                                            bg-editor-surface-subtle
+
+                                            px-3
+                                            py-3
+
+                                            font-mono
+                                            text-[8px]
+
+                                            text-editor-text-muted
+
+                                            sm:px-4
+                                            sm:py-4
+                                            sm:text-[9px]
+
+                                            dark:border-dark-editor-border
+                                            dark:bg-dark-editor-surface-subtle
+                                            dark:text-dark-editor-text-muted
+                                        "
+                                    >
+                                        <div>
+                                            &lt;motion.div
+                                        </div>
+
+                                        <div
+                                            className="
+                                                mt-2
+
+                                                text-editor-code-gold
+                                                dark:text-dark-editor-code-gold
+                                            "
+                                        >
+                                            className=
+                                        </div>
+
+                                        <div
+                                            className="
+                                                mt-1
+                                                break-all
+
+                                                text-editor-text
+                                                dark:text-dark-editor-text
+                                            "
+                                        >
+                                            &quot;
+                                            {
+                                                INPUT_CLASSES.join(
+                                                    " "
+                                                )
+                                            }
+                                            &quot;
+                                        </div>
+
+                                        <div
+                                            className="
+                                                mt-2
+
+                                                text-editor-text-muted
+
+                                                dark:text-dark-editor-text-muted
+                                            "
+                                        >
+                                            initial=
+                                            {"{{ opacity: 0 }}"}{" "}
+                                            animate=
+                                            {"{{ opacity: 1 }}"}
+                                        </div>
+                                    </div>
+
+                                    <div className="mt-4">
                                         <ResultSurface
-                                            value={INPUT_STRING}
+                                            value={INPUT_CLASSES.join(
+                                                " "
+                                            )}
                                         />
                                     </div>
 
@@ -813,7 +1165,6 @@ export default function ScrollTransformation() {
                                             gap-y-2
 
                                             sm:mt-4
-                                            sm:gap-x-5
                                         "
                                     >
                                         <ResultCheck>
@@ -825,24 +1176,30 @@ export default function ScrollTransformation() {
                                         </ResultCheck>
 
                                         <ResultCheck>
-                                            order preserved
+                                            component untouched
                                         </ResultCheck>
                                     </div>
                                 </motion.div>
 
-                                {/* =====================================
-                                    STATE 03 — DEDUPE
-                                ===================================== */}
+
+                                {/* =================================================
+                                    STATE 03
+                                    DEDUPE
+                                ================================================= */}
 
                                 <motion.div
                                     style={{
-                                        opacity: dedupeOpacity,
-                                        y: dedupeY,
-                                        filter: dedupeBlur,
+                                        opacity:
+                                            dedupeOpacity,
+
+                                        y:
+                                            dedupeY,
+
+                                        filter:
+                                            dedupeBlur,
                                     }}
                                     className="
                                         absolute
-
                                         inset-x-4
                                         top-1/2
 
@@ -858,6 +1215,7 @@ export default function ScrollTransformation() {
                                             flex
                                             items-center
                                             justify-between
+
                                             gap-4
 
                                             sm:mb-5
@@ -869,20 +1227,18 @@ export default function ScrollTransformation() {
 
                                         <span
                                             className="
-                                                hidden
-
                                                 font-mono
-                                                text-[9px]
+                                                text-[8px]
                                                 font-medium
 
-                                                text-foreground-subtle
-                                                dark:text-dark-foreground-subtle
-
-                                                sm:block
+                                                text-editor-text-muted
+                                                dark:text-dark-editor-text-muted
                                             "
                                         >
-                                            {INPUT_CLASSES.length -
-                                                DEDUPED_CLASSES.length}{" "}
+                                            {
+                                                INPUT_CLASSES.length -
+                                                DEDUPED_CLASSES.length
+                                            }{" "}
                                             removed
                                         </span>
                                     </div>
@@ -900,11 +1256,29 @@ export default function ScrollTransformation() {
                                             sm:my-5
                                         "
                                     >
-                                        <div className="h-px flex-1 bg-border dark:bg-dark-border" />
+                                        <div
+                                            className="
+                                                h-px
+                                                flex-1
+
+                                                bg-editor-border
+
+                                                dark:bg-dark-editor-border
+                                            "
+                                        />
 
                                         <TransformArrow />
 
-                                        <div className="h-px flex-1 bg-border dark:bg-dark-border" />
+                                        <div
+                                            className="
+                                                h-px
+                                                flex-1
+
+                                                bg-editor-border
+
+                                                dark:bg-dark-editor-border
+                                            "
+                                        />
                                     </div>
 
                                     <div
@@ -926,8 +1300,8 @@ export default function ScrollTransformation() {
                                                 uppercase
                                                 tracking-[0.12em]
 
-                                                text-[#347629]
-                                                dark:text-brand-green
+                                                text-editor-success
+                                                dark:text-dark-editor-success
                                             "
                                         >
                                             Unique utilities
@@ -938,16 +1312,21 @@ export default function ScrollTransformation() {
                                                 font-mono
                                                 text-[8px]
 
-                                                text-foreground-subtle
-                                                dark:text-dark-foreground-subtle
+                                                text-editor-text-muted
+                                                dark:text-dark-editor-text-muted
                                             "
                                         >
-                                            {DEDUPED_CLASSES.length} remain
+                                            {
+                                                DEDUPED_CLASSES.length
+                                            }{" "}
+                                            remain
                                         </span>
                                     </div>
 
                                     <ResultSurface
-                                        value={DEDUPED_STRING}
+                                        value={
+                                            DEDUPED_STRING
+                                        }
                                         success
                                     />
 
@@ -975,40 +1354,38 @@ export default function ScrollTransformation() {
                                         </ResultCheck>
 
                                         <ResultCheck>
-                                            syntax preserved
+                                            component props untouched
                                         </ResultCheck>
                                     </div>
                                 </motion.div>
 
-                                {/* =====================================
-                                    STATE 04 — TAILWIND ORDER
 
-                                    Mobile:
-                                    deliberately anchored below the
-                                    top bar instead of vertical centering.
-                                    This prevents the Tailwind Order
-                                    heading from being clipped.
-                                ===================================== */}
+                                {/* =================================================
+                                    STATE 04
+                                    TAILWIND ORDER
+                                ================================================= */}
 
                                 <motion.div
                                     style={{
-                                        opacity: orderingOpacity,
-                                        y: orderingY,
-                                        filter: orderingBlur,
+                                        opacity:
+                                            orderingOpacity,
+
+                                        y:
+                                            orderingY,
+
+                                        filter:
+                                            orderingBlur,
                                     }}
                                     className="
                                         absolute
-
                                         inset-x-4
-                                        top-[58px]
+                                        top-[56px]
 
                                         sm:inset-x-8
                                         sm:top-1/2
                                         sm:-translate-y-1/2
                                     "
                                 >
-                                    {/* TAILWIND ORDER HEADING */}
-
                                     <div
                                         className="
                                             mb-3
@@ -1016,10 +1393,10 @@ export default function ScrollTransformation() {
                                             flex
                                             items-center
                                             justify-between
+
                                             gap-3
 
                                             sm:mb-5
-                                            sm:gap-4
                                         "
                                     >
                                         <ResultLabel>
@@ -1028,19 +1405,20 @@ export default function ScrollTransformation() {
 
                                         <span
                                             className="
-                                                hidden
-
                                                 font-mono
-                                                text-[9px]
+                                                text-[8px]
                                                 font-medium
 
-                                                text-foreground-subtle
-                                                dark:text-dark-foreground-subtle
+                                                text-editor-text-muted
+                                                dark:text-dark-editor-text-muted
 
-                                                sm:block
+                                                sm:text-[9px]
                                             "
                                         >
-                                            {ORDERED_CLASSES.length} utilities
+                                            {
+                                                ORDERED_CLASSES.length
+                                            }{" "}
+                                            utilities
                                         </span>
                                     </div>
 
@@ -1065,8 +1443,8 @@ export default function ScrollTransformation() {
                                                 uppercase
                                                 tracking-[0.12em]
 
-                                                text-foreground-subtle
-                                                dark:text-dark-foreground-subtle
+                                                text-editor-text-muted
+                                                dark:text-dark-editor-text-muted
                                             "
                                         >
                                             Before
@@ -1077,8 +1455,8 @@ export default function ScrollTransformation() {
                                                 font-mono
                                                 text-[8px]
 
-                                                text-foreground-subtle
-                                                dark:text-dark-foreground-subtle
+                                                text-editor-text-muted
+                                                dark:text-dark-editor-text-muted
                                             "
                                         >
                                             deduplicated
@@ -1086,11 +1464,13 @@ export default function ScrollTransformation() {
                                     </div>
 
                                     <ResultSurface
-                                        value={DEDUPED_STRING}
+                                        value={
+                                            DEDUPED_STRING
+                                        }
                                         muted
                                     />
 
-                                    {/* DIVIDER */}
+                                    {/* TRANSFORM */}
 
                                     <div
                                         className="
@@ -1108,8 +1488,9 @@ export default function ScrollTransformation() {
                                                 h-px
                                                 flex-1
 
-                                                bg-border
-                                                dark:bg-dark-border
+                                                bg-editor-border
+
+                                                dark:bg-dark-editor-border
                                             "
                                         />
 
@@ -1120,8 +1501,9 @@ export default function ScrollTransformation() {
                                                 h-px
                                                 flex-1
 
-                                                bg-border
-                                                dark:bg-dark-border
+                                                bg-editor-border
+
+                                                dark:bg-dark-editor-border
                                             "
                                         />
                                     </div>
@@ -1147,8 +1529,8 @@ export default function ScrollTransformation() {
                                                 uppercase
                                                 tracking-[0.12em]
 
-                                                text-[#347629]
-                                                dark:text-brand-green
+                                                text-editor-success
+                                                dark:text-dark-editor-success
                                             "
                                         >
                                             ClassFuse output
@@ -1164,15 +1546,14 @@ export default function ScrollTransformation() {
                                                 text-[8px]
                                                 font-medium
 
-                                                text-[#347629]
-                                                dark:text-brand-green
+                                                text-editor-success
+                                                dark:text-dark-editor-success
                                             "
                                         >
                                             <span
                                                 className="
                                                     h-1
                                                     w-1
-
                                                     rounded-full
 
                                                     bg-current
@@ -1184,7 +1565,9 @@ export default function ScrollTransformation() {
                                     </div>
 
                                     <ResultSurface
-                                        value={ORDERED_STRING}
+                                        value={
+                                            ORDERED_STRING
+                                        }
                                         success
                                     />
 
@@ -1197,11 +1580,10 @@ export default function ScrollTransformation() {
                                             items-center
 
                                             gap-x-3
-                                            gap-y-1.5
+                                            gap-y-2
 
                                             sm:mt-4
                                             sm:gap-x-5
-                                            sm:gap-y-2
                                         "
                                     >
                                         <ResultCheck>
@@ -1218,21 +1600,23 @@ export default function ScrollTransformation() {
                                     </div>
                                 </motion.div>
 
-                                {/* =====================================
-                                    READY TO COPY
-                                ===================================== */}
+
+                                {/* =================================================
+                                    READY
+                                ================================================= */}
 
                                 <motion.div
                                     style={{
-                                        opacity: successOpacity,
-                                        y: successY,
+                                        opacity:
+                                            readyOpacity,
+
+                                        y:
+                                            readyY,
                                     }}
                                     className="
                                         absolute
-
                                         bottom-3
                                         right-3
-
                                         z-30
 
                                         flex
@@ -1242,9 +1626,9 @@ export default function ScrollTransformation() {
                                         rounded-md
 
                                         border
-                                        border-[#61A94A]/30
+                                        border-editor-border-success
 
-                                        bg-[#E0E9DC]/90
+                                        bg-editor-surface-success
 
                                         px-2
                                         py-1.5
@@ -1253,15 +1637,14 @@ export default function ScrollTransformation() {
                                         text-[8px]
                                         font-semibold
 
-                                        text-[#347629]
+                                        text-editor-success
 
                                         shadow-sm
                                         backdrop-blur-md
 
-                                        dark:border-brand-green/20
-                                        dark:bg-brand-green/[0.07]
-                                        dark:text-brand-green
-                                        dark:shadow-none
+                                        dark:border-dark-editor-border-success
+                                        dark:bg-dark-editor-surface-success
+                                        dark:text-dark-editor-success
 
                                         sm:bottom-5
                                         sm:right-5
@@ -1273,7 +1656,6 @@ export default function ScrollTransformation() {
                                         className="
                                             h-1.5
                                             w-1.5
-
                                             rounded-full
 
                                             bg-current
@@ -1282,962 +1664,11 @@ export default function ScrollTransformation() {
 
                                     Ready to copy
                                 </motion.div>
-
-                                {/* INNER HIGHLIGHT */}
-
-                                <div
-                                    aria-hidden="true"
-                                    className="
-                                        pointer-events-none
-
-                                        absolute
-                                        inset-[1px]
-
-                                        rounded-[17px]
-
-                                        ring-1
-                                        ring-white/55
-
-                                        dark:ring-white/[0.02]
-
-                                        sm:rounded-[19px]
-                                    "
-                                />
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-    );
-}
-
-/* =============================================================
-   STORY COMPONENTS
-============================================================= */
-
-function StoryHeading({ children }) {
-    return (
-        <h2
-            className="
-                max-w-[520px]
-
-                text-[30px]
-                font-semibold
-                leading-[1.02]
-                tracking-[-0.045em]
-
-                text-foreground
-                dark:text-dark-foreground
-
-                sm:text-[44px]
-
-                lg:text-[48px]
-            "
-        >
-            {children}
-        </h2>
-    );
-}
-
-function StoryParagraph({
-    children,
-    className = "",
-}) {
-    return (
-        <p
-            className={`
-                mt-5
-                max-w-[450px]
-
-                text-[12px]
-                leading-6
-
-                text-foreground-muted
-                dark:text-dark-foreground-muted
-
-                sm:mt-6
-                sm:text-[15px]
-                sm:leading-7
-
-                ${className}
-            `}
-        >
-            {children}
-        </p>
-    );
-}
-
-/* =============================================================
-   TRANSFORM ARROW
-============================================================= */
-
-function TransformArrow() {
-    return (
-        <div
-            className="
-                flex
-                h-6
-                w-6
-
-                shrink-0
-
-                items-center
-                justify-center
-
-                rounded-full
-
-                border
-                border-brand-lime/20
-
-                bg-brand-lime/[0.06]
-
-                font-mono
-                text-[12px]
-
-                text-[#557E13]
-                dark:text-brand-lime
-
-                sm:h-7
-                sm:w-7
-                sm:text-[13px]
-            "
-        >
-            ↓
-        </div>
-    );
-}
-
-/* =============================================================
-   SCATTERED INPUT CLASS
-============================================================= */
-
-function ScatteredClass({
-    className,
-    index,
-    progress,
-}) {
-    const initialY = index * 26;
-
-    const y = useTransform(
-        progress,
-        [0.05, 0.38],
-        [initialY, initialY - 4]
-    );
-
-    const xOffsets = [
-        8,
-        62,
-        28,
-        78,
-        4,
-        48,
-        18,
-        88,
-        34,
-        68,
-        14,
-        54,
-    ];
-
-    const x = useTransform(
-        progress,
-        [0.05, 0.38],
-        [
-            xOffsets[index] ?? 0,
-            (xOffsets[index] ?? 0) * 0.7,
-        ]
-    );
-
-    const opacity = useTransform(
-        progress,
-        [0, 0.08],
-        [0.65, 1]
-    );
-
-    const lightColors = [
-        "#9A6B00",
-        "#557E13",
-        "#347629",
-        "#667D00",
-        "#A66C00",
-        "#2D7025",
-        "#557E13",
-        "#347629",
-        "#9A6B00",
-        "#667D00",
-        "#317A27",
-        "#A66C00",
-    ];
-
-    return (
-        <motion.div
-            style={{
-                x,
-                y,
-                opacity,
-            }}
-            className="
-                absolute
-                left-4
-                top-[58px]
-
-                font-mono
-                text-[10px]
-                font-semibold
-                tracking-[-0.015em]
-
-                sm:left-8
-                sm:top-[70px]
-                sm:text-[13px]
-            "
-        >
-            <span
-                style={{
-                    color:
-                        lightColors[index] ??
-                        "#347629",
-                }}
-                className="
-                    dark:!text-brand-lime
-                "
-            >
-                {className}
-            </span>
-        </motion.div>
-    );
-}
-
-/* =============================================================
-   WORKFLOW STATUS
-============================================================= */
-
-function WorkflowStatus({ progress }) {
-    const inputOpacity = useTransform(
-        progress,
-        [0, 0.20, 0.29],
-        [1, 1, 0]
-    );
-
-    const cleanOpacity = useTransform(
-        progress,
-        [0.25, 0.34, 0.47, 0.55],
-        [0, 1, 1, 0]
-    );
-
-    const dedupeOpacity = useTransform(
-        progress,
-        [0.51, 0.59, 0.69, 0.76],
-        [0, 1, 1, 0]
-    );
-
-    const orderingOpacity = useTransform(
-        progress,
-        [0.72, 0.81, 0.90, 0.95],
-        [0, 1, 1, 0]
-    );
-
-    const readyOpacity = useTransform(
-        progress,
-        [0.92, 0.98],
-        [0, 1]
-    );
-
-    const base = `
-        absolute
-        right-3
-
-        flex
-        items-center
-        gap-1.5
-
-        font-mono
-        text-[8px]
-        font-semibold
-        uppercase
-        tracking-[0.08em]
-
-        sm:right-4
-        sm:text-[9px]
-    `;
-
-    return (
-        <>
-            <motion.span
-                style={{
-                    opacity: inputOpacity,
-                }}
-                className={`
-                    ${base}
-
-                    text-foreground-subtle
-                    dark:text-dark-foreground-subtle
-                `}
-            >
-                multiline
-            </motion.span>
-
-            <motion.span
-                style={{
-                    opacity: cleanOpacity,
-                }}
-                className={`
-                    ${base}
-
-                    text-[#557E13]
-                    dark:text-brand-lime
-                `}
-            >
-                <StatusDot />
-                clean
-            </motion.span>
-
-            <motion.span
-                style={{
-                    opacity: dedupeOpacity,
-                }}
-                className={`
-                    ${base}
-
-                    text-[#557E13]
-                    dark:text-brand-lime
-                `}
-            >
-                <StatusDot />
-                dedupe
-            </motion.span>
-
-            <motion.span
-                style={{
-                    opacity: orderingOpacity,
-                }}
-                className={`
-                    ${base}
-
-                    text-[#557E13]
-                    dark:text-brand-lime
-                `}
-            >
-                <StatusDot />
-                ordering
-            </motion.span>
-
-            <motion.span
-                style={{
-                    opacity: readyOpacity,
-                }}
-                className={`
-                    ${base}
-
-                    text-[#347629]
-                    dark:text-brand-green
-                `}
-            >
-                <StatusDot />
-                ready
-            </motion.span>
-        </>
-    );
-}
-
-function StatusDot() {
-    return (
-        <span
-            className="
-                h-1
-                w-1
-
-                rounded-full
-
-                bg-current
-            "
-        />
-    );
-}
-
-/* =============================================================
-   DUPLICATE SURFACE
-============================================================= */
-
-function DuplicateSurface() {
-    const seen = new Set();
-
-    return (
-        <div
-            className="
-                relative
-
-                overflow-hidden
-
-                rounded-lg
-
-                border
-                border-[#D8DFD4]
-
-                bg-[#E8ECE5]/90
-
-                px-3
-                py-2.5
-
-                shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]
-
-                dark:border-white/[0.06]
-                dark:bg-black/20
-                dark:shadow-none
-
-                sm:px-4
-                sm:py-3
-            "
-        >
-            <div
-                className="
-                    classfuse-scrollbar
-
-                    overflow-x-auto
-                    overflow-y-hidden
-
-                    pb-1
-
-                    font-mono
-                    text-[10px]
-                    font-medium
-                    leading-6
-
-                    sm:text-[12px]
-                    sm:leading-7
-                "
-            >
-                <div
-                    className="
-                        flex
-                        w-max
-                        items-center
-                        gap-2
-
-                        whitespace-nowrap
-                    "
-                >
-                    {INPUT_CLASSES.map(
-                        (utility, index) => {
-                            const duplicate =
-                                seen.has(utility);
-
-                            seen.add(utility);
-
-                            return (
-                                <span
-                                    key={`${utility}-${index}`}
-                                    className={
-                                        duplicate
-                                            ? "relative text-[#9A5A50] opacity-55 dark:text-[#D98A7E]"
-                                            : "text-[#455141] dark:text-dark-foreground"
-                                    }
-                                >
-                                    {utility}
-
-                                    {duplicate && (
-                                        <>
-                                            <span
-                                                aria-hidden="true"
-                                                className="
-                                                    absolute
-                                                    left-0
-                                                    top-1/2
-
-                                                    h-px
-                                                    w-full
-
-                                                    -translate-y-1/2
-
-                                                    bg-current
-                                                "
-                                            />
-
-                                            <span
-                                                className="
-                                                    ml-1
-
-                                                    align-middle
-
-                                                    text-[7px]
-                                                    font-semibold
-                                                    uppercase
-                                                    tracking-[0.08em]
-                                                "
-                                            >
-                                                duplicate
-                                            </span>
-                                        </>
-                                    )}
-                                </span>
-                            );
-                        }
-                    )}
-                </div>
-            </div>
-        </div>
-    );
-}
-
-/* =============================================================
-   RESULT LABEL
-============================================================= */
-
-function ResultLabel({ children }) {
-    return (
-        <div
-            className="
-                flex
-                items-center
-                gap-2
-
-                font-mono
-                text-[8px]
-                font-semibold
-                uppercase
-                tracking-[0.14em]
-
-                text-[#347629]
-                dark:text-brand-green
-
-                sm:text-[9px]
-            "
-        >
-            <span
-                className="
-                    h-1
-                    w-1
-
-                    rounded-full
-
-                    bg-current
-                "
-            />
-
-            {children}
-        </div>
-    );
-}
-
-/* =============================================================
-   RESULT SURFACE
-============================================================= */
-
-function ResultSurface({
-    value,
-    muted = false,
-    success = false,
-}) {
-    return (
-        <div
-            className={`
-                relative
-
-                overflow-hidden
-
-                rounded-lg
-
-                border
-
-                px-3
-                pt-2
-
-                sm:px-4
-                sm:pt-3
-
-                ${success
-                    ? `
-                            border-[#B9D8AF]
-                            bg-[#E7EFE3]/90
-
-                            dark:border-brand-green/15
-                            dark:bg-brand-green/[0.045]
-                        `
-                    : `
-                            border-[#D8DFD4]
-                            bg-[#E8ECE5]/90
-
-                            dark:border-white/[0.06]
-                            dark:bg-black/20
-                        `
-                }
-
-                ${muted
-                    ? "opacity-65"
-                    : "opacity-100"
-                }
-
-                shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]
-
-                dark:shadow-none
-            `}
-        >
-            <div
-                className="
-                    classfuse-scrollbar
-
-                    overflow-x-auto
-                    overflow-y-hidden
-
-                    pb-2
-
-                    font-mono
-                    text-[10px]
-                    font-medium
-                    leading-6
-
-                    text-[#455141]
-                    dark:text-dark-foreground
-
-                    sm:pb-3
-                    sm:text-[12px]
-                    sm:leading-7
-                "
-            >
-                <div
-                    className="
-                        w-max
-                        whitespace-nowrap
-                    "
-                >
-                    {value}
-                </div>
-            </div>
-
-            {/* RIGHT FADE */}
-
-            <div
-                aria-hidden="true"
-                className={`
-                    pointer-events-none
-
-                    absolute
-                    inset-y-0
-                    right-0
-
-                    w-10
-
-                    bg-gradient-to-l
-
-                    sm:w-12
-
-                    ${success
-                        ? `
-                                from-[#E7EFE3]
-                                dark:from-[#101610]
-                            `
-                        : `
-                                from-[#E8ECE5]
-                                dark:from-[#111311]
-                            `
-                    }
-
-                    to-transparent
-                `}
-            />
-
-            {success && (
-                <div
-                    aria-hidden="true"
-                    className="
-                        absolute
-                        inset-x-0
-                        bottom-0
-
-                        h-px
-
-                        bg-brand-gradient
-
-                        opacity-70
-                    "
-                />
-            )}
-        </div>
-    );
-}
-
-/* =============================================================
-   RESULT CHECK
-============================================================= */
-
-function ResultCheck({ children }) {
-    return (
-        <span
-            className="
-                flex
-                items-center
-                gap-1.5
-
-                font-mono
-                text-[7px]
-                font-medium
-
-                text-foreground-subtle
-                dark:text-dark-foreground-subtle
-
-                sm:text-[8px]
-            "
-        >
-            <span
-                className="
-                    flex
-                    h-3
-                    w-3
-
-                    shrink-0
-
-                    items-center
-                    justify-center
-
-                    rounded-full
-
-                    bg-brand-green/10
-
-                    text-[7px]
-
-                    text-[#347629]
-                    dark:text-brand-green
-
-                    sm:h-3.5
-                    sm:w-3.5
-                    sm:text-[8px]
-                "
-            >
-                ✓
-            </span>
-
-            {children}
-        </span>
-    );
-}
-
-/* =============================================================
-   SCROLL PROGRESS
-============================================================= */
-
-function ScrollProgress({ progress }) {
-    const scaleX = useTransform(
-        progress,
-        [0, 1],
-        [0, 1]
-    );
-
-    return (
-        <div
-            className="
-                flex
-                items-center
-                gap-3
-            "
-        >
-            <span
-                className="
-                    hidden
-
-                    font-mono
-                    text-[9px]
-                    uppercase
-                    tracking-[0.12em]
-
-                    text-foreground-muted
-                    dark:text-dark-foreground-subtle
-
-                    sm:block
-                "
-            >
-                Scroll
-            </span>
-
-            <div
-                className="
-                    h-px
-                    w-14
-
-                    overflow-hidden
-
-                    bg-[#C9D1C5]
-                    dark:bg-dark-border
-
-                    sm:w-20
-                "
-            >
-                <motion.div
-                    style={{
-                        scaleX,
-                    }}
-                    className="
-                        h-full
-                        w-full
-
-                        origin-left
-
-                        bg-brand-gradient
-                    "
-                />
-            </div>
-        </div>
-    );
-}
-
-/* =============================================================
-   BACKGROUND
-============================================================= */
-
-function SectionBackground({ progress }) {
-    const glowX = useTransform(
-        progress,
-        [0, 1],
-        ["15%", "68%"]
-    );
-
-    const glowOpacity = useTransform(
-        progress,
-        [0, 0.5, 1],
-        [0.2, 0.42, 0.24]
-    );
-
-    return (
-        <div
-            aria-hidden="true"
-            className="
-                pointer-events-none
-
-                absolute
-                inset-0
-
-                overflow-hidden
-            "
-        >
-            {/* TECHNICAL GRID */}
-
-            <div
-                className="
-                    absolute
-                    inset-0
-
-                    opacity-[0.018]
-
-                    [background-image:linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)]
-                    [background-size:64px_64px]
-
-                    text-foreground
-
-                    dark:text-dark-foreground
-                    dark:opacity-[0.035]
-                "
-            />
-
-            {/* MOVING BRAND ATMOSPHERE */}
-
-            <motion.div
-                style={{
-                    left: glowX,
-                    opacity: glowOpacity,
-                }}
-                className="
-                    absolute
-                    top-[38%]
-
-                    h-[420px]
-                    w-[420px]
-
-                    -translate-x-1/2
-                    -translate-y-1/2
-
-                    rounded-full
-
-                    bg-brand-lime/[0.035]
-
-                    blur-[130px]
-
-                    dark:bg-brand-lime/[0.035]
-
-                    lg:h-[650px]
-                    lg:w-[650px]
-                "
-            />
-
-            {/* WARM GLOW */}
-
-            <div
-                className="
-                    absolute
-                    right-[5%]
-                    top-[18%]
-
-                    h-[320px]
-                    w-[320px]
-
-                    rounded-full
-
-                    bg-brand-yellow/[0.018]
-
-                    blur-[120px]
-
-                    dark:bg-brand-yellow/[0.015]
-                "
-            />
-
-            {/* DECORATIVE CODE MARK */}
-
-            <div
-                className="
-                    absolute
-                    -right-[3%]
-                    top-[16%]
-
-                    select-none
-
-                    font-mono
-                    text-[220px]
-                    font-semibold
-                    leading-none
-
-                    text-brand-lime/[0.018]
-
-                    dark:text-brand-lime/[0.012]
-
-                    lg:text-[360px]
-                "
-            >
-                &lt;/&gt;
-            </div>
-
-            {/* TOP TRANSITION */}
-
-            <div
-                className="
-                    absolute
-                    inset-x-0
-                    top-0
-
-                    h-32
-
-                    bg-gradient-to-b
-                    from-background
-                    to-transparent
-
-                    dark:from-dark-background
-                "
-            />
-
-            {/* BOTTOM TRANSITION */}
-
-            <div
-                className="
-                    absolute
-                    inset-x-0
-                    bottom-0
-
-                    h-40
-
-                    bg-gradient-to-t
-                    from-background
-                    to-transparent
-
-                    dark:from-dark-background
-                "
-            />
-        </div>
     );
 }
