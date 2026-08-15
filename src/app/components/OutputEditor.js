@@ -12,6 +12,8 @@ import {
     FiLayers,
 } from "react-icons/fi";
 
+import { TbFilter2Check } from "react-icons/tb";
+
 
 export default function OutputEditor({
     output,
@@ -25,6 +27,8 @@ export default function OutputEditor({
     setRemoveDuplicates,
 
     isSorting,
+
+    removedDuplicatesCount = 0,
 }) {
     const outputWords = output
         ? output.split(" ")
@@ -39,17 +43,12 @@ export default function OutputEditor({
        TAILWIND ORDER TOGGLE
     ========================================================= */
 
-    const handleSortToggle = (
-        event
-    ) => {
+    const handleSortToggle = (event) => {
         event.stopPropagation();
 
-        const nextValue =
-            !sortEnabled;
+        const nextValue = !sortEnabled;
 
-        setSortEnabled(
-            nextValue
-        );
+        setSortEnabled(nextValue);
 
         /*
          * Duplicate removal depends
@@ -62,9 +61,7 @@ export default function OutputEditor({
             !nextValue &&
             removeDuplicates
         ) {
-            setRemoveDuplicates(
-                false
-            );
+            setRemoveDuplicates(false);
         }
     };
 
@@ -73,9 +70,7 @@ export default function OutputEditor({
        DUPLICATE TOGGLE
     ========================================================= */
 
-    const handleDuplicateToggle = (
-        event
-    ) => {
+    const handleDuplicateToggle = (event) => {
         event.stopPropagation();
 
         /*
@@ -87,8 +82,7 @@ export default function OutputEditor({
         }
 
         setRemoveDuplicates(
-            (current) =>
-                !current
+            (current) => !current
         );
     };
 
@@ -100,9 +94,7 @@ export default function OutputEditor({
             aria-labelledby="one-line-editor-title"
 
             animate={{
-                scale: copied
-                    ? 0.998
-                    : 1,
+                scale: copied ? 0.998 : 1,
             }}
 
             transition={{
@@ -121,7 +113,6 @@ export default function OutputEditor({
                 overflow-hidden
 
                 rounded-xl
-
                 border
 
                 bg-editor
@@ -136,12 +127,10 @@ export default function OutputEditor({
                 ${copied
                     ? `
                             border-editor-border-success
-
                             dark:border-dark-editor-border-success
                         `
                     : `
                             border-editor-border
-
                             dark:border-dark-editor-border
                         `
                 }
@@ -178,12 +167,10 @@ export default function OutputEditor({
                     ${copied
                         ? `
                                 border-editor-border-success
-
                                 dark:border-dark-editor-border-success
                             `
                         : `
                                 border-editor-border
-
                                 dark:border-dark-editor-border
                             `
                     }
@@ -246,15 +233,13 @@ export default function OutputEditor({
 
                             <motion.span
                                 animate={{
-                                    opacity:
-                                        copied
-                                            ? 0.5
-                                            : 0.22,
+                                    opacity: copied
+                                        ? 0.5
+                                        : 0.22,
 
-                                    scale:
-                                        copied
-                                            ? 1.4
-                                            : 1,
+                                    scale: copied
+                                        ? 1.4
+                                        : 1,
                                 }}
 
                                 transition={{
@@ -298,6 +283,7 @@ export default function OutputEditor({
                                     dark:shadow-[0_0_8px_rgba(97,197,59,0.20)]
                                 "
                             />
+
                         </motion.span>
 
 
@@ -318,6 +304,7 @@ export default function OutputEditor({
                         >
                             One-line
                         </h2>
+
                     </div>
 
 
@@ -331,6 +318,7 @@ export default function OutputEditor({
                     >
 
                         {copied ? (
+
                             <motion.span
                                 key="copied"
 
@@ -371,6 +359,7 @@ export default function OutputEditor({
                             </motion.span>
 
                         ) : isSorting ? (
+
                             <motion.span
                                 key="sorting"
 
@@ -407,13 +396,15 @@ export default function OutputEditor({
                                     dark:text-dark-editor-success
                                 "
                             >
-                                {removeDuplicates
-                                    ? "Ordering & removing duplicates..."
-                                    : "Applying Tailwind order..."
+                                {
+                                    removeDuplicates
+                                        ? "Ordering & removing duplicates..."
+                                        : "Applying Tailwind order..."
                                 }
                             </motion.span>
 
                         ) : sortEnabled ? (
+
                             <motion.span
                                 key={
                                     removeDuplicates
@@ -451,13 +442,21 @@ export default function OutputEditor({
                                     dark:text-dark-editor-success
                                 "
                             >
-                                {removeDuplicates
-                                    ? "Ordered · duplicates removed"
-                                    : "Tailwind order enabled"
+                                {
+                                    removeDuplicates
+                                        ? removedDuplicatesCount > 0
+                                            ? `Ordered · ${removedDuplicatesCount} ${removedDuplicatesCount ===
+                                                1
+                                                ? "duplicate"
+                                                : "duplicates"
+                                            } removed`
+                                            : "Ordered · no duplicates found"
+                                        : "Tailwind order enabled"
                                 }
                             </motion.span>
 
                         ) : (
+
                             <motion.span
                                 key="hint"
 
@@ -492,9 +491,11 @@ export default function OutputEditor({
                             >
                                 Click result or use Copy
                             </motion.span>
+
                         )}
 
                     </AnimatePresence>
+
                 </div>
 
 
@@ -522,9 +523,7 @@ export default function OutputEditor({
 
                         disabled={!hasOutput}
 
-                        onClick={
-                            handleSortToggle
-                        }
+                        onClick={handleSortToggle}
 
                         whileHover={
                             hasOutput
@@ -546,9 +545,7 @@ export default function OutputEditor({
                             duration: 0.15,
                         }}
 
-                        aria-pressed={
-                            sortEnabled
-                        }
+                        aria-pressed={sortEnabled}
 
                         aria-label={
                             sortEnabled
@@ -563,6 +560,8 @@ export default function OutputEditor({
                         }
 
                         className={`
+                            group
+
                             flex
                             h-8
                             shrink-0
@@ -572,7 +571,6 @@ export default function OutputEditor({
                             gap-1.5
 
                             rounded-md
-
                             border
 
                             px-2
@@ -580,7 +578,7 @@ export default function OutputEditor({
                             text-[11px]
                             font-medium
 
-                            transition-colors
+                            transition-all
                             duration-200
 
                             focus-visible:outline-none
@@ -591,37 +589,42 @@ export default function OutputEditor({
 
                             ${sortEnabled
                                 ? `
-                                        border-editor-border-success
-
+                                        border-editor-border-success/80
                                         bg-editor-surface-success
-
                                         text-editor-success
+
+                                        shadow-[0_1px_2px_rgba(52,118,41,0.06)]
 
                                         hover:border-editor-border-success
                                         hover:bg-editor-surface-success
+                                        hover:shadow-[0_3px_10px_rgba(52,118,41,0.10)]
 
-                                        dark:border-dark-editor-border-success
+                                        dark:border-dark-editor-border-success/80
                                         dark:bg-dark-editor-surface-success
                                         dark:text-dark-editor-success
+
+                                        dark:hover:border-dark-editor-border-success
+                                        dark:hover:bg-dark-editor-surface-success
+                                        dark:hover:shadow-[0_3px_12px_rgba(97,197,59,0.08)]
                                     `
                                 : `
                                         border-editor-border
-
                                         bg-editor-surface-subtle
-
                                         text-editor-text-muted
 
-                                        hover:border-editor-border-success
+                                        hover:border-editor-border-success/70
                                         hover:bg-editor-surface
                                         hover:text-editor-text
+                                        hover:shadow-[0_2px_8px_rgba(15,23,42,0.06)]
 
                                         dark:border-dark-editor-border
                                         dark:bg-dark-editor-surface-subtle
                                         dark:text-dark-editor-text-muted
 
-                                        dark:hover:border-dark-editor-border-success
+                                        dark:hover:border-dark-editor-border-success/70
                                         dark:hover:bg-dark-editor-surface
                                         dark:hover:text-dark-editor-text
+                                        dark:hover:shadow-[0_2px_10px_rgba(0,0,0,0.22)]
                                     `
                             }
 
@@ -663,6 +666,7 @@ export default function OutputEditor({
                             mode="wait"
                             initial={false}
                         >
+
                             <motion.span
                                 key={
                                     isSorting
@@ -694,11 +698,13 @@ export default function OutputEditor({
                                     sm:inline
                                 "
                             >
-                                {isSorting
-                                    ? "Sorting..."
-                                    : "Tailwind order"
+                                {
+                                    isSorting
+                                        ? "Sorting..."
+                                        : "Tailwind order"
                                 }
                             </motion.span>
+
                         </AnimatePresence>
 
 
@@ -707,6 +713,7 @@ export default function OutputEditor({
                         <AnimatePresence>
                             {sortEnabled &&
                                 !isSorting && (
+
                                     <motion.span
                                         initial={{
                                             opacity: 0,
@@ -744,8 +751,10 @@ export default function OutputEditor({
                                             dark:bg-dark-editor-success
                                         "
                                     />
+
                                 )}
                         </AnimatePresence>
+
                     </motion.button>
 
 
@@ -756,7 +765,9 @@ export default function OutputEditor({
                     <AnimatePresence
                         initial={false}
                     >
+
                         {sortEnabled && (
+
                             <motion.button
                                 key="remove-duplicates"
 
@@ -828,6 +839,8 @@ export default function OutputEditor({
                                 }
 
                                 className={`
+                                    group
+
                                     flex
                                     h-8
                                     shrink-0
@@ -837,7 +850,6 @@ export default function OutputEditor({
                                     gap-1.5
 
                                     rounded-md
-
                                     border
 
                                     px-2
@@ -845,7 +857,7 @@ export default function OutputEditor({
                                     text-[11px]
                                     font-medium
 
-                                    transition-colors
+                                    transition-all
                                     duration-200
 
                                     focus-visible:outline-none
@@ -856,36 +868,42 @@ export default function OutputEditor({
 
                                     ${removeDuplicates
                                         ? `
-                                                border-editor-border-success
-
+                                                border-editor-border-success/80
                                                 bg-editor-surface-success
-
                                                 text-editor-success
 
-                                                hover:bg-editor-surface-success
-
-                                                dark:border-dark-editor-border-success
-                                                dark:bg-dark-editor-surface-success
-                                                dark:text-dark-editor-success
-                                            `
-                                        : `
-                                                border-editor-border
-
-                                                bg-editor-surface-subtle
-
-                                                text-editor-text-muted
+                                                shadow-[0_1px_2px_rgba(52,118,41,0.06)]
 
                                                 hover:border-editor-border-success
                                                 hover:bg-editor-surface-success
+                                                hover:shadow-[0_3px_10px_rgba(52,118,41,0.10)]
+
+                                                dark:border-dark-editor-border-success/80
+                                                dark:bg-dark-editor-surface-success
+                                                dark:text-dark-editor-success
+
+                                                dark:hover:border-dark-editor-border-success
+                                                dark:hover:bg-dark-editor-surface-success
+                                                dark:hover:shadow-[0_3px_12px_rgba(97,197,59,0.08)]
+                                            `
+                                        : `
+                                                border-editor-border
+                                                bg-editor-surface-subtle
+                                                text-editor-text-muted
+
+                                                hover:border-editor-border-success/70
+                                                hover:bg-editor-surface
                                                 hover:text-editor-text
+                                                hover:shadow-[0_2px_8px_rgba(15,23,42,0.06)]
 
                                                 dark:border-dark-editor-border
                                                 dark:bg-dark-editor-surface-subtle
                                                 dark:text-dark-editor-text-muted
 
-                                                dark:hover:border-dark-editor-border-success
-                                                dark:hover:bg-dark-editor-surface-success
+                                                dark:hover:border-dark-editor-border-success/70
+                                                dark:hover:bg-dark-editor-surface
                                                 dark:hover:text-dark-editor-text
+                                                dark:hover:shadow-[0_2px_10px_rgba(0,0,0,0.22)]
                                             `
                                     }
 
@@ -894,15 +912,58 @@ export default function OutputEditor({
                                 `}
                             >
 
-                                {/* ICON */}
+                                {/* =================================================
+                                    DUPLICATE FILTER ICON
+                                ================================================= */}
 
-                                <FiLayers
-                                    aria-hidden="true"
+                                <motion.span
+                                    initial={false}
+
+                                    animate={{
+                                        scale:
+                                            removeDuplicates
+                                                ? 1
+                                                : 0.96,
+
+                                        opacity:
+                                            removeDuplicates
+                                                ? 1
+                                                : 0.9,
+                                    }}
+
+                                    transition={{
+                                        type: "spring",
+                                        stiffness: 420,
+                                        damping: 24,
+                                    }}
+
                                     className="
+                                        flex
                                         shrink-0
-                                        text-[12px]
+                                        items-center
+                                        justify-center
                                     "
-                                />
+                                >
+                                    {removeDuplicates ? (
+                                        <TbFilter2Check
+                                            aria-hidden="true"
+                                            className="
+                                                text-[15px]
+
+                                                text-editor-success
+
+                                                dark:text-dark-editor-success
+                                            "
+                                        />
+                                    ) : (
+                                        <FiLayers
+                                            aria-hidden="true"
+                                            className="
+                                                text-[12px]
+                                            "
+                                        />
+                                    )}
+                                </motion.span>
 
 
                                 {/* TEXT */}
@@ -916,61 +977,10 @@ export default function OutputEditor({
                                     Remove duplicates
                                 </span>
 
-
-                                {/* ACTIVE INDICATOR */}
-
-                                <AnimatePresence>
-                                    {removeDuplicates && (
-                                        <motion.span
-                                            initial={{
-                                                opacity: 0,
-                                                scale: 0,
-                                            }}
-
-                                            animate={{
-                                                opacity: 1,
-                                                scale: 1,
-                                            }}
-
-                                            exit={{
-                                                opacity: 0,
-                                                scale: 0,
-                                            }}
-
-                                            transition={{
-                                                type: "spring",
-                                                stiffness: 500,
-                                                damping: 26,
-                                            }}
-
-                                            className="
-                                                ml-0.5
-
-                                                flex
-                                                h-3.5
-                                                w-3.5
-
-                                                items-center
-                                                justify-center
-
-                                                rounded-full
-
-                                                bg-editor-success
-
-                                                text-white
-
-                                                dark:bg-dark-editor-success
-                                            "
-                                        >
-                                            <FiCheck
-                                                aria-hidden="true"
-                                                className="text-[9px]"
-                                            />
-                                        </motion.span>
-                                    )}
-                                </AnimatePresence>
                             </motion.button>
+
                         )}
+
                     </AnimatePresence>
 
 
@@ -1016,6 +1026,8 @@ export default function OutputEditor({
                         }
 
                         className={`
+                            group
+
                             flex
                             h-8
                             shrink-0
@@ -1025,7 +1037,6 @@ export default function OutputEditor({
                             gap-1.5
 
                             rounded-md
-
                             border
 
                             px-2
@@ -1033,7 +1044,7 @@ export default function OutputEditor({
                             text-[11px]
                             font-medium
 
-                            transition-colors
+                            transition-all
                             duration-200
 
                             focus-visible:outline-none
@@ -1048,9 +1059,7 @@ export default function OutputEditor({
                                         cursor-not-allowed
 
                                         border-editor-border
-
                                         bg-editor-surface-subtle
-
                                         text-editor-text-muted
 
                                         opacity-60
@@ -1061,34 +1070,34 @@ export default function OutputEditor({
                                     `
                                 : copied
                                     ? `
-                                            border-editor-border-success
-
+                                            border-editor-border-success/80
                                             bg-editor-surface-success
-
                                             text-editor-success
 
-                                            dark:border-dark-editor-border-success
+                                            shadow-[0_1px_3px_rgba(52,118,41,0.08)]
+
+                                            dark:border-dark-editor-border-success/80
                                             dark:bg-dark-editor-surface-success
                                             dark:text-dark-editor-success
                                         `
                                     : `
                                             border-editor-border
-
                                             bg-editor-surface-subtle
-
                                             text-editor-text-muted
 
-                                            hover:border-editor-border-success
+                                            hover:border-editor-border-success/70
                                             hover:bg-editor-surface
                                             hover:text-editor-text
+                                            hover:shadow-[0_2px_8px_rgba(15,23,42,0.06)]
 
                                             dark:border-dark-editor-border
                                             dark:bg-dark-editor-surface-subtle
                                             dark:text-dark-editor-text-muted
 
-                                            dark:hover:border-dark-editor-border-success
+                                            dark:hover:border-dark-editor-border-success/70
                                             dark:hover:bg-dark-editor-surface
                                             dark:hover:text-dark-editor-text
+                                            dark:hover:shadow-[0_2px_10px_rgba(0,0,0,0.22)]
                                         `
                             }
                         `}
@@ -1100,6 +1109,7 @@ export default function OutputEditor({
                         >
 
                             {copied ? (
+
                                 <motion.span
                                     key="copied"
 
@@ -1143,6 +1153,7 @@ export default function OutputEditor({
                                 </motion.span>
 
                             ) : (
+
                                 <motion.span
                                     key="copy"
 
@@ -1184,11 +1195,15 @@ export default function OutputEditor({
                                         Copy
                                     </span>
                                 </motion.span>
+
                             )}
 
                         </AnimatePresence>
+
                     </motion.button>
+
                 </div>
+
             </div>
 
 
@@ -1199,7 +1214,9 @@ export default function OutputEditor({
             <AnimatePresence
                 initial={false}
             >
+
                 {sortEnabled && (
+
                     <motion.div
                         initial={{
                             height: 0,
@@ -1245,6 +1262,7 @@ export default function OutputEditor({
                             dark:bg-dark-editor-surface
                         "
                     >
+
                         <div
                             className="
                                 flex
@@ -1326,6 +1344,7 @@ export default function OutputEditor({
                                     Tailwind utilities and
                                     keep the effective value.
                                 </p>
+
                             </div>
 
 
@@ -1335,6 +1354,7 @@ export default function OutputEditor({
                                 mode="wait"
                                 initial={false}
                             >
+
                                 <motion.span
                                     key={
                                         removeDuplicates
@@ -1381,15 +1401,21 @@ export default function OutputEditor({
                                         }
                                     `}
                                 >
-                                    {removeDuplicates
-                                        ? "Enabled"
-                                        : "Off"
+                                    {
+                                        removeDuplicates
+                                            ? "Enabled"
+                                            : "Off"
                                     }
                                 </motion.span>
+
                             </AnimatePresence>
+
                         </div>
+
                     </motion.div>
+
                 )}
+
             </AnimatePresence>
 
 
@@ -1436,8 +1462,7 @@ export default function OutputEditor({
                     if (
                         output &&
                         (
-                            event.key ===
-                            "Enter" ||
+                            event.key === "Enter" ||
                             event.key === " "
                         )
                     ) {
@@ -1488,8 +1513,7 @@ export default function OutputEditor({
                         : "cursor-default"
                     }
 
-                    ${output &&
-                        !copied
+                    ${output && !copied
                         ? `
                                 hover:bg-editor-surface-subtle
 
@@ -1506,6 +1530,7 @@ export default function OutputEditor({
 
                 <AnimatePresence>
                     {isSorting && (
+
                         <motion.div
                             initial={{
                                 opacity: 0,
@@ -1536,6 +1561,7 @@ export default function OutputEditor({
                                 overflow-hidden
                             "
                         >
+
                             <motion.div
                                 initial={{
                                     x: "-100%",
@@ -1558,8 +1584,11 @@ export default function OutputEditor({
                                     bg-brand-green
                                 "
                             />
+
                         </motion.div>
+
                     )}
+
                 </AnimatePresence>
 
 
@@ -1568,6 +1597,7 @@ export default function OutputEditor({
                 ================================================= */}
 
                 {output ? (
+
                     <motion.div
                         key={output}
 
@@ -1600,26 +1630,26 @@ export default function OutputEditor({
                             }
                         `}
                     >
+
                         {outputWords.map(
                             (
                                 word,
                                 index
                             ) => (
+
                                 <motion.span
                                     key={`${word}-${index}`}
 
                                     variants={{
                                         hidden: {
                                             opacity: 0,
-                                            filter:
-                                                "blur(5px)",
+                                            filter: "blur(5px)",
                                             y: 4,
                                         },
 
                                         visible: {
                                             opacity: 1,
-                                            filter:
-                                                "blur(0px)",
+                                            filter: "blur(0px)",
                                             y: 0,
                                         },
                                     }}
@@ -1627,12 +1657,10 @@ export default function OutputEditor({
                                     transition={{
                                         duration: 0.28,
 
-                                        delay:
-                                            Math.min(
-                                                index *
-                                                0.018,
-                                                0.3
-                                            ),
+                                        delay: Math.min(
+                                            index * 0.018,
+                                            0.3
+                                        ),
 
                                         ease: [
                                             0.22,
@@ -1649,13 +1677,14 @@ export default function OutputEditor({
                                     {word}
 
                                     {index <
-                                        outputWords.length -
-                                        1
+                                        outputWords.length - 1
                                         ? " "
                                         : ""}
                                 </motion.span>
+
                             )
                         )}
+
                     </motion.div>
 
                 ) : (
@@ -1677,7 +1706,9 @@ export default function OutputEditor({
                         classes will appear
                         here...
                     </div>
+
                 )}
+
             </motion.div>
 
 
@@ -1688,10 +1719,12 @@ export default function OutputEditor({
             <AnimatePresence
                 initial={false}
             >
+
                 {hasOutput &&
                     sortEnabled &&
                     removeDuplicates &&
                     !isSorting && (
+
                         <motion.div
                             initial={{
                                 height: 0,
@@ -1731,6 +1764,7 @@ export default function OutputEditor({
                                 dark:bg-dark-editor-surface-success
                             "
                         >
+
                             <div
                                 className="
                                     flex
@@ -1745,8 +1779,10 @@ export default function OutputEditor({
                                     dark:text-dark-editor-success
                                 "
                             >
+
                                 <FiCheck
                                     aria-hidden="true"
+
                                     className="
                                         text-[11px]
                                     "
@@ -1758,9 +1794,9 @@ export default function OutputEditor({
 
                                 <span
                                     aria-hidden="true"
+
                                     className="
                                         text-editor-success/40
-
                                         dark:text-dark-editor-success/40
                                     "
                                 >
@@ -1768,11 +1804,22 @@ export default function OutputEditor({
                                 </span>
 
                                 <span>
-                                    duplicates removed
+                                    {
+                                        removedDuplicatesCount > 0
+                                            ? `${removedDuplicatesCount} ${removedDuplicatesCount === 1
+                                                ? "duplicate"
+                                                : "duplicates"
+                                            } removed`
+                                            : "no duplicates found"
+                                    }
                                 </span>
+
                             </div>
+
                         </motion.div>
+
                     )}
+
             </AnimatePresence>
 
 
@@ -1781,7 +1828,9 @@ export default function OutputEditor({
             ===================================================== */}
 
             <AnimatePresence>
+
                 {copied && (
+
                     <motion.div
                         initial={{
                             opacity: 0,
@@ -1815,8 +1864,11 @@ export default function OutputEditor({
                             dark:ring-dark-editor-border-success/40
                         "
                     />
+
                 )}
+
             </AnimatePresence>
+
         </motion.section>
     );
 }

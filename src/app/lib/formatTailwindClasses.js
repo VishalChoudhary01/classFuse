@@ -1,4 +1,6 @@
-export function normalizeClasses(input) {
+export function normalizeClasses(
+    input
+) {
     if (typeof input !== "string") {
         return "";
     }
@@ -8,6 +10,7 @@ export function normalizeClasses(input) {
         .replace(/\s+/g, " ");
 }
 
+
 /**
  * Apply Tailwind ordering.
  *
@@ -15,6 +18,13 @@ export function normalizeClasses(input) {
  * false -> only sort
  * true  -> sort + resolve conflicting
  *          Tailwind utilities
+ *
+ * Returns:
+ *
+ * {
+ *   output: string,
+ *   removedCount: number
+ * }
  */
 export async function sortTailwindClasses(
     input,
@@ -26,8 +36,12 @@ export async function sortTailwindClasses(
         normalizeClasses(input);
 
     if (!normalized) {
-        return "";
+        return {
+            output: "",
+            removedCount: 0,
+        };
     }
+
 
     const response = await fetch(
         "/api/format-tailwind",
@@ -46,14 +60,30 @@ export async function sortTailwindClasses(
         }
     );
 
+
     if (!response.ok) {
         throw new Error(
             "Unable to format Tailwind classes."
         );
     }
 
+
     const data =
         await response.json();
 
-    return data.output;
+
+    return {
+        output:
+            typeof data.output ===
+                "string"
+                ? data.output
+                : "",
+
+        removedCount:
+            Number.isFinite(
+                data.removedCount
+            )
+                ? data.removedCount
+                : 0,
+    };
 }

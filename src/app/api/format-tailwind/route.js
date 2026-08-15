@@ -12,6 +12,7 @@ export const runtime = "nodejs";
 
 let sorterPromise = null;
 
+
 /* =========================================================
    SORTER
 ========================================================= */
@@ -29,13 +30,257 @@ function getSorter() {
                 preserveWhitespace:
                     false,
 
+                /*
+                 * IMPORTANT
+                 *
+                 * Do not let the sorter remove
+                 * duplicates by itself.
+                 *
+                 * Duplicate/conflict removal
+                 * belongs to twMerge() when
+                 * the user enables the option.
+                 */
                 preserveDuplicates:
-                    false,
+                    true,
             });
     }
 
     return sorterPromise;
 }
+
+
+/* =========================================================
+   COUNT CLASSES
+========================================================= */
+
+function countClasses(
+    classes
+) {
+    if (!classes) {
+        return 0;
+    }
+
+    return classes
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .length;
+}
+
+
+/* =========================================================
+   FORMAT ONE CLASS VALUE
+========================================================= */
+
+async function formatClassValue(
+    value,
+    {
+        sorter,
+        removeDuplicates,
+    }
+) {
+    const normalized =
+        value
+            .trim()
+            .replace(/\s+/g, " ");
+
+
+    if (!normalized) {
+        return {
+            output: "",
+            removedCount: 0,
+        };
+    }
+
+
+    /*
+     * Tailwind ordering
+     */
+
+    const [sorted] =
+        sorter.sortClassAttributes([
+            normalized,
+        ]);
+
+
+    /*
+     * No duplicate removal.
+     *
+     * Return only sorted classes.
+     */
+
+    if (!removeDuplicates) {
+        return {
+            output: sorted,
+            removedCount: 0,
+        };
+    }
+
+
+    /*
+     * Resolve duplicate/conflicting
+     * Tailwind utilities.
+     */
+
+    const merged =
+        twMerge(sorted);
+
+
+    const beforeCount =
+        countClasses(sorted);
+
+    const afterCount =
+        countClasses(merged);
+
+
+    return {
+        output: merged,
+
+        removedCount:
+            Math.max(
+                0,
+                beforeCount -
+                afterCount
+            ),
+    };
+}
+
+
+/* =========================================================
+   PROCESS HTML / JSX / MOTION
+========================================================= */
+
+/**
+ * Finds:
+ *
+ * class="..."
+ * className="..."
+ *
+ * and replaces ONLY the contents
+ * inside the attribute.
+ *
+ * Everything else remains untouched.
+ */
+async function formatMarkup(
+    source,
+    {
+        sorter,
+        removeDuplicates,
+    }
+) {
+    let removedCount = 0;
+
+
+    /*
+     * Supports:
+     *
+     * class="..."
+     * className="..."
+     *
+     * including multiline values.
+     */
+    const attributeRegex =
+        /(\b(?:className|class)\s*=\s*)(["'])([\s\S]*?)\2/g;
+
+
+    const matches = [
+        ...source.matchAll(
+            attributeRegex
+        ),
+    ];
+
+
+    /*
+     * No class/className attributes.
+     *
+     * Treat the entire input as
+     * a plain Tailwind class string.
+     */
+
+    if (matches.length === 0) {
+        return formatClassValue(
+            source,
+            {
+                sorter,
+                removeDuplicates,
+            }
+        );
+    }
+
+
+    /*
+     * Replace from the end so the
+     * original indexes remain valid.
+     */
+
+    let output = source;
+
+
+    for (
+        let index =
+            matches.length - 1;
+        index >= 0;
+        index--
+    ) {
+        const match =
+            matches[index];
+
+
+        const fullMatch =
+            match[0];
+
+        const prefix =
+            match[1];
+
+        const quote =
+            match[2];
+
+        const classValue =
+            match[3];
+
+
+        const result =
+            await formatClassValue(
+                classValue,
+                {
+                    sorter,
+                    removeDuplicates,
+                }
+            );
+
+
+        removedCount +=
+            result.removedCount;
+
+
+        const replacement =
+            `${prefix}${quote}${result.output}${quote}`;
+
+
+        const start =
+            match.index;
+
+        const end =
+            start +
+            fullMatch.length;
+
+
+        output =
+            output.slice(
+                0,
+                start
+            ) +
+            replacement +
+            output.slice(end);
+    }
+
+
+    return {
+        output,
+        removedCount,
+    };
+}
+
 
 /* =========================================================
    POST
@@ -48,15 +293,18 @@ export async function POST(
         const body =
             await request.json();
 
+
         const classes =
             typeof body.classes ===
                 "string"
                 ? body.classes.trim()
                 : "";
 
+
         const removeDuplicates =
             body.removeDuplicates ===
             true;
+
 
         /* =================================================
            EMPTY INPUT
@@ -65,48 +313,51 @@ export async function POST(
         if (!classes) {
             return NextResponse.json({
                 output: "",
+                removedCount: 0,
             });
         }
 
+
         /* =================================================
-           STEP 1
-           TAILWIND ORDER
+           GET SORTER
         ================================================= */
 
         const sorter =
             await getSorter();
 
-        const [sorted] =
-            sorter.sortClassAttributes([
-                classes,
-            ]);
 
         /* =================================================
-           STEP 2
-           OPTIONAL CONFLICT RESOLUTION
-
-           Important:
-           We only do this when the user
-           explicitly enables the option.
+           PROCESS
         ================================================= */
 
-        const output =
-            removeDuplicates
-                ? twMerge(sorted)
-                : sorted;
+        const result =
+            await formatMarkup(
+                classes,
+                {
+                    sorter,
+                    removeDuplicates,
+                }
+            );
+
 
         /* =================================================
            RESPONSE
         ================================================= */
 
         return NextResponse.json({
-            output,
+            output:
+                result.output,
+
+            removedCount:
+                result.removedCount,
         });
+
     } catch (error) {
         console.error(
             "[ClassFuse] Tailwind formatting failed:",
             error
         );
+
 
         return NextResponse.json(
             {
