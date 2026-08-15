@@ -7,6 +7,7 @@ import {
 } from "motion/react";
 import { FiMinus, FiPlus } from "react-icons/fi";
 import ProcessNote from "./FAQ/ProcessNote";
+import SectionTitle from "../../presentation/SectionTitle";
 
 /* =============================================================
    FAQ DATA
@@ -126,64 +127,9 @@ export default function FAQ() {
                     <div>
                         {/* EYEBROW */}
 
-                        <motion.div
-                            initial={{
-                                opacity: 0,
-                                y: 10,
-                            }}
-                            whileInView={{
-                                opacity: 1,
-                                y: 0,
-                            }}
-                            viewport={{
-                                once: true,
-                                amount: 0.7,
-                            }}
-                            transition={{
-                                duration: 0.5,
-                                ease: [
-                                    0.22,
-                                    1,
-                                    0.36,
-                                    1,
-                                ],
-                            }}
-                            className="
-                                flex
-                                items-center
-                                gap-3
+                        <SectionTitle title={"Questions"} titleNum={"06"} />
 
-                                font-mono
-                                text-[10px]
-                                font-semibold
-                                uppercase
-                                tracking-[0.16em]
 
-                                text-foreground-muted
-                                dark:text-dark-foreground-muted
-                            "
-                        >
-                            <span
-                                className="
-                                    text-[#668000]
-                                    dark:text-brand-lime
-                                "
-                            >
-                                06
-                            </span>
-
-                            <span
-                                className="
-                                    h-px
-                                    w-7
-
-                                    bg-border-strong
-                                    dark:bg-dark-border-strong
-                                "
-                            />
-
-                            Questions
-                        </motion.div>
 
                         {/* HEADING */}
 
@@ -286,7 +232,7 @@ export default function FAQ() {
 
                         {/* SMALL TECH NOTE */}
 
-                        <ProcessNote/>
+                        <ProcessNote />
                     </div>
 
                     {/* =================================================

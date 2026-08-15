@@ -10,6 +10,7 @@ import {
     FiShield,
 } from "react-icons/fi";
 import SyntaxButton from "../../UI/SyntaxButton";
+import SectionTitle from "../../presentation/SectionTitle";
 
 /* =============================================================
    EXAMPLES
@@ -155,59 +156,9 @@ export default function TailwindSyntax() {
                 >
                     {/* EYEBROW */}
 
-                    <motion.div
-                        initial={{
-                            opacity: 0,
-                            y: 10,
-                        }}
-                        whileInView={{
-                            opacity: 1,
-                            y: 0,
-                        }}
-                        viewport={{
-                            once: true,
-                            amount: 0.7,
-                        }}
-                        transition={{
-                            duration: 0.5,
-                            ease: [0.22, 1, 0.36, 1],
-                        }}
-                        className="
-                            flex
-                            items-center
-                            gap-3
+                    
 
-                            font-mono
-                            text-[10px]
-                            font-semibold
-                            uppercase
-                            tracking-[0.16em]
-
-                            text-foreground-muted
-                            dark:text-dark-foreground-muted
-                        "
-                    >
-                        <span
-                            className="
-                                text-[#668000]
-                                dark:text-brand-lime
-                            "
-                        >
-                            04
-                        </span>
-
-                        <span
-                            className="
-                                h-px
-                                w-7
-
-                                bg-border-strong
-                                dark:bg-dark-border-strong
-                            "
-                        />
-
-                        Tailwind stays Tailwind
-                    </motion.div>
+                    <SectionTitle title={"Tailwind stays Tailwind"} titleNum={"04"}/>
 
                     {/* COPY */}
 

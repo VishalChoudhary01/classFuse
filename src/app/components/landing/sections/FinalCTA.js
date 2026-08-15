@@ -8,6 +8,7 @@ import {
     useTransform,
 } from "motion/react";
 import { FiArrowRight, FiCheck } from "react-icons/fi";
+import SectionTitle from "../../presentation/SectionTitle";
 
 /* =============================================================
    FLOATING UTILITIES
@@ -141,61 +142,8 @@ export default function FinalCTA() {
                     EYEBROW
                 ================================================= */}
 
-                <motion.div
-                    initial={{
-                        opacity: 0,
-                        y: 10,
-                    }}
-                    whileInView={{
-                        opacity: 1,
-                        y: 0,
-                    }}
-                    viewport={{
-                        once: true,
-                        amount: 0.7,
-                    }}
-                    transition={{
-                        duration: 0.5,
-                        ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="
-                        mx-auto
-                        flex
-                        w-fit
-                        items-center
-                        gap-3
 
-                        font-mono
-                        text-[10px]
-                        font-semibold
-                        uppercase
-                        tracking-[0.16em]
-
-                        text-foreground-muted
-
-                        dark:text-dark-foreground-muted
-                    "
-                >
-                    <span
-                        className="
-                            text-[#5C7415]
-                            dark:text-brand-lime
-                        "
-                    >
-                        05
-                    </span>
-
-                    <span
-                        className="
-                            h-px
-                            w-7
-                            bg-border-strong
-                            dark:bg-dark-border-strong
-                        "
-                    />
-
-                    Back to building
-                </motion.div>
+                <SectionTitle title={"Back to building"} titleNum={"05"}/>
 
                 {/* =================================================
                     MAIN CTA STAGE
