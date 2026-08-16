@@ -63,7 +63,7 @@ export default function Navbar() {
                 duration: 0.55,
                 ease: [0.22, 1, 0.36, 1],
             }}
-            className="sticky top-0 z-40 w-full px-0 pt-0 sm:px-4 "
+            className="sticky md:top-0 -top-2.5 z-40 w-full px-0 pt-0 sm:px-4 "
         >
 
 

@@ -47,13 +47,32 @@ export default function CTALinkButton({
     const { navigate, phase } = usePageTransition();
 
     const handleNavigation = (event) => {
-        // Preserve browser behavior for Ctrl/Cmd/Shift/Alt + click
+        // Preserve browser behavior for modifier clicks
         if (
             event.metaKey ||
             event.ctrlKey ||
             event.shiftKey ||
             event.altKey
         ) {
+            return;
+        }
+
+        // Same-page anchor
+        if (href?.startsWith("#")) {
+            const target = document.querySelector(href);
+
+            if (!target) return;
+
+            event.preventDefault();
+
+            target.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+            });
+
+            // Keep the URL/hash in sync without triggering a page reload
+            window.history.pushState(null, "", href);
+
             return;
         }
 

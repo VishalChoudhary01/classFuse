@@ -298,7 +298,8 @@ export default function ScrollTransformation() {
             <div
                 className="
                     sticky
-                    top-0
+                    md:top-0
+                    top-3
 
                     flex
                     min-h-svh
