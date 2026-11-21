@@ -1,7 +1,7 @@
 # ClassFuse Authentication, Workspace History & Admin — Implementation Plan
 
 **Document status:** Implementation plan (application changes not started)  
-**Plan version:** 1.0  
+**Plan version:** 1.3  
 **Target branch:** `develop`  
 **Repository:** https://github.com/VishalChoudhary01/classFuse  
 **Production:** https://class-fuse.vercel.app  
@@ -11,30 +11,35 @@
 
 ## 1. Objective and scope
 
-Add GitHub OAuth authentication, MongoDB-backed user accounts, private formatting history, and an administrator workspace to the existing ClassFuse application.
+Add multi-method authentication (email/password, GitHub OAuth, and Google OAuth), MongoDB-backed user accounts, private formatting history, user-submitted testimonials for the public homepage, an administrator workspace, and responsive optimistic interactions to the existing ClassFuse application.
 
 This is an incremental enhancement, not a formatter rewrite or a landing-page redesign. The formatter must remain the same core product. Authentication, history persistence, and administration must be integrated around it without changing its existing formatting semantics or editor behavior.
 
 ### In scope
 
-- GitHub OAuth sign-in and sign-out.
-- Persisted users and secure sessions using MongoDB.
+- Email/password registration, login, email verification, password reset, and secure sign-out.
+- GitHub OAuth and Google OAuth sign-in/sign-up, with an extensible provider configuration for future providers.
+- One consistent user identity/profile model across all authentication methods.
+- Secure session handling, server-side route guards, account status, and role-based authorization.
+- Login, create-account, and forgot-password experiences rendered as **modal dialogs over the current page**, not separate full-page screens.
 - Server-protected `/tool` for active authenticated accounts.
 - Explicit, user-initiated formatting-history saves.
 - Maximum five saved histories per user, enforced safely on the server/database.
-- User history list, restore, and delete.
-- Account/profile page and authenticated navigation.
-- Admin dashboard, user management, history inspection/deletion, and audit events.
+- User history list, restore, delete, and optimistic UI feedback using React 19 `useOptimistic` where appropriate.
+- Authenticated users can submit and manage their own testimonials/feedback.
+- Only approved testimonials render publicly on the landing page.
+- Admin dashboard, user management, history inspection/deletion, testimonial moderation, and audit events.
 - Setup, test, deployment, and implementation documentation.
 
 ### Out of scope for this milestone
 
-- Email/password login or additional OAuth providers.
 - Billing, subscriptions, usage-based payments, or paid plans.
-- Automatic save on every keystroke.
-- Sharing histories publicly or between users.
+- Automatic saving of formatter input on every keystroke.
+- Sharing formatting histories between users.
 - Object-storage buckets, GridFS, or source-code execution.
 - Rebuilding the formatter or redesigning the landing page.
+- Public, unmoderated testimonial publishing.
+- Additional OAuth providers beyond GitHub and Google for the first release. The provider setup must remain extensible for future providers without redesigning the account model.
 
 ---
 
@@ -44,11 +49,11 @@ The initial plan is based on repository inspection performed on **21 November 20
 
 ### Branch baseline
 
-The repository already contains a `develop` branch. At inspection, `develop`, `main`, and `ui_code_optimize` all pointed to:
+The existing `develop` branch is the working branch for this feature. It was verified on **21 November 2026** at commit:
 
-`e6c2b668b39e2b0f0a0ac44f7b0878bc70a61c56`
+`a1e46578a59e3996ffaa32b4f8e3f5ab3c1f173d`
 
-All feature work for this project must stay on `develop`. Do not merge into or modify `main` without a separate explicit request.
+The latest inspected commit message was `docs added temp`. Continue on this existing branch. Do not create a new feature branch, switch this work to `main`, or modify `main` directly. Keep commits reviewable and never force-push or reset shared branch history.
 
 ### Existing stack
 
@@ -127,6 +132,20 @@ The currently inspected markup extraction targets static quoted `class` and `cla
 
 No dedicated test script was present in the inspected package manifest. Phase 1 must establish an appropriate test approach or use a test convention discovered during the deeper audit.
 
+### Existing documentation and architecture alignment
+
+The `develop` branch already contains backend-platform, backend API/database, and frontend/backend integration documents that recommend **Supabase Auth + PostgreSQL + Row Level Security**. Those documents are existing planning material and conflict with the selected architecture for this authentication/workspace milestone.
+
+For this milestone, the feature-specific architecture is **MongoDB + Auth.js**, as specified in this plan. MongoDB is the persistence source for application profiles, credential data, history, testimonials, and audit records; Auth.js manages the configured authentication providers and session integration. Do not introduce Supabase as a second identity, session, or history store, and do not build two parallel authorization systems.
+
+The conflicting documents to reconcile or clearly mark as superseded before backend implementation are:
+
+- `docs/ClassFuse_Backend_Platform_Documentation.md`
+- `docs/ClassFuse_Backend_API_Database_Business_Logic_Specification.md`
+- `docs/ClassFuse_Frontend_Backend_Integration_Master_Plan.md`
+
+Until those documents are reconciled, this feature plan is the implementation authority for authentication, persistence, history, testimonials, and admin behavior. Preserve unrelated product, formatter, and UX requirements from the other documents where they do not conflict with this architecture.
+
 ---
 
 ## 3. Product behavior and routes
@@ -134,22 +153,41 @@ No dedicated test script was present in the inspected package manifest. Phase 1 
 | Route | Access | Purpose |
 |---|---|---|
 | `/` | Public | Landing page |
-| `/login` | Public | GitHub sign-in |
 | `/tool` | Active authenticated user | Existing formatter |
 | `/history` | Active authenticated user | Own saved formatting history |
 | `/account` | Active authenticated user | Account/profile |
 | `/admin` | Admin only | Admin overview |
 | `/admin/users` | Admin only | User management |
 | `/admin/history` | Admin only | Global saved-history management |
+| `/admin/testimonials` | Admin only | Testimonial moderation queue |
 
-The landing page stays public. An anonymous visit to `/tool` redirects to `/login` with a safe return destination. After sign-in, return to that destination or default to `/tool`. Suspended users are blocked from protected pages and APIs.
+The landing page stays public. Authentication must open in a modal over the current page. An anonymous visit to `/tool` should redirect to the public landing page with a login-modal state and a safe return destination (for example `/?auth=login&callbackUrl=%2Ftool`). After successful authentication, return to that safe destination or default to `/tool`. Do not create a standalone login or registration page as the primary experience. Suspended users are blocked from protected pages and APIs.
 
-### GitHub OAuth
+### Authentication methods
 
-- GitHub OAuth is the only provider in this milestone.
-- Use the immutable GitHub numeric account ID as the external identity key. Username, email, and avatar are profile attributes, not authorization keys.
-- Request only the scopes needed for basic identity/profile. Do not request repository access.
-- Persist identities and sessions through the selected authentication adapter.
+The first release supports three authentication methods in one auth modal:
+
+1. **Email and password** — create account, sign in, verify email, request password reset, and set a new password.
+2. **GitHub OAuth** — sign in or create an account using GitHub's immutable numeric account ID.
+3. **Google OAuth** — sign in or create an account using Google's stable OpenID Connect subject (`sub`) as provider identity and require a verified email when email-based identity linking is considered.
+
+The account system must support adding another OAuth provider later by adding a provider configuration and provider-specific identity metadata, not by changing history ownership or user authorization logic.
+
+For email/password:
+
+- Normalize email addresses consistently and enforce a unique index on the normalized email for password-based accounts.
+- Hash passwords with Argon2id using a maintained Node-compatible implementation and reviewed parameters; never encrypt or store plaintext passwords. If Argon2id is not deployable in the selected Vercel runtime, use a documented, maintained alternative such as Node's built-in scrypt rather than weakening the hash parameters.
+- Require email verification before granting protected workspace access.
+- Provide a one-time, expiring, hashed verification token and a one-time, expiring, hashed password-reset token. Store only token hashes.
+- Rate-limit registration, login, verification resend, and reset requests; use generic responses that do not reveal whether an email exists.
+- Never log passwords, raw tokens, or verification/reset URLs.
+- Send transactional messages through a configured email delivery service (Resend is the proposed first provider) with verified sender-domain setup.
+
+For OAuth:
+
+- GitHub: use the immutable numeric GitHub account ID as provider identity and request only basic identity/profile scopes. Do not request repository access.
+- Google: use the provider's stable subject identifier and verify the provider's `email_verified` claim before relying on its email for any account-linking decision.
+- Never automatically merge an existing email/password account with an OAuth account solely because the email strings match. Require the user to authenticate to the existing account and explicitly link the provider, or complete an equivalent verified ownership challenge.
 - Never expose OAuth client secrets or provider tokens to browser code.
 
 ### User history
@@ -162,11 +200,22 @@ The landing page stays public. An anonymous visit to `/tool` redirects to `/logi
 - Restore should put the original input and saved options back through the existing formatter flow. Keep the saved formatted output as a historical preview/snapshot.
 - If current editor content is non-empty, ask before replacing it with a restored history.
 
+### Testimonials and public feedback
+
+- Signed-in, active users can submit one testimonial per account in the first release. They can edit or withdraw their own submission.
+- A testimonial has a moderation status: `pending`, `approved`, `rejected`, or `hidden`.
+- A new submission is always `pending`; it must never appear on the public homepage immediately.
+- Only `approved` testimonials may be returned by the public homepage query.
+- If a user edits an already approved testimonial, the updated content returns to `pending` until reviewed again. This prevents a previously approved public quote from changing without moderation.
+- The submission form should collect the feedback text and a clear public-attribution consent. Display name/avatar and optional role/company must only be shown publicly when the user explicitly consents.
+- Users can see their own testimonial's moderation state, edit a pending/rejected item, and withdraw/delete their own item.
+- The homepage renders a restrained testimonial section using approved records only. Use server-side retrieval/caching with deliberate revalidation after approval or withdrawal; do not expose pending/rejected records in HTML, client props, or public APIs.
+
 ### Admin
 
-Administrators can view user totals/status, search users, inspect a user's saved records, suspend/reactivate accounts, search/filter histories, delete histories, and delete accounts with explicit confirmation and a defined cleanup policy.
+Administrators can view user totals/status, search users, inspect a user's saved records, suspend/reactivate accounts, search/filter histories, delete histories, moderate testimonials (approve/reject/hide), and delete accounts with explicit confirmation and a defined cleanup policy.
 
-Admins may inspect saved records but must not silently impersonate users or edit the user's original source/output. Important admin actions must create audit records.
+Admins may inspect saved records but must not silently impersonate users or edit the user's original source/output. Important admin actions, including testimonial moderation and removal, must create audit records.
 
 ---
 
@@ -174,24 +223,80 @@ Admins may inspect saved records but must not silently impersonate users or edit
 
 ### 4.1 Authentication framework
 
-Use Auth.js (`next-auth`) with the GitHub provider and the official MongoDB adapter, subject to a compatibility check against the installed Next.js 16 and React 19 versions.
+Use Auth.js (`next-auth`) with GitHub and Google OAuth providers, the Credentials provider for email/password, and the official MongoDB adapter, subject to a compatibility check against the installed Next.js 16 and React 19 versions.
 
-Prefer persisted database sessions for this MongoDB-backed account system unless the selected compatible Auth.js version provides a concrete reason to use another strategy. Do not hand-roll OAuth, token signing, or browser-managed authentication tokens.
+Because Auth.js Credentials requires JWT sessions, use Auth.js JWT session strategy consistently across all three sign-in methods. The MongoDB adapter still persists OAuth user/account records; the application explicitly persists password credentials, verification/reset tokens, profiles, histories, testimonials, and audit records. Do not hand-roll OAuth or session signing, and do not claim Auth.js database-backed sessions are being used in this mixed-provider design. The server-side `sessionVersion` check described below provides revocation/status enforcement.
 
 Official references to verify at implementation time:
 
 - https://authjs.dev/getting-started/installation
 - https://authjs.dev/guides/configuring-github
+- https://authjs.dev/getting-started/providers/google
+- https://authjs.dev/getting-started/authentication/credentials
 - https://authjs.dev/reference/nextjs/adapters
 - https://authjs.dev/reference/overview
 
-### 4.2 MongoDB access
+### 4.2 Auth.js strategy when Credentials and OAuth coexist
+
+The email/password flow uses Auth.js `Credentials` with an application-owned user/password verification service. Auth.js documents that the Credentials provider does not itself persist credential users and requires JWT sessions. This is an important architectural constraint: do not assume the MongoDB adapter will automatically create or persist a password account when `authorize()` succeeds.
+
+Implementation requirements:
+
+- Use the MongoDB adapter-compatible users/accounts collections for OAuth identity/account persistence where supported. Create/manage email/password users explicitly in the same canonical Auth.js user collection and store password hashes separately in a `password_credentials` collection keyed by Auth.js user ID.
+- Use Auth.js JWT session strategy to support Credentials alongside OAuth. Do not promise database-backed Auth.js sessions in this mixed-provider configuration.
+- Persist the canonical user, linked provider identities, and credentials in MongoDB; the JWT is the session transport, not the user database.
+- Include a session-version/security-version value in the signed session token and authoritative app profile. Server guards must compare the current profile version/status to the token so password changes, account suspension, account deletion, and admin session revocation invalidate prior sessions.
+- Re-check active status and session version in every protected server access path. Do not trust only client session context.
+- Configure short, appropriate session/token lifetime and secure, HTTP-only, same-site cookies according to Auth.js and production HTTPS guidance.
+- Credentials `authorize()` must validate input, perform constant-shape failure behavior, verify the password hash using a maintained algorithm, enforce verified-email and active-account policy, and return only the minimum safe user object.
+- Do not place password hashes, reset tokens, verification tokens, or provider secrets into the Auth.js session/JWT or client session callback.
+
+This changes the earlier database-session preference: **JWT sessions are selected for compatibility with Auth.js Credentials**, while all user, account, profile, verification, reset, history, testimonial, and audit data remains persisted in MongoDB. Confirm this against the installed Auth.js version before implementation.
+
+References: https://authjs.dev/getting-started/authentication/credentials and https://authjs.dev/reference/core/providers/credentials
+
+### 4.3 Modal-first authentication UX
+
+Authentication UI must be a modal layer over the current route, not a separate login/create-account page.
+
+- Add a global auth-modal controller/provider that can open `login`, `register`, `forgot-password`, and `verify-email` states from the Navbar, landing-page CTA, and protected-route redirect.
+- Keep the current page mounted underneath the modal. Opening/closing should not reset landing-page scroll, section state, or formatter state when already on an accessible route.
+- Reflect modal state in the URL (for example `?auth=login` or `?auth=register`) so it can be reopened by a link and dismissed with browser Back/Forward. Preserve and validate a safe local `callbackUrl`.
+- On anonymous `/tool` access, show the public landing page with the login modal open and `callbackUrl=/tool`; after success, navigate to `/tool`.
+- The modal contains GitHub and Google OAuth buttons plus email/password forms. Switching between Sign in, Create account, and Forgot password occurs inside the same modal shell.
+- Include accessible focus trap, initial focus, Escape close when safe, focus restoration, keyboard navigation, loading/disabled states, field validation, generic errors, and screen-reader announcements.
+- Avoid a full-page auth route. A URL state or Next.js parallel/intercepting route may be used only if the final UX keeps the underlying page context for normal client navigation and handles direct/reloaded URLs without unexpectedly rendering a separate auth page.
+
+### 4.4 React 19 optimistic interactions (`useOptimistic`)
+
+Use React 19's built-in `useOptimistic` for interaction feedback where it materially improves perceived responsiveness. Do not add a third-party optimistic-state library.
+
+Approved initial use cases:
+
+- History delete: remove the record from the visible list immediately; restore it if the server rejects the delete.
+- History save: show a temporary pending/saving row and optimistic quota feedback, but mark it saved and count it against the real quota only after the server confirms it.
+- History restore: show the selected source/options as pending while the authoritative record loads; do not overwrite current unsaved input until confirmation and successful fetch.
+- Testimonial submission/edit: show the user's own item immediately as `Pending review`; never optimistically publish it to the public homepage.
+- Admin moderation: optimistically update the admin list/status, then reconcile with the server response; roll back and show an error if the operation fails.
+
+Rules:
+
+- `useOptimistic` state is transient UI state, not persistence and not an authorization mechanism.
+- Invoke optimistic setters inside React Actions / `startTransition` according to React's documented API.
+- Always call the server and reconcile with its canonical response.
+- Roll back visually on errors; do not display success before the server confirms it.
+- The five-history limit, testimonial approval, role/status, and ownership remain server/database authoritative.
+- Add tests for optimistic success, server rejection/rollback, overlapping actions, stale list refreshes, and quota boundary behavior.
+
+Reference: https://react.dev/reference/react/useOptimistic
+
+### 4.5 MongoDB access
 
 Use one reusable MongoDB client/connection module. Prefer the official MongoDB Node.js driver for application collections and the MongoDB adapter's supported connection model. Do not add Mongoose by default or create an unnecessary second connection pool. If an ODM is proposed, document its concrete benefit and connection lifecycle impact before adding it.
 
 Connection reuse must be safe for Next.js development hot reload and Vercel serverless execution. Use a single configured database name and environment-based connection details.
 
-### 4.3 Application profile and authorization
+### 4.6 Application profile and authorization
 
 Keep mutable application authorization data separate from adapter-managed OAuth/session records if the selected adapter does not safely support custom profile fields.
 
@@ -206,13 +311,13 @@ Shared server-only helpers should provide equivalents of:
 
 Every protected Route Handler must independently validate session, account status, role, and ownership near the data operation.
 
-### 4.4 Next.js 16 route protection
+### 4.7 Next.js 16 route protection
 
 Next.js 16 uses the `proxy.js` convention (renamed from Middleware). A `src/proxy.js` may provide an optimistic cookie/session-presence redirect if useful. It must not be the sole authorization layer or perform unnecessary database work on every request. Protected server pages, Route Handlers, and data functions must still enforce authorization.
 
 Reference: https://nextjs.org/docs/app/guides/authentication and https://nextjs.org/docs/app/api-reference/file-conventions/proxy
 
-### 4.5 Protect `/tool` without rewriting the formatter
+### 4.8 Protect `/tool` without rewriting the formatter
 
 The current `src/app/tool/page.js` is a client component. Split route authorization from client formatter behavior:
 
@@ -221,7 +326,7 @@ The current `src/app/tool/page.js` is a client component. Split route authorizat
 
 This is a responsibility split, not a formatter rewrite. Verify formatter behavior after moving the component and before adding persistence.
 
-### 4.6 Concurrency-safe five-history limit
+### 4.9 Concurrency-safe five-history limit
 
 A `countDocuments()` followed by `insertOne()` is unsafe: two concurrent requests can both see four records and create a sixth record.
 
@@ -239,34 +344,67 @@ The unique index is the final concurrency guarantee. Ensure index creation is co
 
 ## 5. Data model and indexes
 
-The final Auth.js collections must follow the official MongoDB adapter conventions for the selected version. Do not duplicate adapter-managed user/account/session lifecycle data unnecessarily.
+The final Auth.js collections must follow the official MongoDB adapter conventions for the selected version. Do not duplicate adapter-managed user/account lifecycle data unnecessarily. With JWT sessions, do not create an unused Auth.js database sessions collection unless another feature requires it.
 
 ### Application user profile
 
-Suggested `app_users` document:
+Suggested canonical application profile document (linked to the Auth.js user ID):
 
 ```js
 {
   _id: ObjectId,
-  authUserId: ObjectId,
-  githubId: String, // immutable GitHub numeric ID stored as string
-  username: String,
-  name: String,
-  email: String | null,
+  authUserId: ObjectId,         // canonical identity from Auth.js users collection
+  emailNormalized: String | null,
+  name: String | null,
+  username: String | null,
   avatar: String | null,
   role: "user" | "admin",
   status: "active" | "suspended",
+  emailVerifiedAt: Date | null,
+  sessionVersion: Number,
   createdAt: Date,
   updatedAt: Date,
   lastLoginAt: Date
 }
 ```
 
+Provider identities (GitHub numeric ID, Google `sub`, and future providers) are kept in the Auth.js adapter's accounts collection using its provider + providerAccountId identity pair. Do not add a single-provider-only `githubId` field as the canonical account identity.
+
+Suggested `password_credentials` document:
+
+```js
+{
+  _id: ObjectId,
+  authUserId: ObjectId,        // unique; one password credential per canonical user
+  passwordHash: String,        // Argon2id PHC string or approved scrypt encoding
+  passwordUpdatedAt: Date,
+  createdAt: Date,
+  updatedAt: Date
+}
+```
+
+Suggested `auth_action_tokens` document for email verification and password reset:
+
+```js
+{
+  _id: ObjectId,
+  authUserId: ObjectId,
+  purpose: "verify-email" | "reset-password",
+  tokenHash: String,           // never store the raw token
+  expiresAt: Date,
+  consumedAt: Date | null,
+  createdAt: Date
+}
+```
+
 Indexes:
 
-- Unique `authUserId`.
-- Unique `githubId`.
+- Unique `authUserId` in application profiles and `password_credentials`.
+- Unique normalized email in the canonical Auth.js users collection (verify compatibility with adapter/index setup before creating the index).
+- Unique `{ purpose: 1, tokenHash: 1 }` for action tokens and TTL/expiry cleanup where appropriate; expiry must still be checked during token consumption.
 - Role/status indexes if query patterns justify them.
+
+Do not store provider access/refresh tokens in application profiles or expose them to client sessions. Follow the adapter's storage and unlinking lifecycle.
 
 ### Formatting history
 
@@ -298,6 +436,37 @@ Indexes:
 - Listing `{ userId: 1, createdAt: -1 }`.
 - Add global admin search indexes only when justified by measured queries.
 
+### Testimonials
+
+Suggested `testimonials` document:
+
+```js
+{
+  _id: ObjectId,
+  userId: ObjectId,          // derived from authenticated profile
+  body: String,
+  displayName: String | null,
+  roleOrCompany: String | null,
+  attributionConsent: Boolean,
+  attributionConsentAt: Date | null,
+  status: "pending" | "approved" | "rejected" | "hidden",
+  submittedAt: Date,
+  updatedAt: Date,
+  reviewedAt: Date | null,
+  reviewedBy: ObjectId | null,
+  moderationNote: String | null,
+  withdrawnAt: Date | null
+}
+```
+
+Indexes:
+
+- Unique `userId` for one active testimonial per account in the first release (decide whether soft-deleted submissions retain this slot).
+- Public query index `{ status: 1, reviewedAt: -1 }` or a measured equivalent.
+- Admin review queue index `{ status: 1, submittedAt: 1 }`.
+
+Only approved and consented records are returned to public clients. Do not send pending/rejected records in the homepage response.
+
 ### Admin audit log
 
 Suggested `admin_audit_logs` document:
@@ -309,18 +478,19 @@ Suggested `admin_audit_logs` document:
   action: String,
   targetUserId: ObjectId | null,
   targetHistoryId: ObjectId | null,
+  targetTestimonialId: ObjectId | null,
   metadata: Object,
   createdAt: Date
 }
 ```
 
-Record sensitive administrative actions such as suspend/reactivate, account deletion, and admin history deletion. Do not put OAuth secrets, access tokens, or full source code in audit metadata.
+Record sensitive administrative actions such as suspend/reactivate, account deletion, history deletion, and testimonial moderation. Do not put OAuth secrets, access tokens, passwords, reset tokens, or full source code in audit metadata.
 
 ---
 
 ## 6. Proposed route and file structure
 
-Adapt this proposal to discovered conventions. Avoid duplicate providers, models, database clients, or guards.
+Adapt this proposal to discovered conventions. Avoid duplicate providers, models, database clients, or guards. The structure below deliberately has **no standalone `/login` or `/register` page**; auth views are states inside a globally mounted modal shell.
 
 ```text
 src/
@@ -330,26 +500,51 @@ src/
 │   ├── mongodb.js                   # shared MongoDB client/database
 │   ├── auth/
 │   │   ├── session.js               # current user and guards
-│   │   └── permissions.js           # role/status policy
+│   │   ├── credentials.js           # credential verification / password hash
+│   │   ├── account-linking.js       # explicit safe OAuth linking
+│   │   ├── email-tokens.js          # one-time verification/reset tokens
+│   │   └── permissions.js           # role/status/session-version policy
 │   ├── db/
 │   │   ├── collections.js           # collection/index initialization
-│   │   └── history-repository.js    # ownership-safe history operations
+│   │   ├── history-repository.js    # ownership-safe history operations
+│   │   └── testimonial-repository.js
+│   ├── email/
+│   │   └── send.js                  # transactional email provider adapter
 │   └── validation/
+│       ├── auth.js
 │       ├── history.js
+│       ├── testimonial.js
 │       └── admin.js
 └── app/
     ├── api/
     │   ├── auth/[...nextauth]/route.js
+    │   ├── auth/register/route.js
+    │   ├── auth/verify-email/route.js
+    │   ├── auth/resend-verification/route.js
+    │   ├── auth/forgot-password/route.js
+    │   ├── auth/reset-password/route.js
+    │   ├── auth/link-provider/route.js
     │   ├── user/me/route.js
     │   ├── history/route.js
     │   ├── history/[id]/route.js
+    │   ├── testimonials/route.js
+    │   ├── testimonials/[id]/route.js
     │   └── admin/
     │       ├── overview/route.js
     │       ├── users/route.js
     │       ├── users/[id]/route.js
     │       ├── history/route.js
-    │       └── history/[id]/route.js
-    ├── login/page.js
+    │       ├── history/[id]/route.js
+    │       ├── testimonials/route.js
+    │       └── testimonials/[id]/route.js
+    ├── components/
+    │   └── auth/
+    │       ├── AuthModalProvider.js
+    │       ├── AuthModal.js
+    │       ├── LoginForm.js
+    │       ├── RegisterForm.js
+    │       ├── ForgotPasswordForm.js
+    │       └── OAuthButtons.js
     ├── tool/
     │   ├── page.js                  # authenticated server entry
     │   └── FormatterClient.js       # existing client formatter
@@ -358,8 +553,11 @@ src/
     └── admin/
         ├── page.js
         ├── users/page.js
-        └── history/page.js
+        ├── history/page.js
+        └── testimonials/page.js
 ```
+
+Actual paths may be adjusted to the repository's current conventions. Auth modal provider must be mounted without breaking the existing ThemeProvider, TransitionProvider, SmoothScroll, or Navbar.
 
 ---
 
@@ -369,20 +567,21 @@ Each phase has a scope, deliverables, and acceptance gate. Do not skip a gate to
 
 ### Phase 0 — Plan and working-branch setup
 
-**Initial status:** documentation plan prepared; GitHub write/commit access still needs to be confirmed.
+**Status:** Completed — canonical plan v1.3 is being committed to the existing `develop` branch after repository access was enabled.
 
 Tasks:
 
-- Confirm `develop` branch and starting commit.
-- Add this plan document.
-- Commit the plan to `develop` before application implementation.
-- Do not add auth dependencies or change application source in the plan commit.
+- Inspect the current `develop` branch and confirm the repository structure, package versions, formatter entry points, and existing documentation.
+- Consolidate the authentication/workspace plan into the canonical path `docs/AUTHENTICATION-HISTORY-ADMIN-IMPLEMENTATION-PLAN.md`.
+- Keep all work on the existing `develop` branch; do not create a new branch or modify `main`.
+- Record the Supabase-versus-MongoDB documentation conflict and make the selected MongoDB + Auth.js architecture explicit.
+- Do not add authentication dependencies or modify application source in this documentation-only phase.
 
 Acceptance gate:
 
-- Plan is in the repository.
-- Plan commit is on `develop`.
-- No application source files or dependencies are changed in that commit.
+- The plan is committed at the canonical `docs/` path on `develop`.
+- The duplicate plan file is removed so there is one canonical authentication/workspace plan.
+- No application source files are modified in this phase.
 
 ### Phase 1 — Baseline regression audit and test contract
 
@@ -406,63 +605,80 @@ Acceptance gate:
 - The markup/Motion preservation regression is resolved or has a safe, explicitly documented boundary before auth work touches `/tool`.
 - Baseline lint/build status is recorded.
 
-### Phase 2 — MongoDB and Auth.js foundation
+### Phase 2 — MongoDB and multi-method Auth.js foundation
 
 Tasks:
 
-- Verify Auth.js, GitHub provider, MongoDB adapter, MongoDB driver, and Next.js 16 compatibility.
+- Verify current Auth.js, GitHub provider, Google provider, Credentials provider, MongoDB adapter, MongoDB driver, password-hashing implementation, email delivery package, and Next.js 16 compatibility.
+- Reconcile the Auth.js Credentials requirement for JWT sessions with OAuth adapter persistence; do not assume database sessions are compatible with Credentials.
 - Add only required dependencies.
 - Implement one reusable MongoDB client/database module.
-- Configure GitHub provider and official MongoDB adapter.
-- Add the Auth.js catch-all Route Handler.
-- Configure secure persisted sessions.
-- Create/sync the application profile with immutable GitHub ID, role, status, and timestamps.
-- Bootstrap the initial administrator from server-only `ADMIN_GITHUB_ID`.
+- Configure GitHub and Google OAuth providers and Auth.js Credentials.
+- Configure one canonical application user model for all methods; persist OAuth provider/account identities and credentials user records without duplicate users.
+- Implement registration with normalized unique email, Argon2id password hash, verification email, and one-time token lifecycle.
+- Implement login with generic failure responses, rate limiting, verified-email enforcement, and suspended-account checks.
+- Implement email verification, resend verification, forgot-password, and reset-password flows with hashed, expiring, single-use tokens.
+- Define safe explicit OAuth account linking. Never auto-link solely by matching unverified email.
+- Use JWT sessions for compatibility with Auth.js Credentials; persist `sessionVersion`/revocation state in the app profile and validate it in server guards.
+- Configure the official MongoDB adapter for OAuth identity/account persistence where supported by the chosen version.
+- Bootstrap the initial administrator from server-only immutable provider ID(s) or an explicitly provisioned admin record. Never allow registration payloads to set `role`.
 - Add environment documentation without committing secrets.
-- Ensure OAuth scopes do not include repository permissions.
+- Keep provider scopes minimal; GitHub must not request repository access.
 
 Deliverables:
 
-- Working GitHub sign-in/sign-out.
-- Persisted identity/account/session records.
-- Application profile and initial admin provisioning.
-- Local GitHub OAuth setup instructions.
+- Working GitHub OAuth, Google OAuth, and email/password registration/login.
+- Email verification and password reset.
+- Consistent MongoDB identity/profile records and safe provider linking.
+- Secure JWT session configuration with server-side revocation/status checks.
+- Local OAuth and email-delivery setup instructions.
 
 Acceptance gate:
 
-- New user is persisted on first sign-in.
-- Returning user reuses the same account.
-- Sign-out invalidates the session.
-- GitHub IDs match consistently.
+- New users can register by email/password and must verify email before protected access.
+- New users can sign in with GitHub or Google.
+- Returning users resolve to the same canonical application account.
+- Duplicate/unsafe account linking is rejected and provides a safe recovery path.
+- Password hashes use the approved password hashing algorithm; plaintext passwords and raw tokens are never stored.
+- Rate limits and generic auth errors work.
+- Password reset tokens are single-use and expire.
+- Sign-out, password change, suspension, and admin revocation invalidate/restrict existing sessions according to the documented session-version policy.
 - Admin provisioning is server-controlled.
-- No secret appears in browser bundles or committed files.
+- No secret appears in browser bundles, logs, or committed files.
 
-### Phase 3 — Server authorization and protected workspace
+### Phase 3 — Modal authentication UX, server authorization, and protected workspace
 
 Tasks:
 
-- Implement shared server-side session/profile/role/status guards.
+- Implement a global AuthModalProvider/AuthModal available from the current Navbar and landing-page CTAs.
+- Provide modal modes for Sign in, Create account, and Forgot password; show GitHub and Google OAuth options in the same shell.
+- Keep the current route mounted behind the modal; do not navigate users to a separate full-page login or registration screen.
+- Reflect modal mode in URL query state and support browser Back/Forward, refresh/deep-link behavior, Escape where safe, focus trap/restoration, keyboard access, and accessible validation/error states.
+- Redirect anonymous `/tool` visits to the public landing page with the login modal open and a safely validated callback destination of `/tool`.
+- Implement shared server-side session/profile/role/status/session-version guards.
 - Split `/tool` into an authenticated server route entry and client formatter component.
 - Preserve formatter state, props, and handlers with minimal movement.
 - Keep the landing page public.
-- Add login page and safe post-login return handling.
-- Update Navbar for signed-out and authenticated states.
+- Update Navbar for sign-in/create-account actions and authenticated avatar/profile menu.
 - Add History, Account, and conditional Admin navigation.
 - Preserve navbar motion, responsive behavior, theme toggle, page transitions, and Lenis.
 - Add an optional Next.js 16 `proxy.js` only if useful for optimistic redirects; server checks remain authoritative.
 
 Deliverables:
 
+- Modal-first auth experience over the current page.
 - Protected `/tool`.
-- Branded login page.
 - Auth-aware navigation and profile menu.
+- Account linking and session policy reflected in the UI.
 
 Acceptance gate:
 
-- Anonymous `/tool` visit redirects to login.
-- Successful login returns to the intended safe destination or `/tool`.
+- Login/create account/forgot password all render in the same modal shell.
+- Opening/closing the modal does not unnecessarily reset underlying page context.
+- Anonymous `/tool` access opens the login modal over the landing page; success returns to `/tool`.
+- OAuth and email/password flows work from the modal.
 - Active users retain all formatter interactions.
-- Suspended users cannot access protected workspace/API operations.
+- Suspended users and stale/revoked session versions cannot access protected workspace/API operations.
 - Landing page remains public.
 - Admin navigation is not available to normal users.
 
@@ -505,6 +721,8 @@ Tasks:
 - Add restore flow with confirmation when current input is non-empty.
 - Restore original source/options through existing formatter behavior.
 - Add delete confirmation and empty/loading/error states.
+- Use React 19 `useOptimistic` for history save/delete/restore interactions where useful: show pending save/delete/restore immediately, reconcile with canonical server responses, and roll back on failure.
+- Keep server quota authoritative: optimistic UI must not claim a slot has been permanently saved until the server returns success.
 - Build lightweight `/account` profile page.
 
 Deliverables:
@@ -519,9 +737,42 @@ Acceptance gate:
 - History remains private to its owner.
 - Restore does not silently replace unsaved current work.
 - User sees a clear five-record limit state.
+- Optimistic save/delete/restore states reconcile on success and roll back on API failure.
 - Formatting behavior remains unchanged.
 
-### Phase 6 — Admin workspace and audit trail
+### Phase 6 — User testimonials, moderation workflow, and public homepage rendering
+
+Tasks:
+
+- Add a testimonial model/collection with user ownership, feedback text, attribution consent, moderation status, timestamps, and reviewer metadata.
+- Allow authenticated, active users to submit one testimonial in the first release and edit/withdraw their own submission.
+- Require explicit consent before displaying a public name, avatar, role, or company. Do not assume account profile visibility equals testimonial attribution consent.
+- New and edited submissions enter `pending` status. An edit to an approved testimonial must return it to pending review.
+- Add user-facing testimonial management/status UI, including pending, approved, rejected, and withdrawn states.
+- Add a responsive testimonial section to the public landing page that fetches and renders only approved, consented testimonials.
+- Ensure pending/rejected/hidden items are never returned from public queries or included in client page data.
+- Add safe text rendering, content length limits, request validation, rate limits, and abuse-report/moderation affordances where appropriate.
+- Plan cache/revalidation so admin approval or withdrawal updates the homepage without exposing unapproved content.
+- Use `useOptimistic` for the signed-in user's own submission/edit status (show `Pending review`) while the request is in flight; public homepage must remain server-approved only.
+
+Deliverables:
+
+- User testimonial submission and management.
+- Moderated testimonial API and persistence.
+- Admin-ready moderation queue integration.
+- Public homepage testimonial section backed exclusively by approved records.
+
+Acceptance gate:
+
+- Anonymous users can see approved testimonials but cannot submit feedback.
+- Authenticated users can submit/edit/withdraw only their own testimonial.
+- New or edited testimonials never appear publicly before approval.
+- Public API/page output never includes pending/rejected/hidden records.
+- Public attribution only appears when consent is recorded.
+- Admin approval/rejection/withdrawal is reflected after safe cache revalidation.
+- Optimistic feedback rolls back or displays an error when persistence fails.
+
+### Phase 7 — Admin workspace and audit trail
 
 Tasks:
 
@@ -529,14 +780,15 @@ Tasks:
 - Build user search/list/detail screens.
 - Implement suspend/reactivate and account deletion with confirmation.
 - Build global saved-history search/filter/detail/delete.
-- Admin inspection must not mutate user source/output.
+- Build a testimonial moderation queue with pending/approved/rejected/hidden filters, preview, approve, reject, hide, and delete actions.
+- Admin inspection must not mutate user source/output or bypass testimonial consent.
 - Record important admin actions in audit collection.
 - Block suspended/deleted accounts on the next protected request and define session cleanup.
-- Define user deletion cleanup across app profile, Auth.js records, sessions, and history. Retain only minimal audit references required by policy.
+- Define user deletion cleanup across app profile, Auth.js identity/accounts, password credentials, action tokens, histories, and testimonials. Revoke JWT sessions by invalidating/deleting the authoritative profile/session version. Retain only minimal audit references required by policy.
 
 Deliverables:
 
-- `/admin`, `/admin/users`, and `/admin/history`.
+- `/admin`, `/admin/users`, `/admin/history`, and `/admin/testimonials`.
 - Admin-only APIs.
 - Audit log.
 
@@ -549,7 +801,7 @@ Acceptance gate:
 - Destructive actions require confirmation and create audit entries.
 - Browser-supplied user IDs/roles never grant authority.
 
-### Phase 7 — Security, regression, and production verification
+### Phase 8 — Security, regression, and production verification
 
 Tasks:
 
@@ -578,7 +830,7 @@ Acceptance gate:
 - `npm run build` passes.
 - Production OAuth and database connectivity are verified before release.
 
-### Phase 8 — Final documentation update and implementation record
+### Phase 9 — Final documentation update and implementation record
 
 Tasks:
 
@@ -599,7 +851,7 @@ Acceptance gate:
 
 - Documentation matches shipped code.
 - No secrets are committed.
-- Documentation update is committed to `develop` after implementation.
+- Local planning document is updated after implementation but remains outside the repository and Git history.
 
 ---
 
@@ -607,9 +859,25 @@ Acceptance gate:
 
 All endpoints require server-side authentication/authorization appropriate to the resource.
 
-### User
+### Authentication and account
 
+- `POST /api/auth/register` — create email/password account and send verification email.
+- Auth.js provider sign-in — GitHub, Google, and Credentials.
+- `POST /api/auth/verify-email` — consume one-time email verification token.
+- `POST /api/auth/resend-verification` — rate-limited verification resend.
+- `POST /api/auth/forgot-password` — generic response and send reset email when eligible.
+- `POST /api/auth/reset-password` — consume one-time reset token and update password/session version.
+- `POST /api/auth/link-provider` or the provider's supported OAuth linking flow — require an authenticated account and explicit confirmation.
 - `GET /api/user/me` — current profile and effective role/status.
+
+### Testimonials
+
+- `GET /api/testimonials` — public approved-and-consented records only.
+- `GET /api/testimonials/me` — authenticated user's own testimonial and moderation status.
+- `POST /api/testimonials` — submit testimonial; default status is pending.
+- `PATCH /api/testimonials/[id]` — edit own testimonial; any content edit returns it to pending.
+- `DELETE /api/testimonials/[id]` — withdraw/delete own testimonial.
+- Admin testimonial endpoints are listed below.
 
 ### History
 
@@ -627,6 +895,9 @@ All endpoints require server-side authentication/authorization appropriate to th
 - `DELETE /api/admin/users/[id]` — confirmed account deletion and cleanup.
 - `GET /api/admin/history` — paginated/searchable history records.
 - `DELETE /api/admin/history/[id]` — admin deletion with audit event.
+- `GET /api/admin/testimonials` — paginated moderation queue.
+- `PATCH /api/admin/testimonials/[id]` — approve/reject/hide with reviewer metadata.
+- `DELETE /api/admin/testimonials/[id]` — remove testimonial with audit event.
 
 Suggested status mapping:
 
@@ -638,8 +909,10 @@ Suggested status mapping:
 | 401 | No valid authenticated session |
 | 403 | Wrong role or suspended account |
 | 404 | Record not found or not visible to caller |
-| 409 | Five-history limit reached |
+| 409 | Five-history limit reached or conflicting account-link operation |
 | 413 | Source exceeds configured request-size limit |
+| 422 | Invalid or unverified credential/token state |
+| 429 | Rate limit exceeded |
 | 500 | Unexpected server error |
 
 Do not leak stack traces, database internals, or OAuth secrets in API responses.
@@ -657,20 +930,30 @@ MONGODB_DB=
 AUTH_SECRET=
 AUTH_GITHUB_ID=
 AUTH_GITHUB_SECRET=
+AUTH_GOOGLE_ID=
+AUTH_GOOGLE_SECRET=
 
+# Email delivery (proposed: Resend)
+RESEND_API_KEY=
+AUTH_EMAIL_FROM=
+
+# Initial admin bootstrap; store immutable provider account IDs
 ADMIN_GITHUB_ID=
+ADMIN_GOOGLE_SUB=
 ```
 
-Only add `AUTH_URL`, `AUTH_TRUST_HOST`, or other variables if the selected Auth.js version/deployment configuration actually requires them. Document the exact variables used by implementation.
+Only add `AUTH_URL`, `AUTH_TRUST_HOST`, or other variables if the selected Auth.js version/deployment configuration actually requires them. Document the exact variables used by implementation. Password hashing configuration should use safe reviewed defaults, not environment-controlled weak parameters.
 
-GitHub OAuth callback URLs for the Auth.js GitHub provider:
+OAuth callback URLs:
 
-- Local: `http://localhost:3000/api/auth/callback/github`
-- Production: `https://class-fuse.vercel.app/api/auth/callback/github`
+- GitHub local: `http://localhost:3000/api/auth/callback/github`
+- GitHub production: `https://class-fuse.vercel.app/api/auth/callback/github`
+- Google local: `http://localhost:3000/api/auth/callback/google`
+- Google production: `https://class-fuse.vercel.app/api/auth/callback/google`
 
-Use separate GitHub OAuth applications for local and production if one app cannot accommodate both callback URLs. Store credentials in local environment files and Vercel project environment settings; never commit them.
+Create separate local and production OAuth applications where provider configuration or callback restrictions require them. Store credentials in local environment files and Vercel project environment settings; never commit them.
 
-MongoDB Atlas setup must use a dedicated least-privilege database user, appropriate network access rules, and verified production connectivity.
+Email delivery setup must verify the sending domain and configure SPF/DKIM/DMARC as required by the chosen provider. MongoDB Atlas setup must use a dedicated least-privilege database user, appropriate network access rules, and verified production connectivity.
 
 ---
 
@@ -689,10 +972,18 @@ Non-negotiable requirements:
 9. Validate IDs, payload shape, input length, pagination, and filter values.
 10. Render saved source as escaped text; never execute it as HTML/JSX.
 11. Do not execute user-supplied or restored code.
-12. Define account-deletion cleanup across app profile, Auth.js identity/accounts/sessions, histories, and audit references.
+12. Define account-deletion cleanup across app profile, Auth.js identity/accounts, password credentials, action tokens, histories, testimonials, and audit references. Because sessions use JWTs, increment/revoke the profile session version and make guards reject deleted profiles; do not assume there is a database session row to delete.
 13. Keep audit metadata minimal; exclude source code and secrets.
 14. Rate-limit sensitive endpoints where appropriate.
 15. Do not treat Proxy or client-side guards as the authorization boundary.
+16. Store only Argon2id (or approved fallback) password hashes; never store plaintext passwords.
+17. Require verified email for password accounts and use hashed, single-use, expiring verification/reset tokens.
+18. Rate-limit login, registration, email resend, reset, and provider-linking operations; avoid account-enumeration responses.
+19. Never auto-link OAuth identities solely because an email string matches. Require verified ownership and an explicit linking action.
+20. Validate JWT session version against the authoritative user profile to support password-change, suspension, deletion, and admin revocation.
+21. Require explicit public-attribution consent for testimonials; serve only approved testimonials from public endpoints and homepage data.
+22. Escape/render testimonial text as text; do not interpret user feedback as HTML/MDX or executable content.
+23. Optimistic UI is never authoritative: quota, moderation, ownership, and permissions are decided by the server/database.
 
 ---
 
@@ -700,14 +991,34 @@ Non-negotiable requirements:
 
 ### Authentication/account
 
-- [ ] GitHub first login creates one linked identity/profile.
-- [ ] Returning login reuses the same account.
-- [ ] Sign-out invalidates the session.
+- [ ] Email/password registration creates one canonical user record.
+- [ ] Password is stored only as an Argon2id/approved password hash.
+- [ ] Unverified email account cannot access protected workspace.
+- [ ] Email verification token is hashed, single-use, and expires.
+- [ ] Password reset uses a hashed, single-use, expiring token.
+- [ ] Generic login/forgot-password responses do not reveal whether an email exists.
+- [ ] Login/register/resend/reset endpoints are rate-limited.
+- [ ] GitHub first login creates/reuses one linked identity/profile.
+- [ ] Google first login creates/reuses one linked identity/profile and checks verified email as required.
+- [ ] Returning OAuth login reuses the correct canonical account.
+- [ ] OAuth collision with an existing email/password account requires explicit verified linking.
+- [ ] Sign-out invalidates the client session.
+- [ ] Password change, suspension, and admin revocation invalidate older session versions.
 - [ ] Session persistence works after refresh/revisit.
 - [ ] Invalid/cancelled OAuth flow displays a useful error.
 - [ ] Missing GitHub email does not break provisioning.
-- [ ] Admin bootstrap uses immutable GitHub ID.
+- [ ] Admin bootstrap uses immutable provider identity.
 - [ ] Suspended account cannot access protected pages/APIs.
+
+### Authentication modal
+
+- [ ] Sign in, create account, and forgot password display in one modal shell.
+- [ ] Modal opens from Navbar and landing-page CTAs without navigating to a standalone auth page.
+- [ ] Underlying page remains mounted and retains scroll/context when opened/closed.
+- [ ] Modal URL state supports Back/Forward and safe callback URL handling.
+- [ ] Anonymous `/tool` visit opens login modal over landing page and returns to `/tool` after success.
+- [ ] OAuth buttons and email/password forms share consistent loading/error states.
+- [ ] Keyboard focus trap, focus restore, Escape behavior, and screen-reader labels work.
 
 ### Route access
 
@@ -730,6 +1041,29 @@ Non-negotiable requirements:
 - [ ] User cannot read/delete another user's record by changing ID.
 - [ ] Quota count remains correct after deletion/refresh.
 
+### Optimistic UI
+
+- [ ] History save displays a pending row and reconciles with the server's canonical record.
+- [ ] History save failure removes the optimistic row and preserves quota state.
+- [ ] History delete hides the row immediately and restores it on failure.
+- [ ] History restore does not replace input until confirmation and successful retrieval.
+- [ ] Concurrent optimistic actions reconcile without stale list overwrites.
+- [ ] Optimistic count never bypasses the server-enforced five-history limit.
+- [ ] Testimonial submission appears as `Pending review` in the user's own UI but not publicly.
+- [ ] Admin moderation optimistic state rolls back on failure.
+
+### Testimonials
+
+- [ ] Authenticated user can submit one testimonial.
+- [ ] Anonymous user cannot submit.
+- [ ] User can only edit/withdraw their own testimonial.
+- [ ] New testimonial is pending by default.
+- [ ] Editing approved testimonial returns it to pending.
+- [ ] Public homepage/API returns approved testimonials only.
+- [ ] Public attribution is hidden unless explicit consent was recorded.
+- [ ] Admin approve/reject/hide/delete updates the public homepage after revalidation.
+- [ ] Testimonial content limits, rate limits, and safe text rendering work.
+
 ### Admin
 
 - [ ] Dashboard aggregates match stored records.
@@ -737,6 +1071,7 @@ Non-negotiable requirements:
 - [ ] Suspend blocks the next protected request.
 - [ ] Reactivate restores access.
 - [ ] History deletion creates audit event.
+- [ ] Testimonial moderation/deletion creates audit event.
 - [ ] User deletion follows documented cleanup policy.
 - [ ] Normal user cannot promote self/another user.
 
@@ -774,86 +1109,126 @@ Non-negotiable requirements:
 
 ## 12. Git and documentation workflow
 
-All feature work stays on `develop`.
+All work for this feature must stay on the existing `develop` branch. Do not create a new feature branch for this milestone, and do not modify `main` directly.
 
-### Commit 1 — plan only
+### Branch workflow
 
-Add this document and commit it before application implementation:
+Start by synchronizing the existing branch:
 
-```text
-docs: add auth and history implementation plan
+```bash
+git fetch origin
+git switch develop
+git pull --ff-only origin develop
 ```
 
-This commit must contain documentation only. No application code, dependencies, environment files, or UI changes.
+Before each implementation session, confirm the current branch and working tree:
+
+```bash
+git branch --show-current
+git status --short
+```
+
+The expected branch is `develop`. Commit only the files related to the current phase. Do not force-push, reset shared history, or overwrite unrelated changes.
+
+### Planning document handling
+
+The canonical implementation plan is tracked at:
+
+```text
+docs/AUTHENTICATION-HISTORY-ADMIN-IMPLEMENTATION-PLAN.md
+```
+
+Keep this document in the repository during collaborative planning and implementation so the agreed scope, architecture decisions, acceptance gates, and progress remain visible on `develop`. It is documentation only: do not import it into application code, include it in a client bundle, or treat it as runtime configuration.
+
+If an app-only local source handoff is requested later, planning-only documents may be omitted from that handoff. Do not delete shared repository documentation or rewrite branch history as part of packaging unless explicitly requested.
 
 ### Implementation commits
 
-Use small, reviewable commits as phases are completed. Suggested messages:
+Use small, reviewable commits on `develop` as phases are completed. Suggested messages:
 
 ```text
+docs(auth): align workspace implementation plan
 test: add formatter regression coverage
-feat(auth): add GitHub OAuth and MongoDB sessions
-feat(auth): protect workspace and add account navigation
+docs: reconcile backend architecture references
+feat(auth): add email password and OAuth authentication
+feat(auth): add modal-first account flows and protect workspace
 feat(history): add private history persistence and quota
-feat(history): add save restore and delete workspace
-feat(admin): add user and history management
-test: verify auth history and formatter isolation
+feat(history): add optimistic save restore and delete interactions
+feat(testimonials): add moderated user feedback and homepage section
+feat(admin): add user history and testimonial management
+test: verify auth history testimonials and formatter isolation
 ```
 
-Adjust boundaries to actual changes. Do not make empty or misleading commits.
+Adjust boundaries to actual changes. Do not make empty or misleading commits. Never commit `.env`, credentials, OAuth secrets, private tokens, or generated secrets.
 
-### Final documentation commit
+### Final handoff
 
 After implementation and verification:
 
-1. Update this document with actual status and architecture.
-2. Replace proposed paths/schema with shipped details where they differ.
-3. Record real dependency versions, environment requirements, OAuth callback formats, tests/build results, and known limitations.
-4. Update README/setup documentation only where necessary.
-5. Commit documentation after implementation, for example:
+1. Update the canonical plan with the actual architecture, file paths, dependency versions, data indexes, quota strategy, security behavior, and deployment setup.
+2. Record only tests and build checks that were actually run, with their real results.
+3. Reconcile or clearly supersede legacy Supabase-based backend documents so future contributors see one selected backend architecture.
+4. Verify that no secrets are present in Git history or client bundles.
+5. Keep the canonical documentation on `develop`; exclude planning-only docs from an app-only local source handoff only when that packaging is requested.
 
-```text
-docs: record auth and history implementation results
-```
-
-Do not merge `develop` into `main` unless explicitly requested.
-
----
+Do not merge or cherry-pick this work into `main` unless explicitly requested.
 
 ## 13. Definition of done
 
 The feature is complete only when:
 
-- GitHub OAuth works locally and in production.
-- User identities and sessions are safely persisted.
+- Email/password registration/login, email verification/reset, GitHub OAuth, and Google OAuth work locally and in production.
+- OAuth account linking is explicit and verified; user identities are canonical across providers.
+- Secure sessions support server-side revocation/status checks.
+- Login, create-account, and forgot-password use an accessible modal over the current route, not standalone auth pages.
 - `/tool` is server-protected for active authenticated users.
 - Existing formatter functionality works without regression.
 - Users can explicitly save, list, restore, and delete their own histories.
+- React 19 `useOptimistic` improves history/testimonial/admin interactions with reliable rollback and server reconciliation.
 - The five-record cap is database-enforced, including concurrent saves.
+- Users can submit/edit/withdraw testimonials; only approved, consented testimonials render on the homepage.
 - Users cannot access other users' records.
 - Admin role is securely provisioned and cannot be self-assigned.
-- Admins can manage users and saved histories.
+- Admins can manage users, saved histories, and testimonial moderation.
 - Suspended accounts are blocked server-side.
 - Sensitive admin actions are audited.
 - Themes, responsiveness, Motion, GeminiBorder, and Lenis remain intact.
 - Lint and production build pass.
 - Documentation reflects shipped code.
-- Feature commits and final documentation update are on `develop`.
+- All implementation commits are on the existing `develop` branch; no new feature branch is used for this milestone.
+- The canonical implementation plan is tracked at `docs/AUTHENTICATION-HISTORY-ADMIN-IMPLEMENTATION-PLAN.md` and kept out of the application runtime/client bundle.
 
 ---
 
-## 14. Current phase status
+## 14. External implementation references to verify
+
+Use current official documentation during implementation rather than copying configuration from old tutorials:
+
+- Auth.js Credentials provider: https://authjs.dev/getting-started/authentication/credentials — Credentials does not automatically persist users and requires JWT sessions; implement user/password persistence and security logic in the application repository.
+- Auth.js GitHub provider: https://authjs.dev/getting-started/providers/github
+- Auth.js Google provider: https://authjs.dev/getting-started/providers/google — Google provides an `email_verified` claim; verify it before using email in account-link decisions.
+- Auth.js OAuth configuration: https://authjs.dev/guides/configuring-oauth-providers
+- React `useOptimistic`: https://react.dev/reference/react/useOptimistic — optimistic state is temporary and must reconcile to the canonical state when an Action completes.
+- Next.js Intercepting Routes: https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes
+- Next.js Parallel Routes: https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes
+
+The modal requirement is stricter than a conventional dedicated login page: the intended UX is a modal over the current page. Use query-backed global modal state or a carefully implemented parallel/intercepting route pattern only if it preserves that behavior on normal navigation and protected-route redirects.
+
+---
+
+## 15. Current phase status
 
 | Phase | Status | Notes |
 |---|---|---|
-| Phase 0 — Plan and branch setup | Pending commit | Plan document prepared; repository write permission must be available to commit it |
-| Phase 1 — Baseline regression audit | Not started | |
-| Phase 2 — MongoDB/Auth.js foundation | Not started | |
-| Phase 3 — Protected workspace | Not started | |
-| Phase 4 — History API and quota | Not started | |
-| Phase 5 — User history/account UI | Not started | |
-| Phase 6 — Admin workspace | Not started | |
-| Phase 7 — Security and regression verification | Not started | |
-| Phase 8 — Final documentation update | Not started | Commit after implementation |
+| Phase 0 — Plan and branch setup | Completed | `develop` inspected; plan v1.3 committed at the canonical path; duplicate plan copy removed |
+| Phase 1 — Baseline regression audit | Not started | Include reconciliation of the legacy Supabase-based planning documents |
+| Phase 2 — MongoDB and multi-method authentication | Not started | Email/password + GitHub + Google |
+| Phase 3 — Modal auth and protected workspace | Not started | No standalone auth pages |
+| Phase 4 — History API and quota | Not started | Maximum five records per user |
+| Phase 5 — User history/account UI and optimistic interactions | Not started | React 19 `useOptimistic`, rollback and server reconciliation |
+| Phase 6 — User testimonials and homepage display | Not started | Approved and consented testimonials only |
+| Phase 7 — Admin workspace and moderation | Not started | Users, histories, testimonials, audit log |
+| Phase 8 — Security and regression verification | Not started | |
+| Phase 9 — Final documentation update | Not started | Update the canonical plan with verified implementation details |
 
-**Current boundary:** this first change is documentation only. Application implementation starts after the plan is committed and reviewed.
+**Current boundary:** this is a documentation and architecture-planning change only. No application source files or formatter behavior have been changed. The next work starts with Phase 1 on the existing `develop` branch.
