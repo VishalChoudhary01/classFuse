@@ -7,7 +7,10 @@ import {
 } from "@/app/lib/auth/auth-data";
 import { checkAuthRateLimit } from "@/app/lib/auth/rate-limit";
 import { hashPassword } from "@/app/lib/auth/passwords";
-import { consumeAuthActionToken } from "@/app/lib/auth/tokens";
+import {
+    consumeAuthActionToken,
+    findAuthActionToken,
+} from "@/app/lib/auth/tokens";
 
 export const runtime = "nodejs";
 
@@ -64,19 +67,19 @@ export async function POST(request) {
             );
         }
 
-        const tokenRecord = await consumeAuthActionToken({
+        await ensureAuthIndexes();
+
+        const pendingToken = await findAuthActionToken({
             token,
             purpose: "reset-password",
         });
 
-        if (!tokenRecord) {
+        if (!pendingToken) {
             return NextResponse.json(
                 { error: "This reset link is invalid or has expired." },
                 { status: 400 }
             );
         }
-
-        await ensureAuthIndexes();
 
         const passwordHash = await hashPassword(password);
         const now = new Date();
@@ -86,6 +89,18 @@ export async function POST(request) {
 
         try {
             await session.withTransaction(async () => {
+                const tokenRecord = await consumeAuthActionToken({
+                    token,
+                    purpose: "reset-password",
+                    session,
+                });
+
+                if (!tokenRecord) {
+                    const invalidTokenError = new Error("Reset token is invalid or expired.");
+                    invalidTokenError.code = "INVALID_RESET_TOKEN";
+                    throw invalidTokenError;
+                }
+
                 const updateCredential = await db
                     .collection(AUTH_COLLECTIONS.passwords)
                     .updateOne(
@@ -141,6 +156,13 @@ export async function POST(request) {
             message: "Your password has been updated. Sign in with your new password.",
         });
     } catch (error) {
+        if (error?.code === "INVALID_RESET_TOKEN") {
+            return NextResponse.json(
+                { error: "This reset link is invalid or has expired." },
+                { status: 400 }
+            );
+        }
+
         console.error(
             "[ClassFuse] Password reset failed:",
             error?.name || "UnknownError"

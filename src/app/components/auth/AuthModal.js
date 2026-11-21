@@ -92,6 +92,48 @@ export default function AuthModal({
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState("");
     const [message, setMessage] = useState("");
+    const [isResetComplete, setIsResetComplete] = useState(false);
+    const [oauthProviders, setOAuthProviders] = useState({
+        github: false,
+        google: false,
+    });
+
+    useEffect(() => {
+        let isCurrent = true;
+
+        fetch("/api/auth/config", {
+            cache: "no-store",
+        })
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error("Auth configuration unavailable.");
+                }
+
+                return response.json();
+            })
+            .then((configuration) => {
+                if (!isCurrent) {
+                    return;
+                }
+
+                setOAuthProviders({
+                    github: configuration.providers?.github === true,
+                    google: configuration.providers?.google === true,
+                });
+            })
+            .catch(() => {
+                if (isCurrent) {
+                    setOAuthProviders({
+                        github: false,
+                        google: false,
+                    });
+                }
+            });
+
+        return () => {
+            isCurrent = false;
+        };
+    }, []);
 
     const clearFeedback = useCallback(() => {
         setError("");
@@ -102,6 +144,7 @@ export default function AuthModal({
         clearFeedback();
         setPassword("");
         setConfirmPassword("");
+        setIsResetComplete(false);
     }, [mode, clearFeedback]);
 
     useEffect(() => {
@@ -263,7 +306,9 @@ export default function AuthModal({
                 setMessage(
                     "If this email can be registered, a verification link will be sent. Check your inbox to continue."
                 );
-                onModeChange("login");
+                setPassword("");
+                setConfirmPassword("");
+                setIsSubmitting(false);
             } else if (mode === "forgot") {
                 setMessage(
                     "If an account matches that email, password reset instructions will be sent."
@@ -271,7 +316,9 @@ export default function AuthModal({
                 setIsSubmitting(false);
             } else if (mode === "reset") {
                 setMessage("Your password has been updated. You can now sign in.");
-                onModeChange("login");
+                setPassword("");
+                setConfirmPassword("");
+                setIsResetComplete(true);
                 setIsSubmitting(false);
             }
         } catch {
@@ -325,6 +372,10 @@ export default function AuthModal({
     };
 
     const isLogin = mode === "login";
+    const hasOAuthProviders =
+        oauthProviders.github || oauthProviders.google;
+    const hasBothOAuthProviders =
+        oauthProviders.github && oauthProviders.google;
     const isRegister = mode === "register";
     const isForgot = mode === "forgot";
     const isReset = mode === "reset";
@@ -452,28 +503,38 @@ export default function AuthModal({
                             </div>
                         )}
 
-                        {isLogin && (
+                        {isLogin && hasOAuthProviders && (
                             <>
-                                <div className="grid grid-cols-2 gap-2.5">
-                                    <button
-                                        type="button"
-                                        disabled={isSubmitting}
-                                        onClick={() => handleOAuth("github")}
-                                        className="flex h-10 items-center justify-center gap-2 rounded-lg border border-[#DCE2D8] bg-white text-[11.5px] font-medium text-[#30382C] transition-colors hover:border-[#BBC7B4] hover:bg-[#F6F8F4] disabled:opacity-50 dark:border-[#303B30] dark:bg-[#171D17] dark:text-[#E1E9DC] dark:hover:border-[#4B5A49] dark:hover:bg-[#1D271D]"
-                                    >
-                                        <FiGithub aria-hidden="true" className="text-[15px]" />
-                                        GitHub
-                                    </button>
+                                <div
+                                    className={
+                                        hasBothOAuthProviders
+                                            ? "grid grid-cols-2 gap-2.5"
+                                            : "grid grid-cols-1 gap-2.5"
+                                    }
+                                >
+                                    {oauthProviders.github && (
+                                        <button
+                                            type="button"
+                                            disabled={isSubmitting}
+                                            onClick={() => handleOAuth("github")}
+                                            className="flex h-10 items-center justify-center gap-2 rounded-lg border border-[#DCE2D8] bg-white text-[11.5px] font-medium text-[#30382C] transition-colors hover:border-[#BBC7B4] hover:bg-[#F6F8F4] disabled:opacity-50 dark:border-[#303B30] dark:bg-[#171D17] dark:text-[#E1E9DC] dark:hover:border-[#4B5A49] dark:hover:bg-[#1D271D]"
+                                        >
+                                            <FiGithub aria-hidden="true" className="text-[15px]" />
+                                            GitHub
+                                        </button>
+                                    )}
 
-                                    <button
-                                        type="button"
-                                        disabled={isSubmitting}
-                                        onClick={() => handleOAuth("google")}
-                                        className="flex h-10 items-center justify-center gap-2 rounded-lg border border-[#DCE2D8] bg-white text-[11.5px] font-medium text-[#30382C] transition-colors hover:border-[#BBC7B4] hover:bg-[#F6F8F4] disabled:opacity-50 dark:border-[#303B30] dark:bg-[#171D17] dark:text-[#E1E9DC] dark:hover:border-[#4B5A49] dark:hover:bg-[#1D271D]"
-                                    >
-                                        <FaGoogle aria-hidden="true" className="text-[13px] text-[#4285F4]" />
-                                        Google
-                                    </button>
+                                    {oauthProviders.google && (
+                                        <button
+                                            type="button"
+                                            disabled={isSubmitting}
+                                            onClick={() => handleOAuth("google")}
+                                            className="flex h-10 items-center justify-center gap-2 rounded-lg border border-[#DCE2D8] bg-white text-[11.5px] font-medium text-[#30382C] transition-colors hover:border-[#BBC7B4] hover:bg-[#F6F8F4] disabled:opacity-50 dark:border-[#303B30] dark:bg-[#171D17] dark:text-[#E1E9DC] dark:hover:border-[#4B5A49] dark:hover:bg-[#1D271D]"
+                                        >
+                                            <FaGoogle aria-hidden="true" className="text-[13px] text-[#4285F4]" />
+                                            Google
+                                        </button>
+                                    )}
                                 </div>
 
                                 <div className="my-5 flex items-center gap-3">
@@ -486,7 +547,15 @@ export default function AuthModal({
                             </>
                         )}
 
-                        <form onSubmit={handleSubmit} className="space-y-3.5">
+                        {isReset && isResetComplete ? (
+                            <div
+                                role="status"
+                                className="rounded-lg border border-[#CFE0C6] bg-[#F0F7EB] px-3.5 py-3 text-[12px] leading-5 text-[#49663C] dark:border-[#365336] dark:bg-[#162216] dark:text-[#B9D5A8]"
+                            >
+                                {message}
+                            </div>
+                        ) : (
+                            <form onSubmit={handleSubmit} className="space-y-3.5">
                             {isRegister && (
                                 <Field
                                     label="Your name"
@@ -591,6 +660,7 @@ export default function AuthModal({
                                 )}
                             </button>
                         </form>
+                        )}
 
                         {isLogin && (
                             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[11px]">

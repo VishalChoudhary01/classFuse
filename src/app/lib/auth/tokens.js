@@ -36,9 +36,33 @@ export async function issueAuthActionToken({
     return token;
 }
 
+export async function findAuthActionToken({
+    token,
+    purpose,
+}) {
+    if (
+        typeof token !== "string" ||
+        !/^[a-f0-9]{64}$/i.test(token)
+    ) {
+        return null;
+    }
+
+    await ensureAuthIndexes();
+
+    const db = await getDb();
+
+    return db.collection(AUTH_COLLECTIONS.actionTokens).findOne({
+        purpose,
+        tokenHash: hashToken(token),
+        expiresAt: { $gt: new Date() },
+        consumedAt: null,
+    });
+}
+
 export async function consumeAuthActionToken({
     token,
     purpose,
+    session,
 }) {
     if (
         typeof token !== "string" ||
@@ -65,6 +89,7 @@ export async function consumeAuthActionToken({
             },
             {
                 returnDocument: "before",
+                ...(session ? { session } : {}),
             }
         );
 

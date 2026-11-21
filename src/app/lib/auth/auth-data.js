@@ -125,10 +125,17 @@ export async function ensureApplicationProfile({
             $set: {
                 updatedAt: now,
                 lastLoginAt: now,
-                name: user?.name || null,
-                avatar: user?.image || null,
+                ...(user && Object.prototype.hasOwnProperty.call(user, "name")
+                    ? { name: user.name || null }
+                    : {}),
+                ...(user && Object.prototype.hasOwnProperty.call(user, "image")
+                    ? { avatar: user.image || null }
+                    : {}),
                 ...(user?.email
                     ? { emailNormalized: normalizeEmail(user.email) }
+                    : {}),
+                ...(user && Object.prototype.hasOwnProperty.call(user, "emailVerified")
+                    ? { emailVerifiedAt: user.emailVerified || null }
                     : {}),
             },
         },
