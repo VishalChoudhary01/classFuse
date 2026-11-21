@@ -1,0 +1,183 @@
+import NextAuth from "next-auth";
+import Credentials from "next-auth/providers/credentials";
+import GitHub from "next-auth/providers/github";
+import Google from "next-auth/providers/google";
+import { MongoDBAdapter } from "@auth/mongodb-adapter";
+
+import { DATABASE_NAME, getMongoClient } from "@/app/lib/mongodb";
+import {
+    AUTH_COLLECTIONS,
+    ensureApplicationProfile,
+    ensureAuthIndexes,
+    normalizeEmail,
+} from "@/app/lib/auth/auth-data";
+import { checkAuthRateLimit } from "@/app/lib/auth/rate-limit";
+import { verifyPassword } from "@/app/lib/auth/passwords";
+
+const providers = [];
+
+if (process.env.AUTH_GITHUB_ID && process.env.AUTH_GITHUB_SECRET) {
+    providers.push(GitHub);
+}
+
+if (process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET) {
+    providers.push(Google);
+}
+
+providers.push(
+    Credentials({
+        id: "credentials",
+        name: "Email and password",
+        credentials: {
+            email: {
+                label: "Email",
+                type: "email",
+                placeholder: "you@example.com",
+            },
+            password: {
+                label: "Password",
+                type: "password",
+            },
+        },
+        async authorize(credentials, request) {
+            const email = normalizeEmail(credentials?.email);
+            const password = credentials?.password;
+
+            if (
+                !email ||
+                typeof password !== "string" ||
+                email.length > 320 ||
+                password.length === 0 ||
+                Buffer.byteLength(password, "utf8") > 1024
+            ) {
+                return null;
+            }
+
+            const limit = await checkAuthRateLimit({
+                request,
+                scope: "credentials-login",
+                identifier: email,
+                maxAttempts: 8,
+                windowMs: 15 * 60 * 1000,
+            });
+
+            if (!limit.allowed) {
+                return null;
+            }
+
+            await ensureAuthIndexes();
+
+            const db = getMongoClient().db(DATABASE_NAME);
+            const user = await db
+                .collection(AUTH_COLLECTIONS.users)
+                .findOne({ email });
+
+            if (!user?.emailVerified) {
+                return null;
+            }
+
+            const authUserId = String(user._id);
+            const [credential, appProfile] = await Promise.all([
+                db.collection(AUTH_COLLECTIONS.passwords).findOne({
+                    authUserId,
+                }),
+                db.collection(AUTH_COLLECTIONS.profiles).findOne({
+                    authUserId,
+                }),
+            ]);
+
+            if (
+                !credential?.passwordHash ||
+                !appProfile ||
+                appProfile.status !== "active"
+            ) {
+                return null;
+            }
+
+            const isValid = await verifyPassword(
+                password,
+                credential.passwordHash
+            );
+
+            if (!isValid) {
+                return null;
+            }
+
+            return {
+                id: authUserId,
+                name: user.name || null,
+                email: user.email,
+                image: user.image || null,
+            };
+        },
+    })
+);
+
+export const { handlers, auth, signIn, signOut } = NextAuth({
+    adapter: MongoDBAdapter(getMongoClient, {
+        databaseName: DATABASE_NAME,
+    }),
+    providers,
+    secret: process.env.AUTH_SECRET,
+    trustHost: true,
+    session: {
+        strategy: "jwt",
+        maxAge: 7 * 24 * 60 * 60,
+    },
+    pages: {
+        signIn: "/",
+        error: "/",
+    },
+    callbacks: {
+        async signIn({ account, profile }) {
+            /*
+             * Google must assert that it verified the primary email.
+             * GitHub account linking remains Auth.js default-safe; we do not
+             * enable automatic linking based only on matching email.
+             */
+            if (
+                account?.provider === "google" &&
+                profile?.email_verified !== true
+            ) {
+                return false;
+            }
+
+            return true;
+        },
+
+        async jwt({ token, user, account }) {
+            if (user?.id) {
+                token.sub = String(user.id);
+            }
+
+            if (token.sub && (user || account)) {
+                const appProfile = await ensureApplicationProfile({
+                    authUserId: token.sub,
+                    user,
+                    account,
+                });
+
+                token.sessionVersion = appProfile.sessionVersion;
+                token.role = appProfile.role;
+            }
+
+            return token;
+        },
+
+        async session({ session, token }) {
+            if (session.user && token.sub) {
+                session.user.id = token.sub;
+                session.user.role =
+                    typeof token.role === "string"
+                        ? token.role
+                        : "user";
+                session.user.sessionVersion =
+                    Number.isInteger(token.sessionVersion)
+                        ? token.sessionVersion
+                        : 0;
+            }
+
+            return session;
+        },
+    },
+});

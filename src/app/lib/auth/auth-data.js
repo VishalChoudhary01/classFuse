@@ -116,8 +116,6 @@ export async function ensureApplicationProfile({
         {
             $setOnInsert: {
                 authUserId: userId,
-                name: user?.name || null,
-                avatar: user?.image || null,
                 role: isConfiguredAdmin ? "admin" : "user",
                 status: "active",
                 emailVerifiedAt: null,
@@ -127,11 +125,11 @@ export async function ensureApplicationProfile({
             $set: {
                 updatedAt: now,
                 lastLoginAt: now,
+                name: user?.name || null,
+                avatar: user?.image || null,
                 ...(user?.email
                     ? { emailNormalized: normalizeEmail(user.email) }
                     : {}),
-                ...(user?.name ? { name: user.name } : {}),
-                ...(user?.image ? { avatar: user.image } : {}),
             },
         },
         { upsert: true }
