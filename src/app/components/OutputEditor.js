@@ -10,6 +10,7 @@ import {
     FiClipboard,
     FiSliders,
     FiLayers,
+    FiSave,
 } from "react-icons/fi";
 
 import { TbFilter2Check } from "react-icons/tb";
@@ -29,6 +30,12 @@ export default function OutputEditor({
     isSorting,
 
     removedDuplicatesCount = 0,
+    onSaveHistory,
+    canSaveHistory = false,
+    isSavingHistory = false,
+    isHistorySaved = false,
+    historyQuotaUsed = 0,
+    historyQuotaLimit = 5,
 }) {
     const outputWords = output
         ? output.split(" ")
@@ -982,6 +989,113 @@ export default function OutputEditor({
                         )}
 
                     </AnimatePresence>
+
+
+                    {/* =================================================
+                        SAVE TO PRIVATE HISTORY
+                    ================================================= */}
+
+                    <motion.button
+                        type="button"
+                        disabled={
+                            !canSaveHistory ||
+                            isSavingHistory ||
+                            isHistorySaved
+                        }
+                        onClick={(event) => {
+                            event.stopPropagation();
+                            onSaveHistory?.();
+                        }}
+                        whileHover={
+                            canSaveHistory && !isHistorySaved
+                                ? { y: -1 }
+                                : undefined
+                        }
+                        whileTap={
+                            canSaveHistory && !isHistorySaved
+                                ? { scale: 0.96 }
+                                : undefined
+                        }
+                        transition={{ duration: 0.15 }}
+                        aria-label={
+                            isSavingHistory
+                                ? "Saving to history"
+                                : isHistorySaved
+                                    ? "Saved to history"
+                                    : "Save to private history"
+                        }
+                        title={
+                            isHistorySaved
+                                ? "Saved to private history"
+                                : `Save to history · ${historyQuotaUsed} of ${historyQuotaLimit} used`
+                        }
+                        className={`
+                            group
+                            flex
+                            h-8
+                            shrink-0
+                            items-center
+                            justify-center
+                            gap-1.5
+                            rounded-md
+                            border
+                            px-2
+                            text-[11px]
+                            font-medium
+                            transition-all
+                            duration-200
+                            focus-visible:outline-none
+                            focus-visible:ring-2
+                            focus-visible:ring-brand-green/20
+                            sm:px-2.5
+                            ${!canSaveHistory || isSavingHistory
+                                ? `
+                                    cursor-not-allowed
+                                    border-editor-border
+                                    bg-editor-surface-subtle
+                                    text-editor-text-muted
+                                    opacity-60
+                                    dark:border-dark-editor-border
+                                    dark:bg-dark-editor-surface-subtle
+                                    dark:text-dark-editor-text-muted
+                                `
+                                : isHistorySaved
+                                    ? `
+                                        border-editor-border-success
+                                        bg-editor-surface-success
+                                        text-editor-success
+                                        dark:border-dark-editor-border-success
+                                        dark:bg-dark-editor-surface-success
+                                        dark:text-dark-editor-success
+                                    `
+                                    : `
+                                        border-brand-lime/70
+                                        bg-brand-lime/15
+                                        text-[#526D28]
+                                        hover:border-brand-lime
+                                        hover:bg-brand-lime/25
+                                        dark:text-[#C5DA9A]
+                                    `
+                            }
+                        `}
+                    >
+                        {isSavingHistory ? (
+                            <>
+                                <FiSave aria-hidden="true" className="animate-pulse text-[13px]" />
+                                <span className="hidden sm:inline">Saving</span>
+                            </>
+                        ) : isHistorySaved ? (
+                            <>
+                                <FiCheck aria-hidden="true" className="text-[13px]" />
+                                <span className="hidden sm:inline">Saved</span>
+                            </>
+                        ) : (
+                            <>
+                                <FiSave aria-hidden="true" className="text-[13px]" />
+                                <span className="hidden sm:inline">Save</span>
+                            </>
+                        )}
+                    </motion.button>
 
 
                     {/* =================================================

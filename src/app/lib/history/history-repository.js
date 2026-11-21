@@ -139,7 +139,6 @@ export async function listHistoryRecords(userId) {
             { userId: ownerId },
             {
                 projection: {
-                    originalInput: 0,
                     formattedOutput: 0,
                 },
             }

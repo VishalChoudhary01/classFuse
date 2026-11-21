@@ -19,27 +19,22 @@ import {
 } from "@/app/lib/formatTailwindClasses";
 
 import GeminiBorder from "@/app/components/HOC/motion/GeminiBorder";
+import Link from "next/link";
+import { useFormatterDraft } from "@/app/Provider/FormatterDraftProvider";
 
 
 export default function Formatter() {
-  const [input, setInput] =
-    useState("");
-
+  const {
+    input,
+    setInput,
+    sortEnabled,
+    setSortEnabled,
+    removeDuplicates,
+    setRemoveDuplicates,
+  } = useFormatterDraft();
 
   const [copied, setCopied] =
     useState(false);
-
-
-  const [
-    sortEnabled,
-    setSortEnabled,
-  ] = useState(false);
-
-
-  const [
-    removeDuplicates,
-    setRemoveDuplicates,
-  ] = useState(false);
 
 
   const [
@@ -58,6 +53,15 @@ export default function Formatter() {
     isSorting,
     setIsSorting,
   ] = useState(false);
+
+  const [isSavingHistory, setIsSavingHistory] = useState(false);
+  const [isHistorySaved, setIsHistorySaved] = useState(false);
+  const [historyFeedback, setHistoryFeedback] = useState("");
+  const [historyQuota, setHistoryQuota] = useState({
+    used: 0,
+    limit: 5,
+    remaining: 5,
+  });
 
 
   const timeoutRef =
@@ -132,6 +136,8 @@ export default function Formatter() {
 
     let cancelled = false;
 
+    setIsSorting(true);
+
 
     /*
      * Small debounce so the API isn't
@@ -141,9 +147,6 @@ export default function Formatter() {
     const timer =
       setTimeout(
         async () => {
-          setIsSorting(true);
-
-
           try {
             const result =
               await sortTailwindClasses(
@@ -225,6 +228,119 @@ export default function Formatter() {
         .length;
 
     }, [output]);
+
+
+  /* =========================================================
+     HISTORY QUOTA
+  ========================================================= */
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetch("/api/history", {
+      cache: "no-store",
+      signal: controller.signal,
+    })
+      .then((response) => {
+        if (!response.ok) {
+          return null;
+        }
+
+        return response.json();
+      })
+      .then((result) => {
+        if (result?.quota) {
+          setHistoryQuota(result.quota);
+        }
+      })
+      .catch((error) => {
+        if (error?.name !== "AbortError") {
+          console.error("Unable to load history quota:", error);
+        }
+      });
+
+    return () => controller.abort();
+  }, []);
+
+
+  useEffect(() => {
+    setIsHistorySaved(false);
+    setHistoryFeedback("");
+  }, [
+    input,
+    sortEnabled,
+    removeDuplicates,
+  ]);
+
+
+  /* =========================================================
+     SAVE HISTORY
+  ========================================================= */
+
+  const handleSaveHistory = async () => {
+    if (
+      !input.trim() ||
+      !output.trim() ||
+      isSorting ||
+      isSavingHistory ||
+      isHistorySaved
+    ) {
+      return;
+    }
+
+    setIsSavingHistory(true);
+    setHistoryFeedback("");
+
+    try {
+      const response = await fetch("/api/history", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          originalInput: input,
+          formattedOutput: output,
+          options: {
+            sortEnabled,
+            removeDuplicates: sortEnabled && removeDuplicates,
+          },
+          removedCount: removedDuplicatesCount,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (response.status === 409) {
+        setHistoryQuota({
+          used: result.limit || historyQuota.limit,
+          limit: result.limit || historyQuota.limit,
+          remaining: 0,
+        });
+        setHistoryFeedback(
+          "Your saved history is full. Remove an item to save another."
+        );
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error(
+          result.error || "This result could not be saved."
+        );
+      }
+
+      setHistoryQuota(result.quota);
+      setIsHistorySaved(true);
+      setHistoryFeedback(
+        `Saved to your private history · ${result.quota.used}/${result.quota.limit}`
+      );
+    } catch (error) {
+      setHistoryFeedback(
+        error?.message || "This result could not be saved. Try again."
+      );
+    } finally {
+      setIsSavingHistory(false);
+    }
+  };
 
 
   /* =========================================================
@@ -388,10 +504,42 @@ export default function Formatter() {
               removedDuplicatesCount={
                 removedDuplicatesCount
               }
+
+              onSaveHistory={handleSaveHistory}
+              canSaveHistory={Boolean(
+                input.trim() &&
+                output.trim() &&
+                !isSorting &&
+                !isSavingHistory
+              )}
+              isSavingHistory={isSavingHistory}
+              isHistorySaved={isHistorySaved}
+              historyQuotaUsed={historyQuota.used}
+              historyQuotaLimit={historyQuota.limit}
             />
           </GeminiBorder>
 
         </div>
+
+        {historyFeedback && (
+          <motion.div
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            role="status"
+            className="mx-3 mb-3 flex items-center justify-between gap-3 rounded-lg border border-editor-border bg-editor-surface px-3.5 py-2.5 text-[11px] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted sm:mx-4"
+          >
+            <span className="min-w-0">{historyFeedback}</span>
+
+            {historyFeedback.includes("history is full") && (
+              <Link
+                href="/history"
+                className="shrink-0 font-semibold text-editor-success underline decoration-editor-success/30 underline-offset-4 dark:text-dark-editor-success"
+              >
+                Manage history
+              </Link>
+            )}
+          </motion.div>
+        )}
       </div>
 
 

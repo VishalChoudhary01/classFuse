@@ -13,6 +13,7 @@ import {
     FiLogOut,
     FiLayers,
     FiChevronDown,
+    FiClock,
 } from "react-icons/fi";
 import clsx from "clsx";
 import { signOut, useSession } from "next-auth/react";
@@ -23,6 +24,7 @@ import BrandInfo from "@/app/components/UI/BrandInfo";
 import LinkButton from "../UI/LinkButton";
 import usePageTransition from "@/app/hooks/usePageTransition";
 import { useAuthModal } from "@/app/components/auth/AuthModalProvider";
+import { useFormatterDraft } from "@/app/Provider/FormatterDraftProvider";
 
 export default function Navbar() {
     const { scrollY } = useScroll();
@@ -31,6 +33,7 @@ export default function Navbar() {
     const { navigate, phase } = usePageTransition();
     const { data: session, status } = useSession();
     const { openAuth } = useAuthModal();
+    const { clearDraft } = useFormatterDraft();
 
     useMotionValueEvent(scrollY, "change", (latest) => {
         setScrolled(latest > 20);
@@ -199,10 +202,23 @@ export default function Navbar() {
                                                 Open workspace
                                             </Link>
 
+                                            <Link
+                                                href="/history"
+                                                role="menuitem"
+                                                onClick={() => setProfileMenuOpen(false)}
+                                                className="flex items-center gap-2 rounded-lg px-2.5 py-2.5 text-[11px] text-[#475141] transition-colors hover:bg-[#EEF3E9] dark:text-[#D1DCCB] dark:hover:bg-[#202A20]"
+                                            >
+                                                <FiClock className="text-[13px]" />
+                                                Formatting history
+                                            </Link>
+
                                             <button
                                                 type="button"
                                                 role="menuitem"
-                                                onClick={() => signOut({ callbackUrl: "/" })}
+                                                onClick={() => {
+                                                    clearDraft();
+                                                    signOut({ callbackUrl: "/" });
+                                                }}
                                                 className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2.5 text-left text-[11px] text-[#8C5148] transition-colors hover:bg-[#F8EEEB] dark:text-[#D79A90] dark:hover:bg-[#2A1D1A]"
                                             >
                                                 <FiLogOut className="text-[13px]" />
