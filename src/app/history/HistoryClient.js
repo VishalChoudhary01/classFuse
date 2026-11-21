@@ -58,7 +58,7 @@ function ActionButton({
             type="button"
             disabled={disabled}
             onClick={onClick}
-            className={\`
+            className={`
                 inline-flex
                 h-8
                 items-center
@@ -76,8 +76,8 @@ function ActionButton({
                 focus-visible:ring-brand-green/30
                 disabled:cursor-not-allowed
                 disabled:opacity-50
-                \${toneClass}
-            \`}
+                ${toneClass}
+            `}
         >
             {children}
         </button>
@@ -221,7 +221,7 @@ export default function HistoryClient() {
 
     const fetchHistoryItem = async (id) => {
         const response = await fetch(
-            \`/api/history/\${encodeURIComponent(id)}\`,
+            `/api/history/${encodeURIComponent(id)}`,
             { cache: "no-store" }
         );
 
@@ -298,7 +298,7 @@ export default function HistoryClient() {
 
             try {
                 const response = await fetch(
-                    \`/api/history/\${encodeURIComponent(targetId)}\`,
+                    `/api/history/${encodeURIComponent(targetId)}`,
                     { method: "DELETE" }
                 );
 
