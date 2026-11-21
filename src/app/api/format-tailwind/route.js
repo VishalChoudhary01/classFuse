@@ -8,6 +8,10 @@ import {
     twMerge,
 } from "tailwind-merge";
 
+import {
+    isMarkupSource,
+} from "@/app/lib/formatTailwindClasses";
+
 export const runtime = "nodejs";
 
 let sorterPromise = null;
@@ -198,6 +202,18 @@ async function formatMarkup(
      */
 
     if (matches.length === 0) {
+        /*
+         * Markup without static quoted class attributes must remain source
+         * code. Never feed dynamic JSX expressions or Motion props to the
+         * Tailwind sorter as if they were utility classes.
+         */
+        if (isMarkupSource(source)) {
+            return {
+                output: source,
+                removedCount: 0,
+            };
+        }
+
         return formatClassValue(
             source,
             {
@@ -206,7 +222,6 @@ async function formatMarkup(
             }
         );
     }
-
 
     /*
      * Replace from the end so the
@@ -297,7 +312,7 @@ export async function POST(
         const classes =
             typeof body.classes ===
                 "string"
-                ? body.classes.trim()
+                ? body.classes
                 : "";
 
 
@@ -310,7 +325,7 @@ export async function POST(
            EMPTY INPUT
         ================================================= */
 
-        if (!classes) {
+        if (!classes.trim()) {
             return NextResponse.json({
                 output: "",
                 removedCount: 0,
