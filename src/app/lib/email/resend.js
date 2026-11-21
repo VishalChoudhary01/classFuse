@@ -77,3 +77,44 @@ export async function sendVerificationEmail({
         throw new Error("Verification email could not be delivered.");
     }
 }
+
+
+export async function sendPasswordResetEmail({
+    email,
+    name,
+    token,
+}) {
+    const { resend, from, baseUrl } = getEmailConfiguration();
+    const resetUrl = new URL("/", baseUrl);
+
+    resetUrl.searchParams.set("auth", "reset");
+    resetUrl.searchParams.set("token", token);
+
+    const safeName = escapeHtml(name || "there");
+    const greeting = "Hi " + (name || "there") + ",";
+    const html = [
+        "<p>Hi " + safeName + ",</p>",
+        "<p>A request was made to reset your ClassFuse password.</p>",
+        '<p><a href="' + resetUrl.toString() + '">Reset password</a></p>',
+        "<p>This link expires in 20 minutes. If you did not request a reset, you can ignore this email.</p>",
+    ].join("");
+
+    const result = await resend.emails.send({
+        from,
+        to: email,
+        subject: "Reset your ClassFuse password",
+        text: [
+            greeting,
+            "",
+            "Reset your ClassFuse password using this link:",
+            resetUrl.toString(),
+            "",
+            "This link expires in 20 minutes. If you did not request a reset, you can ignore this email.",
+        ].join("\n"),
+        html,
+    });
+
+    if (result.error) {
+        throw new Error("Password reset email could not be delivered.");
+    }
+}
