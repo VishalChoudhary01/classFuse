@@ -216,7 +216,7 @@ export default function Navbar() {
                                 onClick={() => openAuth("login")}
                                 className="flex h-9 items-center justify-center rounded-lg border border-[#A8C83A] bg-brand-lime px-4 text-[11px] font-semibold text-[#202816] shadow-[0_2px_8px_rgba(111,143,31,0.16)] transition-[transform,background-color,box-shadow] duration-150 hover:bg-[#C0E34C] hover:shadow-[0_4px_12px_rgba(111,143,31,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/35 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#090B09]"
                             >
-                                Open ClassFuse
+                                Sign In
                             </motion.button>
                         ) : (
                             <span

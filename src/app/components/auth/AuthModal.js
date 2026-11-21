@@ -15,13 +15,13 @@ import {
 import {
     FiArrowRight,
     FiCheckCircle,
-    FiGithub,
     FiLock,
     FiMail,
-    FiShield,
+    FiUser,
     FiX,
 } from "react-icons/fi";
-import { FaGoogle } from "react-icons/fa";
+import { FaGithub } from "react-icons/fa";
+import { FcGoogle } from "react-icons/fc";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 
@@ -388,14 +388,6 @@ export default function AuthModal({
                 ? "Choose a new password"
                 : "Welcome back";
 
-    const description = isRegister
-        ? "Save your Tailwind work and return to it whenever you need."
-        : isForgot
-            ? "We'll send a secure reset link to your account email."
-            : isReset
-                ? "Choose a new password for your ClassFuse account."
-                : "Sign in to keep your formatting work close at hand.";
-
     if (!mode) {
         return null;
     }
@@ -421,7 +413,6 @@ export default function AuthModal({
                     role="dialog"
                     aria-modal="true"
                     aria-labelledby="classfuse-auth-title"
-                    aria-describedby="classfuse-auth-description"
                     initial={{ opacity: 0, y: 16, scale: 0.985 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.99 }}
@@ -464,24 +455,12 @@ export default function AuthModal({
 
                     <div className="px-5 pb-6 pt-6 sm:px-7 sm:pb-7">
                         <div className="mb-5">
-                            <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-[#DCE6D5] bg-[#F0F5EB] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-[#647D52] dark:border-[#344632] dark:bg-[#182218] dark:text-[#A8C58C]">
-                                <FiShield aria-hidden="true" className="text-[10px]" />
-                                Personal developer workspace
-                            </div>
-
                             <h2
                                 id="classfuse-auth-title"
                                 className="text-[24px] font-semibold leading-[1.15] tracking-[-0.045em] text-[#20261E] dark:text-[#EDF2E9]"
                             >
                                 {title}
                             </h2>
-
-                            <p
-                                id="classfuse-auth-description"
-                                className="mt-2 max-w-[340px] text-[12.5px] leading-5 text-[#737C6F] dark:text-[#9AA494]"
-                            >
-                                {description}
-                            </p>
                         </div>
 
                         {verificationStatus === "success" && isLogin && (
@@ -497,13 +476,13 @@ export default function AuthModal({
                             </div>
                         )}
 
-                        {getProviderErrorMessage(authError) && isLogin && (
+                        {getProviderErrorMessage(authError) && (isLogin || isRegister) && (
                             <div className="mb-4 rounded-lg border border-[#E8D8BE] bg-[#FBF5EA] px-3 py-2.5 text-[11.5px] leading-5 text-[#8A6934] dark:border-[#5A482D] dark:bg-[#261F13] dark:text-[#D5B982]">
                                 {getProviderErrorMessage(authError)}
                             </div>
                         )}
 
-                        {isLogin && hasOAuthProviders && (
+                        {(isLogin || isRegister) && hasOAuthProviders && (
                             <>
                                 <div
                                     className={
@@ -519,7 +498,7 @@ export default function AuthModal({
                                             onClick={() => handleOAuth("github")}
                                             className="flex h-10 items-center justify-center gap-2 rounded-lg border border-[#DCE2D8] bg-white text-[11.5px] font-medium text-[#30382C] transition-colors hover:border-[#BBC7B4] hover:bg-[#F6F8F4] disabled:opacity-50 dark:border-[#303B30] dark:bg-[#171D17] dark:text-[#E1E9DC] dark:hover:border-[#4B5A49] dark:hover:bg-[#1D271D]"
                                         >
-                                            <FiGithub aria-hidden="true" className="text-[15px]" />
+                                            <FaGithub aria-hidden="true" className="text-[15px]" />
                                             GitHub
                                         </button>
                                     )}
@@ -531,7 +510,7 @@ export default function AuthModal({
                                             onClick={() => handleOAuth("google")}
                                             className="flex h-10 items-center justify-center gap-2 rounded-lg border border-[#DCE2D8] bg-white text-[11.5px] font-medium text-[#30382C] transition-colors hover:border-[#BBC7B4] hover:bg-[#F6F8F4] disabled:opacity-50 dark:border-[#303B30] dark:bg-[#171D17] dark:text-[#E1E9DC] dark:hover:border-[#4B5A49] dark:hover:bg-[#1D271D]"
                                         >
-                                            <FaGoogle aria-hidden="true" className="text-[13px] text-[#4285F4]" />
+                                            <FcGoogle aria-hidden="true" className="text-[15px]" />
                                             Google
                                         </button>
                                     )}
@@ -559,7 +538,7 @@ export default function AuthModal({
                             {isRegister && (
                                 <Field
                                     label="Your name"
-                                    icon={FiShield}
+                                    icon={FiUser}
                                     type="text"
                                     name="name"
                                     autoComplete="name"
@@ -715,10 +694,6 @@ export default function AuthModal({
                             </p>
                         )}
 
-                        <div className="mt-5 flex items-center justify-center gap-1.5 text-center font-mono text-[9px] tracking-[0.02em] text-[#9AA293] dark:text-[#748071]">
-                            <FiLock aria-hidden="true" className="text-[10px]" />
-                            Your saved code remains private to your account.
-                        </div>
                     </div>
                 </motion.section>
             </motion.div>
