@@ -7,6 +7,7 @@ export const AUTH_COLLECTIONS = Object.freeze({
     passwords: "password_credentials",
     actionTokens: "auth_action_tokens",
     rateLimits: "auth_rate_limits",
+    histories: "formatting_histories",
 });
 
 export function normalizeEmail(value) {
