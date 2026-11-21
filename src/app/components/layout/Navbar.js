@@ -9,7 +9,6 @@ import {
 import Link from "next/link";
 import { useState } from "react";
 import {
-    FiGithub,
     FiLogOut,
     FiLayers,
     FiChevronDown,
@@ -21,7 +20,6 @@ import { signOut, useSession } from "next-auth/react";
 import ThemeToggle from "@/app/components/UI/ThemeToggle";
 import Logo from "@/app/components/UI/Logo";
 import BrandInfo from "@/app/components/UI/BrandInfo";
-import LinkButton from "../UI/LinkButton";
 import usePageTransition from "@/app/hooks/usePageTransition";
 import { useAuthModal } from "@/app/components/auth/AuthModalProvider";
 import { useFormatterDraft } from "@/app/Provider/FormatterDraftProvider";
@@ -128,24 +126,6 @@ export default function Navbar() {
                     </Link>
 
                     <div className="flex items-center gap-2">
-                        <span className="hidden md:block">
-                            <LinkButton
-                                href="https://github.com/VishalChoudhary01"
-                                external
-                                icon={FiGithub}
-                                ariaLabel="View ClassFuse on GitHub"
-                                title="GitHub"
-                                className="hidden sm:flex"
-                            >
-                                <span className="hidden md:inline">GitHub</span>
-                            </LinkButton>
-                        </span>
-
-                        <div
-                            aria-hidden="true"
-                            className="mx-1 hidden h-5 w-px bg-[#E5E9E2] sm:block dark:bg-dark-border"
-                        />
-
                         {status === "authenticated" ? (
                             <div className="relative">
                                 <motion.button
@@ -234,13 +214,9 @@ export default function Navbar() {
                                 whileHover={{ y: -1 }}
                                 whileTap={{ scale: 0.97 }}
                                 onClick={() => openAuth("login")}
-                                className="flex h-9 items-center gap-1.5 rounded-lg border border-[#B7CB90] bg-[#F3F8EA] px-3 text-[11px] font-semibold text-[#465F2D] shadow-[0_1px_3px_rgba(54,80,30,0.06)] transition-colors hover:border-[#9DBB68] hover:bg-[#EAF3DB] dark:border-[#40533A] dark:bg-[#172117] dark:text-[#C5DCA9] dark:hover:border-[#5A744E] dark:hover:bg-[#1D2A1C]"
+                                className="flex h-9 items-center justify-center rounded-lg border border-[#A8C83A] bg-brand-lime px-4 text-[11px] font-semibold text-[#202816] shadow-[0_2px_8px_rgba(111,143,31,0.16)] transition-[transform,background-color,box-shadow] duration-150 hover:bg-[#C0E34C] hover:shadow-[0_4px_12px_rgba(111,143,31,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/35 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#090B09]"
                             >
-                                Sign in
-                                <FiLogOut
-                                    aria-hidden="true"
-                                    className="rotate-180 text-[12px]"
-                                />
+                                Open ClassFuse
                             </motion.button>
                         ) : (
                             <span
