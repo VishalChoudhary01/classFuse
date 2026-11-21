@@ -10,7 +10,7 @@ import {
 import { checkAuthRateLimit } from "@/app/lib/auth/rate-limit";
 import { hashPassword } from "@/app/lib/auth/passwords";
 import { issueAuthActionToken } from "@/app/lib/auth/tokens";
-import { sendVerificationEmail } from "@/app/lib/email/resend";
+import { sendVerificationEmail } from "@/app/lib/email/gmail";
 
 export const runtime = "nodejs";
 

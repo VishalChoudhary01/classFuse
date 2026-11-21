@@ -8,7 +8,7 @@ import {
 } from "@/app/lib/auth/auth-data";
 import { checkAuthRateLimit } from "@/app/lib/auth/rate-limit";
 import { issueAuthActionToken } from "@/app/lib/auth/tokens";
-import { sendPasswordResetEmail } from "@/app/lib/email/resend";
+import { sendPasswordResetEmail } from "@/app/lib/email/gmail";
 
 export const runtime = "nodejs";
 
