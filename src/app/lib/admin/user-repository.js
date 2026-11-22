@@ -38,24 +38,14 @@ async function ensureAdminUserIndexes() {
 
       const db = await getDb();
 
-      await Promise.all([
-        db.collection(AUTH_COLLECTIONS.profiles).createIndex(
-          { status: 1, createdAt: -1 },
-          { name: "app_profiles_status_created" },
-        ),
-        db.collection(AUTH_COLLECTIONS.profiles).createIndex(
-          { emailNormalized: 1 },
-          { name: "app_profiles_email_normalized" },
-        ),
-        db.collection(AUTH_COLLECTIONS.adminAuditLogs).createIndex(
-          { targetUserId: 1, createdAt: -1 },
-          { name: "admin_audit_user_created" },
-        ),
-        db.collection(AUTH_COLLECTIONS.adminAuditLogs).createIndex(
-          { actorUserId: 1, createdAt: -1 },
-          { name: "admin_audit_user_actor_created" },
-        ),
-      ]);
+      await db.collection(AUTH_COLLECTIONS.profiles).createIndex(
+        { status: 1, createdAt: -1 },
+        { name: "app_profiles_status_created" },
+      );
+      await db.collection(AUTH_COLLECTIONS.profiles).createIndex(
+        { emailNormalized: 1 },
+        { name: "app_profiles_email_normalized" },
+      );
     })();
   }
 
@@ -73,7 +63,11 @@ async function getActivityMaps(userIds) {
   }
 
   const db = await getDb();
-  const objectIds = userIds.map((userId) => new ObjectId(userId));
+  const objectIds = userIds.map(toUserObjectId).filter(Boolean);
+
+  if (!objectIds.length) {
+    return { historyCounts: new Map(), testimonialCounts: new Map() };
+  }
 
   const [historyRows, testimonialRows] = await Promise.all([
     db.collection(AUTH_COLLECTIONS.histories).aggregate([
@@ -123,11 +117,7 @@ export async function listAdminUsers({
   page = 1,
   limit = 20,
 } = {}) {
-  await Promise.all([
-    ensureAdminUserIndexes(),
-    ensureHistoryIndexes(),
-    ensureTestimonialIndexes(),
-  ]);
+  await ensureAdminUserIndexes();
 
   const db = await getDb();
   const profiles = db.collection(AUTH_COLLECTIONS.profiles);
@@ -159,7 +149,7 @@ export async function listAdminUsers({
     ];
   }
 
-  const [records, total] = await Promise.all([
+  const [records, total, totalUsers, activeUsers, suspendedUsers] = await Promise.all([
     profiles
       .find(filter, {
         projection: {
@@ -179,6 +169,9 @@ export async function listAdminUsers({
       .limit(safeLimit)
       .toArray(),
     profiles.countDocuments(filter),
+    profiles.countDocuments({}),
+    profiles.countDocuments({ status: "active" }),
+    profiles.countDocuments({ status: "suspended" }),
   ]);
 
   const userIds = records.map((profile) => profile.authUserId).filter(Boolean);
@@ -200,6 +193,12 @@ export async function listAdminUsers({
 
   return {
     items,
+    summary: {
+      total: totalUsers,
+      active: activeUsers,
+      suspended: suspendedUsers,
+      matches: total,
+    },
     pagination: {
       page: safePage,
       limit: safeLimit,
@@ -221,11 +220,7 @@ export async function getAdminUserDetail(userId) {
     return null;
   }
 
-  await Promise.all([
-    ensureAdminUserIndexes(),
-    ensureHistoryIndexes(),
-    ensureTestimonialIndexes(),
-  ]);
+  await ensureAdminUserIndexes();
 
   const db = await getDb();
 
@@ -403,11 +398,7 @@ export async function deleteAdminUser({ actor, userId }) {
     return { ok: false, reason: "CANNOT_DELETE_SELF" };
   }
 
-  await Promise.all([
-    ensureAdminUserIndexes(),
-    ensureHistoryIndexes(),
-    ensureTestimonialIndexes(),
-  ]);
+  await ensureAdminUserIndexes();
 
   const client = getMongoClient();
   const db = client.db(DATABASE_NAME);
