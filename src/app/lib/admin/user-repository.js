@@ -59,17 +59,17 @@ async function ensureAdminUserIndexes() {
 
 async function getActivityMaps(userIds) {
   if (!userIds.length) {
-    return { historyCounts: new Map(), testimonialCounts: new Map() };
+    return { historyCounts: new Map(), testimonialCounts: new Map(), activityAvailable: true };
   }
 
   const db = await getDb();
   const objectIds = userIds.map(toUserObjectId).filter(Boolean);
 
   if (!objectIds.length) {
-    return { historyCounts: new Map(), testimonialCounts: new Map() };
+    return { historyCounts: new Map(), testimonialCounts: new Map(), activityAvailable: false };
   }
 
-  const [historyRows, testimonialRows] = await Promise.all([
+  const [historyResult, testimonialResult] = await Promise.allSettled([
     db.collection(AUTH_COLLECTIONS.histories).aggregate([
       { $match: { userId: { $in: objectIds } } },
       { $group: { _id: "$userId", count: { $sum: 1 } } },
@@ -80,9 +80,13 @@ async function getActivityMaps(userIds) {
     ]).toArray(),
   ]);
 
+  const historyRows = historyResult.status === "fulfilled" ? historyResult.value : [];
+  const testimonialRows = testimonialResult.status === "fulfilled" ? testimonialResult.value : [];
+
   return {
     historyCounts: new Map(historyRows.map((row) => [row._id.toString(), row.count])),
     testimonialCounts: new Map(testimonialRows.map((row) => [row._id.toString(), row.count])),
+    activityAvailable: historyResult.status === "fulfilled" && testimonialResult.status === "fulfilled",
   };
 }
 
@@ -175,7 +179,7 @@ export async function listAdminUsers({
   ]);
 
   const userIds = records.map((profile) => profile.authUserId).filter(Boolean);
-  const { historyCounts, testimonialCounts } = await getActivityMaps(userIds);
+  const { historyCounts, testimonialCounts, activityAvailable } = await getActivityMaps(userIds);
 
   const items = records.map((profile) => ({
     id: profile.authUserId,
@@ -187,8 +191,8 @@ export async function listAdminUsers({
     createdAt: profile.createdAt || null,
     updatedAt: profile.updatedAt || null,
     lastLoginAt: profile.lastLoginAt || null,
-    historyCount: historyCounts.get(profile.authUserId) || 0,
-    testimonialCount: testimonialCounts.get(profile.authUserId) || 0,
+    historyCount: activityAvailable ? historyCounts.get(profile.authUserId) || 0 : null,
+    testimonialCount: activityAvailable ? testimonialCounts.get(profile.authUserId) || 0 : null,
   }));
 
   return {
@@ -198,6 +202,9 @@ export async function listAdminUsers({
       active: activeUsers,
       suspended: suspendedUsers,
       matches: total,
+    },
+    dataQuality: {
+      activityAvailable,
     },
     pagination: {
       page: safePage,
