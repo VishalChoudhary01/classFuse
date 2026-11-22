@@ -358,7 +358,7 @@ export async function updateAdminUserStatus({ actor, userId, status }) {
 
       const result = await profiles.updateOne(
         { authUserId: userId, role: "user", status: previous.status },
-        { $set: { status, updatedAt: new Date() } },
+        { $inc: { sessionVersion: 1 }, $set: { status, updatedAt: new Date() } },
         { session },
       );
 
@@ -421,33 +421,31 @@ export async function deleteAdminUser({ actor, userId }) {
 
       const now = new Date();
 
-      await Promise.all([
-        db.collection(AUTH_COLLECTIONS.histories).deleteMany(
-          { userId: ownerId },
-          { session },
-        ),
-        db.collection(AUTH_COLLECTIONS.testimonials).deleteMany(
-          { userId: ownerId },
-          { session },
-        ),
-        db.collection(AUTH_COLLECTIONS.accounts).deleteMany(
-          { userId: ownerId },
-          { session },
-        ),
-        db.collection(AUTH_COLLECTIONS.passwords).deleteMany(
-          { authUserId: userId },
-          { session },
-        ),
-        db.collection(AUTH_COLLECTIONS.actionTokens).deleteMany(
-          { authUserId: userId },
-          { session },
-        ),
-        db.collection(AUTH_COLLECTIONS.users).deleteOne(
-          { _id: ownerId },
-          { session },
-        ),
-        profiles.deleteOne({ _id: profile._id }, { session }),
-      ]);
+      await db.collection(AUTH_COLLECTIONS.histories).deleteMany(
+        { userId: ownerId },
+        { session },
+      );
+      await db.collection(AUTH_COLLECTIONS.testimonials).deleteMany(
+        { userId: ownerId },
+        { session },
+      );
+      await db.collection(AUTH_COLLECTIONS.accounts).deleteMany(
+        { userId: ownerId },
+        { session },
+      );
+      await db.collection(AUTH_COLLECTIONS.passwords).deleteMany(
+        { authUserId: userId },
+        { session },
+      );
+      await db.collection(AUTH_COLLECTIONS.actionTokens).deleteMany(
+        { authUserId: userId },
+        { session },
+      );
+      await db.collection(AUTH_COLLECTIONS.users).deleteOne(
+        { _id: ownerId },
+        { session },
+      );
+      await profiles.deleteOne({ _id: profile._id }, { session });
 
       await writeAdminAuditLog({
         actor,
