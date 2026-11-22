@@ -47,6 +47,14 @@ async function ensureAdminUserIndexes() {
           { emailNormalized: 1 },
           { name: "app_profiles_email_normalized" },
         ),
+        db.collection(AUTH_COLLECTIONS.adminAuditLogs).createIndex(
+          { targetUserId: 1, createdAt: -1 },
+          { name: "admin_audit_user_created" },
+        ),
+        db.collection(AUTH_COLLECTIONS.adminAuditLogs).createIndex(
+          { actorUserId: 1, createdAt: -1 },
+          { name: "admin_audit_user_actor_created" },
+        ),
       ]);
     })();
   }
