@@ -36,6 +36,13 @@ export async function ensureAuthIndexes() {
                         name: "auth_users_email_unique",
                     }
                 ),
+                db.collection(AUTH_COLLECTIONS.accounts).createIndex(
+                    { provider: 1, providerAccountId: 1 },
+                    {
+                        unique: true,
+                        name: "auth_accounts_provider_identity_unique",
+                    }
+                ),
                 db.collection(AUTH_COLLECTIONS.profiles).createIndex(
                     { authUserId: 1 },
                     {
