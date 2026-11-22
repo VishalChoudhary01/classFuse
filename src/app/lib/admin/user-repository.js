@@ -1,7 +1,5 @@
 import { ObjectId } from "mongodb";
 import { AUTH_COLLECTIONS, ensureAuthIndexes } from "@/app/lib/auth/auth-data";
-import { ensureHistoryIndexes } from "@/app/lib/history/history-repository";
-import { ensureTestimonialIndexes } from "@/app/lib/testimonials/testimonial-repository";
 import { DATABASE_NAME, getDb, getMongoClient } from "@/app/lib/mongodb";
 
 const USER_STATUSES = new Set(["all", "active", "suspended"]);
