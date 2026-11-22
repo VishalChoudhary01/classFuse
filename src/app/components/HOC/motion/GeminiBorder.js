@@ -1,19 +1,17 @@
 "use client";
 
-
 export default function GeminiBorder({
-    children,
-    active = true,
-    continuous = false,
-    className = "",
-    radius = "20px",
-    borderWidth = 2,
+  children,
+  active = true,
+  continuous = false,
+  className = "",
+  radius = "20px",
+  borderWidth = 2,
 }) {
-    const shouldAnimate =
-        active || continuous;
-    return (
-        <div
-            className={`
+  const shouldAnimate = active || continuous;
+  return (
+    <div
+      className={`
                 gemini-border-wrapper
                 relative
                 min-h-0
@@ -22,13 +20,13 @@ export default function GeminiBorder({
                 self-stretch
                 ${className}
             `}
-            style={{
-                "--gemini-border-width": `${borderWidth}px`,
-                "--gemini-border-radius": radius,
-            }}
-        >
-            <div
-                className="
+      style={{
+        "--gemini-border-width": `${borderWidth}px`,
+        "--gemini-border-radius": radius,
+      }}
+    >
+      <div
+        className="
                     relative
                     flex
                     h-full
@@ -37,13 +35,13 @@ export default function GeminiBorder({
                     w-full
                     flex-col
                 "
-            >
-                {children}
-            </div>
+      >
+        {children}
+      </div>
 
-            <div
-                aria-hidden="true"
-                className={`
+      <div
+        aria-hidden="true"
+        className={`
                     gemini-border-overlay
                     pointer-events-none
                     absolute
@@ -52,7 +50,7 @@ export default function GeminiBorder({
                     ${shouldAnimate ? "is-active" : ""}
                     ${continuous ? "is-continuous" : ""}
                 `}
-            />
-        </div>
-    );
+      />
+    </div>
+  );
 }

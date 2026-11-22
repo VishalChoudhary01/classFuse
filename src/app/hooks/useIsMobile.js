@@ -1,26 +1,26 @@
-"use client"
+"use client";
 import { useEffect, useState } from "react";
 
 function useIsMobile() {
-    const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
-    useEffect(() => {
-        const media = window.matchMedia("(max-width: 639px)");
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 639px)");
 
-        const update = () => {
-            setIsMobile(media.matches);
-        };
+    const update = () => {
+      setIsMobile(media.matches);
+    };
 
-        update();
+    update();
 
-        media.addEventListener("change", update);
+    media.addEventListener("change", update);
 
-        return () => {
-            media.removeEventListener("change", update);
-        };
-    }, []);
+    return () => {
+      media.removeEventListener("change", update);
+    };
+  }, []);
 
-    return isMobile;
+  return isMobile;
 }
 
-export default useIsMobile
+export default useIsMobile;

@@ -1,58 +1,57 @@
 "use client";
 
 import { motion } from "motion/react";
-
-import ProcessWord from "./ProcessWord";
 import ProcessArrow from "./ProcessArrow";
+import ProcessWord from "./ProcessWord";
 
 const processContainerVariants = {
-    hidden: {
-        opacity: 0,
+  hidden: {
+    opacity: 0,
+  },
+
+  visible: {
+    opacity: 1,
+
+    transition: {
+      duration: 0.35,
+      ease: [0.22, 1, 0.36, 1],
+
+      staggerChildren: 0.12,
+      delayChildren: 0.08,
     },
-
-    visible: {
-        opacity: 1,
-
-        transition: {
-            duration: 0.35,
-            ease: [0.22, 1, 0.36, 1],
-
-            staggerChildren: 0.12,
-            delayChildren: 0.08,
-        },
-    },
+  },
 };
 
 const labelVariants = {
-    hidden: {
-        opacity: 0,
-        y: 5,
-        filter: "blur(3px)",
-    },
+  hidden: {
+    opacity: 0,
+    y: 5,
+    filter: "blur(3px)",
+  },
 
-    visible: {
-        opacity: 1,
-        y: 0,
-        filter: "blur(0px)",
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
 
-        transition: {
-            duration: 0.4,
-            ease: [0.22, 1, 0.36, 1],
-        },
+    transition: {
+      duration: 0.4,
+      ease: [0.22, 1, 0.36, 1],
     },
+  },
 };
 
 function ProcessNote() {
-    return (
-        <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{
-                once: true,
-                amount: 0.7,
-            }}
-            variants={processContainerVariants}
-            className="
+  return (
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{
+        once: true,
+        amount: 0.7,
+      }}
+      variants={processContainerVariants}
+      className="
                 mt-10
 
                 hidden
@@ -67,14 +66,14 @@ function ProcessNote() {
 
                 lg:block
             "
-        >
-            {/* =================================================
+    >
+      {/* =================================================
                 LABEL
             ================================================= */}
 
-            <motion.div
-                variants={labelVariants}
-                className="
+      <motion.div
+        variants={labelVariants}
+        className="
                     font-mono
                     text-[8px]
                     font-semibold
@@ -85,16 +84,16 @@ function ProcessNote() {
 
                     dark:text-brand-lime
                 "
-            >
-                The whole idea
-            </motion.div>
+      >
+        The whole idea
+      </motion.div>
 
-            {/* =================================================
+      {/* =================================================
                 PROCESS
             ================================================= */}
 
-            <motion.div
-                className="
+      <motion.div
+        className="
                     mt-2
 
                     flex
@@ -110,37 +109,27 @@ function ProcessNote() {
                     text-foreground-subtle
                     dark:text-dark-foreground-subtle
                 "
-            >
-                <ProcessWord>
-                    multiline
-                </ProcessWord>
+      >
+        <ProcessWord>multiline</ProcessWord>
 
-                <ProcessArrow />
+        <ProcessArrow />
 
-                <ProcessWord>
-                    clean
-                </ProcessWord>
+        <ProcessWord>clean</ProcessWord>
 
-                <ProcessArrow />
+        <ProcessArrow />
 
-                <ProcessWord>
-                    dedupe
-                </ProcessWord>
+        <ProcessWord>dedupe</ProcessWord>
 
-                <ProcessArrow />
+        <ProcessArrow />
 
-                <ProcessWord>
-                    order?
-                </ProcessWord>
+        <ProcessWord>order?</ProcessWord>
 
-                <ProcessArrow />
+        <ProcessArrow />
 
-                <ProcessWord>
-                    copy
-                </ProcessWord>
-            </motion.div>
-        </motion.div>
-    );
+        <ProcessWord>copy</ProcessWord>
+      </motion.div>
+    </motion.div>
+  );
 }
 
 export default ProcessNote;

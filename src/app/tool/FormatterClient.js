@@ -1,27 +1,16 @@
 "use client";
 
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { motion } from "motion/react";
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { CopyToast, InputEditor, OutputEditor } from "@/app/components";
 
-import {
-  CopyToast,
-  InputEditor,
-  OutputEditor,
-} from "@/app/components";
-
+import GeminiBorder from "@/app/components/HOC/motion/GeminiBorder";
 import {
   normalizeClasses,
   sortTailwindClasses,
 } from "@/app/lib/formatTailwindClasses";
-
-import GeminiBorder from "@/app/components/HOC/motion/GeminiBorder";
-import Link from "next/link";
 import { useFormatterDraft } from "@/app/Provider/FormatterDraftProvider";
-
 
 export default function Formatter() {
   const {
@@ -32,27 +21,15 @@ export default function Formatter() {
     removeDuplicates,
     setRemoveDuplicates,
   } = useFormatterDraft();
+  const previousDraftRef = useRef({ input, sortEnabled, removeDuplicates });
 
-  const [copied, setCopied] =
-    useState(false);
+  const [copied, setCopied] = useState(false);
 
+  const [sortedOutput, setSortedOutput] = useState("");
 
-  const [
-    sortedOutput,
-    setSortedOutput,
-  ] = useState("");
+  const [removedDuplicatesCount, setRemovedDuplicatesCount] = useState(0);
 
-
-  const [
-    removedDuplicatesCount,
-    setRemovedDuplicatesCount,
-  ] = useState(0);
-
-
-  const [
-    isSorting,
-    setIsSorting,
-  ] = useState(false);
+  const [isSorting, setIsSorting] = useState(false);
 
   const [isSavingHistory, setIsSavingHistory] = useState(false);
   const [isHistorySaved, setIsHistorySaved] = useState(false);
@@ -63,32 +40,21 @@ export default function Formatter() {
     remaining: 5,
   });
 
-
-  const timeoutRef =
-    useRef(null);
-
+  const timeoutRef = useRef(null);
 
   /* =========================================================
      NORMALIZE INPUT
   ========================================================= */
 
-  const normalizedOutput =
-    useMemo(() => {
-      return normalizeClasses(
-        input
-      );
-    }, [input]);
-
+  const normalizedOutput = useMemo(() => {
+    return normalizeClasses(input);
+  }, [input]);
 
   /* =========================================================
      OUTPUT
   ========================================================= */
 
-  const output =
-    sortEnabled
-      ? sortedOutput
-      : normalizedOutput;
-
+  const output = sortEnabled ? sortedOutput : normalizedOutput;
 
   /* =========================================================
      TAILWIND SORTING
@@ -103,19 +69,14 @@ export default function Formatter() {
      */
 
     if (!sortEnabled) {
-      setSortedOutput(
-        normalizedOutput
-      );
+      setSortedOutput(normalizedOutput);
 
-      setRemovedDuplicatesCount(
-        0
-      );
+      setRemovedDuplicatesCount(0);
 
       setIsSorting(false);
 
       return;
     }
-
 
     /*
      * No input.
@@ -124,111 +85,66 @@ export default function Formatter() {
     if (!normalizedOutput) {
       setSortedOutput("");
 
-      setRemovedDuplicatesCount(
-        0
-      );
+      setRemovedDuplicatesCount(0);
 
       setIsSorting(false);
 
       return;
     }
 
-
     let cancelled = false;
 
     setIsSorting(true);
-
 
     /*
      * Small debounce so the API isn't
      * called on every single keystroke.
      */
 
-    const timer =
-      setTimeout(
-        async () => {
-          try {
-            const result =
-              await sortTailwindClasses(
-                normalizedOutput,
-                {
-                  removeDuplicates,
-                }
-              );
+    const timer = setTimeout(async () => {
+      try {
+        const result = await sortTailwindClasses(normalizedOutput, {
+          removeDuplicates,
+        });
 
+        if (!cancelled) {
+          setSortedOutput(result.output);
 
-            if (!cancelled) {
-              setSortedOutput(
-                result.output
-              );
+          setRemovedDuplicatesCount(removeDuplicates ? result.removedCount : 0);
+        }
+      } catch (error) {
+        console.error("Tailwind formatting failed:", error);
 
+        if (!cancelled) {
+          setSortedOutput(normalizedOutput);
 
-              setRemovedDuplicatesCount(
-                removeDuplicates
-                  ? result.removedCount
-                  : 0
-              );
-            }
-
-          } catch (error) {
-            console.error(
-              "Tailwind formatting failed:",
-              error
-            );
-
-
-            if (!cancelled) {
-              setSortedOutput(
-                normalizedOutput
-              );
-
-              setRemovedDuplicatesCount(
-                0
-              );
-            }
-
-          } finally {
-            if (!cancelled) {
-              setIsSorting(false);
-            }
-          }
-        },
-        200
-      );
-
+          setRemovedDuplicatesCount(0);
+        }
+      } finally {
+        if (!cancelled) {
+          setIsSorting(false);
+        }
+      }
+    }, 200);
 
     return () => {
       cancelled = true;
 
-      clearTimeout(
-        timer
-      );
+      clearTimeout(timer);
     };
-
-  }, [
-    normalizedOutput,
-    sortEnabled,
-    removeDuplicates,
-  ]);
-
+  }, [normalizedOutput, sortEnabled, removeDuplicates]);
 
   /* =========================================================
      CLASS COUNT
   ========================================================= */
 
-  const classCount =
-    useMemo(() => {
-      if (!output) {
-        return 0;
-      }
+  const classCount = useMemo(() => {
+    if (!output) {
+      return 0;
+    }
 
-      return output
-        .split(/\s+/)
-        .filter(Boolean)
-        .length;
-
-    }, [output]);
-
+    return output.split(/\s+/).filter(Boolean).length;
+  }, [output]);
 
   /* =========================================================
      HISTORY QUOTA
@@ -262,17 +178,21 @@ export default function Formatter() {
     return () => controller.abort();
   }, []);
 
-
   useEffect(() => {
-    setIsHistorySaved(false);
-    setHistoryFeedback("");
-  }, [
-    input,
-    sortEnabled,
-    removeDuplicates,
-  ]);
+    const previousDraft = previousDraftRef.current;
 
+    const hasDraftChanged =
+      previousDraft.input !== input ||
+      previousDraft.sortEnabled !== sortEnabled ||
+      previousDraft.removeDuplicates !== removeDuplicates;
 
+    if (hasDraftChanged) {
+      setIsHistorySaved(false);
+      setHistoryFeedback("");
+    }
+
+    previousDraftRef.current = { input, sortEnabled, removeDuplicates };
+  }, [input, sortEnabled, removeDuplicates]);
   /* =========================================================
      SAVE HISTORY
   ========================================================= */
@@ -317,75 +237,54 @@ export default function Formatter() {
           remaining: 0,
         });
         setHistoryFeedback(
-          "Your saved history is full. Remove an item to save another."
+          "Your saved history is full. Remove an item to save another.",
         );
         return;
       }
 
       if (!response.ok) {
-        throw new Error(
-          result.error || "This result could not be saved."
-        );
+        throw new Error(result.error || "This result could not be saved.");
       }
 
       setHistoryQuota(result.quota);
       setIsHistorySaved(true);
       setHistoryFeedback(
-        `Saved to your private history · ${result.quota.used}/${result.quota.limit}`
+        `Saved to your private history · ${result.quota.used}/${result.quota.limit}`,
       );
     } catch (error) {
       setHistoryFeedback(
-        error?.message || "This result could not be saved. Try again."
+        error?.message || "This result could not be saved. Try again.",
       );
     } finally {
       setIsSavingHistory(false);
     }
   };
 
-
   /* =========================================================
      COPY
   ========================================================= */
 
-  const handleCopy =
-    async () => {
-      if (!output) {
-        return;
+  const handleCopy = async () => {
+    if (!output) {
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(output);
+
+      setCopied(true);
+
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
       }
 
-
-      try {
-        await navigator.clipboard.writeText(
-          output
-        );
-
-
-        setCopied(true);
-
-
-        if (timeoutRef.current) {
-          clearTimeout(
-            timeoutRef.current
-          );
-        }
-
-
-        timeoutRef.current =
-          setTimeout(
-            () => {
-              setCopied(false);
-            },
-            1400
-          );
-
-      } catch (error) {
-        console.error(
-          "Failed to copy:",
-          error
-        );
-      }
-    };
-
+      timeoutRef.current = setTimeout(() => {
+        setCopied(false);
+      }, 1400);
+    } catch (error) {
+      console.error("Failed to copy:", error);
+    }
+  };
 
   /* =========================================================
      CLEANUP
@@ -394,13 +293,10 @@ export default function Formatter() {
   useEffect(() => {
     return () => {
       if (timeoutRef.current) {
-        clearTimeout(
-          timeoutRef.current
-        );
+        clearTimeout(timeoutRef.current);
       }
     };
   }, []);
-
 
   /* =========================================================
      INPUT STATE
@@ -411,9 +307,7 @@ export default function Formatter() {
    * the user has entered something.
    */
 
-  const hasInput =
-    input.trim().length > 0;
-
+  const hasInput = input.trim().length > 0;
 
   return (
     <>
@@ -429,7 +323,6 @@ export default function Formatter() {
                     dark:bg-dark-background
                 "
       >
-
         <div
           className="
                         mx-auto
@@ -452,7 +345,6 @@ export default function Formatter() {
                         lg:grid-cols-2
                     "
         >
-
           {/* =================================================
                         INPUT
                     ================================================= */}
@@ -463,54 +355,24 @@ export default function Formatter() {
             classCount={classCount}
           />
 
-
           {/* =================================================
                         OUTPUT
                     ================================================= */}
 
-          <GeminiBorder
-            active={hasInput}
-            continuous={false}
-          >
+          <GeminiBorder active={hasInput} continuous={false}>
             <OutputEditor
               output={output}
-
               copied={copied}
-
-              handleCopy={
-                handleCopy
-              }
-
-              sortEnabled={
-                sortEnabled
-              }
-
-              setSortEnabled={
-                setSortEnabled
-              }
-
-              removeDuplicates={
-                removeDuplicates
-              }
-
-              setRemoveDuplicates={
-                setRemoveDuplicates
-              }
-
-              isSorting={
-                isSorting
-              }
-
-              removedDuplicatesCount={
-                removedDuplicatesCount
-              }
-
+              handleCopy={handleCopy}
+              sortEnabled={sortEnabled}
+              setSortEnabled={setSortEnabled}
+              removeDuplicates={removeDuplicates}
+              setRemoveDuplicates={setRemoveDuplicates}
+              isSorting={isSorting}
+              removedDuplicatesCount={removedDuplicatesCount}
               onSaveHistory={handleSaveHistory}
               canSaveHistory={Boolean(
-                input.trim() &&
-                output.trim() &&
-                !isSorting &&
-                !isSavingHistory
+                input.trim() && output.trim() && !isSorting && !isSavingHistory,
               )}
               isSavingHistory={isSavingHistory}
               isHistorySaved={isHistorySaved}
@@ -518,14 +380,13 @@ export default function Formatter() {
               historyQuotaLimit={historyQuota.limit}
             />
           </GeminiBorder>
-
         </div>
 
         {historyFeedback && (
-          <motion.div
+          <motion.output
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
-            role="status"
+            aria-live="polite"
             className="mx-3 mb-3 flex items-center justify-between gap-3 rounded-lg border border-editor-border bg-editor-surface px-3.5 py-2.5 text-[11px] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted sm:mx-4"
           >
             <span className="min-w-0">{historyFeedback}</span>
@@ -538,19 +399,15 @@ export default function Formatter() {
                 Manage history
               </Link>
             )}
-          </motion.div>
+          </motion.output>
         )}
       </div>
-
 
       {/* =====================================================
                 COPY TOAST
             ===================================================== */}
 
-      <CopyToast
-        copied={copied}
-        classCount={classCount}
-      />
+      <CopyToast copied={copied} classCount={classCount} />
     </>
   );
 }

@@ -1,63 +1,31 @@
 "use client";
 
-import {
-    motion,
-    useTransform,
-} from "motion/react";
+import { motion, useTransform } from "motion/react";
 
-function ScatteredClass({
-    className,
-    index,
-    progress,
-}) {
-    /* =========================================================
+function ScatteredClass({ className, index, progress }) {
+  /* =========================================================
        POSITION
     ========================================================= */
 
-    const initialY =
-        index * 26;
+  const initialY = index * 26;
 
-    const y = useTransform(
-        progress,
-        [0.05, 0.38],
-        [initialY, initialY - 4]
-    );
+  const y = useTransform(progress, [0.05, 0.38], [initialY, initialY - 4]);
 
-    const xOffsets = [
-        8,
-        62,
-        28,
-        78,
-        4,
-        48,
-        18,
-        88,
-        34,
-        68,
-        14,
-        54,
-    ];
+  const xOffsets = [8, 62, 28, 78, 4, 48, 18, 88, 34, 68, 14, 54];
 
-    const x = useTransform(
-        progress,
-        [0.05, 0.38],
-        [
-            xOffsets[index] ?? 0,
-            (xOffsets[index] ?? 0) * 0.7,
-        ]
-    );
+  const x = useTransform(
+    progress,
+    [0.05, 0.38],
+    [xOffsets[index] ?? 0, (xOffsets[index] ?? 0) * 0.7],
+  );
 
-    /* =========================================================
+  /* =========================================================
        OPACITY
     ========================================================= */
 
-    const opacity = useTransform(
-        progress,
-        [0, 0.08],
-        [0.78, 1]
-    );
+  const opacity = useTransform(progress, [0, 0.08], [0.78, 1]);
 
-    /* =========================================================
+  /* =========================================================
        LIGHT MODE SYNTAX TOKEN
     =========================================================
 
@@ -68,14 +36,14 @@ function ScatteredClass({
        should use the editor syntax-green treatment.
     ========================================================= */
 
-    return (
-        <motion.div
-            style={{
-                x,
-                y,
-                opacity,
-            }}
-            className="
+  return (
+    <motion.div
+      style={{
+        x,
+        y,
+        opacity,
+      }}
+      className="
                 absolute
 
                 left-4
@@ -95,10 +63,10 @@ function ScatteredClass({
 
                 dark:text-dark-editor-code-green
             "
-        >
-            {className}
-        </motion.div>
-    );
+    >
+      {className}
+    </motion.div>
+  );
 }
 
 export default ScatteredClass;

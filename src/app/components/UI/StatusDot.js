@@ -1,7 +1,7 @@
 function StatusDot() {
-    return (
-        <span
-            className="
+  return (
+    <span
+      className="
                 h-1
                 w-1
 
@@ -9,9 +9,8 @@ function StatusDot() {
 
                 bg-current
             "
-        />
-    );
+    />
+  );
 }
 
-
-export default StatusDot
+export default StatusDot;

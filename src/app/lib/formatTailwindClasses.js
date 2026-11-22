@@ -1,5 +1,4 @@
-const MARKUP_PATTERN =
-    /<\s*\/?\s*[A-Za-z][\w:.-]*(?=[\s/>])/;
+const MARKUP_PATTERN = /<\s*\/?\s*[A-Za-z][\w:.-]*(?=[\s/>])/;
 
 /*
  * This intentionally targets only static, quoted HTML/JSX class attributes.
@@ -7,63 +6,50 @@ const MARKUP_PATTERN =
  * deliberately left untouched.
  */
 const STATIC_CLASS_ATTRIBUTE_PATTERN =
-    /(^|\s)(className|class)(\s*=\s*)(["'])([\s\S]*?)\4/g;
+  /(^|\s)(className|class)(\s*=\s*)(["'])([\s\S]*?)\4/g;
 
 export function isMarkupSource(input) {
-    return typeof input === "string" &&
-        MARKUP_PATTERN.test(input);
+  return typeof input === "string" && MARKUP_PATTERN.test(input);
 }
 
 export function normalizeMarkupClassAttributes(source) {
-    if (typeof source !== "string") {
-        return "";
-    }
+  if (typeof source !== "string") {
+    return "";
+  }
 
-    return source.replace(
-        STATIC_CLASS_ATTRIBUTE_PATTERN,
-        (
-            match,
-            whitespace,
-            attributeName,
-            assignment,
-            quote,
-            value
-        ) => {
-            const normalizedValue = value
-                .trim()
-                .replace(/\s+/g, " ");
+  return source.replace(
+    STATIC_CLASS_ATTRIBUTE_PATTERN,
+    (_match, whitespace, attributeName, assignment, quote, value) => {
+      const normalizedValue = value.trim().replace(/\s+/g, " ");
 
-            return (
-                whitespace +
-                attributeName +
-                assignment +
-                quote +
-                normalizedValue +
-                quote
-            );
-        }
-    );
+      return (
+        whitespace +
+        attributeName +
+        assignment +
+        quote +
+        normalizedValue +
+        quote
+      );
+    },
+  );
 }
 
 export function normalizeClasses(input) {
-    if (typeof input !== "string") {
-        return "";
-    }
+  if (typeof input !== "string") {
+    return "";
+  }
 
-    /*
-     * Source markup must keep its original formatting. Only static quoted
-     * class/className values are compacted; the surrounding JSX/HTML, Motion
-     * props, comments and dynamic expressions are not normalized.
-     */
-    if (isMarkupSource(input)) {
-        return normalizeMarkupClassAttributes(input);
-    }
+  /*
+   * Source markup must keep its original formatting. Only static quoted
+   * class/className values are compacted; the surrounding JSX/HTML, Motion
+   * props, comments and dynamic expressions are not normalized.
+   */
+  if (isMarkupSource(input)) {
+    return normalizeMarkupClassAttributes(input);
+  }
 
-    return input
-        .trim()
-        .replace(/\s+/g, " ");
+  return input.trim().replace(/\s+/g, " ");
 }
-
 
 /**
  * Apply Tailwind ordering.
@@ -81,57 +67,38 @@ export function normalizeClasses(input) {
  * }
  */
 export async function sortTailwindClasses(
-    input,
-    {
-        removeDuplicates = false,
-    } = {}
+  input,
+  { removeDuplicates = false } = {},
 ) {
-    const normalized =
-        normalizeClasses(input);
+  const normalized = normalizeClasses(input);
 
-    if (!normalized.trim()) {
-        return {
-            output: "",
-            removedCount: 0,
-        };
-    }
-
-    const response = await fetch(
-        "/api/format-tailwind",
-        {
-            method: "POST",
-            headers: {
-                "Content-Type":
-                    "application/json",
-            },
-            body: JSON.stringify({
-                classes: normalized,
-                removeDuplicates,
-            }),
-        }
-    );
-
-    if (!response.ok) {
-        throw new Error(
-            "Unable to format Tailwind classes."
-        );
-    }
-
-    const data =
-        await response.json();
-
+  if (!normalized.trim()) {
     return {
-        output:
-            typeof data.output ===
-                "string"
-                ? data.output
-                : "",
-
-        removedCount:
-            Number.isFinite(
-                data.removedCount
-            )
-                ? data.removedCount
-                : 0,
+      output: "",
+      removedCount: 0,
     };
+  }
+
+  const response = await fetch("/api/format-tailwind", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      classes: normalized,
+      removeDuplicates,
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error("Unable to format Tailwind classes.");
+  }
+
+  const data = await response.json();
+
+  return {
+    output: typeof data.output === "string" ? data.output : "",
+
+    removedCount: Number.isFinite(data.removedCount) ? data.removedCount : 0,
+  };
 }

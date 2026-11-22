@@ -1,154 +1,108 @@
 import { NextResponse } from "next/server";
 
-import {
-    createSorter,
-} from "prettier-plugin-tailwindcss/sorter";
+import { createSorter } from "prettier-plugin-tailwindcss/sorter";
 
-import {
-    twMerge,
-} from "tailwind-merge";
+import { twMerge } from "tailwind-merge";
 
-import {
-    isMarkupSource,
-} from "@/app/lib/formatTailwindClasses";
+import { isMarkupSource } from "@/app/lib/formatTailwindClasses";
 
 export const runtime = "nodejs";
 
 let sorterPromise = null;
-
 
 /* =========================================================
    SORTER
 ========================================================= */
 
 function getSorter() {
-    if (!sorterPromise) {
-        sorterPromise =
-            createSorter({
-                base: process.cwd(),
+  if (!sorterPromise) {
+    sorterPromise = createSorter({
+      base: process.cwd(),
 
-                // Tailwind v4 entry stylesheet
-                stylesheetPath:
-                    "./src/app/globals.css",
+      // Tailwind v4 entry stylesheet
+      stylesheetPath: "./src/app/globals.css",
 
-                preserveWhitespace:
-                    false,
+      preserveWhitespace: false,
 
-                /*
-                 * IMPORTANT
-                 *
-                 * Do not let the sorter remove
-                 * duplicates by itself.
-                 *
-                 * Duplicate/conflict removal
-                 * belongs to twMerge() when
-                 * the user enables the option.
-                 */
-                preserveDuplicates:
-                    true,
-            });
-    }
+      /*
+       * IMPORTANT
+       *
+       * Do not let the sorter remove
+       * duplicates by itself.
+       *
+       * Duplicate/conflict removal
+       * belongs to twMerge() when
+       * the user enables the option.
+       */
+      preserveDuplicates: true,
+    });
+  }
 
-    return sorterPromise;
+  return sorterPromise;
 }
-
 
 /* =========================================================
    COUNT CLASSES
 ========================================================= */
 
-function countClasses(
-    classes
-) {
-    if (!classes) {
-        return 0;
-    }
+function countClasses(classes) {
+  if (!classes) {
+    return 0;
+  }
 
-    return classes
-        .trim()
-        .split(/\s+/)
-        .filter(Boolean)
-        .length;
+  return classes.trim().split(/\s+/).filter(Boolean).length;
 }
-
 
 /* =========================================================
    FORMAT ONE CLASS VALUE
 ========================================================= */
 
-async function formatClassValue(
-    value,
-    {
-        sorter,
-        removeDuplicates,
-    }
-) {
-    const normalized =
-        value
-            .trim()
-            .replace(/\s+/g, " ");
+async function formatClassValue(value, { sorter, removeDuplicates }) {
+  const normalized = value.trim().replace(/\s+/g, " ");
 
-
-    if (!normalized) {
-        return {
-            output: "",
-            removedCount: 0,
-        };
-    }
-
-
-    /*
-     * Tailwind ordering
-     */
-
-    const [sorted] =
-        sorter.sortClassAttributes([
-            normalized,
-        ]);
-
-
-    /*
-     * No duplicate removal.
-     *
-     * Return only sorted classes.
-     */
-
-    if (!removeDuplicates) {
-        return {
-            output: sorted,
-            removedCount: 0,
-        };
-    }
-
-
-    /*
-     * Resolve duplicate/conflicting
-     * Tailwind utilities.
-     */
-
-    const merged =
-        twMerge(sorted);
-
-
-    const beforeCount =
-        countClasses(sorted);
-
-    const afterCount =
-        countClasses(merged);
-
-
+  if (!normalized) {
     return {
-        output: merged,
-
-        removedCount:
-            Math.max(
-                0,
-                beforeCount -
-                afterCount
-            ),
+      output: "",
+      removedCount: 0,
     };
-}
+  }
 
+  /*
+   * Tailwind ordering
+   */
+
+  const [sorted] = sorter.sortClassAttributes([normalized]);
+
+  /*
+   * No duplicate removal.
+   *
+   * Return only sorted classes.
+   */
+
+  if (!removeDuplicates) {
+    return {
+      output: sorted,
+      removedCount: 0,
+    };
+  }
+
+  /*
+   * Resolve duplicate/conflicting
+   * Tailwind utilities.
+   */
+
+  const merged = twMerge(sorted);
+
+  const beforeCount = countClasses(sorted);
+
+  const afterCount = countClasses(merged);
+
+  return {
+    output: merged,
+
+    removedCount: Math.max(0, beforeCount - afterCount),
+  };
+}
 
 /* =========================================================
    PROCESS HTML / JSX / MOTION
@@ -165,223 +119,144 @@ async function formatClassValue(
  *
  * Everything else remains untouched.
  */
-async function formatMarkup(
-    source,
-    {
-        sorter,
-        removeDuplicates,
-    }
-) {
-    let removedCount = 0;
+async function formatMarkup(source, { sorter, removeDuplicates }) {
+  let removedCount = 0;
 
+  /*
+   * Supports:
+   *
+   * class="..."
+   * className="..."
+   *
+   * including multiline values.
+   */
+  const attributeRegex = /(\b(?:className|class)\s*=\s*)(["'])([\s\S]*?)\2/g;
 
+  const matches = [...source.matchAll(attributeRegex)];
+
+  /*
+   * No class/className attributes.
+   *
+   * Treat the entire input as
+   * a plain Tailwind class string.
+   */
+
+  if (matches.length === 0) {
     /*
-     * Supports:
-     *
-     * class="..."
-     * className="..."
-     *
-     * including multiline values.
+     * Markup without static quoted class attributes must remain source
+     * code. Never feed dynamic JSX expressions or Motion props to the
+     * Tailwind sorter as if they were utility classes.
      */
-    const attributeRegex =
-        /(\b(?:className|class)\s*=\s*)(["'])([\s\S]*?)\2/g;
-
-
-    const matches = [
-        ...source.matchAll(
-            attributeRegex
-        ),
-    ];
-
-
-    /*
-     * No class/className attributes.
-     *
-     * Treat the entire input as
-     * a plain Tailwind class string.
-     */
-
-    if (matches.length === 0) {
-        /*
-         * Markup without static quoted class attributes must remain source
-         * code. Never feed dynamic JSX expressions or Motion props to the
-         * Tailwind sorter as if they were utility classes.
-         */
-        if (isMarkupSource(source)) {
-            return {
-                output: source,
-                removedCount: 0,
-            };
-        }
-
-        return formatClassValue(
-            source,
-            {
-                sorter,
-                removeDuplicates,
-            }
-        );
+    if (isMarkupSource(source)) {
+      return {
+        output: source,
+        removedCount: 0,
+      };
     }
 
-    /*
-     * Replace from the end so the
-     * original indexes remain valid.
-     */
+    return formatClassValue(source, {
+      sorter,
+      removeDuplicates,
+    });
+  }
 
-    let output = source;
+  /*
+   * Replace from the end so the
+   * original indexes remain valid.
+   */
 
+  let output = source;
 
-    for (
-        let index =
-            matches.length - 1;
-        index >= 0;
-        index--
-    ) {
-        const match =
-            matches[index];
+  for (let index = matches.length - 1; index >= 0; index--) {
+    const match = matches[index];
 
+    const fullMatch = match[0];
 
-        const fullMatch =
-            match[0];
+    const prefix = match[1];
 
-        const prefix =
-            match[1];
+    const quote = match[2];
 
-        const quote =
-            match[2];
+    const classValue = match[3];
 
-        const classValue =
-            match[3];
+    const result = await formatClassValue(classValue, {
+      sorter,
+      removeDuplicates,
+    });
 
+    removedCount += result.removedCount;
 
-        const result =
-            await formatClassValue(
-                classValue,
-                {
-                    sorter,
-                    removeDuplicates,
-                }
-            );
+    const replacement = `${prefix}${quote}${result.output}${quote}`;
 
+    const start = match.index;
 
-        removedCount +=
-            result.removedCount;
+    const end = start + fullMatch.length;
 
+    output = output.slice(0, start) + replacement + output.slice(end);
+  }
 
-        const replacement =
-            `${prefix}${quote}${result.output}${quote}`;
-
-
-        const start =
-            match.index;
-
-        const end =
-            start +
-            fullMatch.length;
-
-
-        output =
-            output.slice(
-                0,
-                start
-            ) +
-            replacement +
-            output.slice(end);
-    }
-
-
-    return {
-        output,
-        removedCount,
-    };
+  return {
+    output,
+    removedCount,
+  };
 }
-
 
 /* =========================================================
    POST
 ========================================================= */
 
-export async function POST(
-    request
-) {
-    try {
-        const body =
-            await request.json();
+export async function POST(request) {
+  try {
+    const body = await request.json();
 
+    const classes = typeof body.classes === "string" ? body.classes : "";
 
-        const classes =
-            typeof body.classes ===
-                "string"
-                ? body.classes
-                : "";
+    const removeDuplicates = body.removeDuplicates === true;
 
-
-        const removeDuplicates =
-            body.removeDuplicates ===
-            true;
-
-
-        /* =================================================
+    /* =================================================
            EMPTY INPUT
         ================================================= */
 
-        if (!classes.trim()) {
-            return NextResponse.json({
-                output: "",
-                removedCount: 0,
-            });
-        }
+    if (!classes.trim()) {
+      return NextResponse.json({
+        output: "",
+        removedCount: 0,
+      });
+    }
 
-
-        /* =================================================
+    /* =================================================
            GET SORTER
         ================================================= */
 
-        const sorter =
-            await getSorter();
+    const sorter = await getSorter();
 
-
-        /* =================================================
+    /* =================================================
            PROCESS
         ================================================= */
 
-        const result =
-            await formatMarkup(
-                classes,
-                {
-                    sorter,
-                    removeDuplicates,
-                }
-            );
+    const result = await formatMarkup(classes, {
+      sorter,
+      removeDuplicates,
+    });
 
-
-        /* =================================================
+    /* =================================================
            RESPONSE
         ================================================= */
 
-        return NextResponse.json({
-            output:
-                result.output,
+    return NextResponse.json({
+      output: result.output,
 
-            removedCount:
-                result.removedCount,
-        });
+      removedCount: result.removedCount,
+    });
+  } catch (error) {
+    console.error("[ClassFuse] Tailwind formatting failed:", error);
 
-    } catch (error) {
-        console.error(
-            "[ClassFuse] Tailwind formatting failed:",
-            error
-        );
-
-
-        return NextResponse.json(
-            {
-                error:
-                    "Unable to format Tailwind classes.",
-            },
-            {
-                status: 500,
-            }
-        );
-    }
+    return NextResponse.json(
+      {
+        error: "Unable to format Tailwind classes.",
+      },
+      {
+        status: 500,
+      },
+    );
+  }
 }

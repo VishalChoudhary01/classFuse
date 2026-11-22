@@ -1,22 +1,15 @@
 "use client";
 
-import {
-    AnimatePresence,
-    motion,
-} from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 
 import { TbClipboardCheck } from "react-icons/tb";
 
-
-export default function CopyToast({
-    copied,
-    classCount,
-}) {
-    return (
-        <AnimatePresence>
-            {copied && (
-                <motion.div
-                    className="
+export default function CopyToast({ copied, classCount }) {
+  return (
+    <AnimatePresence>
+      {copied && (
+        <motion.div
+          className="
                         pointer-events-none
 
                         fixed
@@ -30,44 +23,38 @@ export default function CopyToast({
 
                         px-4
                     "
-                >
-                    {/* =================================================
+        >
+          {/* =================================================
                         TOAST
                     ================================================= */}
 
-                    <motion.div
-                        role="status"
-                        aria-live="polite"
-
-                        initial={{
-                            opacity: 0,
-                            y: 10,
-                            scale: 0.975,
-                            filter: "blur(4px)",
-                        }}
-
-                        animate={{
-                            opacity: 1,
-                            y: 0,
-                            scale: 1,
-                            filter: "blur(0px)",
-                        }}
-
-                        exit={{
-                            opacity: 0,
-                            y: -5,
-                            scale: 0.985,
-                            filter: "blur(3px)",
-                        }}
-
-                        transition={{
-                            type: "spring",
-                            stiffness: 430,
-                            damping: 30,
-                            mass: 0.7,
-                        }}
-
-                        className="
+          <motion.output
+            aria-live="polite"
+            initial={{
+              opacity: 0,
+              y: 10,
+              scale: 0.975,
+              filter: "blur(4px)",
+            }}
+            animate={{
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              filter: "blur(0px)",
+            }}
+            exit={{
+              opacity: 0,
+              y: -5,
+              scale: 0.985,
+              filter: "blur(3px)",
+            }}
+            transition={{
+              type: "spring",
+              stiffness: 430,
+              damping: 30,
+              mass: 0.7,
+            }}
+            className="
                             group
 
                             relative
@@ -105,32 +92,27 @@ export default function CopyToast({
 
                             sm:min-w-[290px]
                         "
-                    >
-
-                        {/* =================================================
+          >
+            {/* =================================================
                             GREEN GLAZE
                         ================================================= */}
 
-                        <motion.span
-                            aria-hidden="true"
-
-                            initial={{
-                                x: "-130%",
-                                opacity: 0,
-                            }}
-
-                            animate={{
-                                x: "130%",
-                                opacity: [0, 0.7, 0],
-                            }}
-
-                            transition={{
-                                duration: 1.05,
-                                delay: 0.08,
-                                ease: [0.22, 1, 0.36, 1],
-                            }}
-
-                            className="
+            <motion.span
+              aria-hidden="true"
+              initial={{
+                x: "-130%",
+                opacity: 0,
+              }}
+              animate={{
+                x: "130%",
+                opacity: [0, 0.7, 0],
+              }}
+              transition={{
+                duration: 1.05,
+                delay: 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="
                                 pointer-events-none
 
                                 absolute
@@ -152,16 +134,15 @@ export default function CopyToast({
 
                                 dark:via-brand-lime/10
                             "
-                        />
+            />
 
-                        {/* =================================================
+            {/* =================================================
                             SOFT GREEN INTERIOR GLOW
                         ================================================= */}
 
-                        <span
-                            aria-hidden="true"
-
-                            className="
+            <span
+              aria-hidden="true"
+              className="
                                 pointer-events-none
 
                                 absolute
@@ -184,31 +165,28 @@ export default function CopyToast({
 
                                 dark:bg-brand-green/[0.035]
                             "
-                        />
+            />
 
-                        {/* =================================================
+            {/* =================================================
                             ICON
                         ================================================= */}
 
-                        <motion.div
-                            initial={{
-                                opacity: 0,
-                                scale: 0.8,
-                            }}
-
-                            animate={{
-                                opacity: 1,
-                                scale: 1,
-                            }}
-
-                            transition={{
-                                type: "spring",
-                                stiffness: 520,
-                                damping: 25,
-                                delay: 0.02,
-                            }}
-
-                            className="
+            <motion.div
+              initial={{
+                opacity: 0,
+                scale: 0.8,
+              }}
+              animate={{
+                opacity: 1,
+                scale: 1,
+              }}
+              transition={{
+                type: "spring",
+                stiffness: 520,
+                damping: 25,
+                delay: 0.02,
+              }}
+              className="
                                 relative
                                 z-10
 
@@ -237,46 +215,34 @@ export default function CopyToast({
                                 dark:text-dark-editor-success
                                 dark:shadow-none
                             "
-                        >
-                            <TbClipboardCheck
-                                aria-hidden="true"
-                                className="
+            >
+              <TbClipboardCheck
+                aria-hidden="true"
+                className="
                                     text-[18px]
                                     stroke-[1.8]
                                 "
-                            />
+              />
 
-                            {/* MICRO PULSE */}
+              {/* MICRO PULSE */}
 
-                            <motion.span
-                                aria-hidden="true"
+              <motion.span
+                aria-hidden="true"
+                initial={{
+                  opacity: 0,
+                  scale: 0.8,
+                }}
+                animate={{
+                  opacity: [0, 0.22, 0],
 
-                                initial={{
-                                    opacity: 0,
-                                    scale: 0.8,
-                                }}
-
-                                animate={{
-                                    opacity: [
-                                        0,
-                                        0.22,
-                                        0,
-                                    ],
-
-                                    scale: [
-                                        0.8,
-                                        1.18,
-                                        1.3,
-                                    ],
-                                }}
-
-                                transition={{
-                                    duration: 0.5,
-                                    delay: 0.05,
-                                    ease: "easeOut",
-                                }}
-
-                                className="
+                  scale: [0.8, 1.18, 1.3],
+                }}
+                transition={{
+                  duration: 0.5,
+                  delay: 0.05,
+                  ease: "easeOut",
+                }}
+                className="
                                     pointer-events-none
 
                                     absolute
@@ -291,42 +257,38 @@ export default function CopyToast({
 
                                     dark:ring-dark-editor-success/20
                                 "
-                            />
-                        </motion.div>
+              />
+            </motion.div>
 
-
-                        {/* =================================================
+            {/* =================================================
                             CONTENT
                         ================================================= */}
 
-                        <div
-                            className="
+            <div
+              className="
                                 relative
                                 z-10
 
                                 min-w-0
                             "
-                        >
-                            {/* TITLE */}
+            >
+              {/* TITLE */}
 
-                            <motion.div
-                                initial={{
-                                    opacity: 0,
-                                    y: 2,
-                                }}
-
-                                animate={{
-                                    opacity: 1,
-                                    y: 0,
-                                }}
-
-                                transition={{
-                                    duration: 0.22,
-                                    delay: 0.07,
-                                    ease: [0.22, 1, 0.36, 1],
-                                }}
-
-                                className="
+              <motion.div
+                initial={{
+                  opacity: 0,
+                  y: 2,
+                }}
+                animate={{
+                  opacity: 1,
+                  y: 0,
+                }}
+                transition={{
+                  duration: 0.22,
+                  delay: 0.07,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="
                                     text-[13px]
                                     font-semibold
                                     leading-5
@@ -336,31 +298,27 @@ export default function CopyToast({
 
                                     dark:text-dark-editor-success
                                 "
-                            >
-                                Copied!
-                            </motion.div>
+              >
+                Copied!
+              </motion.div>
 
+              {/* DESCRIPTION */}
 
-                            {/* DESCRIPTION */}
-
-                            <motion.div
-                                initial={{
-                                    opacity: 0,
-                                    y: 2,
-                                }}
-
-                                animate={{
-                                    opacity: 1,
-                                    y: 0,
-                                }}
-
-                                transition={{
-                                    duration: 0.22,
-                                    delay: 0.11,
-                                    ease: [0.22, 1, 0.36, 1],
-                                }}
-
-                                className="
+              <motion.div
+                initial={{
+                  opacity: 0,
+                  y: 2,
+                }}
+                animate={{
+                  opacity: 1,
+                  y: 0,
+                }}
+                transition={{
+                  duration: 0.22,
+                  delay: 0.11,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="
                                     mt-0.5
 
                                     text-[10px]
@@ -370,38 +328,30 @@ export default function CopyToast({
 
                                     dark:text-dark-editor-text-muted
                                 "
-                            >
-                                {classCount}{" "}
-                                {classCount === 1
-                                    ? "class"
-                                    : "classes"}{" "}
-                                copied to clipboard
-                            </motion.div>
-                        </div>
+              >
+                {classCount} {classCount === 1 ? "class" : "classes"} copied to
+                clipboard
+              </motion.div>
+            </div>
 
-
-                        {/* =================================================
+            {/* =================================================
                             RIGHT GREEN ACCENT
                         ================================================= */}
 
-                        <motion.span
-                            aria-hidden="true"
-
-                            initial={{
-                                scaleY: 0,
-                            }}
-
-                            animate={{
-                                scaleY: 1,
-                            }}
-
-                            transition={{
-                                duration: 0.3,
-                                delay: 0.08,
-                                ease: [0.22, 1, 0.36, 1],
-                            }}
-
-                            className="
+            <motion.span
+              aria-hidden="true"
+              initial={{
+                scaleY: 0,
+              }}
+              animate={{
+                scaleY: 1,
+              }}
+              transition={{
+                duration: 0.3,
+                delay: 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="
                                 absolute
 
                                 right-0
@@ -418,17 +368,15 @@ export default function CopyToast({
 
                                 dark:opacity-50
                             "
-                        />
+            />
 
-
-                        {/* =================================================
+            {/* =================================================
                             TOP GREEN REFLECTION
                         ================================================= */}
 
-                        <span
-                            aria-hidden="true"
-
-                            className="
+            <span
+              aria-hidden="true"
+              className="
                                 pointer-events-none
 
                                 absolute
@@ -445,11 +393,10 @@ export default function CopyToast({
 
                                 dark:via-brand-lime/12
                             "
-                        />
-
-                    </motion.div>
-                </motion.div>
-            )}
-        </AnimatePresence>
-    );
+            />
+          </motion.output>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
 }

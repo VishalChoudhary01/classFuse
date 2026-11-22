@@ -1,19 +1,15 @@
 "use client";
 
-function ResultSurface({
-    value,
-    muted = false,
-    success = false,
-}) {
-    const surfaceClasses = success
-        ? `
+function ResultSurface({ value, muted = false, success = false }) {
+  const surfaceClasses = success
+    ? `
             border-editor-border-success
             bg-editor-surface-success
 
             dark:border-dark-editor-border-success
             dark:bg-dark-editor-surface-success
         `
-        : `
+    : `
             border-editor-border
             bg-editor-surface-subtle
 
@@ -21,19 +17,19 @@ function ResultSurface({
             dark:bg-dark-editor-surface-subtle
         `;
 
-    const fadeClasses = success
-        ? `
+  const fadeClasses = success
+    ? `
             from-editor-surface-success
             dark:from-dark-editor-surface-success
         `
-        : `
+    : `
             from-editor-surface-subtle
             dark:from-dark-editor-surface-subtle
         `;
 
-    return (
-        <div
-            className={`
+  return (
+    <div
+      className={`
                 relative
                 overflow-hidden
 
@@ -51,20 +47,17 @@ function ResultSurface({
 
                 ${surfaceClasses}
 
-                ${muted
-                    ? "opacity-70"
-                    : "opacity-100"
-                }
+                ${muted ? "opacity-70" : "opacity-100"}
 
                 dark:shadow-none
             `}
-        >
-            {/* =====================================================
+    >
+      {/* =====================================================
                 RESULT CONTENT
             ===================================================== */}
 
-            <div
-                className="
+      <div
+        className="
                     classfuse-scrollbar
 
                     overflow-x-auto
@@ -85,24 +78,24 @@ function ResultSurface({
 
                     dark:text-dark-editor-text
                 "
-            >
-                <div
-                    className="
+      >
+        <div
+          className="
                         w-max
                         whitespace-nowrap
                     "
-                >
-                    {value}
-                </div>
-            </div>
+        >
+          {value}
+        </div>
+      </div>
 
-            {/* =====================================================
+      {/* =====================================================
                 RIGHT FADE
             ===================================================== */}
 
-            <div
-                aria-hidden="true"
-                className={`
+      <div
+        aria-hidden="true"
+        className={`
                     pointer-events-none
 
                     absolute
@@ -118,16 +111,16 @@ function ResultSurface({
 
                     ${fadeClasses}
                 `}
-            />
+      />
 
-            {/* =====================================================
+      {/* =====================================================
                 SUCCESS ACCENT
             ===================================================== */}
 
-            {success && (
-                <div
-                    aria-hidden="true"
-                    className="
+      {success && (
+        <div
+          aria-hidden="true"
+          className="
             absolute
             inset-x-0
             bottom-0
@@ -138,10 +131,10 @@ function ResultSurface({
 
             opacity-70
         "
-                />
-            )}
-        </div>
-    );
+        />
+      )}
+    </div>
+  );
 }
 
 export default ResultSurface;

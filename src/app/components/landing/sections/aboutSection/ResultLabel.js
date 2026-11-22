@@ -1,7 +1,7 @@
 function ResultLabel({ children }) {
-    return (
-        <div
-            className="
+  return (
+    <div
+      className="
                 flex
                 items-center
                 gap-2
@@ -17,9 +17,9 @@ function ResultLabel({ children }) {
 
                 sm:text-[9px]
             "
-        >
-            <span
-                className="
+    >
+      <span
+        className="
                     h-1
                     w-1
 
@@ -29,11 +29,11 @@ function ResultLabel({ children }) {
 
                     bg-current
                 "
-            />
+      />
 
-            {children}
-        </div>
-    );
+      {children}
+    </div>
+  );
 }
 
 export default ResultLabel;

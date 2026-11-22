@@ -1,142 +1,125 @@
 "use client";
 
-import {
-    createContext,
-    useCallback,
-    useEffect,
-    useRef,
-    useState,
-} from "react";
-
-import {
-    usePathname,
-    useRouter,
-} from "next/navigation";
-
-import PageTransition from "@/app/components/pageTransition/PageTransition";
+import { usePathname, useRouter } from "next/navigation";
+import { createContext, useCallback, useEffect, useRef, useState } from "react";
 import HistoryTransition from "@/app/components/pageTransition/HistoryTransition";
+import PageTransition from "@/app/components/pageTransition/PageTransition";
 import InitialLoader from "@/app/components/UI/loader/InitialLoader";
 
 export const TransitionContext = createContext(null);
 
 export default function TransitionProvider({ children }) {
-    const router = useRouter();
-    const pathname = usePathname();
+  const router = useRouter();
+  const pathname = usePathname();
 
-    const [phase, setPhase] = useState("idle");
+  const [phase, setPhase] = useState("idle");
 
-    const [historyTransition, setHistoryTransition] =
-        useState(false);
+  const [historyTransition, setHistoryTransition] = useState(false);
 
-    // Controls initial page animations
-    const [introComplete, setIntroComplete] =
-        useState(false);
+  // Controls initial page animations
+  const [introComplete, setIntroComplete] = useState(false);
 
-    const nextRoute = useRef(null);
-    const transitioning = useRef(false);
+  const nextRoute = useRef(null);
+  const transitioning = useRef(false);
 
-    const previousPathname = useRef(pathname);
+  const previousPathname = useRef(pathname);
 
-    // ==========================================
-    // CUSTOM NAVIGATION
-    // ==========================================
+  // ==========================================
+  // CUSTOM NAVIGATION
+  // ==========================================
 
-    const navigate = useCallback(
-        (href) => {
-            if (transitioning.current) return;
+  const navigate = useCallback(
+    (href) => {
+      if (transitioning.current) return;
 
-            if (href === pathname) return;
+      if (href === pathname) return;
 
-            transitioning.current = true;
-            nextRoute.current = href;
+      transitioning.current = true;
+      nextRoute.current = href;
 
-            setPhase("covering");
-        },
-        [pathname]
-    );
+      setPhase("covering");
+    },
+    [pathname],
+  );
 
-    // ==========================================
-    // COVER FINISHED
-    // ==========================================
+  // ==========================================
+  // COVER FINISHED
+  // ==========================================
 
-    const handleCovered = useCallback(() => {
-        if (!nextRoute.current) return;
+  const handleCovered = useCallback(() => {
+    if (!nextRoute.current) return;
 
-        router.push(nextRoute.current);
-    }, [router]);
+    router.push(nextRoute.current);
+  }, [router]);
 
-    // ==========================================
-    // WATCH ROUTE CHANGE
-    // ==========================================
+  // ==========================================
+  // WATCH ROUTE CHANGE
+  // ==========================================
 
-    useEffect(() => {
-        // Navigation started by our transition
-        if (transitioning.current) {
-            if (pathname === nextRoute.current) {
-                setPhase("revealing");
-            }
+  useEffect(() => {
+    // Navigation started by our transition
+    if (transitioning.current) {
+      if (pathname === nextRoute.current) {
+        setPhase("revealing");
+      }
 
-            previousPathname.current = pathname;
+      previousPathname.current = pathname;
 
-            return;
-        }
+      return;
+    }
 
-        // Browser back / forward
-        if (previousPathname.current !== pathname) {
-            setHistoryTransition(true);
+    // Browser back / forward
+    if (previousPathname.current !== pathname) {
+      setHistoryTransition(true);
 
-            previousPathname.current = pathname;
-        }
-    }, [pathname]);
+      previousPathname.current = pathname;
+    }
+  }, [pathname]);
 
-    // ==========================================
-    // REVEAL FINISHED
-    // ==========================================
+  // ==========================================
+  // REVEAL FINISHED
+  // ==========================================
 
-    const handleRevealed = useCallback(() => {
-        setPhase("idle");
+  const handleRevealed = useCallback(() => {
+    setPhase("idle");
 
-        nextRoute.current = null;
-        transitioning.current = false;
-    }, []);
+    nextRoute.current = null;
+    transitioning.current = false;
+  }, []);
 
-    // ==========================================
-    // INITIAL LOADER FINISHED
-    // ==========================================
+  // ==========================================
+  // INITIAL LOADER FINISHED
+  // ==========================================
 
-    const handleIntroComplete = useCallback(() => {
-        setIntroComplete(true);
-    }, []);
+  const handleIntroComplete = useCallback(() => {
+    setIntroComplete(true);
+  }, []);
 
-    return (
-        <TransitionContext.Provider
-            value={{
-                navigate,
-                phase,
-                introComplete,
-            }}
-        >
-            {children}
+  return (
+    <TransitionContext.Provider
+      value={{
+        navigate,
+        phase,
+        introComplete,
+      }}
+    >
+      {children}
 
-            {/* Initial website loader */}
-            <InitialLoader
-                onComplete={handleIntroComplete}
-            />
+      {/* Initial website loader */}
+      <InitialLoader onComplete={handleIntroComplete} />
 
-            {/* Link navigation */}
-            <PageTransition
-                phase={phase}
-                onCovered={handleCovered}
-                onRevealed={handleRevealed}
-            />
+      {/* Link navigation */}
+      <PageTransition
+        phase={phase}
+        onCovered={handleCovered}
+        onRevealed={handleRevealed}
+      />
 
-            {/* Browser back / forward */}
-            <HistoryTransition
-                active={historyTransition}
-                onComplete={() =>
-                    setHistoryTransition(false)
-                }
-            />
-        </TransitionContext.Provider>
-    );
+      {/* Browser back / forward */}
+      <HistoryTransition
+        active={historyTransition}
+        onComplete={() => setHistoryTransition(false)}
+      />
+    </TransitionContext.Provider>
+  );
 }

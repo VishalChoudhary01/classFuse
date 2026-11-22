@@ -9,7 +9,6 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-
 /* ============================================================
    GLOBAL HTML
 ============================================================ */
@@ -24,37 +23,34 @@ html {
   scrollbar-color: var(--brand-green) var(--background);
 }
 
-
 /* ============================================================
    DESIGN TOKENS
 ============================================================ */
 
 :root {
-
   /* ==========================================================
      BRAND
   ========================================================== */
 
-  --brand-yellow: #FFD101;
-  --brand-gold: #FAB50E;
-  --brand-lime: #AED222;
-  --brand-lime-green: #91C826;
-  --brand-green: #61C53B;
-  --brand-deep-green: #5EBC3A;
+  --brand-yellow: #ffd101;
+  --brand-gold: #fab50e;
+  --brand-lime: #aed222;
+  --brand-lime-green: #91c826;
+  --brand-green: #61c53b;
+  --brand-deep-green: #5ebc3a;
 
-  --brand-text-gold: #9A6700;
-  --brand-text-lime: #647A0B;
-  --brand-text-green: #397A2A;
-  --brand-text-deep-green: #2F6B26;
+  --brand-text-gold: #9a6700;
+  --brand-text-lime: #647a0b;
+  --brand-text-green: #397a2a;
+  --brand-text-deep-green: #2f6b26;
 
   --brand-gradient: linear-gradient(
     90deg,
-    #FFD101 0%,
-    #FAB50E 25%,
-    #AED222 55%,
-    #61C53B 100%
+    #ffd101 0%,
+    #fab50e 25%,
+    #aed222 55%,
+    #61c53b 100%
   );
-
 
   /* ==========================================================
      BASE
@@ -62,7 +58,6 @@ html {
 
   --background: #f7f7f6;
   --dark-background: #0b0b0c;
-
 
   /* ==========================================================
      SURFACES
@@ -80,7 +75,6 @@ html {
   --surface-elevated: #ffffff;
   --dark-surface-elevated: #18181a;
 
-
   /* ==========================================================
      TYPOGRAPHY
   ========================================================== */
@@ -97,7 +91,6 @@ html {
   --foreground-subtle: #969793;
   --dark-foreground-subtle: #71717a;
 
-
   /* ==========================================================
      BORDERS
   ========================================================== */
@@ -107,7 +100,6 @@ html {
 
   --border-strong: #d1d1cd;
   --dark-border-strong: #3f3f46;
-
 
   /* ==========================================================
      PRIMARY / INPUT ACCENT
@@ -119,7 +111,6 @@ html {
   --primary-soft: #e8f6fc;
   --dark-primary-soft: #082f49;
 
-
   /* ==========================================================
      SECONDARY / OUTPUT ACCENT
   ========================================================== */
@@ -129,7 +120,6 @@ html {
 
   --secondary-soft: #f1edff;
   --dark-secondary-soft: #2e1065;
-
 
   /* ==========================================================
      SUCCESS
@@ -144,49 +134,48 @@ html {
   --success-border: #a7f3d0;
   --dark-success-border: #065f46;
 
-
-/* ==========================================================
+  /* ==========================================================
    EDITOR / CODE DEMOS
 ========================================================== */
 
---editor: #f2f2f0;
---dark-editor: #101012;
+  --editor: #f2f2f0;
+  --dark-editor: #101012;
 
---editor-surface: #e8e9e6;
---dark-editor-surface: #121413;
+  --editor-surface: #e8e9e6;
+  --dark-editor-surface: #121413;
 
---editor-surface-subtle: #dedfdb;
---dark-editor-surface-subtle: #171a18;
+  --editor-surface-subtle: #dedfdb;
+  --dark-editor-surface-subtle: #171a18;
 
---editor-surface-success: #e1e7df;
---dark-editor-surface-success: #101610;
+  --editor-surface-success: #e1e7df;
+  --dark-editor-surface-success: #101610;
 
---editor-border: #d9dbd6;
---dark-editor-border: #202421;
+  --editor-border: #d9dbd6;
+  --dark-editor-border: #202421;
 
---editor-border-success: #c7d5c2;
---dark-editor-border-success: #315a30;
+  --editor-border-success: #c7d5c2;
+  --dark-editor-border-success: #315a30;
 
---editor-text: #30332f;
---dark-editor-text: #dce7d8;
+  --editor-text: #30332f;
+  --dark-editor-text: #dce7d8;
 
---editor-text-muted: #686b65;
---dark-editor-text-muted: #929b95;
+  --editor-text-muted: #686b65;
+  --dark-editor-text-muted: #929b95;
 
---editor-code-green: #2f6328;
---dark-editor-code-green: #91c826;
+  --editor-code-green: #2f6328;
+  --dark-editor-code-green: #91c826;
 
---editor-code-lime: #566b00;
---dark-editor-code-lime: #aed222;
+  --editor-code-lime: #566b00;
+  --dark-editor-code-lime: #aed222;
 
---editor-code-gold: #8a6100;
---dark-editor-code-gold: #fab50e;
+  --editor-code-gold: #8a6100;
+  --dark-editor-code-gold: #fab50e;
 
---editor-code-danger: #95594f;
---dark-editor-code-danger: #d98a7e;
+  --editor-code-danger: #95594f;
+  --dark-editor-code-danger: #d98a7e;
 
---editor-success: #347629;
---dark-editor-success: #61c53b;
+  --editor-success: #347629;
+  --dark-editor-success: #61c53b;
 
   /* ==========================================================
      FOCUS
@@ -196,10 +185,7 @@ html {
   --dark-focus: #38bdf8;
 }
 
-
-
 @theme inline {
-
   /* ==========================================================
      BRAND
   ========================================================== */
@@ -216,14 +202,12 @@ html {
   --color-brand-text-green: var(--brand-text-green);
   --color-brand-text-deep-green: var(--brand-text-deep-green);
 
-
   /* ==========================================================
      BASE
   ========================================================== */
 
   --color-background: var(--background);
   --color-dark-background: var(--dark-background);
-
 
   /* ==========================================================
      SURFACES
@@ -241,7 +225,6 @@ html {
   --color-surface-elevated: var(--surface-elevated);
   --color-dark-surface-elevated: var(--dark-surface-elevated);
 
-
   /* ==========================================================
      TYPOGRAPHY
   ========================================================== */
@@ -252,13 +235,11 @@ html {
   --color-foreground-secondary: var(--foreground-secondary);
   --color-dark-foreground-secondary: var(--dark-foreground-secondary);
 
-
   --color-foreground-muted: var(--foreground-muted);
   --color-dark-foreground-muted: var(--dark-foreground-muted);
 
   --color-foreground-subtle: var(--foreground-subtle);
   --color-dark-foreground-subtle: var(--dark-foreground-subtle);
-
 
   /* ==========================================================
      BORDERS
@@ -270,7 +251,6 @@ html {
   --color-border-strong: var(--border-strong);
   --color-dark-border-strong: var(--dark-border-strong);
 
-
   /* ==========================================================
      PRIMARY
   ========================================================== */
@@ -281,7 +261,6 @@ html {
   --color-primary-soft: var(--primary-soft);
   --color-dark-primary-soft: var(--dark-primary-soft);
 
-
   /* ==========================================================
      SECONDARY
   ========================================================== */
@@ -291,7 +270,6 @@ html {
 
   --color-secondary-soft: var(--secondary-soft);
   --color-dark-secondary-soft: var(--dark-secondary-soft);
-
 
   /* ==========================================================
      SUCCESS
@@ -306,52 +284,51 @@ html {
   --color-success-border: var(--success-border);
   --color-dark-success-border: var(--dark-success-border);
 
-
-/* ==========================================================
+  /* ==========================================================
    EDITOR / CODE DEMOS
 ========================================================== */
 
---color-editor: var(--editor);
---color-dark-editor: var(--dark-editor);
+  --color-editor: var(--editor);
+  --color-dark-editor: var(--dark-editor);
 
---color-editor-surface: var(--editor-surface);
---color-dark-editor-surface: var(--dark-editor-surface);
+  --color-editor-surface: var(--editor-surface);
+  --color-dark-editor-surface: var(--dark-editor-surface);
 
---color-editor-surface-subtle: var(--editor-surface-subtle);
---color-dark-editor-surface-subtle: var(--dark-editor-surface-subtle);
+  --color-editor-surface-subtle: var(--editor-surface-subtle);
+  --color-dark-editor-surface-subtle: var(--dark-editor-surface-subtle);
 
---color-editor-surface-success: var(--editor-surface-success);
---color-dark-editor-surface-success: var(--dark-editor-surface-success);
+  --color-editor-surface-success: var(--editor-surface-success);
+  --color-dark-editor-surface-success: var(--dark-editor-surface-success);
 
---color-editor-border: var(--editor-border);
---color-dark-editor-border: var(--dark-editor-border);
+  --color-editor-border: var(--editor-border);
+  --color-dark-editor-border: var(--dark-editor-border);
 
---color-editor-border-success: var(--editor-border-success);
---color-dark-editor-border-success: var(--dark-editor-border-success);
+  --color-editor-border-success: var(--editor-border-success);
+  --color-dark-editor-border-success: var(--dark-editor-border-success);
 
---color-editor-text: var(--editor-text);
---color-dark-editor-text: var(--dark-editor-text);
+  --color-editor-text: var(--editor-text);
+  --color-dark-editor-text: var(--dark-editor-text);
 
---color-editor-text-muted: var(--editor-text-muted);
---color-dark-editor-text-muted: var(--dark-editor-text-muted);
+  --color-editor-text-muted: var(--editor-text-muted);
+  --color-dark-editor-text-muted: var(--dark-editor-text-muted);
 
---color-editor-code-green: var(--editor-code-green);
---color-dark-editor-code-green: var(--dark-editor-code-green);
+  --color-editor-code-green: var(--editor-code-green);
+  --color-dark-editor-code-green: var(--dark-editor-code-green);
 
---color-editor-code-lime: var(--editor-code-lime);
---color-dark-editor-code-lime: var(--dark-editor-code-lime);
+  --color-editor-code-lime: var(--editor-code-lime);
+  --color-dark-editor-code-lime: var(--dark-editor-code-lime);
 
---color-editor-code-gold: var(--editor-code-gold);
---color-dark-editor-code-gold: var(--dark-editor-code-gold);
+  --color-editor-code-gold: var(--editor-code-gold);
+  --color-dark-editor-code-gold: var(--dark-editor-code-gold);
 
---color-editor-code-danger: var(--editor-code-danger);
---color-dark-editor-code-danger: var(--dark-editor-code-danger);
+  --color-editor-code-danger: var(--editor-code-danger);
+  --color-dark-editor-code-danger: var(--dark-editor-code-danger);
 
---color-editor-success: var(--editor-success);
---color-dark-editor-success: var(--dark-editor-success);
+  --color-editor-success: var(--editor-success);
+  --color-dark-editor-success: var(--dark-editor-success);
 
---color-editor-selection: var(--editor-selection);
---color-dark-editor-selection: var(--dark-editor-selection);
+  --color-editor-selection: var(--editor-selection);
+  --color-dark-editor-selection: var(--dark-editor-selection);
 
   /* ==========================================================
      FOCUS
@@ -359,7 +336,6 @@ html {
 
   --color-focus: var(--focus);
   --color-dark-focus: var(--dark-focus);
-
 
   /* ==========================================================
      FONTS
@@ -370,7 +346,6 @@ html {
   --font-brandLogo: var(--font-brand-logo);
 }
 
-
 /* ============================================================
    GLOBAL WEBSITE SCROLLBAR
 ============================================================ */
@@ -380,11 +355,8 @@ html {
 */
 
 html.dark {
-  scrollbar-color:
-    var(--brand-green)
-    var(--dark-background);
+  scrollbar-color: var(--brand-green) var(--dark-background);
 }
-
 
 /*
    Chrome / Edge / Safari
@@ -399,11 +371,7 @@ html::-webkit-scrollbar-track {
 }
 
 html::-webkit-scrollbar-thumb {
-  background: linear-gradient(
-    180deg,
-    var(--brand-lime),
-    var(--brand-green)
-  );
+  background: linear-gradient(180deg, var(--brand-lime), var(--brand-green));
 
   border: 3px solid var(--background);
   border-radius: 999px;
@@ -412,7 +380,6 @@ html::-webkit-scrollbar-thumb {
 html::-webkit-scrollbar-thumb:hover {
   background: var(--brand-green);
 }
-
 
 /* ============================================================
    GLOBAL WEBSITE SCROLLBAR — DARK
@@ -436,7 +403,6 @@ html.dark::-webkit-scrollbar-thumb:hover {
   background: var(--brand-lime-green);
 }
 
-
 /* ============================================================
    EDITOR SCROLLBAR
 ============================================================ */
@@ -444,9 +410,7 @@ html.dark::-webkit-scrollbar-thumb:hover {
 .classfuse-scrollbar {
   scrollbar-width: thin;
 
-  scrollbar-color:
-    var(--border-strong)
-    transparent;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 .classfuse-scrollbar::-webkit-scrollbar {
@@ -474,15 +438,12 @@ html.dark::-webkit-scrollbar-thumb:hover {
   background-clip: padding-box;
 }
 
-
 /* ============================================================
    EDITOR SCROLLBAR — DARK
 ============================================================ */
 
 .dark .classfuse-scrollbar {
-  scrollbar-color:
-    var(--dark-border-strong)
-    transparent;
+  scrollbar-color: var(--dark-border-strong) transparent;
 }
 
 .dark .classfuse-scrollbar::-webkit-scrollbar-thumb {
@@ -498,7 +459,6 @@ html.dark::-webkit-scrollbar-thumb:hover {
   border: 2px solid transparent;
   background-clip: padding-box;
 }
-
 
 /* ============================================================
    THEME VIEW TRANSITION
@@ -553,7 +513,6 @@ html.dark::-webkit-scrollbar-thumb:hover {
 
   background: conic-gradient(
     from var(--gemini-angle),
-
     rgb(52 168 82 / 0) 10deg,
     rgb(52 168 82 / 1) 38.9738deg,
     rgb(255 211 20 / 1) 62.3678deg,
@@ -583,11 +542,7 @@ html.dark::-webkit-scrollbar-thumb:hover {
 .gemini-border-overlay.is-active {
   opacity: 1;
 
-  animation:
-    gemini-border-rotate
-    8s
-    cubic-bezier(0.2, 0, 0, 1)
-    infinite;
+  animation: gemini-border-rotate 8s cubic-bezier(0.2, 0, 0, 1) infinite;
 }
 
 @keyframes gemini-border-rotate {
@@ -603,20 +558,13 @@ html.dark::-webkit-scrollbar-thumb:hover {
 .dark .gemini-border-overlay {
   background: conic-gradient(
     from var(--gemini-angle),
-
     rgb(52 168 82 / 0) 10deg,
     rgb(52 168 82 / 0.48) 38.9738deg,
-
     rgb(255 211 20 / 0.38) 62.3678deg,
-
     rgb(255 70 65 / 0.34) 87.0062deg,
-
-    rgb(49 134 255 / 0.40) 107.428deg,
-
+    rgb(49 134 255 / 0.4) 107.428deg,
     rgb(49 134 255 / 0.24) 150deg,
-
-    rgb(49 134 255 / 0.10) 200deg,
-
+    rgb(49 134 255 / 0.1) 200deg,
     rgb(52 168 82 / 0) 360deg
   );
 }

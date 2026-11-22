@@ -3,15 +3,13 @@ import { MongoClient } from "mongodb";
 const globalForMongo = globalThis;
 
 function getMongoUri() {
-    const uri = process.env.MONGODB_URI;
+  const uri = process.env.MONGODB_URI;
 
-    if (!uri) {
-        throw new Error(
-            "MONGODB_URI is required to use ClassFuse authentication."
-        );
-    }
+  if (!uri) {
+    throw new Error("MONGODB_URI is required to use ClassFuse authentication.");
+  }
 
-    return uri;
+  return uri;
 }
 
 /*
@@ -20,31 +18,30 @@ function getMongoUri() {
  * to read or write authentication records.
  */
 export function getMongoClient() {
-    const uri = getMongoUri();
-    const cached = globalForMongo.__classFuseMongoClient;
+  const uri = getMongoUri();
+  const cached = globalForMongo.__classFuseMongoClient;
 
-    if (cached?.uri === uri && cached.client) {
-        return cached.client;
-    }
+  if (cached?.uri === uri && cached.client) {
+    return cached.client;
+  }
 
-    const client = new MongoClient(uri, {
-        maxPoolSize: 10,
-        minPoolSize: 0,
-        serverSelectionTimeoutMS: 5000,
-        appName: "ClassFuse",
-    });
+  const client = new MongoClient(uri, {
+    maxPoolSize: 10,
+    minPoolSize: 0,
+    serverSelectionTimeoutMS: 5000,
+    appName: "ClassFuse",
+  });
 
-    globalForMongo.__classFuseMongoClient = {
-        uri,
-        client,
-    };
+  globalForMongo.__classFuseMongoClient = {
+    uri,
+    client,
+  };
 
-    return client;
+  return client;
 }
 
-export const DATABASE_NAME =
-    process.env.MONGODB_DB?.trim() || "classfuse";
+export const DATABASE_NAME = process.env.MONGODB_DB?.trim() || "classfuse";
 
 export async function getDb() {
-    return getMongoClient().db(DATABASE_NAME);
+  return getMongoClient().db(DATABASE_NAME);
 }

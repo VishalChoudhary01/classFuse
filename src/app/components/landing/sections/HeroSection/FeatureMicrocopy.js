@@ -4,50 +4,48 @@ import { motion } from "motion/react";
 import { FiCheck } from "react-icons/fi";
 
 const featureItemVariants = {
-    hidden: {
-        opacity: 0,
-        y: 8,
-        scale: 0.96,
-        filter: "blur(4px)",
-    },
+  hidden: {
+    opacity: 0,
+    y: 8,
+    scale: 0.96,
+    filter: "blur(4px)",
+  },
 
-    visible: {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        filter: "blur(0px)",
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    filter: "blur(0px)",
 
-        transition: {
-            duration: 0.4,
-            ease: [0.22, 1, 0.36, 1],
-            delayChildren: 0.18,
-        },
+    transition: {
+      duration: 0.4,
+      ease: [0.22, 1, 0.36, 1],
+      delayChildren: 0.18,
     },
+  },
 };
 
 const checkVariants = {
-    hidden: {
-        scale: 1,
-    },
+  hidden: {
+    scale: 1,
+  },
 
-    visible: {
-        scale: [1, 2.4, 1],
+  visible: {
+    scale: [1, 2.4, 1],
 
-        transition: {
-            duration: 0.45,
-            times: [0, 0.45, 1],
-            ease: [0.22, 1, 0.36, 1],
-        },
+    transition: {
+      duration: 0.45,
+      times: [0, 0.45, 1],
+      ease: [0.22, 1, 0.36, 1],
     },
+  },
 };
 
-export default function FeatureMicrocopy({
-    children,
-}) {
-    return (
-        <motion.span
-            variants={featureItemVariants}
-            className="
+export default function FeatureMicrocopy({ children }) {
+  return (
+    <motion.span
+      variants={featureItemVariants}
+      className="
                 flex
                 items-center
                 gap-1.5
@@ -62,30 +60,28 @@ export default function FeatureMicrocopy({
 
                 sm:text-[10px]
             "
-        >
-            <motion.span
-                variants={checkVariants}
-                className="
+    >
+      <motion.span
+        variants={checkVariants}
+        className="
                     flex
                     shrink-0
                     items-center
                     justify-center
                 "
-            >
-                <FiCheck
-                    aria-hidden="true"
-                    className="
+      >
+        <FiCheck
+          aria-hidden="true"
+          className="
                         text-[11px]
 
                         text-success
                         dark:text-dark-success
                     "
-                />
-            </motion.span>
+        />
+      </motion.span>
 
-            <span>
-                {children}
-            </span>
-        </motion.span>
-    );
+      <span>{children}</span>
+    </motion.span>
+  );
 }

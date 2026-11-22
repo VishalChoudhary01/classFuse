@@ -1,9 +1,9 @@
 import { IoIosArrowRoundDown } from "react-icons/io";
 
 function TransformArrow() {
-    return (
-        <div
-            className="
+  return (
+    <div
+      className="
                 flex
                 h-6
                 w-6
@@ -32,12 +32,10 @@ function TransformArrow() {
                 sm:w-7
                 sm:text-[13px]
             "
-        >
-            <IoIosArrowRoundDown
-                aria-hidden="true"
-            />
-        </div>
-    );
+    >
+      <IoIosArrowRoundDown aria-hidden="true" />
+    </div>
+  );
 }
 
 export default TransformArrow;

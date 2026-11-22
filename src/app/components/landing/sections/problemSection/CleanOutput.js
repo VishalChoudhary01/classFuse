@@ -1,64 +1,53 @@
 import { motion } from "motion/react";
-import WorkspaceGrid from "./WorkspaceGrid";
 import { FiCheck } from "react-icons/fi";
-import ResultModeStep from "./ResultModeStep";
-import { multilineClasses } from "@/app/constants/problemssection";
-import WorkspaceHighlight from "./WorkspaceHighlight";
 import { MdContentCopy } from "react-icons/md";
+import { multilineClasses } from "@/app/constants/problemssection";
+import ResultModeStep from "./ResultModeStep";
+import WorkspaceGrid from "./WorkspaceGrid";
+import WorkspaceHighlight from "./WorkspaceHighlight";
 
 const orderedClasses = [
-    "relative",
-    "flex",
-    "min-h-screen",
-    "items-center",
-    "justify-center",
-    "overflow-hidden",
-    "bg-background",
-    "px-6",
-    "py-20",
-    "dark:bg-zinc-950",
+  "relative",
+  "flex",
+  "min-h-screen",
+  "items-center",
+  "justify-center",
+  "overflow-hidden",
+  "bg-background",
+  "px-6",
+  "py-20",
+  "dark:bg-zinc-950",
 ];
 
-const oneLineClasses =
-    orderedClasses.join(" ");
+const oneLineClasses = orderedClasses.join(" ");
 
-const uniqueClasses = [
-    ...new Set(multilineClasses),
-];
+const uniqueClasses = [...new Set(multilineClasses)];
 
-const duplicateCount =
-    multilineClasses.length -
-    uniqueClasses.length;
-
+const duplicateCount = multilineClasses.length - uniqueClasses.length;
 
 function CleanOutput() {
-    return (
-        <motion.div
-            initial={{
-                opacity: 0,
-                x: 20,
-                filter: "blur(5px)",
-            }}
-            whileInView={{
-                opacity: 1,
-                x: 0,
-                filter: "blur(0px)",
-            }}
-            viewport={{
-                once: true,
-                amount: 0.35,
-            }}
-            transition={{
-                duration: 0.65,
-                delay: 0.12,
-                ease: [
-                    0.22,
-                    1,
-                    0.36,
-                    1,
-                ],
-            }}
-            className="
+  return (
+    <motion.div
+      initial={{
+        opacity: 0,
+        x: 20,
+        filter: "blur(5px)",
+      }}
+      whileInView={{
+        opacity: 1,
+        x: 0,
+        filter: "blur(0px)",
+      }}
+      viewport={{
+        once: true,
+        amount: 0.35,
+      }}
+      transition={{
+        duration: 0.65,
+        delay: 0.12,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className="
                 relative
                 min-h-[460px]
                 overflow-hidden
@@ -77,16 +66,16 @@ function CleanOutput() {
                 dark:bg-[#101410]
                 dark:shadow-none
             "
-        >
-            <WorkspaceGrid />
+    >
+      <WorkspaceGrid />
 
-            {/* =====================================================
+      {/* =====================================================
                 GREEN AMBIENCE
             ===================================================== */}
 
-            <div
-                aria-hidden="true"
-                className="
+      <div
+        aria-hidden="true"
+        className="
                     pointer-events-none
                     absolute
 
@@ -107,15 +96,14 @@ function CleanOutput() {
 
                     dark:bg-brand-green/[0.035]
                 "
-            />
+      />
 
-
-            {/* =====================================================
+      {/* =====================================================
                 HEADER
             ===================================================== */}
 
-            <div
-                className="
+      <div
+        className="
                     relative
                     z-10
 
@@ -136,16 +124,16 @@ function CleanOutput() {
                     dark:border-brand-green/10
                     dark:bg-white/[0.015]
                 "
-            >
-                <div
-                    className="
+      >
+        <div
+          className="
                         flex
                         items-center
                         gap-2
                     "
-                >
-                    <span
-                        className="
+        >
+          <span
+            className="
                             h-1.5
                             w-1.5
 
@@ -155,10 +143,10 @@ function CleanOutput() {
 
                             dark:bg-brand-green
                         "
-                    />
+          />
 
-                    <span
-                        className="
+          <span
+            className="
                             font-mono
                             text-[9px]
                             font-semibold
@@ -169,13 +157,13 @@ function CleanOutput() {
 
                             dark:text-brand-green
                         "
-                    >
-                        ClassFuse result
-                    </span>
-                </div>
+          >
+            ClassFuse result
+          </span>
+        </div>
 
-                <span
-                    className="
+        <span
+          className="
                         flex
                         items-center
                         gap-1.5
@@ -190,22 +178,18 @@ function CleanOutput() {
 
                         dark:text-brand-green
                     "
-                >
-                    <FiCheck
-                        className="text-[10px]"
-                    />
+        >
+          <FiCheck className="text-[10px]" />
+          Cleaned
+        </span>
+      </div>
 
-                    Cleaned
-                </span>
-            </div>
-
-
-            {/* =====================================================
+      {/* =====================================================
                 RESULT
             ===================================================== */}
 
-            <div
-                className="
+      <div
+        className="
                     relative
                     z-10
 
@@ -218,13 +202,13 @@ function CleanOutput() {
 
                     sm:p-7
                 "
-            >
-                {/* =================================================
+      >
+        {/* =================================================
                     COMPONENT CONTEXT
                 ================================================= */}
 
-                <div
-                    className="
+        <div
+          className="
                         mb-4
 
                         rounded-xl
@@ -247,89 +231,87 @@ function CleanOutput() {
                         dark:bg-brand-green/[0.025]
                         dark:text-white/35
                     "
-                >
-                    <div>
-                        <span
-                            className="
+        >
+          <div>
+            <span
+              className="
                                 text-editor-code-lime
                                 dark:text-brand-lime
                             "
-                        >
-                            &lt;
-                        </span>
+            >
+              &lt;
+            </span>
 
-                        <span
-                            className="
+            <span
+              className="
                                 text-editor-code-green
                                 dark:text-brand-green
                             "
-                        >
-                            motion.div
-                        </span>
-                    </div>
+            >
+              motion.div
+            </span>
+          </div>
 
-                    <div className="mt-1">
-                        <span
-                            className="
+          <div className="mt-1">
+            <span
+              className="
                                 text-editor-code-green
                                 dark:text-brand-green
                             "
-                        >
-                            className=
-                        </span>
+            >
+              className=
+            </span>
 
-                        <span
-                            className="
+            <span
+              className="
                                 text-editor-code-lime
                                 dark:text-brand-lime
                             "
-                        >
-                            &quot;
-                        </span>
+            >
+              &quot;
+            </span>
 
-                        <span
-                            className="
+            <span
+              className="
                                 break-all
 
                                 text-editor-text
 
                                 dark:text-dark-foreground
                             "
-                        >
-                            {oneLineClasses}
-                        </span>
+            >
+              {oneLineClasses}
+            </span>
 
-                        <span
-                            className="
+            <span
+              className="
                                 text-editor-code-lime
                                 dark:text-brand-lime
                             "
-                        >
-                            &quot;
-                        </span>
-                    </div>
+            >
+              &quot;
+            </span>
+          </div>
 
-                    <div
-                        className="
+          <div
+            className="
                             mt-1
 
                             text-editor-text-muted
 
                             dark:text-white/20
                         "
-                    >
-                        {"initial={{ opacity: 0 }}"} ·{" "}
-                        {"animate={{ opacity: 1 }}"}
-                    </div>
-                </div>
+          >
+            {"initial={{ opacity: 0 }}"} · {"animate={{ opacity: 1 }}"}
+          </div>
+        </div>
 
-
-                {/* =================================================
+        {/* =================================================
                     LABEL + MODE
                 ================================================= */}
 
-                <div
-                    className="
+        <div
+          className="
                         mb-4
 
                         flex
@@ -338,9 +320,9 @@ function CleanOutput() {
 
                         gap-4
                     "
-                >
-                    <div
-                        className="
+        >
+          <div
+            className="
                             font-mono
                             text-[9px]
                             font-semibold
@@ -351,12 +333,12 @@ function CleanOutput() {
 
                             dark:text-dark-foreground-subtle
                         "
-                    >
-                        className
-                    </div>
+          >
+            className
+          </div>
 
-                    <div
-                        className="
+          <div
+            className="
                             flex
                             items-center
                             gap-1
@@ -373,17 +355,13 @@ function CleanOutput() {
                             dark:border-white/[0.06]
                             dark:bg-white/[0.025]
                         "
-                    >
-                        <ResultModeStep>
-                            Clean
-                        </ResultModeStep>
+          >
+            <ResultModeStep>Clean</ResultModeStep>
 
-                        <ResultModeStep>
-                            Dedupe
-                        </ResultModeStep>
+            <ResultModeStep>Dedupe</ResultModeStep>
 
-                        <span
-                            className="
+            <span
+              className="
                                 rounded-[4px]
 
                                 bg-editor-surface-success
@@ -405,42 +383,36 @@ function CleanOutput() {
                                 dark:text-brand-lime
                                 dark:shadow-none
                             "
-                        >
-                            Order
-                        </span>
-                    </div>
-                </div>
+            >
+              Order
+            </span>
+          </div>
+        </div>
 
-
-                {/* =================================================
+        {/* =================================================
                     OUTPUT
                 ================================================= */}
 
-                <motion.div
-                    initial={{
-                        opacity: 0,
-                        y: 10,
-                        filter: "blur(6px)",
-                    }}
-                    whileInView={{
-                        opacity: 1,
-                        y: 0,
-                        filter: "blur(0px)",
-                    }}
-                    viewport={{
-                        once: true,
-                    }}
-                    transition={{
-                        duration: 0.6,
-                        delay: 0.4,
-                        ease: [
-                            0.22,
-                            1,
-                            0.36,
-                            1,
-                        ],
-                    }}
-                    className="
+        <motion.div
+          initial={{
+            opacity: 0,
+            y: 10,
+            filter: "blur(6px)",
+          }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+            filter: "blur(0px)",
+          }}
+          viewport={{
+            once: true,
+          }}
+          transition={{
+            duration: 0.6,
+            delay: 0.4,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="
                         relative
                         overflow-hidden
 
@@ -459,9 +431,9 @@ function CleanOutput() {
                         dark:bg-black/20
                         dark:shadow-none
                     "
-                >
-                    <div
-                        className="
+        >
+          <div
+            className="
                             classfuse-scrollbar
 
                             overflow-x-auto
@@ -469,9 +441,9 @@ function CleanOutput() {
 
                             pb-2
                         "
-                    >
-                        <p
-                            className="
+          >
+            <p
+              className="
                                 min-w-max
                                 whitespace-nowrap
 
@@ -486,32 +458,27 @@ function CleanOutput() {
 
                                 sm:text-[12px]
                             "
-                        >
-                            {oneLineClasses}
-                        </p>
-                    </div>
+            >
+              {oneLineClasses}
+            </p>
+          </div>
 
-                    <motion.div
-                        initial={{
-                            scaleX: 0,
-                        }}
-                        whileInView={{
-                            scaleX: 1,
-                        }}
-                        viewport={{
-                            once: true,
-                        }}
-                        transition={{
-                            duration: 0.75,
-                            delay: 0.65,
-                            ease: [
-                                0.22,
-                                1,
-                                0.36,
-                                1,
-                            ],
-                        }}
-                        className="
+          <motion.div
+            initial={{
+              scaleX: 0,
+            }}
+            whileInView={{
+              scaleX: 1,
+            }}
+            viewport={{
+              once: true,
+            }}
+            transition={{
+              duration: 0.75,
+              delay: 0.65,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="
                             mt-3
 
                             h-px
@@ -521,37 +488,31 @@ function CleanOutput() {
 
                             bg-brand-gradient
                         "
-                    />
-                </motion.div>
+          />
+        </motion.div>
 
-
-                {/* =================================================
+        {/* =================================================
                     DEDUPE PROOF
                 ================================================= */}
 
-                <motion.div
-                    initial={{
-                        opacity: 0,
-                        y: 8,
-                    }}
-                    whileInView={{
-                        opacity: 1,
-                        y: 0,
-                    }}
-                    viewport={{
-                        once: true,
-                    }}
-                    transition={{
-                        duration: 0.5,
-                        delay: 0.55,
-                        ease: [
-                            0.22,
-                            1,
-                            0.36,
-                            1,
-                        ],
-                    }}
-                    className="
+        <motion.div
+          initial={{
+            opacity: 0,
+            y: 8,
+          }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          viewport={{
+            once: true,
+          }}
+          transition={{
+            duration: 0.5,
+            delay: 0.55,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="
                         mt-4
 
                         flex
@@ -563,16 +524,11 @@ function CleanOutput() {
                         text-[8px]
                         font-medium
                     "
-                >
-                    {[
-                        "px-6",
-                        "justify-center",
-                        "flex",
-                    ].map(
-                        (value) => (
-                            <span
-                                key={value}
-                                className="
+        >
+          {["px-6", "justify-center", "flex"].map((value) => (
+            <span
+              key={value}
+              className="
                                     rounded-full
 
                                     border
@@ -591,14 +547,13 @@ function CleanOutput() {
                                     dark:bg-[#D98A7E]/[0.06]
                                     dark:text-[#D98A7E]
                                 "
-                            >
-                                {value}
-                            </span>
-                        )
-                    )}
+            >
+              {value}
+            </span>
+          ))}
 
-                    <span
-                        className="
+          <span
+            className="
                             flex
                             items-center
                             gap-1.5
@@ -607,22 +562,18 @@ function CleanOutput() {
 
                             dark:text-brand-green
                         "
-                    >
-                        <FiCheck
-                            className="text-[9px]"
-                        />
+          >
+            <FiCheck className="text-[9px]" />
+            {duplicateCount} duplicates removed
+          </span>
+        </motion.div>
 
-                        {duplicateCount} duplicates removed
-                    </span>
-                </motion.div>
-
-
-                {/* =================================================
+        {/* =================================================
                     META
                 ================================================= */}
 
-                <div
-                    className="
+        <div
+          className="
                         mt-5
 
                         flex
@@ -633,9 +584,9 @@ function CleanOutput() {
                         sm:items-center
                         sm:justify-between
                     "
-                >
-                    <div
-                        className="
+        >
+          <div
+            className="
                             flex
                             flex-wrap
                             items-center
@@ -650,14 +601,12 @@ function CleanOutput() {
 
                             dark:text-dark-foreground-subtle
                         "
-                    >
-                        <span>
-                            {orderedClasses.length} unique utilities
-                        </span>
+          >
+            <span>{orderedClasses.length} unique utilities</span>
 
-                        <span
-                            aria-hidden="true"
-                            className="
+            <span
+              aria-hidden="true"
+              className="
                                 h-1
                                 w-1
 
@@ -667,21 +616,21 @@ function CleanOutput() {
 
                                 dark:bg-brand-green
                             "
-                        />
+            />
 
-                        <span
-                            className="
+            <span
+              className="
                                 text-editor-success
 
                                 dark:text-brand-green
                             "
-                        >
-                            duplicates resolved
-                        </span>
+            >
+              duplicates resolved
+            </span>
 
-                        <span
-                            aria-hidden="true"
-                            className="
+            <span
+              aria-hidden="true"
+              className="
                                 h-1
                                 w-1
 
@@ -691,27 +640,27 @@ function CleanOutput() {
 
                                 dark:bg-brand-green
                             "
-                        />
+            />
 
-                        <span
-                            className="
+            <span
+              className="
                                 text-editor-success
 
                                 dark:text-brand-green
                             "
-                        >
-                            Tailwind ordered
-                        </span>
-                    </div>
+            >
+              Tailwind ordered
+            </span>
+          </div>
 
-                    <motion.div
-                        whileHover={{
-                            y: -1,
-                        }}
-                        whileTap={{
-                            scale: 0.97,
-                        }}
-                        className="
+          <motion.div
+            whileHover={{
+              y: -1,
+            }}
+            whileTap={{
+              scale: 0.97,
+            }}
+            className="
                             flex
                             h-8
                             w-fit
@@ -739,23 +688,19 @@ function CleanOutput() {
                             dark:text-brand-green
                             dark:shadow-none
                         "
-                    >
-                        <MdContentCopy
-                            className="text-[11px]"
-                        />
+          >
+            <MdContentCopy className="text-[11px]" />
+            Copy
+          </motion.div>
+        </div>
+      </div>
 
-                        Copy
-                    </motion.div>
-                </div>
-            </div>
-
-
-            {/* =====================================================
+      {/* =====================================================
                 FOOTER
             ===================================================== */}
 
-            <div
-                className="
+      <div
+        className="
                     absolute
                     inset-x-0
                     bottom-0
@@ -774,9 +719,9 @@ function CleanOutput() {
                     dark:border-brand-green/10
                     dark:bg-brand-green/[0.025]
                 "
-            >
-                <div
-                    className="
+      >
+        <div
+          className="
                         flex
                         flex-wrap
                         items-center
@@ -792,42 +737,35 @@ function CleanOutput() {
 
                         dark:text-brand-green
                     "
-                >
-                    <FiCheck
-                        className="text-[10px]"
-                    />
-
-                    className cleaned
-
-                    <span
-                        className="
+        >
+          <FiCheck className="text-[10px]" />
+          className cleaned
+          <span
+            className="
                             text-editor-text-muted
 
                             dark:text-white/20
                         "
-                    >
-                        ·
-                    </span>
-
-                    props untouched
-
-                    <span
-                        className="
+          >
+            ·
+          </span>
+          props untouched
+          <span
+            className="
                             text-editor-text-muted
 
                             dark:text-white/20
                         "
-                    >
-                        ·
-                    </span>
+          >
+            ·
+          </span>
+          Tailwind order optional
+        </div>
+      </div>
 
-                    Tailwind order optional
-                </div>
-            </div>
-
-            <WorkspaceHighlight />
-        </motion.div>
-    );
+      <WorkspaceHighlight />
+    </motion.div>
+  );
 }
 
 export default CleanOutput;

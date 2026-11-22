@@ -1,38 +1,29 @@
 "use client";
 
-import {
-    motion,
-    useTransform,
-} from "motion/react";
+import { motion, useTransform } from "motion/react";
 
-function ScrollProgress({
-    progress,
-}) {
-    /*
-     * Keep the progress slightly eased visually.
-     * The actual section timing remains controlled
-     * by the parent scroll progress.
-     */
-    const scaleX = useTransform(
-        progress,
-        [0, 1],
-        [0, 1]
-    );
+function ScrollProgress({ progress }) {
+  /*
+   * Keep the progress slightly eased visually.
+   * The actual section timing remains controlled
+   * by the parent scroll progress.
+   */
+  const scaleX = useTransform(progress, [0, 1], [0, 1]);
 
-    return (
-        <div
-            className="
+  return (
+    <div
+      className="
                 flex
                 items-center
                 gap-3
             "
-        >
-            {/* =====================================================
+    >
+      {/* =====================================================
                 LABEL
             ===================================================== */}
 
-            <span
-                className="
+      <span
+        className="
                     hidden
 
                     font-mono
@@ -46,16 +37,16 @@ function ScrollProgress({
 
                     sm:block
                 "
-            >
-                Scroll
-            </span>
+      >
+        Scroll
+      </span>
 
-            {/* =====================================================
+      {/* =====================================================
                 TRACK
             ===================================================== */}
 
-            <div
-                className="
+      <div
+        className="
                     h-px
                     w-14
 
@@ -68,18 +59,17 @@ function ScrollProgress({
 
                     sm:w-20
                 "
-            >
-                {/* =================================================
+      >
+        {/* =================================================
                     PROGRESS
                 ================================================= */}
 
-                <motion.div
-                    style={{
-                        scaleX,
-                        transformOrigin:
-                            "left center",
-                    }}
-                    className="
+        <motion.div
+          style={{
+            scaleX,
+            transformOrigin: "left center",
+          }}
+          className="
                         h-full
                         w-full
 
@@ -87,10 +77,10 @@ function ScrollProgress({
 
                         dark:bg-dark-editor-success
                     "
-                />
-            </div>
-        </div>
-    );
+        />
+      </div>
+    </div>
+  );
 }
 
 export default ScrollProgress;

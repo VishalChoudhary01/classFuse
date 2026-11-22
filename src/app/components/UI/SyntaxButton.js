@@ -3,23 +3,23 @@
 import { motion } from "motion/react";
 
 function SyntaxButton({
-    example,
-    active,
-    onClick,
-    layoutId = "syntax-active-pill",
+  example,
+  active,
+  onClick,
+  layoutId = "syntax-active-pill",
 }) {
-    return (
-        <motion.button
-            type="button"
-            onClick={onClick}
-            whileTap={{ scale: 0.985 }}
-            transition={{
-                type: "spring",
-                stiffness: 420,
-                damping: 30,
-                mass: 0.55,
-            }}
-            className="
+  return (
+    <motion.button
+      type="button"
+      onClick={onClick}
+      whileTap={{ scale: 0.985 }}
+      transition={{
+        type: "spring",
+        stiffness: 420,
+        damping: 30,
+        mass: 0.55,
+      }}
+      className="
                 group
                 relative
 
@@ -41,21 +41,21 @@ function SyntaxButton({
 
                 lg:w-full
             "
-        >
-            {/* =================================================
+    >
+      {/* =================================================
                 FLOATING ACTIVE BACKGROUND
             ================================================= */}
 
-            {active && (
-                <motion.span
-                    layoutId={layoutId}
-                    transition={{
-                        type: "spring",
-                        stiffness: 360,
-                        damping: 30,
-                        mass: 0.65,
-                    }}
-                    className="
+      {active && (
+        <motion.span
+          layoutId={layoutId}
+          transition={{
+            type: "spring",
+            stiffness: 360,
+            damping: 30,
+            mass: 0.65,
+          }}
+          className="
                         absolute
                         inset-0
                         z-0
@@ -73,23 +73,23 @@ function SyntaxButton({
                         dark:bg-brand-lime/[0.055]
                         dark:shadow-none
                     "
-                />
-            )}
+        />
+      )}
 
-            {/* =================================================
+      {/* =================================================
                 FLOATING BRAND INDICATOR
             ================================================= */}
 
-            {active && (
-                <motion.span
-                    layoutId={`${layoutId}-indicator`}
-                    transition={{
-                        type: "spring",
-                        stiffness: 440,
-                        damping: 32,
-                        mass: 0.5,
-                    }}
-                    className="
+      {active && (
+        <motion.span
+          layoutId={`${layoutId}-indicator`}
+          transition={{
+            type: "spring",
+            stiffness: 440,
+            damping: 32,
+            mass: 0.5,
+          }}
+          className="
                         absolute
                         left-0
                         top-2
@@ -103,24 +103,24 @@ function SyntaxButton({
 
                         bg-brand-gradient
                     "
-                />
-            )}
+        />
+      )}
 
-            {/* =================================================
+      {/* =================================================
                 CODE TOKEN
             ================================================= */}
 
-            <motion.span
-                animate={{
-                    y: active ? 0 : 0,
-                    scale: active ? 1 : 0.98,
-                }}
-                transition={{
-                    type: "spring",
-                    stiffness: 420,
-                    damping: 28,
-                }}
-                className={`
+      <motion.span
+        animate={{
+          y: active ? 0 : 0,
+          scale: active ? 1 : 0.98,
+        }}
+        transition={{
+          type: "spring",
+          stiffness: 420,
+          damping: 28,
+        }}
+        className={`
                     relative
                     z-10
 
@@ -143,7 +143,8 @@ function SyntaxButton({
                     transition-all
                     duration-300
 
-                    ${active
+                    ${
+                      active
                         ? `
                                 border-[#BCC6B8]
                                 bg-[#EEF1EB]
@@ -176,24 +177,24 @@ function SyntaxButton({
                             `
                     }
                 `}
-            >
-                {example.short}
-            </motion.span>
+      >
+        {example.short}
+      </motion.span>
 
-            {/* =================================================
+      {/* =================================================
                 LABEL
             ================================================= */}
 
-            <motion.span
-                animate={{
-                    x: active ? 1 : 0,
-                }}
-                transition={{
-                    type: "spring",
-                    stiffness: 400,
-                    damping: 30,
-                }}
-                className={`
+      <motion.span
+        animate={{
+          x: active ? 1 : 0,
+        }}
+        transition={{
+          type: "spring",
+          stiffness: 400,
+          damping: 30,
+        }}
+        className={`
                     relative
                     z-10
 
@@ -205,7 +206,8 @@ function SyntaxButton({
                     transition-colors
                     duration-300
 
-                    ${active
+                    ${
+                      active
                         ? `
                                 text-[#20251F]
 
@@ -218,11 +220,11 @@ function SyntaxButton({
                             `
                     }
                 `}
-            >
-                {example.label}
-            </motion.span>
-        </motion.button>
-    );
+      >
+        {example.label}
+      </motion.span>
+    </motion.button>
+  );
 }
 
 export default SyntaxButton;

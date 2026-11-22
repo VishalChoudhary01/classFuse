@@ -1,9 +1,9 @@
 import { IoCheckmarkDone } from "react-icons/io5";
 
 function ResultCheck({ children }) {
-    return (
-        <span
-            className="
+  return (
+    <span
+      className="
                 flex
                 items-center
                 gap-1.5
@@ -17,9 +17,9 @@ function ResultCheck({ children }) {
 
                 sm:text-[8px]
             "
-        >
-            <span
-                className="
+    >
+      <span
+        className="
                     flex
                     h-3
                     w-3
@@ -42,15 +42,13 @@ function ResultCheck({ children }) {
                     sm:w-3.5
                     sm:text-[8px]
                 "
-            >
-                <IoCheckmarkDone
-                    aria-hidden="true"
-                />
-            </span>
+      >
+        <IoCheckmarkDone aria-hidden="true" />
+      </span>
 
-            {children}
-        </span>
-    );
+      {children}
+    </span>
+  );
 }
 
 export default ResultCheck;

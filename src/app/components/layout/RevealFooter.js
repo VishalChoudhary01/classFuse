@@ -1,30 +1,26 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "motion/react";
+import Image from "next/image";
 
-import {
-    FiArrowUpRight,
-    FiGithub,
-} from "react-icons/fi";
+import { FiArrowUpRight, FiGithub } from "react-icons/fi";
 
 import { LuLinkedin } from "react-icons/lu";
 
 import logo from "../../../../public/images/classfuze-logo.png";
 
-
 export default function RevealFooter() {
-    const year = new Date().getFullYear();
+  const year = new Date().getFullYear();
 
-    return (
-        <>
-            {/* =====================================================
+  return (
+    <>
+      {/* =====================================================
                 REVEAL SPACE
             ===================================================== */}
 
-            <div
-                aria-hidden="true"
-                className="
+      <div
+        aria-hidden="true"
+        className="
                     pointer-events-none
 
                     h-[680px]
@@ -34,15 +30,14 @@ export default function RevealFooter() {
 
                     -z-10
                 "
-            />
+      />
 
-
-            {/* =====================================================
+      {/* =====================================================
                 FOOTER
             ===================================================== */}
 
-            <footer
-                className="
+      <footer
+        className="
                     fixed
                     bottom-0
                     left-0
@@ -59,11 +54,11 @@ export default function RevealFooter() {
                     sm:h-[560px]
                     lg:h-[470px]
                 "
-            >
-                <FooterBackground />
+      >
+        <FooterBackground />
 
-                <div
-                    className="
+        <div
+          className="
                         relative z-10
 
                         mx-auto
@@ -88,13 +83,13 @@ export default function RevealFooter() {
                         xl:px-14
                         2xl:px-16
                     "
-                >
-                    {/* =================================================
+        >
+          {/* =================================================
                         TOP
                     ================================================= */}
 
-                    <div
-                        className="
+          <div
+            className="
                             grid
                             grid-cols-1
                             gap-7
@@ -104,25 +99,25 @@ export default function RevealFooter() {
                             lg:grid-cols-[1.25fr_0.75fr]
                             lg:gap-20
                         "
-                    >
-                        {/* =============================================
+          >
+            {/* =============================================
                             BRAND
                         ============================================= */}
 
-                        <div>
-                            <motion.a
-                                href="/"
-                                whileHover={{
-                                    x: 2,
-                                }}
-                                className="
+            <div>
+              <motion.a
+                href="/"
+                whileHover={{
+                  x: 2,
+                }}
+                className="
                                     inline-flex
                                     items-center
                                     gap-3
                                 "
-                            >
-                                <div
-                                    className="
+              >
+                <div
+                  className="
                                         relative
 
                                         flex h-10
@@ -130,11 +125,11 @@ export default function RevealFooter() {
                                         items-center
                                         justify-center
                                     "
-                                >
-                                    {/* LOGO GLOW */}
+                >
+                  {/* LOGO GLOW */}
 
-                                    <div
-                                        className="
+                  <div
+                    className="
                                             pointer-events-none
 
                                             absolute
@@ -146,12 +141,12 @@ export default function RevealFooter() {
 
                                             blur-xl
                                         "
-                                    />
+                  />
 
-                                    <Image
-                                        src={logo}
-                                        alt=""
-                                        className="
+                  <Image
+                    src={logo}
+                    alt=""
+                    className="
                                             relative z-10
 
                                             h-9
@@ -159,24 +154,24 @@ export default function RevealFooter() {
 
                                             object-contain
                                         "
-                                    />
-                                </div>
+                  />
+                </div>
 
-                                <div>
-                                    <div
-                                        className="
+                <div>
+                  <div
+                    className="
                                             text-[17px]
                                             font-semibold
                                             tracking-[-0.025em]
 
                                             text-white
                                         "
-                                    >
-                                        ClassFuse
-                                    </div>
+                  >
+                    ClassFuse
+                  </div>
 
-                                    <div
-                                        className="
+                  <div
+                    className="
                                             mt-0.5
 
                                             font-mono
@@ -187,19 +182,18 @@ export default function RevealFooter() {
 
                                             text-white/35
                                         "
-                                    >
-                                        Tailwind class utility
-                                    </div>
-                                </div>
-                            </motion.a>
+                  >
+                    Tailwind class utility
+                  </div>
+                </div>
+              </motion.a>
 
-
-                            {/* =========================================
+              {/* =========================================
                                 STATEMENT
                             ========================================= */}
 
-                            <h2
-                                className="
+              <h2
+                className="
                                     mt-6
                                     max-w-[620px]
 
@@ -215,21 +209,20 @@ export default function RevealFooter() {
 
                                     lg:text-[42px]
                                 "
-                            >
-                                Clean the mess.
-
-                                <span
-                                    className="
+              >
+                Clean the mess.
+                <span
+                  className="
                                         block
                                         text-white/35
                                     "
-                                >
-                                    Dedupe. Order when you want.
-                                </span>
-                            </h2>
+                >
+                  Dedupe. Order when you want.
+                </span>
+              </h2>
 
-                            <p
-                                className="
+              <p
+                className="
                                     mt-4
                                     max-w-[500px]
 
@@ -240,21 +233,19 @@ export default function RevealFooter() {
 
                                     sm:text-[13px]
                                 "
-                            >
-                                Turn multiline Tailwind utilities
-                                into one clean class string. Remove
-                                duplicate utilities automatically,
-                                then order only when you want to.
-                            </p>
-                        </div>
+              >
+                Turn multiline Tailwind utilities into one clean class string.
+                Remove duplicate utilities automatically, then order only when
+                you want to.
+              </p>
+            </div>
 
-
-                        {/* =============================================
+            {/* =============================================
                             RIGHT
                         ============================================= */}
 
-                        <div
-                            className="
+            <div
+              className="
                                 grid
                                 grid-cols-2
                                 gap-8
@@ -264,33 +255,32 @@ export default function RevealFooter() {
                                 lg:justify-self-end
                                 lg:gap-16
                             "
-                        >
-                            {/* PRODUCT */}
+            >
+              {/* PRODUCT */}
 
-                            <FooterColumn
-                                title="Product"
-                                links={[
-                                    {
-                                        label: "Formatter",
-                                        href: "/tool",
-                                    },
-                                    {
-                                        label: "How it works",
-                                        href: "/#how-it-works",
-                                    },
-                                    {
-                                        label: "FAQ",
-                                        href: "/#faq",
-                                    },
-                                ]}
-                            />
+              <FooterColumn
+                title="Product"
+                links={[
+                  {
+                    label: "Formatter",
+                    href: "/tool",
+                  },
+                  {
+                    label: "How it works",
+                    href: "/#how-it-works",
+                  },
+                  {
+                    label: "FAQ",
+                    href: "/#faq",
+                  },
+                ]}
+              />
 
+              {/* ELSEWHERE */}
 
-                            {/* ELSEWHERE */}
-
-                            <div>
-                                <div
-                                    className="
+              <div>
+                <div
+                  className="
                                         font-mono
                                         text-[13px]
                                         font-semibold
@@ -299,12 +289,12 @@ export default function RevealFooter() {
 
                                         text-white/25
                                     "
-                                >
-                                    Elsewhere
-                                </div>
+                >
+                  Elsewhere
+                </div>
 
-                                <div
-                                    className="
+                <div
+                  className="
                                         mt-4
 
                                         flex
@@ -312,44 +302,39 @@ export default function RevealFooter() {
                                         items-start
                                         gap-3
                                     "
-                                >
-                                    <FooterExternalLink
-                                        href="https://github.com/VishalChoudhary01"
-                                        icon={
-                                            <FiGithub />
-                                        }
-                                    >
-                                        GitHub
-                                    </FooterExternalLink>
+                >
+                  <FooterExternalLink
+                    href="https://github.com/VishalChoudhary01"
+                    icon={<FiGithub />}
+                  >
+                    GitHub
+                  </FooterExternalLink>
 
-                                    <FooterExternalLink
-                                        href="https://www.linkedin.com/in/vishal-kumar-choudhary-frontend-developer/"
-                                        icon={
-                                            <LuLinkedin />
-                                        }
-                                    >
-                                        Linkedin
-                                    </FooterExternalLink>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                  <FooterExternalLink
+                    href="https://www.linkedin.com/in/vishal-kumar-choudhary-frontend-developer/"
+                    icon={<LuLinkedin />}
+                  >
+                    Linkedin
+                  </FooterExternalLink>
+                </div>
+              </div>
+            </div>
+          </div>
 
-
-                    {/* =================================================
+          {/* =================================================
                         CENTER WORKFLOW MOTIF
                     ================================================= */}
 
-                    <div
-                        className="
+          <div
+            className="
                             mt-auto
                             pt-6
 
                             sm:pt-8
                         "
-                    >
-                        <div
-                            className="
+          >
+            <div
+              className="
                                 relative
 
                                 flex
@@ -363,22 +348,22 @@ export default function RevealFooter() {
 
                                 py-4
                             "
-                        >
-                            {/* =========================================
+            >
+              {/* =========================================
                                 MULTILINE
                             ========================================= */}
 
-                            <div
-                                className="
+              <div
+                className="
                                     flex
                                     min-w-0
                                     flex-1
                                     items-center
                                     gap-2
                                 "
-                            >
-                                <span
-                                    className="
+              >
+                <span
+                  className="
                                         shrink-0
 
                                         font-mono
@@ -389,12 +374,12 @@ export default function RevealFooter() {
 
                                         text-white/40
                                     "
-                                >
-                                    multiline
-                                </span>
+                >
+                  multiline
+                </span>
 
-                                <div
-                                    className="
+                <div
+                  className="
                                         hidden
                                         min-w-0
                                         flex-1
@@ -403,95 +388,67 @@ export default function RevealFooter() {
 
                                         sm:flex
                                     "
-                                >
-                                    {[
-                                        30,
-                                        22,
-                                        36,
-                                        18,
-                                    ].map(
-                                        (
-                                            width,
-                                            index
-                                        ) => (
-                                            <motion.span
-                                                key={
-                                                    index
-                                                }
-                                                animate={{
-                                                    opacity:
-                                                        [
-                                                            0.2,
-                                                            0.85,
-                                                            0.2,
-                                                        ],
-                                                }}
-                                                transition={{
-                                                    duration:
-                                                        2.5,
+                >
+                  {[30, 22, 36, 18].map((width, index) => (
+                    <motion.span
+                      key={width}
+                      animate={{
+                        opacity: [0.2, 0.85, 0.2],
+                      }}
+                      transition={{
+                        duration: 2.5,
 
-                                                    delay:
-                                                        index *
-                                                        0.15,
+                        delay: index * 0.15,
 
-                                                    repeat:
-                                                        Infinity,
-                                                }}
-                                                style={{
-                                                    width,
-                                                }}
-                                                className="
+                        repeat: Infinity,
+                      }}
+                      style={{
+                        width,
+                      }}
+                      className="
                                                     h-px
                                                     shrink-0
 
                                                     bg-white
                                                 "
-                                            />
-                                        )
-                                    )}
-                                </div>
-                            </div>
+                    />
+                  ))}
+                </div>
+              </div>
 
-
-                            {/* =========================================
+              {/* =========================================
                                 TRANSFORM
                             ========================================= */}
 
-                            <div
-                                className="
+              <div
+                className="
                                     flex
                                     shrink-0
                                     items-center
                                     gap-2
                                 "
-                            >
-                                <span
-                                    className="
+              >
+                <span
+                  className="
                                         h-px
                                         w-5
 
                                         bg-white/10
                                     "
-                                />
+                />
 
-                                <motion.div
-                                    animate={{
-                                        scale: [
-                                            1,
-                                            1.08,
-                                            1,
-                                        ],
-                                    }}
-                                    transition={{
-                                        duration: 2.5,
+                <motion.div
+                  animate={{
+                    scale: [1, 1.08, 1],
+                  }}
+                  transition={{
+                    duration: 2.5,
 
-                                        repeat:
-                                            Infinity,
+                    repeat: Infinity,
 
-                                        ease:
-                                            "easeInOut",
-                                    }}
-                                    className="
+                    ease: "easeInOut",
+                  }}
+                  className="
                                         flex h-7
                                         w-7
                                         items-center
@@ -510,27 +467,26 @@ export default function RevealFooter() {
 
                                         text-brand-lime
                                     "
-                                >
-                                    →
-                                </motion.div>
+                >
+                  →
+                </motion.div>
 
-                                <span
-                                    className="
+                <span
+                  className="
                                         h-px
                                         w-5
 
                                         bg-white/10
                                     "
-                                />
-                            </div>
+                />
+              </div>
 
-
-                            {/* =========================================
+              {/* =========================================
                                 CLEAN / DEDUPE / ORDER
                             ========================================= */}
 
-                            <div
-                                className="
+              <div
+                className="
                                     hidden
                                     shrink-0
                                     items-center
@@ -538,9 +494,9 @@ export default function RevealFooter() {
 
                                     md:flex
                                 "
-                            >
-                                <span
-                                    className="
+              >
+                <span
+                  className="
                                         font-mono
                                         text-[12px]
                                         font-semibold
@@ -549,23 +505,23 @@ export default function RevealFooter() {
 
                                         text-brand-lime/45
                                     "
-                                >
-                                    clean
-                                </span>
+                >
+                  clean
+                </span>
 
-                                <span
-                                    className="
+                <span
+                  className="
                                         font-mono
                                         text-[11px]
 
                                         text-white/15
                                     "
-                                >
-                                    /
-                                </span>
+                >
+                  /
+                </span>
 
-                                <span
-                                    className="
+                <span
+                  className="
                                         font-mono
                                         text-[12px]
                                         font-semibold
@@ -574,12 +530,12 @@ export default function RevealFooter() {
 
                                         text-brand-lime/45
                                     "
-                                >
-                                    dedupe
-                                </span>
+                >
+                  dedupe
+                </span>
 
-                                <span
-                                    className="
+                <span
+                  className="
                                         hidden
 
                                         font-mono
@@ -589,12 +545,12 @@ export default function RevealFooter() {
 
                                         lg:inline
                                     "
-                                >
-                                    /
-                                </span>
+                >
+                  /
+                </span>
 
-                                <span
-                                    className="
+                <span
+                  className="
                                         hidden
 
                                         font-mono
@@ -607,18 +563,17 @@ export default function RevealFooter() {
 
                                         lg:inline
                                     "
-                                >
-                                    order?
-                                </span>
-                            </div>
+                >
+                  order?
+                </span>
+              </div>
 
-
-                            {/* =========================================
+              {/* =========================================
                                 ONE LINE
                             ========================================= */}
 
-                            <div
-                                className="
+              <div
+                className="
                                     flex
                                     min-w-0
                                     flex-1
@@ -626,28 +581,23 @@ export default function RevealFooter() {
                                     justify-end
                                     gap-2
                                 "
-                            >
-                                <motion.span
-                                    initial={{
-                                        scaleX: 0.25,
-                                    }}
-                                    whileInView={{
-                                        scaleX: 1,
-                                    }}
-                                    viewport={{
-                                        once: true,
-                                    }}
-                                    transition={{
-                                        duration: 1,
+              >
+                <motion.span
+                  initial={{
+                    scaleX: 0.25,
+                  }}
+                  whileInView={{
+                    scaleX: 1,
+                  }}
+                  viewport={{
+                    once: true,
+                  }}
+                  transition={{
+                    duration: 1,
 
-                                        ease: [
-                                            0.22,
-                                            1,
-                                            0.36,
-                                            1,
-                                        ],
-                                    }}
-                                    className="
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="
                                         hidden
                                         h-px
                                         max-w-[180px]
@@ -659,10 +609,10 @@ export default function RevealFooter() {
 
                                         sm:block
                                     "
-                                />
+                />
 
-                                <span
-                                    className="
+                <span
+                  className="
                                         shrink-0
 
                                         font-mono
@@ -673,19 +623,18 @@ export default function RevealFooter() {
 
                                         text-brand-lime/70
                                     "
-                                >
-                                    one line
-                                </span>
-                            </div>
-                        </div>
+                >
+                  one line
+                </span>
+              </div>
+            </div>
 
-
-                        {/* =============================================
+            {/* =============================================
                             BOTTOM
                         ============================================= */}
 
-                        <div
-                            className="
+            <div
+              className="
                                 flex
                                 flex-col
                                 gap-2
@@ -698,9 +647,9 @@ export default function RevealFooter() {
                                 sm:gap-3
                                 sm:pt-5
                             "
-                        >
-                            <p
-                                className="
+            >
+              <p
+                className="
                                     font-mono
                                     text-[10px]
                                     leading-4
@@ -708,14 +657,12 @@ export default function RevealFooter() {
 
                                     text-white/40
                                 "
-                            >
-                                © {year} ClassFuse.
-                                Built for cleaner Tailwind
-                                workflows.
-                            </p>
+              >
+                © {year} ClassFuse. Built for cleaner Tailwind workflows.
+              </p>
 
-                            <div
-                                className="
+              <div
+                className="
                                     flex
                                     items-center
                                     gap-2
@@ -726,18 +673,18 @@ export default function RevealFooter() {
 
                                     text-white/40
                                 "
-                            >
-                                <span
-                                    className="
+              >
+                <span
+                  className="
                                         relative
 
                                         flex h-1.5
                                         w-1.5
                                         shrink-0
                                     "
-                                >
-                                    <span
-                                        className="
+                >
+                  <span
+                    className="
                                             absolute
                                             inset-0
 
@@ -749,10 +696,10 @@ export default function RevealFooter() {
 
                                             opacity-25
                                         "
-                                    />
+                  />
 
-                                    <span
-                                        className="
+                  <span
+                    className="
                                             relative
 
                                             h-1.5
@@ -762,35 +709,28 @@ export default function RevealFooter() {
 
                                             bg-brand-green
                                         "
-                                    />
-                                </span>
+                  />
+                </span>
 
-                                <span>
-                                    Duplicates removed.
-                                    Order on demand.
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </footer>
-        </>
-    );
+                <span>Duplicates removed. Order on demand.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
 }
-
 
 /* =============================================================
    FOOTER COLUMN
 ============================================================= */
 
-function FooterColumn({
-    title,
-    links,
-}) {
-    return (
-        <div>
-            <div
-                className="
+function FooterColumn({ title, links }) {
+  return (
+    <div>
+      <div
+        className="
                     font-mono
                     text-[13px]
                     font-semibold
@@ -799,12 +739,12 @@ function FooterColumn({
 
                     text-white/25
                 "
-            >
-                {title}
-            </div>
+      >
+        {title}
+      </div>
 
-            <nav
-                className="
+      <nav
+        className="
                     mt-4
 
                     flex
@@ -812,18 +752,18 @@ function FooterColumn({
                     items-start
                     gap-3
                 "
-            >
-                {links.map((link) => (
-                    <motion.a
-                        key={link.label}
-                        href={link.href}
-                        whileHover={{
-                            x: 3,
-                        }}
-                        transition={{
-                            duration: 0.15,
-                        }}
-                        className="
+      >
+        {links.map((link) => (
+          <motion.a
+            key={link.label}
+            href={link.href}
+            whileHover={{
+              x: 3,
+            }}
+            transition={{
+              duration: 0.15,
+            }}
+            className="
                             group
 
                             flex
@@ -839,11 +779,11 @@ function FooterColumn({
 
                             hover:text-white
                         "
-                    >
-                        {link.label}
+          >
+            {link.label}
 
-                        <FiArrowUpRight
-                            className="
+            <FiArrowUpRight
+              className="
                                 text-[10px]
 
                                 opacity-0
@@ -852,36 +792,31 @@ function FooterColumn({
 
                                 group-hover:opacity-50
                             "
-                        />
-                    </motion.a>
-                ))}
-            </nav>
-        </div>
-    );
+            />
+          </motion.a>
+        ))}
+      </nav>
+    </div>
+  );
 }
-
 
 /* =============================================================
    EXTERNAL LINK
 ============================================================= */
 
-function FooterExternalLink({
-    href,
-    icon,
-    children,
-}) {
-    return (
-        <motion.a
-            href={href}
-            target="_blank"
-            rel="noreferrer"
-            whileHover={{
-                x: 3,
-            }}
-            transition={{
-                duration: 0.15,
-            }}
-            className="
+function FooterExternalLink({ href, icon, children }) {
+  return (
+    <motion.a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      whileHover={{
+        x: 3,
+      }}
+      transition={{
+        duration: 0.15,
+      }}
+      className="
                 group
 
                 flex
@@ -897,9 +832,9 @@ function FooterExternalLink({
 
                 hover:text-white
             "
-        >
-            <span
-                className="
+    >
+      <span
+        className="
                     text-[13px]
 
                     text-white/30
@@ -908,14 +843,14 @@ function FooterExternalLink({
 
                     group-hover:text-brand-lime
                 "
-            >
-                {icon}
-            </span>
+      >
+        {icon}
+      </span>
 
-            {children}
+      {children}
 
-            <FiArrowUpRight
-                className="
+      <FiArrowUpRight
+        className="
                     text-[10px]
 
                     opacity-0
@@ -924,21 +859,20 @@ function FooterExternalLink({
 
                     group-hover:opacity-50
                 "
-            />
-        </motion.a>
-    );
+      />
+    </motion.a>
+  );
 }
-
 
 /* =============================================================
    BACKGROUND
 ============================================================= */
 
 function FooterBackground() {
-    return (
-        <div
-            aria-hidden="true"
-            className="
+  return (
+    <div
+      aria-hidden="true"
+      className="
                 pointer-events-none
 
                 absolute
@@ -946,11 +880,11 @@ function FooterBackground() {
 
                 overflow-hidden
             "
-        >
-            {/* GRID */}
+    >
+      {/* GRID */}
 
-            <div
-                className="
+      <div
+        className="
                     absolute
                     inset-0
 
@@ -961,13 +895,12 @@ function FooterBackground() {
 
                     text-white
                 "
-            />
+      />
 
+      {/* BRAND GLOW */}
 
-            {/* BRAND GLOW */}
-
-            <div
-                className="
+      <div
+        className="
                     absolute
                     -left-[10%]
                     bottom-[-45%]
@@ -981,10 +914,10 @@ function FooterBackground() {
 
                     blur-[170px]
                 "
-            />
+      />
 
-            <div
-                className="
+      <div
+        className="
                     absolute
                     right-[-10%]
                     top-[-35%]
@@ -998,13 +931,12 @@ function FooterBackground() {
 
                     blur-[160px]
                 "
-            />
+      />
 
+      {/* HUGE CLASSNAME */}
 
-            {/* HUGE CLASSNAME */}
-
-            <div
-                className="
+      <div
+        className="
                     absolute
                     -bottom-10
                     left-1/2
@@ -1026,15 +958,14 @@ function FooterBackground() {
 
                     lg:text-[260px]
                 "
-            >
-                className
-            </div>
+      >
+        className
+      </div>
 
+      {/* TOP REFLECTION */}
 
-            {/* TOP REFLECTION */}
-
-            <div
-                className="
+      <div
+        className="
                     absolute
                     inset-x-0
                     top-0
@@ -1046,7 +977,7 @@ function FooterBackground() {
                     via-brand-lime/20
                     to-transparent
                 "
-            />
-        </div>
-    );
+      />
+    </div>
+  );
 }

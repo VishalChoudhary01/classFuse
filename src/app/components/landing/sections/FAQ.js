@@ -1,61 +1,52 @@
 "use client";
 
+import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
-import {
-    AnimatePresence,
-    motion,
-} from "motion/react";
 import { FiMinus, FiPlus } from "react-icons/fi";
-import ProcessNote from "./FAQ/ProcessNote";
 import SectionTitle from "../../presentation/SectionTitle";
+import ProcessNote from "./FAQ/ProcessNote";
 
 /* =============================================================
    FAQ DATA
 ============================================================= */
 
 const faqs = [
-    {
-        id: "what-changes",
-        question:
-            "What exactly does ClassFuse change?",
-        answer:
-            "ClassFuse normalizes whitespace and removes duplicate utilities, turning multiline Tailwind classes into one clean string while preserving your original class order. Tailwind ordering stays optional and only runs when you choose it.",
-    },
-    {
-        id: "duplicates",
-        question:
-            "Does ClassFuse remove duplicate utilities?",
-        answer:
-            "Yes. If the same utility appears more than once, ClassFuse removes the duplicate occurrence so the final className stays clean and copy-ready. Your remaining utilities keep their original order unless you explicitly choose Tailwind ordering.",
-    },
-    {
-        id: "reorder",
-        question:
-            "Does ClassFuse reorder my Tailwind classes?",
-        answer:
-            "Not automatically. After whitespace cleanup and duplicate removal, your remaining utility order is preserved by default. If you want a standardized sequence, choose Tailwind order explicitly.",
-    },
-    {
-        id: "complex-syntax",
-        question:
-            "Does it work with arbitrary values and complex variants?",
-        answer:
-            "Yes. ClassFuse is built to handle real Tailwind syntax including arbitrary values, responsive variants, states, dark mode, and complex selectors such as -right-[20%], md:grid-cols-2, dark:bg-zinc-950, and [&>span]:text-white.",
-    },
-    {
-        id: "ai-code",
-        question:
-            "Is ClassFuse useful with AI-generated code?",
-        answer:
-            "Yes. Coding agents often generate JSX with long className values spread across multiple lines and can repeat utilities while editing. Paste them into ClassFuse to clean the whitespace, remove duplicates, optionally apply Tailwind order, then copy the result back into your component.",
-    },
-    {
-        id: "account",
-        question:
-            "Do I need an account to use ClassFuse?",
-        answer:
-            "No. ClassFuse is designed to stay immediate: open the tool, paste your classes, clean and dedupe them, optionally order them, copy the result, and get back to building.",
-    },
+  {
+    id: "what-changes",
+    question: "What exactly does ClassFuse change?",
+    answer:
+      "ClassFuse normalizes whitespace and removes duplicate utilities, turning multiline Tailwind classes into one clean string while preserving your original class order. Tailwind ordering stays optional and only runs when you choose it.",
+  },
+  {
+    id: "duplicates",
+    question: "Does ClassFuse remove duplicate utilities?",
+    answer:
+      "Yes. If the same utility appears more than once, ClassFuse removes the duplicate occurrence so the final className stays clean and copy-ready. Your remaining utilities keep their original order unless you explicitly choose Tailwind ordering.",
+  },
+  {
+    id: "reorder",
+    question: "Does ClassFuse reorder my Tailwind classes?",
+    answer:
+      "Not automatically. After whitespace cleanup and duplicate removal, your remaining utility order is preserved by default. If you want a standardized sequence, choose Tailwind order explicitly.",
+  },
+  {
+    id: "complex-syntax",
+    question: "Does it work with arbitrary values and complex variants?",
+    answer:
+      "Yes. ClassFuse is built to handle real Tailwind syntax including arbitrary values, responsive variants, states, dark mode, and complex selectors such as -right-[20%], md:grid-cols-2, dark:bg-zinc-950, and [&>span]:text-white.",
+  },
+  {
+    id: "ai-code",
+    question: "Is ClassFuse useful with AI-generated code?",
+    answer:
+      "Yes. Coding agents often generate JSX with long className values spread across multiple lines and can repeat utilities while editing. Paste them into ClassFuse to clean the whitespace, remove duplicates, optionally apply Tailwind order, then copy the result back into your component.",
+  },
+  {
+    id: "account",
+    question: "Do I need an account to use ClassFuse?",
+    answer:
+      "No. ClassFuse is designed to stay immediate: open the tool, paste your classes, clean and dedupe them, optionally order them, copy the result, and get back to building.",
+  },
 ];
 
 /* =============================================================
@@ -63,19 +54,16 @@ const faqs = [
 ============================================================= */
 
 export default function FAQ() {
-    const [activeId, setActiveId] =
-        useState("what-changes");
+  const [activeId, setActiveId] = useState("what-changes");
 
-    const toggleFAQ = (id) => {
-        setActiveId((current) =>
-            current === id ? null : id
-        );
-    };
+  const toggleFAQ = (id) => {
+    setActiveId((current) => (current === id ? null : id));
+  };
 
-    return (
-        <section
-            id="faq"
-            className="
+  return (
+    <section
+      id="faq"
+      className="
                 relative
                 overflow-hidden
 
@@ -90,11 +78,11 @@ export default function FAQ() {
                 sm:py-28
                 lg:py-36
             "
-        >
-            <FAQBackground />
+    >
+      <FAQBackground />
 
-            <div
-                className="
+      <div
+        className="
                     relative z-10
 
                     mx-auto
@@ -107,9 +95,9 @@ export default function FAQ() {
                     xl:px-14
                     2xl:px-16
                 "
-            >
-                <div
-                    className="
+      >
+        <div
+          className="
                         grid
                         grid-cols-1
                         gap-14
@@ -119,48 +107,39 @@ export default function FAQ() {
 
                         xl:gap-28
                     "
-                >
-                    {/* =================================================
+        >
+          {/* =================================================
                         LEFT — EDITORIAL INTRO
                     ================================================= */}
 
-                    <div>
-                        {/* EYEBROW */}
+          <div>
+            {/* EYEBROW */}
 
-                        <SectionTitle title={"Questions"} titleNum={"06"} />
+            <SectionTitle title={"Questions"} titleNum={"06"} />
 
+            {/* HEADING */}
 
-
-                        {/* HEADING */}
-
-                        <motion.h2
-                            initial={{
-                                opacity: 0,
-                                y: 18,
-                                filter:
-                                    "blur(6px)",
-                            }}
-                            whileInView={{
-                                opacity: 1,
-                                y: 0,
-                                filter:
-                                    "blur(0px)",
-                            }}
-                            viewport={{
-                                once: true,
-                                amount: 0.5,
-                            }}
-                            transition={{
-                                duration: 0.65,
-                                delay: 0.04,
-                                ease: [
-                                    0.22,
-                                    1,
-                                    0.36,
-                                    1,
-                                ],
-                            }}
-                            className="
+            <motion.h2
+              initial={{
+                opacity: 0,
+                y: 18,
+                filter: "blur(6px)",
+              }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+                filter: "blur(0px)",
+              }}
+              viewport={{
+                once: true,
+                amount: 0.5,
+              }}
+              transition={{
+                duration: 0.65,
+                delay: 0.04,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="
                                 mt-7
 
                                 max-w-[520px]
@@ -177,41 +156,40 @@ export default function FAQ() {
                                 lg:text-[54px]
                                 xl:text-[58px]
                             "
-                        >
-                            A few things
-
-                            <span
-                                className="
+            >
+              A few things
+              <span
+                className="
                                     block
 
                                     text-foreground-muted
                                     dark:text-dark-foreground-muted
                                 "
-                            >
-                                developers usually ask.
-                            </span>
-                        </motion.h2>
+              >
+                developers usually ask.
+              </span>
+            </motion.h2>
 
-                        {/* DESCRIPTION */}
+            {/* DESCRIPTION */}
 
-                        <motion.p
-                            initial={{
-                                opacity: 0,
-                                y: 10,
-                            }}
-                            whileInView={{
-                                opacity: 1,
-                                y: 0,
-                            }}
-                            viewport={{
-                                once: true,
-                                amount: 0.6,
-                            }}
-                            transition={{
-                                duration: 0.55,
-                                delay: 0.1,
-                            }}
-                            className="
+            <motion.p
+              initial={{
+                opacity: 0,
+                y: 10,
+              }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+              }}
+              viewport={{
+                once: true,
+                amount: 0.6,
+              }}
+              transition={{
+                duration: 0.55,
+                delay: 0.1,
+              }}
+              className="
                                 mt-6
                                 max-w-[420px]
 
@@ -223,48 +201,41 @@ export default function FAQ() {
 
                                 sm:text-[15px]
                             "
-                        >
-                            ClassFuse stays intentionally
-                            focused. Clean the whitespace,
-                            remove duplicates, order when you
-                            want, then get back to building.
-                        </motion.p>
+            >
+              ClassFuse stays intentionally focused. Clean the whitespace,
+              remove duplicates, order when you want, then get back to building.
+            </motion.p>
 
-                        {/* SMALL TECH NOTE */}
+            {/* SMALL TECH NOTE */}
 
-                        <ProcessNote />
-                    </div>
+            <ProcessNote />
+          </div>
 
-                    {/* =================================================
+          {/* =================================================
                         RIGHT — ACCORDION
                     ================================================= */}
 
-                    <motion.div
-                        initial={{
-                            opacity: 0,
-                            y: 20,
-                            filter: "blur(5px)",
-                        }}
-                        whileInView={{
-                            opacity: 1,
-                            y: 0,
-                            filter: "blur(0px)",
-                        }}
-                        viewport={{
-                            once: true,
-                            amount: 0.15,
-                        }}
-                        transition={{
-                            duration: 0.65,
-                            delay: 0.08,
-                            ease: [
-                                0.22,
-                                1,
-                                0.36,
-                                1,
-                            ],
-                        }}
-                        className="
+          <motion.div
+            initial={{
+              opacity: 0,
+              y: 20,
+              filter: "blur(5px)",
+            }}
+            whileInView={{
+              opacity: 1,
+              y: 0,
+              filter: "blur(0px)",
+            }}
+            viewport={{
+              once: true,
+              amount: 0.15,
+            }}
+            transition={{
+              duration: 0.65,
+              delay: 0.08,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="
                             overflow-hidden
 
                             rounded-[20px]
@@ -282,58 +253,38 @@ export default function FAQ() {
                             dark:bg-dark-surface
                             dark:shadow-none
                         "
-                    >
-                        {faqs.map(
-                            (faq, index) => (
-                                <FAQItem
-                                    key={faq.id}
-                                    faq={faq}
-                                    index={index}
-                                    active={
-                                        activeId ===
-                                        faq.id
-                                    }
-                                    onToggle={() =>
-                                        toggleFAQ(
-                                            faq.id
-                                        )
-                                    }
-                                    last={
-                                        index ===
-                                        faqs.length -
-                                        1
-                                    }
-                                />
-                            )
-                        )}
-                    </motion.div>
-                </div>
-            </div>
-        </section>
-    );
+          >
+            {faqs.map((faq, index) => (
+              <FAQItem
+                key={faq.id}
+                faq={faq}
+                index={index}
+                active={activeId === faq.id}
+                onToggle={() => toggleFAQ(faq.id)}
+                last={index === faqs.length - 1}
+              />
+            ))}
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 /* =============================================================
    FAQ ITEM
 ============================================================= */
 
-function FAQItem({
-    faq,
-    index,
-    active,
-    onToggle,
-    last,
-}) {
-    const number = String(
-        index + 1
-    ).padStart(2, "0");
+function FAQItem({ faq, index, active, onToggle, last }) {
+  const number = String(index + 1).padStart(2, "0");
 
-    return (
-        <div
-            className={`
+  return (
+    <div
+      className={`
                 relative
 
-                ${!last
+                ${
+                  !last
                     ? `
                             border-b
                             border-[#DCE3D8]
@@ -343,25 +294,25 @@ function FAQItem({
                     : ""
                 }
             `}
-        >
-            {/* ACTIVE BACKGROUND */}
+    >
+      {/* ACTIVE BACKGROUND */}
 
-            <AnimatePresence>
-                {active && (
-                    <motion.div
-                        initial={{
-                            opacity: 0,
-                        }}
-                        animate={{
-                            opacity: 1,
-                        }}
-                        exit={{
-                            opacity: 0,
-                        }}
-                        transition={{
-                            duration: 0.25,
-                        }}
-                        className="
+      <AnimatePresence>
+        {active && (
+          <motion.div
+            initial={{
+              opacity: 0,
+            }}
+            animate={{
+              opacity: 1,
+            }}
+            exit={{
+              opacity: 0,
+            }}
+            transition={{
+              duration: 0.25,
+            }}
+            className="
                             pointer-events-none
 
                             absolute
@@ -371,34 +322,29 @@ function FAQItem({
 
                             dark:bg-white/[0.018]
                         "
-                    />
-                )}
-            </AnimatePresence>
+          />
+        )}
+      </AnimatePresence>
 
-            {/* ACTIVE LEFT LINE */}
+      {/* ACTIVE LEFT LINE */}
 
-            <AnimatePresence>
-                {active && (
-                    <motion.span
-                        initial={{
-                            scaleY: 0,
-                        }}
-                        animate={{
-                            scaleY: 1,
-                        }}
-                        exit={{
-                            scaleY: 0,
-                        }}
-                        transition={{
-                            duration: 0.3,
-                            ease: [
-                                0.22,
-                                1,
-                                0.36,
-                                1,
-                            ],
-                        }}
-                        className="
+      <AnimatePresence>
+        {active && (
+          <motion.span
+            initial={{
+              scaleY: 0,
+            }}
+            animate={{
+              scaleY: 1,
+            }}
+            exit={{
+              scaleY: 0,
+            }}
+            transition={{
+              duration: 0.3,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="
                             absolute
                             bottom-4
                             left-0
@@ -412,18 +358,18 @@ function FAQItem({
 
                             bg-brand-gradient
                         "
-                    />
-                )}
-            </AnimatePresence>
+          />
+        )}
+      </AnimatePresence>
 
-            {/* BUTTON */}
+      {/* BUTTON */}
 
-            <button
-                type="button"
-                onClick={onToggle}
-                aria-expanded={active}
-                aria-controls={`faq-answer-${faq.id}`}
-                className="
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={active}
+        aria-controls={`faq-answer-${faq.id}`}
+        className="
                     group
 
                     relative z-10
@@ -453,11 +399,11 @@ function FAQItem({
                     lg:px-7
                     lg:py-7
                 "
-            >
-                {/* NUMBER */}
+      >
+        {/* NUMBER */}
 
-                <span
-                    className={`
+        <span
+          className={`
                         mt-[3px]
 
                         shrink-0
@@ -469,7 +415,8 @@ function FAQItem({
                         transition-colors
                         duration-200
 
-                        ${active
+                        ${
+                          active
                             ? `
                                     text-[#668000]
 
@@ -482,14 +429,14 @@ function FAQItem({
                                 `
                         }
                     `}
-                >
-                    {number}
-                </span>
+        >
+          {number}
+        </span>
 
-                {/* QUESTION */}
+        {/* QUESTION */}
 
-                <span
-                    className={`
+        <span
+          className={`
                         flex-1
 
                         pr-2
@@ -504,7 +451,8 @@ function FAQItem({
 
                         sm:text-[15px]
 
-                        ${active
+                        ${
+                          active
                             ? `
                                     text-foreground
 
@@ -520,29 +468,21 @@ function FAQItem({
                                 `
                         }
                     `}
-                >
-                    {faq.question}
-                </span>
+        >
+          {faq.question}
+        </span>
 
-                {/* ICON */}
+        {/* ICON */}
 
-                <motion.span
-                    animate={{
-                        rotate:
-                            active
-                                ? 90
-                                : 0,
-                    }}
-                    transition={{
-                        duration: 0.25,
-                        ease: [
-                            0.22,
-                            1,
-                            0.36,
-                            1,
-                        ],
-                    }}
-                    className={`
+        <motion.span
+          animate={{
+            rotate: active ? 90 : 0,
+          }}
+          transition={{
+            duration: 0.25,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className={`
                         mt-0.5
 
                         flex h-7
@@ -558,7 +498,8 @@ function FAQItem({
                         transition-colors
                         duration-200
 
-                        ${active
+                        ${
+                          active
                             ? `
                                     border-[#CBD8C7]
 
@@ -589,119 +530,106 @@ function FAQItem({
                                 `
                         }
                     `}
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            {active
+              ? <motion.span
+                  key="minus"
+                  initial={{
+                    opacity: 0,
+                    scale: 0.7,
+                  }}
+                  animate={{
+                    opacity: 1,
+                    scale: 1,
+                  }}
+                  exit={{
+                    opacity: 0,
+                    scale: 0.7,
+                  }}
+                  transition={{
+                    duration: 0.14,
+                  }}
                 >
-                    <AnimatePresence
-                        mode="wait"
-                        initial={false}
-                    >
-                        {active ? (
-                            <motion.span
-                                key="minus"
-                                initial={{
-                                    opacity: 0,
-                                    scale: 0.7,
-                                }}
-                                animate={{
-                                    opacity: 1,
-                                    scale: 1,
-                                }}
-                                exit={{
-                                    opacity: 0,
-                                    scale: 0.7,
-                                }}
-                                transition={{
-                                    duration: 0.14,
-                                }}
-                            >
-                                <FiMinus className="text-[12px]" />
-                            </motion.span>
-                        ) : (
-                            <motion.span
-                                key="plus"
-                                initial={{
-                                    opacity: 0,
-                                    scale: 0.7,
-                                }}
-                                animate={{
-                                    opacity: 1,
-                                    scale: 1,
-                                }}
-                                exit={{
-                                    opacity: 0,
-                                    scale: 0.7,
-                                }}
-                                transition={{
-                                    duration: 0.14,
-                                }}
-                            >
-                                <FiPlus className="text-[12px]" />
-                            </motion.span>
-                        )}
-                    </AnimatePresence>
+                  <FiMinus className="text-[12px]" />
                 </motion.span>
-            </button>
+              : <motion.span
+                  key="plus"
+                  initial={{
+                    opacity: 0,
+                    scale: 0.7,
+                  }}
+                  animate={{
+                    opacity: 1,
+                    scale: 1,
+                  }}
+                  exit={{
+                    opacity: 0,
+                    scale: 0.7,
+                  }}
+                  transition={{
+                    duration: 0.14,
+                  }}
+                >
+                  <FiPlus className="text-[12px]" />
+                </motion.span>}
+          </AnimatePresence>
+        </motion.span>
+      </button>
 
-            {/* =====================================================
+      {/* =====================================================
                 ANSWER
             ===================================================== */}
 
-            <AnimatePresence initial={false}>
-                {active && (
-                    <motion.div
-                        id={`faq-answer-${faq.id}`}
-                        initial={{
-                            height: 0,
-                            opacity: 0,
-                        }}
-                        animate={{
-                            height: "auto",
-                            opacity: 1,
-                        }}
-                        exit={{
-                            height: 0,
-                            opacity: 0,
-                        }}
-                        transition={{
-                            height: {
-                                duration: 0.35,
-                                ease: [
-                                    0.22,
-                                    1,
-                                    0.36,
-                                    1,
-                                ],
-                            },
+      <AnimatePresence initial={false}>
+        {active && (
+          <motion.div
+            id={`faq-answer-${faq.id}`}
+            initial={{
+              height: 0,
+              opacity: 0,
+            }}
+            animate={{
+              height: "auto",
+              opacity: 1,
+            }}
+            exit={{
+              height: 0,
+              opacity: 0,
+            }}
+            transition={{
+              height: {
+                duration: 0.35,
+                ease: [0.22, 1, 0.36, 1],
+              },
 
-                            opacity: {
-                                duration: 0.22,
-                            },
-                        }}
-                        className="
+              opacity: {
+                duration: 0.22,
+              },
+            }}
+            className="
                             relative z-10
 
                             overflow-hidden
                         "
-                    >
-                        <motion.div
-                            initial={{
-                                y: -5,
-                                filter:
-                                    "blur(3px)",
-                            }}
-                            animate={{
-                                y: 0,
-                                filter:
-                                    "blur(0px)",
-                            }}
-                            exit={{
-                                y: -3,
-                                filter:
-                                    "blur(2px)",
-                            }}
-                            transition={{
-                                duration: 0.28,
-                            }}
-                            className="
+          >
+            <motion.div
+              initial={{
+                y: -5,
+                filter: "blur(3px)",
+              }}
+              animate={{
+                y: 0,
+                filter: "blur(0px)",
+              }}
+              exit={{
+                y: -3,
+                filter: "blur(2px)",
+              }}
+              transition={{
+                duration: 0.28,
+              }}
+              className="
                                 pb-6
                                 pl-[52px]
                                 pr-6
@@ -713,9 +641,9 @@ function FAQItem({
                                 lg:pl-[72px]
                                 lg:pr-20
                             "
-                        >
-                            <p
-                                className="
+            >
+              <p
+                className="
                                     max-w-[650px]
 
                                     text-[12.5px]
@@ -727,15 +655,15 @@ function FAQItem({
                                     sm:text-[13px]
                                     sm:leading-7
                                 "
-                            >
-                                {faq.answer}
-                            </p>
-                        </motion.div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </div>
-    );
+              >
+                {faq.answer}
+              </p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
 }
 
 /* =============================================================
@@ -743,10 +671,10 @@ function FAQItem({
 ============================================================= */
 
 function FAQBackground() {
-    return (
-        <div
-            aria-hidden="true"
-            className="
+  return (
+    <div
+      aria-hidden="true"
+      className="
                 pointer-events-none
 
                 absolute
@@ -754,11 +682,11 @@ function FAQBackground() {
 
                 overflow-hidden
             "
-        >
-            {/* SUBTLE GRID */}
+    >
+      {/* SUBTLE GRID */}
 
-            <div
-                className="
+      <div
+        className="
                     absolute
                     inset-0
 
@@ -772,12 +700,12 @@ function FAQBackground() {
                     dark:text-dark-foreground
                     dark:opacity-[0.02]
                 "
-            />
+      />
 
-            {/* LARGE QUESTION MARK */}
+      {/* LARGE QUESTION MARK */}
 
-            <div
-                className="
+      <div
+        className="
                     absolute
                     -left-12
                     bottom-[-90px]
@@ -795,14 +723,14 @@ function FAQBackground() {
 
                     sm:text-[420px]
                 "
-            >
-                ?
-            </div>
+      >
+        ?
+      </div>
 
-            {/* SMALL BRAND ATMOSPHERE */}
+      {/* SMALL BRAND ATMOSPHERE */}
 
-            <div
-                className="
+      <div
+        className="
                     absolute
                     right-[-10%]
                     top-[20%]
@@ -818,7 +746,7 @@ function FAQBackground() {
 
                     dark:bg-brand-lime/[0.012]
                 "
-            />
-        </div>
-    );
+      />
+    </div>
+  );
 }
