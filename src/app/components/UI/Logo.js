@@ -15,6 +15,7 @@ export default function Logo({ className }) {
                 src={logo}
                 alt="ClassFuse logo"
                 fill
+                sizes="56px"
                 priority
                 className="select-none object-contain" 
             />

@@ -78,6 +78,11 @@ export default function Navbar() {
             className="sticky -top-2.5 z-40 w-full px-0 pt-0 sm:px-4 md:top-0"
         >
             <motion.div
+                initial={{
+                    maxWidth: 1900,
+                    marginTop: 0,
+                    borderRadius: 0,
+                }}
                 animate={{
                     maxWidth: scrolled ? 1180 : 1900,
                     marginTop: scrolled ? 12 : 0,
