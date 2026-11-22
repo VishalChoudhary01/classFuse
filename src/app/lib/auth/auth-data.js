@@ -119,6 +119,10 @@ export async function ensureApplicationProfile({
         configuredAdminId &&
         String(account.providerAccountId) === configuredAdminId;
 
+    const hasEmailVerification =
+        user &&
+        Object.prototype.hasOwnProperty.call(user, "emailVerified");
+
     await profiles.updateOne(
         { authUserId: userId },
         {
@@ -126,7 +130,7 @@ export async function ensureApplicationProfile({
                 authUserId: userId,
                 role: isConfiguredAdmin ? "admin" : "user",
                 status: "active",
-                emailVerifiedAt: null,
+                ...(!hasEmailVerification ? { emailVerifiedAt: null } : {}),
                 sessionVersion: 0,
                 createdAt: now,
             },
@@ -142,7 +146,7 @@ export async function ensureApplicationProfile({
                 ...(user?.email
                     ? { emailNormalized: normalizeEmail(user.email) }
                     : {}),
-                ...(user && Object.prototype.hasOwnProperty.call(user, "emailVerified")
+                ...(hasEmailVerification
                     ? { emailVerifiedAt: user.emailVerified || null }
                     : {}),
             },
