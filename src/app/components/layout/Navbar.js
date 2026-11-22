@@ -15,7 +15,9 @@ import {
   FiClock,
   FiLayers,
   FiLogOut,
+  FiMessageSquare,
   FiSettings,
+  FiShield,
 } from "react-icons/fi";
 import { useAuthModal } from "@/app/components/auth/AuthModalProvider";
 import BrandInfo from "@/app/components/UI/BrandInfo";
@@ -191,6 +193,16 @@ export default function Navbar() {
                         </Link>
 
                         <Link
+                          href="/settings/testimonial"
+                          role="menuitem"
+                          onClick={() => setProfileMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-lg px-2.5 py-2.5 text-[11px] text-[#475141] transition-colors hover:bg-[#EEF3E9] dark:text-[#D1DCCB] dark:hover:bg-[#202A20]"
+                        >
+                          <FiMessageSquare className="text-[13px]" />
+                          My testimonial
+                        </Link>
+
+                        <Link
                           href="/settings/accounts"
                           role="menuitem"
                           onClick={() => setProfileMenuOpen(false)}
@@ -199,6 +211,18 @@ export default function Navbar() {
                           <FiSettings className="text-[13px]" />
                           Account settings
                         </Link>
+
+                        {session?.user?.role === "admin" && (
+                          <Link
+                            href="/admin"
+                            role="menuitem"
+                            onClick={() => setProfileMenuOpen(false)}
+                            className="flex items-center gap-2 rounded-lg px-2.5 py-2.5 text-[11px] font-semibold text-[#54752E] transition-colors hover:bg-[#EEF3E9] dark:text-[#C4E39A] dark:hover:bg-[#202A20]"
+                          >
+                            <FiShield className="text-[13px]" />
+                            Admin workspace
+                          </Link>
+                        )}
 
                         <button
                           type="button"

@@ -127,7 +127,7 @@ export default function FinalCTA() {
                     EYEBROW
                 ================================================= */}
 
-        <SectionTitle title={"Back to building"} titleNum={"05"} />
+        <SectionTitle title={"Back to building"} titleNum={"06"} />
 
         {/* =================================================
                     MAIN CTA STAGE

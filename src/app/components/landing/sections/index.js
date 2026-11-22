@@ -5,6 +5,7 @@ import FAQ from "./FAQ";
 import FinalCTA from "./FinalCTA";
 import ScrollTransformation from "./ScrollTransformation";
 import TailwindSyntax from "./TailwindSyntax";
+import TestimonialsSection from "./TestimonialsSection";
 
 export {
   Hero,
@@ -14,4 +15,5 @@ export {
   TailwindSyntax,
   FinalCTA,
   FAQ,
+  TestimonialsSection,
 };
