@@ -73,6 +73,8 @@ export default function UserDirectoryClient() {
   const [appliedSearch, setAppliedSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pagination, setPagination] = useState({ page: 1, limit: 20, total: 0, totalPages: 0 });
+  const [summary, setSummary] = useState(null);
+  const [dataQuality, setDataQuality] = useState({ activityAvailable: true });
   const [selectedId, setSelectedId] = useState("");
   const [detail, setDetail] = useState(null);
   const [isDetailLoading, setIsDetailLoading] = useState(false);
@@ -94,7 +96,7 @@ export default function UserDirectoryClient() {
         limit: "20",
       });
       const response = await fetch(`/api/admin/users?${params}`, { cache: "no-store" });
-      const result = await response.json();
+      const result = await response.json().catch(() => null);
 
       if (response.status === 401) {
         window.location.assign("/?auth=login&callbackUrl=%2Fadmin%2Fusers");
@@ -102,11 +104,32 @@ export default function UserDirectoryClient() {
       }
 
       if (!response.ok) {
-        throw new Error(result.error || "The user directory could not be loaded.");
+        throw new Error(result?.error || `The user directory request failed (HTTP ${response.status}).`);
       }
 
-      setItems(Array.isArray(result.items) ? result.items : []);
-      setPagination(result.pagination || { page: 1, limit: 20, total: 0, totalPages: 0 });
+      const hasValidSummary =
+        result?.summary &&
+        Number.isFinite(result.summary.total) &&
+        Number.isFinite(result.summary.active) &&
+        Number.isFinite(result.summary.suspended) &&
+        Number.isFinite(result.summary.matches);
+
+      const hasValidPagination =
+        result?.pagination &&
+        Number.isFinite(result.pagination.total) &&
+        Number.isFinite(result.pagination.page) &&
+        Number.isFinite(result.pagination.totalPages);
+
+      if (!Array.isArray(result?.items) || !hasValidPagination || !hasValidSummary) {
+        throw new Error(
+          "The server returned incomplete user directory data. Refresh the page; if the issue continues, check that the latest admin API deployment is active.",
+        );
+      }
+
+      setItems(result.items);
+      setPagination(result.pagination);
+      setSummary(result.summary);
+      setDataQuality(result.dataQuality || { activityAvailable: false });
     } catch (loadError) {
       setError(loadError?.message || "The user directory could not be loaded.");
     } finally {
@@ -241,7 +264,7 @@ export default function UserDirectoryClient() {
           <div className="flex items-center gap-2">
             <div className="rounded-lg border border-editor-border bg-editor-surface px-3 py-2 dark:border-dark-editor-border dark:bg-dark-editor-surface">
               <p className="font-mono text-[9px] uppercase tracking-[0.1em] text-editor-text-muted dark:text-dark-editor-text-muted">MATCHES</p>
-              <p className="mt-0.5 text-[14px] font-semibold tabular-nums text-editor-text dark:text-dark-editor-text">{pagination.total}</p>
+              <p className="mt-0.5 text-[14px] font-semibold tabular-nums text-editor-text dark:text-dark-editor-text">{summary?.matches ?? "—"}</p>
             </div>
             <button type="button" onClick={loadUsers} disabled={isLoading} className="inline-flex h-9 items-center gap-2 rounded-lg border border-editor-border bg-editor-surface px-3 text-[10.5px] font-medium text-editor-text-muted hover:border-[#AFC48B] disabled:opacity-50 dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted">
               <FiRefreshCw aria-hidden="true" className={isLoading ? "animate-spin" : ""} />
@@ -250,8 +273,27 @@ export default function UserDirectoryClient() {
           </div>
         </div>
 
-        {error && <output aria-live="polite" className="mb-4 block rounded-lg border border-[#E8CFCB] bg-[#FBF1EF] px-3.5 py-2.5 text-[11px] text-[#A04D42] dark:border-[#57342F] dark:bg-[#261714] dark:text-[#E2A49B]">{error}</output>}
+        {error && (
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E8CFCB] bg-[#FBF1EF] px-3.5 py-3 dark:border-[#57342F] dark:bg-[#261714]">
+            <output aria-live="polite" className="min-w-0 flex-1 text-[11px] leading-5 text-[#A04D42] dark:text-[#E2A49B]">{error}</output>
+            <button type="button" onClick={loadUsers} disabled={isLoading} className="h-8 shrink-0 rounded-md border border-[#D9B8B2] px-3 text-[10px] font-semibold text-[#8D4D44] transition-colors hover:bg-[#F5E5E2] disabled:opacity-50 dark:border-[#704A44] dark:text-[#E2A49B] dark:hover:bg-[#321F1B]">
+              Try again
+            </button>
+          </div>
+        )}
         {notice && <output aria-live="polite" className="mb-4 block rounded-lg border border-[#CFE0C6] bg-[#F0F7EB] px-3.5 py-2.5 text-[11px] text-[#49663C] dark:border-[#365336] dark:bg-[#162216] dark:text-[#B9D5A8]">{notice}</output>}
+
+        <div className="mb-4 grid grid-cols-3 gap-2 sm:gap-3">
+          <Metric label="Total users" value={summary?.total ?? "—"} />
+          <Metric label="Active accounts" value={summary?.active ?? "—"} />
+          <Metric label="Suspended" value={summary?.suspended ?? "—"} />
+        </div>
+
+        {dataQuality.activityAvailable === false && !error && (
+          <output className="mb-4 block rounded-lg border border-[#D8C99A] bg-[#FAF6E9] px-3.5 py-2.5 text-[10px] leading-5 text-[#88713A] dark:border-[#594D2E] dark:bg-[#282313] dark:text-[#D8C58C]">
+            Account records loaded, but history and testimonial activity counts are temporarily unavailable. Those values are shown as dashes rather than incorrect zeros.
+          </output>
+        )}
 
         <section className="overflow-hidden rounded-xl border border-editor-border bg-editor dark:border-dark-editor-border dark:bg-dark-editor">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-editor-border bg-editor-surface px-3 py-3 dark:border-dark-editor-border dark:bg-dark-editor-surface sm:px-4">
@@ -313,8 +355,8 @@ export default function UserDirectoryClient() {
                       </td>
                       <td className="px-3 py-3.5">
                         <div className="flex flex-wrap gap-2 text-[9px] text-editor-text-muted dark:text-dark-editor-text-muted">
-                          <span className="inline-flex items-center gap-1"><FiFileText aria-hidden="true" /> {user.historyCount} histories</span>
-                          <span className="inline-flex items-center gap-1"><FiUser aria-hidden="true" /> {user.testimonialCount} testimonials</span>
+                          <span className="inline-flex items-center gap-1"><FiFileText aria-hidden="true" /> {user.historyCount ?? "—"} histories</span>
+                          <span className="inline-flex items-center gap-1"><FiUser aria-hidden="true" /> {user.testimonialCount ?? "—"} testimonials</span>
                         </div>
                       </td>
                       <td className="px-3 py-3.5 text-[9px] text-editor-text-muted dark:text-dark-editor-text-muted">{formatDate(user.lastLoginAt)}</td>
@@ -330,10 +372,52 @@ export default function UserDirectoryClient() {
             </table>
           </div>
 
-          {!isLoading && items.length === 0 && <div className="px-5 py-12 text-center"><FiSearch aria-hidden="true" className="mx-auto text-[18px] text-editor-text-muted dark:text-dark-editor-text-muted" /><p className="mt-3 text-[12px] font-semibold text-editor-text dark:text-dark-editor-text">No users found</p><p className="mt-1 text-[10px] text-editor-text-muted dark:text-dark-editor-text-muted">Try a different search or filter.</p></div>}
+          {!isLoading && !error && items.length === 0 && (
+            <div className="px-5 py-12 text-center">
+              <FiSearch aria-hidden="true" className="mx-auto text-[18px] text-editor-text-muted dark:text-dark-editor-text-muted" />
+              <p className="mt-3 text-[12px] font-semibold text-editor-text dark:text-dark-editor-text">
+                {summary?.total === 0 ? "No accounts registered yet" : "No users match these filters"}
+              </p>
+              <p className="mt-1 text-[10px] text-editor-text-muted dark:text-dark-editor-text-muted">
+                {summary?.total === 0
+                  ? "New user accounts will appear here after someone registers."
+                  : "Try clearing your search or selecting all statuses and roles."}
+              </p>
+              {(summary?.total > 0 || appliedSearch || status !== "all" || role !== "all") && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearch("");
+                    setAppliedSearch("");
+                    setStatus("all");
+                    setRole("all");
+                    setPage(1);
+                  }}
+                  className="mt-3 h-8 rounded-md border border-editor-border bg-editor-surface px-3 text-[10px] font-medium text-editor-text-muted transition-colors hover:border-[#AFC48B] dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted"
+                >
+                  Clear filters
+                </button>
+              )}
+            </div>
+          )}
+
+          {!isLoading && error && items.length === 0 && (
+            <div className="px-5 py-10 text-center">
+              <p className="text-[12px] font-semibold text-editor-text dark:text-dark-editor-text">User records unavailable</p>
+              <p className="mt-1 text-[10px] text-editor-text-muted dark:text-dark-editor-text-muted">The request failed, so no empty-state result is being assumed.</p>
+            </div>
+          )}
 
           <div className="flex items-center justify-between gap-3 border-t border-editor-border bg-editor-surface px-4 py-3 dark:border-dark-editor-border dark:bg-dark-editor-surface">
-            <p className="text-[9px] text-editor-text-muted dark:text-dark-editor-text-muted">{pagination.total ? `Showing ${(page - 1) * pagination.limit + 1}–${Math.min(page * pagination.limit, pagination.total)} of ${pagination.total}` : "No records"}</p>
+            <p className="text-[9px] text-editor-text-muted dark:text-dark-editor-text-muted">
+              {error && !summary
+                ? "Directory totals unavailable"
+                : pagination.total
+                  ? `Showing ${(page - 1) * pagination.limit + 1}–${Math.min(page * pagination.limit, pagination.total)} of ${pagination.total}`
+                  : summary?.total === 0
+                    ? "No user accounts"
+                    : "No matching records"}
+            </p>
             <div className="flex items-center gap-1.5">
               <button type="button" disabled={page <= 1 || isLoading} onClick={() => setPage((current) => Math.max(1, current - 1))} aria-label="Previous page" className="flex h-8 w-8 items-center justify-center rounded-md border border-editor-border bg-editor text-editor-text-muted disabled:opacity-40 dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted"><FiChevronLeft aria-hidden="true" /></button>
               <span className="min-w-[64px] text-center font-mono text-[9px] text-editor-text-muted dark:text-dark-editor-text-muted">{page} / {Math.max(1, pagination.totalPages)}</span>
