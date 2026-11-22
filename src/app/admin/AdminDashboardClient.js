@@ -285,23 +285,39 @@ export default function AdminDashboardClient() {
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 p-4">
-                    <div>
-                      <p className="text-[11px] font-semibold text-editor-text dark:text-dark-editor-text">
-                        Testimonial moderation
-                      </p>
-                      <p className="mt-1 text-[10px] leading-5 text-editor-text-muted dark:text-dark-editor-text-muted">
-                        Review submissions and manage public eligibility.
-                      </p>
+                  <div className="grid gap-3 p-4 md:grid-cols-3">
+                    <div className="flex flex-col items-start justify-between gap-3 rounded-lg border border-editor-border bg-editor-surface p-3.5 dark:border-dark-editor-border dark:bg-dark-editor-surface">
+                      <div>
+                        <p className="text-[11px] font-semibold text-editor-text dark:text-dark-editor-text">User management</p>
+                        <p className="mt-1 text-[10px] leading-5 text-editor-text-muted dark:text-dark-editor-text-muted">Search accounts, inspect activity, and manage access.</p>
+                      </div>
+                      <Link href="/admin/users" className="inline-flex h-8 items-center gap-2 rounded-md border border-editor-border bg-editor px-2.5 text-[10px] font-medium text-editor-text-muted transition-colors hover:border-[#AFC48B] dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted">
+                        Manage users
+                        <FiArrowUpRight aria-hidden="true" />
+                      </Link>
                     </div>
 
-                    <Link
-                      href="/admin/testimonials"
-                      className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#AFC48B] bg-[#F1F6E9] px-3 text-[10.5px] font-semibold text-[#4D6534] transition-colors hover:border-[#94AF68] hover:bg-[#EAF2DE] dark:border-[#526640] dark:bg-[#1C2819] dark:text-[#C0D69D] dark:hover:border-[#6B8652]"
-                    >
-                      Open moderation
-                      <FiArrowUpRight aria-hidden="true" />
-                    </Link>
+                    <div className="flex flex-col items-start justify-between gap-3 rounded-lg border border-editor-border bg-editor-surface p-3.5 dark:border-dark-editor-border dark:bg-dark-editor-surface">
+                      <div>
+                        <p className="text-[11px] font-semibold text-editor-text dark:text-dark-editor-text">Global history</p>
+                        <p className="mt-1 text-[10px] leading-5 text-editor-text-muted dark:text-dark-editor-text-muted">Inspect saved formatter records and manage retention.</p>
+                      </div>
+                      <Link href="/admin/history" className="inline-flex h-8 items-center gap-2 rounded-md border border-editor-border bg-editor px-2.5 text-[10px] font-medium text-editor-text-muted transition-colors hover:border-[#AFC48B] dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted">
+                        Browse history
+                        <FiArrowUpRight aria-hidden="true" />
+                      </Link>
+                    </div>
+
+                    <div className="flex flex-col items-start justify-between gap-3 rounded-lg border border-[#D4E0C8] bg-[#F4F7F0] p-3.5 dark:border-[#354333] dark:bg-[#151D14]">
+                      <div>
+                        <p className="text-[11px] font-semibold text-editor-text dark:text-dark-editor-text">Testimonial moderation</p>
+                        <p className="mt-1 text-[10px] leading-5 text-editor-text-muted dark:text-dark-editor-text-muted">Review submissions and manage public eligibility.</p>
+                      </div>
+                      <Link href="/admin/testimonials" className="inline-flex h-8 items-center gap-2 rounded-md border border-[#AFC48B] bg-[#F1F6E9] px-2.5 text-[10px] font-semibold text-[#4D6534] transition-colors hover:border-[#94AF68] hover:bg-[#EAF2DE] dark:border-[#526640] dark:bg-[#1C2819] dark:text-[#C0D69D] dark:hover:border-[#6B8652]">
+                        Open moderation
+                        <FiArrowUpRight aria-hidden="true" />
+                      </Link>
+                    </div>
                   </div>
                 </section>
               </>
