@@ -1,0 +1,15 @@
+# Keep text files on LF across Windows, macOS, and Linux checkouts.
+* text=auto eol=lf
+
+# Binary assets must remain byte-for-byte unchanged.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.pdf binary

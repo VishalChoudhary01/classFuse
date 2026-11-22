@@ -31,7 +31,7 @@ export default function ThemeToggle() {
         setVisualDark(resolvedTheme === "dark");
     }, [mounted, resolvedTheme, isAnimating]);
 
-    const isDark = resolvedTheme === "dark";
+    const isDark = mounted && resolvedTheme === "dark";
 
     /*
         Before next-themes resolves the theme, false gives us
