@@ -31,8 +31,8 @@ function logRegistrationFailure(label, error) {
             : "Unknown error";
 
     const safeMessage = rawMessage
-        .replace(/(mongodb(?:\\+srv)?:\\/\\/)[^@\\s]+@/gi, "$1[redacted]@")
-        .replace(/(password|secret|token)=([^\\s&]+)/gi, "$1=[redacted]")
+        .replace(/(mongodb(?:\+srv)?:\/\/)[^@\s]+@/gi, "$1[redacted]@")
+        .replace(/(password|secret|token)=([^\s&]+)/gi, "$1=[redacted]")
         .slice(0, 500);
 
     console.error("[ClassFuse] " + label, {
