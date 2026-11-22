@@ -15,6 +15,8 @@ import {
 import {
     FiArrowRight,
     FiCheckCircle,
+    FiEye,
+    FiEyeOff,
     FiLock,
     FiMail,
     FiUser,
@@ -26,10 +28,11 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 
 import Logo from "@/app/components/UI/Logo";
+import { getPasswordStrength } from "@/app/lib/auth/password-strength.mjs";
 
 function getProviderErrorMessage(error) {
     if (error === "OAuthAccountNotLinked") {
-        return "This email is already connected to another sign-in method. Sign in with that method first, then connect providers from your account.";
+        return "This GitHub account is not linked yet. Sign in with your existing method, then connect GitHub from Account settings.";
     }
 
     if (error === "AccessDenied") {
@@ -44,13 +47,19 @@ function getProviderErrorMessage(error) {
 function Field({
     label,
     icon: Icon,
+    trailing,
     ...props
 }) {
+    const inputId = props.id || props.name;
+
     return (
-        <label className="block space-y-1.5">
-            <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#626A5E] dark:text-[#A0AA9B]">
+        <div className="block space-y-1.5">
+            <label
+                htmlFor={inputId}
+                className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-[#626A5E] dark:text-[#A0AA9B]"
+            >
                 {label}
-            </span>
+            </label>
 
             <span className="relative block">
                 {Icon && (
@@ -62,15 +71,43 @@ function Field({
 
                 <input
                     {...props}
+                    id={inputId}
                     className={[
                         "h-11 w-full rounded-lg border border-editor-border bg-white/90 px-3.5 text-[13px] text-editor-text outline-none transition-[border-color,box-shadow,background-color] duration-150",
                         "placeholder:text-editor-text-muted focus:border-brand-green focus:ring-2 focus:ring-brand-green/15",
                         "dark:border-dark-editor-border dark:bg-[#111511] dark:text-dark-editor-text dark:placeholder:text-dark-editor-text-muted dark:focus:border-dark-editor-success dark:focus:ring-dark-editor-success/15",
                         Icon ? "pl-10" : "",
+                        trailing ? "pr-11" : "",
                     ].join(" ")}
                 />
+
+                {trailing && (
+                    <span className="absolute inset-y-0 right-2 flex items-center">
+                        {trailing}
+                    </span>
+                )}
             </span>
-        </label>
+        </div>
+    );
+}
+
+function PasswordVisibilityToggle({
+    visible,
+    onToggle,
+    label,
+}) {
+    const Icon = visible ? FiEyeOff : FiEye;
+
+    return (
+        <button
+            type="button"
+            onClick={onToggle}
+            aria-label={visible ? "Hide " + label : "Show " + label}
+            aria-pressed={visible}
+            className="flex h-8 w-8 items-center justify-center rounded-md text-[#879181] transition-colors hover:bg-[#E8EEE3] hover:text-[#3E5034] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/40 dark:text-[#879383] dark:hover:bg-[#202A20] dark:hover:text-[#D8E6CD]"
+        >
+            <Icon aria-hidden="true" className="text-[15px]" />
+        </button>
     );
 }
 
@@ -89,6 +126,8 @@ export default function AuthModal({
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
+    const [passwordVisible, setPasswordVisible] = useState(false);
+    const [confirmPasswordVisible, setConfirmPasswordVisible] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState("");
     const [message, setMessage] = useState("");
@@ -144,6 +183,8 @@ export default function AuthModal({
         clearFeedback();
         setPassword("");
         setConfirmPassword("");
+        setPasswordVisible(false);
+        setConfirmPasswordVisible(false);
         setIsResetComplete(false);
     }, [mode, clearFeedback]);
 
@@ -379,6 +420,23 @@ export default function AuthModal({
     const isRegister = mode === "register";
     const isForgot = mode === "forgot";
     const isReset = mode === "reset";
+    const passwordFeedback = getPasswordStrength(password);
+    const passwordsMatch =
+        confirmPassword.length > 0 && password === confirmPassword;
+    const passwordStrengthFill =
+        passwordFeedback.label === "Strong"
+            ? "bg-[#84B547]"
+            : passwordFeedback.label === "Good"
+                ? "bg-[#A6C63B]"
+                : passwordFeedback.label === "Fair"
+                    ? "bg-[#D4AB4E]"
+                    : "bg-[#C97366]";
+    const passwordStrengthText =
+        passwordFeedback.label === "Strong" || passwordFeedback.label === "Good"
+            ? "text-[#6F9841] dark:text-[#B4D28D]"
+            : passwordFeedback.label === "Fair"
+                ? "text-[#A17D34] dark:text-[#D8BB75]"
+                : "text-[#B96558] dark:text-[#DB958A]";
 
     const title = isRegister
         ? "Create your workspace"
@@ -570,32 +628,114 @@ export default function AuthModal({
                                 <Field
                                     label={isLogin ? "Password" : "Create password"}
                                     icon={FiLock}
-                                    type="password"
+                                    type={passwordVisible ? "text" : "password"}
                                     name="password"
                                     autoComplete={isLogin ? "current-password" : "new-password"}
                                     placeholder={isLogin ? "Your password" : "At least 12 characters"}
                                     value={password}
                                     onChange={(event) => setPassword(event.target.value)}
+                                    trailing={
+                                        <PasswordVisibilityToggle
+                                            visible={passwordVisible}
+                                            onToggle={() => setPasswordVisible((visible) => !visible)}
+                                            label="password"
+                                        />
+                                    }
                                     required
                                     minLength={12}
                                     maxLength={128}
                                 />
                             )}
 
+                            {(isRegister || isReset) && password.length > 0 && (
+                                <div
+                                    className="space-y-2 rounded-lg border border-[#E5EAE1] bg-[#F5F7F2] px-3 py-2.5 dark:border-[#293329] dark:bg-[#151C15]"
+                                    aria-live="polite"
+                                >
+                                    <div className="flex items-center justify-between gap-3">
+                                        <span className="text-[10px] font-medium text-[#788273] dark:text-[#A1AC9A]">
+                                            Password strength
+                                        </span>
+                                        <span className={"text-[10px] font-semibold " + passwordStrengthText}>
+                                            {passwordFeedback.label}
+                                        </span>
+                                    </div>
+
+                                    <div className="grid grid-cols-5 gap-1">
+                                        {passwordFeedback.checks.map((check, index) => (
+                                            <span
+                                                key={check.id}
+                                                className={[
+                                                    "h-1 rounded-full transition-colors duration-150",
+                                                    index < passwordFeedback.score
+                                                        ? passwordStrengthFill
+                                                        : "bg-[#DDE3D8] dark:bg-[#303A30]",
+                                                ].join(" ")}
+                                            />
+                                        ))}
+                                    </div>
+
+                                    <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
+                                        {passwordFeedback.checks.map((check) => (
+                                            <span
+                                                key={check.id}
+                                                className={[
+                                                    "flex items-center gap-1.5 text-[9.5px]",
+                                                    check.passed
+                                                        ? "text-[#648443] dark:text-[#B5D18D]"
+                                                        : "text-[#929B8B] dark:text-[#788475]",
+                                                ].join(" ")}
+                                            >
+                                                <FiCheckCircle
+                                                    aria-hidden="true"
+                                                    className="shrink-0 text-[10px]"
+                                                />
+                                                {check.label}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
                             {(isRegister || isReset) && (
-                                <Field
-                                    label="Confirm password"
-                                    icon={FiLock}
-                                    type="password"
-                                    name="confirmPassword"
-                                    autoComplete="new-password"
-                                    placeholder="Enter your password again"
-                                    value={confirmPassword}
-                                    onChange={(event) => setConfirmPassword(event.target.value)}
-                                    required
-                                    minLength={12}
-                                    maxLength={128}
-                                />
+                                <>
+                                    <Field
+                                        label="Confirm password"
+                                        icon={FiLock}
+                                        type={confirmPasswordVisible ? "text" : "password"}
+                                        name="confirmPassword"
+                                        autoComplete="new-password"
+                                        placeholder="Enter your password again"
+                                        value={confirmPassword}
+                                        onChange={(event) => setConfirmPassword(event.target.value)}
+                                        trailing={
+                                            <PasswordVisibilityToggle
+                                                visible={confirmPasswordVisible}
+                                                onToggle={() => setConfirmPasswordVisible((visible) => !visible)}
+                                                label="confirm password"
+                                            />
+                                        }
+                                        required
+                                        minLength={12}
+                                        maxLength={128}
+                                    />
+
+                                    {confirmPassword.length > 0 && (
+                                        <p
+                                            role="status"
+                                            className={[
+                                                "-mt-1 text-[10px]",
+                                                passwordsMatch
+                                                    ? "text-[#648443] dark:text-[#B5D18D]"
+                                                    : "text-[#B96558] dark:text-[#DB958A]",
+                                            ].join(" ")}
+                                        >
+                                            {passwordsMatch
+                                                ? "Passwords match."
+                                                : "Passwords do not match."}
+                                        </p>
+                                    )}
+                                </>
                             )}
 
                             {error && (
@@ -618,7 +758,14 @@ export default function AuthModal({
 
                             <button
                                 type="submit"
-                                disabled={isSubmitting}
+                                disabled={
+                                    isSubmitting ||
+                                    ((isRegister || isReset) &&
+                                        (
+                                            password.length < 12 ||
+                                            !passwordsMatch
+                                        ))
+                                }
                                 className="group flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#9DBA2E] bg-brand-lime px-4 text-[12px] font-semibold text-[#1D2514] shadow-[0_2px_8px_rgba(94,129,24,0.13)] transition-[transform,box-shadow,background-color] duration-150 hover:-translate-y-px hover:bg-[#B9D94A] hover:shadow-[0_5px_14px_rgba(94,129,24,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFBF8] disabled:cursor-not-allowed disabled:opacity-60 dark:focus-visible:ring-offset-[#101510]"
                             >
                                 {isSubmitting

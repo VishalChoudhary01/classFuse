@@ -13,6 +13,7 @@ import {
     FiLayers,
     FiChevronDown,
     FiClock,
+    FiSettings,
 } from "react-icons/fi";
 import clsx from "clsx";
 import { signOut, useSession } from "next-auth/react";
@@ -190,6 +191,16 @@ export default function Navbar() {
                                             >
                                                 <FiClock className="text-[13px]" />
                                                 Formatting history
+                                            </Link>
+
+                                            <Link
+                                                href="/settings/accounts"
+                                                role="menuitem"
+                                                onClick={() => setProfileMenuOpen(false)}
+                                                className="flex items-center gap-2 rounded-lg px-2.5 py-2.5 text-[11px] text-[#475141] transition-colors hover:bg-[#EEF3E9] dark:text-[#D1DCCB] dark:hover:bg-[#202A20]"
+                                            >
+                                                <FiSettings className="text-[13px]" />
+                                                Account settings
                                             </Link>
 
                                             <button
