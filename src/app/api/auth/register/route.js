@@ -24,6 +24,24 @@ function jsonError(message, status) {
     );
 }
 
+function logRegistrationFailure(label, error) {
+    const rawMessage =
+        typeof error?.message === "string"
+            ? error.message
+            : "Unknown error";
+
+    const safeMessage = rawMessage
+        .replace(/(mongodb(?:\\+srv)?:\\/\\/)[^@\\s]+@/gi, "$1[redacted]@")
+        .replace(/(password|secret|token)=([^\\s&]+)/gi, "$1=[redacted]")
+        .slice(0, 500);
+
+    console.error("[ClassFuse] " + label, {
+        name: error?.name || "UnknownError",
+        code: error?.code ?? null,
+        message: safeMessage,
+    });
+}
+
 export async function POST(request) {
     try {
         const rawBody = await request.text();
@@ -174,9 +192,9 @@ export async function POST(request) {
                 );
             }
 
-            console.error(
-                "[ClassFuse] Registration could not be completed:",
-                error?.name || "UnknownError"
+            logRegistrationFailure(
+                "Registration could not be completed:",
+                error
             );
 
             return jsonError(
@@ -190,9 +208,9 @@ export async function POST(request) {
             { status: 202 }
         );
     } catch (error) {
-        console.error(
-            "[ClassFuse] Registration request failed:",
-            error?.name || "UnknownError"
+        logRegistrationFailure(
+            "Registration request failed:",
+            error
         );
 
         return jsonError(
