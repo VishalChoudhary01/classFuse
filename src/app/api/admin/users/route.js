@@ -5,6 +5,16 @@ import { requireAdmin } from "@/app/lib/auth/session";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+function isMongoConnectionError(error) {
+  const errorName = error?.name || error?.cause?.name || "";
+  const errorCode = String(error?.code || error?.cause?.code || "");
+
+  return (
+    /MongoServerSelectionError|MongoNetworkError|MongoTopologyClosedError|MongoNetworkTimeoutError|MongoTimeoutError/.test(errorName) ||
+    /ECONNREFUSED|ETIMEDOUT|ENOTFOUND|ECONNRESET/.test(errorCode)
+  );
+}
+
 export async function GET(request) {
   try {
     await requireAdmin();
@@ -23,14 +33,36 @@ export async function GET(request) {
     });
   } catch (error) {
     if (error?.code === "UNAUTHENTICATED") {
-      return NextResponse.json({ error: "Sign in to access the admin workspace." }, { status: 401 });
+      return NextResponse.json(
+        { code: "UNAUTHENTICATED", error: "Your administrator session is no longer valid. Sign in again." },
+        { status: 401 },
+      );
     }
 
     if (error?.code === "FORBIDDEN") {
-      return NextResponse.json({ error: "Administrator access required." }, { status: 403 });
+      return NextResponse.json(
+        { code: "FORBIDDEN", error: "Administrator access is required to view the user directory." },
+        { status: 403 },
+      );
     }
 
-    console.error("[ClassFuse] Admin users list failed:", error?.name || "UnknownError");
-    return NextResponse.json({ error: "The user directory could not be loaded." }, { status: 503 });
+    const databaseUnavailable = isMongoConnectionError(error);
+    const message = databaseUnavailable
+      ? "The database connection is temporarily unavailable. Check the MongoDB connection, network access list, and Preview environment configuration, then retry."
+      : "The user directory request failed while reading account data. Check the server logs and database permissions, then retry.";
+
+    console.error("[ClassFuse] Admin users list failed:", {
+      name: error?.name || "UnknownError",
+      code: error?.code || error?.cause?.code || null,
+      databaseUnavailable,
+    });
+
+    return NextResponse.json(
+      {
+        code: databaseUnavailable ? "DATABASE_UNAVAILABLE" : "USER_DIRECTORY_QUERY_FAILED",
+        error: message,
+      },
+      { status: 503 },
+    );
   }
 }
