@@ -847,29 +847,41 @@ Supporting detail:
 - Keep a visible keyboard focus ring and the global 2–4px corner-radius system.
 - The section follows the FAQ and hands off directly to the existing footer.
 
-# 10 — Footer
+# 10 — Footer: Scroll-revealed finish
 
 **Component:** `src/app/components/layout/RevealFooter.js`  
 **Section ID:** `footer`  
-**Objective:** Close the page with clear product positioning and a small set of working destinations.
+**Objective:** Close the landing page with the original layered reveal interaction, product-accurate positioning and useful navigation.
+
+### Reveal behavior — preserve this interaction
+
+- Keep the reserved reveal spacer after the homepage content: `h-[680px]`, `sm:h-[560px]`, `lg:h-[470px]`.
+- Keep the footer fixed to the viewport bottom behind the main page content at `z-0`.
+- Keep the homepage main content above it at `z-10`. As the user scrolls through the transparent reveal space at the bottom, the fixed footer is exposed progressively. This scroll-reveal composition is intentional and must not be replaced with a normal-flow footer.
+- Keep the footer's original layered composition, ambient grid and low-opacity green atmosphere.
+- Keep the animated thread/line motif, central parser pulse and output-line reveal. These should remain understated and should not compete with the footer content.
+- Honor `prefers-reduced-motion`: render the same footer and reveal geometry, but stop continuous opacity/scale loops and avoid animated hover movement.
 
 ### Brand statement
 
 > ClassFuse  
-> Complete JSX and TSX component formatting, with Tailwind-aware cleanup for the class values inside your source.
+> JSX / TSX component formatter
 
-Supporting line:
+Heading:
 
-> Format the source. Keep the behavior.
+> Format the component.  
+> Keep the behavior.
+
+Supporting paragraph:
+
+> Format complete JSX and TSX component source. Clean supported Tailwind class values, choose ordering when you need it, and keep your component logic intact.
 
 ### Navigation
 
 **Product**
-- Open formatter — `/tool`
+- Formatter — `/tool`
 - How it works — `/#workflow`
 - Capabilities — `/#capabilities`
-
-**Explore**
 - Component demo — `/#component-demo`
 - Source preservation — `/#preservation`
 - FAQ — `/#faq`
@@ -878,24 +890,24 @@ Supporting line:
 - GitHub profile — `https://github.com/VishalChoudhary01`
 - LinkedIn profile — `https://www.linkedin.com/in/vishal-kumar-choudhary-frontend-developer/`
 
-These external links point to the existing creator profiles; do not present them as official ClassFuse brand accounts. Do not add unverified contact, legal or social destinations.
+These external links point to the existing creator profiles, not official ClassFuse brand accounts. Do not add unverified contact, legal or social destinations.
 
-### Layout and visual treatment
+### Footer workflow motif
 
-- Render the footer in normal document flow after the final CTA. Do not use a fixed bottom footer or reserve a large spacer height.
-- Keep a compact, responsive grid: brand statement plus Product, Explore and Elsewhere columns; use two columns on small screens and a balanced multi-column layout on desktop.
-- Use the existing dark footer palette, with restrained grid texture and low-opacity green atmosphere.
-- Keep borders fine, contrast legible and whitespace deliberate. Do not add another oversized slogan or a hero-like visual motif.
-- Keep links as text links with small arrow affordances, not button-like cards.
-- Use subtle 2–4px focus corner radius and visible keyboard focus states.
+The animated visual should read as a component-source transformation, not a standalone class-string cleaner:
+
+`component → format → preserve → optional Tailwind → ready source`
+
+The order and duplicate cleanup controls remain optional. Do not imply that duplicate removal runs automatically.
+
+### Layout and styling
+
+- Retain the original responsive reveal dimensions and the layered dark footer composition.
+- Keep existing product brand glow, animated center motif, bottom rule and large low-opacity `className` watermark.
+- Preserve readable contrast and responsive spacing.
+- Keep compact link hover affordances and keyboard focus states.
 - Keep copyright year dynamic.
-
-### Motion and behavior
-
-- Remove the continuous pulsing lines and scaling workflow motif. A footer should remain quiet and readable.
-- Keep only quick color/arrow hover feedback on links; no persistent animation loop.
-- Footer background is decorative and must not intercept input.
-- Preserve normal page scrolling and reduced-motion behavior by avoiding scroll reveal mechanics and fixed-position layering.
+- The reveal spacer and fixed footer are intentional architecture; do not remove or flatten them during a visual cleanup.
 
 
 ---
