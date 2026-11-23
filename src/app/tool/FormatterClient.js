@@ -11,6 +11,7 @@ import {
   sortTailwindClasses,
 } from "@/app/lib/formatTailwindClasses";
 import { useFormatterDraft } from "@/app/Provider/FormatterDraftProvider";
+import FormatterHeader from "@/app/components/layout/FormatterHeader";
 
 export default function Formatter() {
   const {
@@ -313,7 +314,9 @@ export default function Formatter() {
     <>
       <div
         className="
+                    flex
                     min-h-[calc(100vh-64px)]
+                    flex-col
 
                     bg-background
 
@@ -323,13 +326,16 @@ export default function Formatter() {
                     dark:bg-dark-background
                 "
       >
+        <FormatterHeader />
+
         <div
           className="
                         mx-auto
 
                         grid
 
-                        min-h-[calc(100vh-64px)]
+                        min-h-0
+                        flex-1
 
                         w-full
                         max-w-[1900px]
