@@ -265,15 +265,13 @@ The scene may run continuously while visible, but it must pause off-screen and r
 
 ### Performance and accessibility
 
-- Render heading, description, links and a static visual fallback without waiting for WebGL.
-- Load Three.js as a separate dynamic client chunk.
-- Initialize the enhanced scene when the hero approaches the viewport; do not delay first paint with an artificial idle wait.
-- Use a static CSS/HTML fallback for unsupported WebGL, reduced motion, scene failure or low-quality devices.
-- Use InstancedMesh for repeated particles, shared geometries/materials and capped device pixel ratio.
-- Avoid heavy post-processing, real-time physics, full-screen bloom and large transparent overdraw.
-- Pause or reduce rendering when the hero leaves the viewport or the tab is hidden.
-- Respect reduced-motion preferences.
-- Keep the scene decorative and \`aria-hidden\`; meaningful content must remain in semantic HTML.
+- Render the headline, description, links and static SVG threads independently from the animation.
+- Activate Motion-driven movement only while the artwork is near the viewport.
+- Keep the desktop composition expansive and simplify mobile to three principal streams.
+- Use existing CSS variables for parser surfaces so dark and light themes stay synchronized.
+- Avoid large blur filters, excessive particles and continuous layout-property animation.
+- Respect reduced-motion preferences by rendering the same thread composition in a static state.
+- Keep the artwork decorative and `aria-hidden`; meaningful content must remain in semantic HTML.
 
 ---
 
@@ -865,22 +863,17 @@ Use a predictable local stacking context per section:
 
 ### 6.1 Motion roles
 
-**Three.js/WebGL**
-- Hero parser core, depth, lighting, rails, and limited particles.
-- Do not use WebGL for text, code, labels or interactive buttons.
-
-**Motion for React (\`motion/react\`)**
+**SVG + Motion for React (`motion/react`)**
+- Hero thread curves, moving highlights, particles and parser orbit details.
 - Section entrance and exit states.
-- Token movement in the component demo.
-- Card and workflow reveals.
-- CTA micro-interactions.
-- Accordion states and small status feedback.
+- Component-demo transformations, card and workflow reveals.
+- CTA micro-interactions, accordion states and small status feedback.
 
 **CSS**
-- Static grids, borders, gradients, subtle hover surfaces and simple ambient effects.
-- Prefer CSS for effects that do not require frame-by-frame orchestration.
+- Theme-aware backgrounds, ambient gradients, borders and simple hover surfaces.
+- Prefer CSS for static effects that do not require frame-by-frame orchestration.
 
-Do not add GSAP. Do not animate the same transform using both CSS transitions and Motion.
+Do not add GSAP. Do not add WebGL for effects that can be rendered cleanly with SVG. Do not animate the same transform using both CSS transitions and Motion.
 
 ### 6.2 Motion timing
 
@@ -1092,7 +1085,7 @@ Do not keyword-stuff the visible page. Metadata must match the actual supported 
 
 | Existing implementation | Landing page direction |
 |---|---|
-| \`HeroSection/Hero.js\` | Replace class-only copy and editor mockup with whole-component messaging and the progressive 3D parser hero |
+| `HeroSection/Hero.js` | Keep whole-component messaging and replace the editor mockup with the unboxed SVG thread-to-parser-to-output artwork |
 | \`HeroSection/FuseField_Workplace.js\` | Retire or reuse only code-panel primitives that help the whole-component demo; do not keep an outdated detached-class story |
 | \`ScrollTransformation.js\` | Replace the long pinned class-only story with the readable whole-component demo and short workflow sequence |
 | \`AICodingWorkflow.js\` | Reframe as one use case, not the core product definition |
@@ -1192,7 +1185,7 @@ Update this document only when a deliberate product/content decision changes.
 2. The landing page describes whole-component JSX/TSX formatting, not only HTML or standalone Tailwind strings.
 3. Every capability claim reflects the actual formatter specification and implementation.
 4. The hero artwork contains no code snippets or fake editor interface; it communicates processing through flowing filaments.
-5. The hero artwork is decorative; semantic content and CTAs never depend on its animation.
+5. Hero artwork is decorative; semantic content and CTAs do not depend on its animation.
 6. Both dark and light themes are first-class designs.
 7. Every section has a clear purpose, one content hierarchy and deliberate motion.
 8. The document scroll remains natural; no wheel hijacking or scroll locking for storytelling.
