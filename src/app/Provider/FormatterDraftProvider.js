@@ -24,26 +24,51 @@ export function useFormatterDraft() {
 
 export default function FormatterDraftProvider({ children }) {
   const [input, setInput] = useState("");
+  const [mode, setMode] = useState("tailwind");
+  const [parser, setParser] = useState("jsx");
   const [sortEnabled, setSortEnabled] = useState(false);
   const [removeDuplicates, setRemoveDuplicates] = useState(false);
+  const [componentSortEnabled, setComponentSortEnabled] = useState(false);
+  const [componentRemoveDuplicates, setComponentRemoveDuplicates] = useState(false);
 
   const clearDraft = useCallback(() => {
     setInput("");
+    setMode("tailwind");
+    setParser("jsx");
     setSortEnabled(false);
     setRemoveDuplicates(false);
+    setComponentSortEnabled(false);
+    setComponentRemoveDuplicates(false);
   }, []);
 
   const value = useMemo(
     () => ({
       input,
       setInput,
+      mode,
+      setMode,
+      parser,
+      setParser,
       sortEnabled,
       setSortEnabled,
       removeDuplicates,
       setRemoveDuplicates,
+      componentSortEnabled,
+      setComponentSortEnabled,
+      componentRemoveDuplicates,
+      setComponentRemoveDuplicates,
       clearDraft,
     }),
-    [input, sortEnabled, removeDuplicates, clearDraft],
+    [
+      input,
+      mode,
+      parser,
+      sortEnabled,
+      removeDuplicates,
+      componentSortEnabled,
+      componentRemoveDuplicates,
+      clearDraft,
+    ],
   );
 
   return (
