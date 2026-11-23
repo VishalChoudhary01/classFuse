@@ -173,3 +173,30 @@ export function inspectComponentSource(source, { parser = "jsx" } = {}) {
     attributes,
   };
 }
+
+function countClassTokens(value) {
+  if (typeof value !== "string" || !value.trim()) {
+    return 0;
+  }
+
+  return value.trim().split(/\s+/).filter(Boolean).length;
+}
+
+export function countComponentClassUtilities(source, { parser = "jsx" } = {}) {
+  const { attributes } = inspectComponentSource(source, { parser });
+
+  return attributes.reduce((total, attribute) => {
+    if (attribute.value.kind === "string") {
+      return total + countClassTokens(attribute.value.value);
+    }
+
+    if (attribute.value.kind === "template") {
+      return total + attribute.value.quasis.reduce(
+        (segmentTotal, quasi) => segmentTotal + countClassTokens(quasi.raw),
+        0,
+      );
+    }
+
+    return total;
+  }, 0);
+}
