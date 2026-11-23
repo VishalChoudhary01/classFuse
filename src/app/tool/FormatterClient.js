@@ -201,6 +201,8 @@ export default function Formatter() {
     setIsFormattingComponent(true);
     setComponentError("");
     setComponentOutput("");
+    setComponentClassCount(0);
+    setComponentRemovedDuplicatesCount(0);
 
     const timer = setTimeout(async () => {
       try {
