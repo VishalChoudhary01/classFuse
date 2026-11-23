@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { FiX } from "react-icons/fi";
 
-export default function InputEditor({ input, setInput, classCount }) {
+export default function InputEditor({ input, setInput, classCount, mode = "tailwind" }) {
   const [isClearing, setIsClearing] = useState(false);
 
   const clearTimeoutRef = useRef(null);
@@ -175,7 +175,7 @@ export default function InputEditor({ input, setInput, classCount }) {
                             dark:text-dark-editor-text
                         "
           >
-            Multi-line
+            {mode === "component" ? "Component source" : "Multi-line"}
           </h2>
         </div>
 
@@ -517,8 +517,29 @@ export default function InputEditor({ input, setInput, classCount }) {
           autoCapitalize="off"
           autoCorrect="off"
           autoFocus
-          aria-label="Multi-line Tailwind classes"
-          placeholder={`Paste Tailwind classes here...
+          aria-label={mode === "component" ? "Component source code" : "Multi-line Tailwind classes"}
+          placeholder={mode === "component" ? `Paste a React component or source file...
+
+import { motion } from "motion/react";
+
+export function Card({ active }) {
+  return (
+    <motion.div
+      className={\`
+        relative
+        flex
+        items-center
+        gap-4
+        ${active ? "bg-lime-500" : "bg-zinc-900"}
+        rounded-xl
+      \`}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+    >
+      Component content
+    </motion.div>
+  );
+}` : `Paste Tailwind classes here...
 
 -right-[20%]
 absolute
