@@ -3,6 +3,7 @@ import { Exo_2, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 import Navbar from "@/app/components/layout/Navbar";
+import FeedbackPrompt from "@/app/components/feedback/FeedbackPrompt";
 import AppProvider from "./Provider/AppProvider";
 
 const geistSans = Geist({
@@ -191,6 +192,7 @@ export default function RootLayout({ children }) {
             <Navbar />
 
             <div className="flex-1">{children}</div>
+            <FeedbackPrompt />
           </div>
         </AppProvider>
       </body>
