@@ -140,7 +140,8 @@ export async function POST(request) {
 
     return createErrorResponse({
       code: "COMPONENT_FORMAT_FAILED",
-      error: "The component could not be formatted. Your original source has not been changed.",
+      error:
+        "The component could not be formatted. Your original source has not been changed.",
       status: 500,
     });
   }
