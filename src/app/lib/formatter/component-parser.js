@@ -191,9 +191,12 @@ export function countComponentClassUtilities(source, { parser = "jsx" } = {}) {
     }
 
     if (attribute.value.kind === "template") {
-      return total + attribute.value.quasis.reduce(
-        (segmentTotal, quasi) => segmentTotal + countClassTokens(quasi.raw),
-        0,
+      return (
+        total +
+        attribute.value.quasis.reduce(
+          (segmentTotal, quasi) => segmentTotal + countClassTokens(quasi.raw),
+          0,
+        )
       );
     }
 
