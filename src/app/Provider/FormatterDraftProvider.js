@@ -24,7 +24,7 @@ export function useFormatterDraft() {
 
 export default function FormatterDraftProvider({ children }) {
   const [input, setInput] = useState("");
-  const [mode, setMode] = useState("tailwind");
+  const [mode, setMode] = useState("component");
   const [parser, setParser] = useState("jsx");
   const [sortEnabled, setSortEnabled] = useState(false);
   const [removeDuplicates, setRemoveDuplicates] = useState(false);
@@ -34,7 +34,7 @@ export default function FormatterDraftProvider({ children }) {
 
   const clearDraft = useCallback(() => {
     setInput("");
-    setMode("tailwind");
+    setMode("component");
     setParser("jsx");
     setSortEnabled(false);
     setRemoveDuplicates(false);
