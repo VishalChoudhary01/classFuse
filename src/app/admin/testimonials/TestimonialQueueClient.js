@@ -1,22 +1,25 @@
 "use client";
 
-import { HistoryIcon, LayersIcon, MessageSquareIcon, ShieldCheckIcon } from "@animateicons/react/lucide";
+import {
+  CheckIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ClockIcon,
+  EyeOffIcon,
+  HistoryIcon,
+  LayersIcon,
+  MessageSquareIcon,
+  RefreshCwIcon,
+  SearchIcon,
+  ShieldCheckIcon,
+  Trash2Icon,
+  XIcon,
+} from "@animateicons/react/lucide";
 import AnimatedBreadcrumbs from "@/app/components/layout/AnimatedBreadcrumbs";
 
 import { motion } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
-import {
-  FiCheck,
-  FiChevronLeft,
-  FiChevronRight,
-  FiClock,
-  FiMessageSquare,
-  FiRefreshCw,
-  FiSearch,
-  FiShield,
-  FiTrash2,
-  FiX,
-} from "react-icons/fi";
+
 
 const FILTERS = [
   { label: "Pending", value: "pending" },
@@ -58,9 +61,9 @@ function StatusBadge({ status }) {
     <span
       className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-1 font-mono text-[9px] uppercase tracking-[0.08em] ${STATUS_STYLES[status] || STATUS_STYLES.pending}`}
     >
-      {status === "pending" && <FiClock aria-hidden="true" />}
-      {status === "approved" && <FiCheck aria-hidden="true" />}
-      {status === "rejected" && <FiX aria-hidden="true" />}
+      {status === "pending" && <ClockIcon aria-hidden="true" size={12} duration={0.75} />}
+      {status === "approved" && <CheckIcon aria-hidden="true" size={13} duration={0.75} />}
+      {status === "rejected" && <XIcon aria-hidden="true" size={13} duration={0.75} />}
       {status}
     </span>
   );
@@ -291,8 +294,10 @@ export default function TestimonialQueueClient() {
               disabled={isLoading}
               className="inline-flex h-9 items-center gap-2 rounded-lg border border-editor-border bg-editor-surface px-3 text-[10.5px] font-medium text-editor-text-muted transition-colors hover:border-[#AFC48B] dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted workspace-action-neutral"
             >
-              <FiRefreshCw
+              <RefreshCwIcon
                 aria-hidden="true"
+                size={14}
+                duration={0.75}
                 className={isLoading ? "animate-spin" : ""}
               />
               Refresh
@@ -345,9 +350,11 @@ export default function TestimonialQueueClient() {
               >
                 <label className="relative min-w-0 flex-1 sm:w-[230px]">
                   <span className="sr-only">Search testimonials</span>
-                  <FiSearch
+                  <SearchIcon
                     aria-hidden="true"
-                    className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[12px] text-editor-text-muted dark:text-dark-editor-text-muted"
+                    size={13}
+                    duration={0.75}
+                    className="absolute left-2.5 top-1/2 -translate-y-1/2 text-editor-text-muted dark:text-dark-editor-text-muted"
                   />
                   <input
                     value={search}
@@ -381,9 +388,10 @@ export default function TestimonialQueueClient() {
               : items.length === 0
                 ? <div className="rounded-lg border border-dashed border-editor-border px-5 py-14 text-center dark:border-dark-editor-border">
                     <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-editor-border bg-editor-surface text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted">
-                      <FiMessageSquare
+                      <MessageSquareIcon
                         aria-hidden="true"
-                        className="text-[18px]"
+                        size={20}
+                        duration={0.85}
                       />
                     </div>
                     <h2 className="mt-4 text-[13px] font-semibold text-editor-text dark:text-dark-editor-text">
@@ -423,7 +431,7 @@ export default function TestimonialQueueClient() {
 
                             <div className="mt-4 flex flex-wrap items-center gap-2">
                               <span className="inline-flex items-center gap-1.5 rounded-md border border-editor-border bg-editor px-2 py-1 text-[9px] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted">
-                                <FiShield aria-hidden="true" />
+                                <ShieldCheckIcon aria-hidden="true" size={12} duration={0.75} />
                                 {item.attributionConsent
                                   ? "Attribution consented"
                                   : "No attribution consent"}
@@ -504,7 +512,7 @@ export default function TestimonialQueueClient() {
                                   }
                                   tone="success"
                                 >
-                                  <FiCheck aria-hidden="true" />
+                                  <CheckIcon aria-hidden="true" size={13} duration={0.75} />
                                   Approve
                                 </QueueAction>
                               )}
@@ -518,7 +526,7 @@ export default function TestimonialQueueClient() {
                                   }
                                   tone="danger"
                                 >
-                                  <FiX aria-hidden="true" />
+                                  <XIcon aria-hidden="true" size={13} duration={0.75} />
                                   Reject
                                 </QueueAction>
                               )}
@@ -531,6 +539,7 @@ export default function TestimonialQueueClient() {
                                     handleModeration(item, "hidden")
                                   }
                                 >
+                                  <EyeOffIcon aria-hidden="true" size={13} duration={0.75} />
                                   Hide
                                 </QueueAction>
                               )}
@@ -540,7 +549,7 @@ export default function TestimonialQueueClient() {
                               onClick={() => handleDelete(item)}
                               tone="danger"
                             >
-                              <FiTrash2 aria-hidden="true" />
+                              <Trash2Icon aria-hidden="true" size={13} duration={0.75} />
                               Delete
                             </QueueAction>
                           </div>
@@ -567,7 +576,7 @@ export default function TestimonialQueueClient() {
                 aria-label="Previous page"
                 className="flex h-8 w-8 items-center justify-center rounded-md border border-editor-border bg-editor text-editor-text-muted transition-colors hover:border-[#AFC48B] disabled:cursor-not-allowed disabled:opacity-40 dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted workspace-action-neutral"
               >
-                <FiChevronLeft aria-hidden="true" />
+                <ChevronLeftIcon aria-hidden="true" size={15} duration={0.75} />
               </button>
 
               <span className="min-w-[70px] text-center font-mono text-[9px] tabular-nums text-editor-text-muted dark:text-dark-editor-text-muted">
@@ -581,7 +590,7 @@ export default function TestimonialQueueClient() {
                 aria-label="Next page"
                 className="flex h-8 w-8 items-center justify-center rounded-md border border-editor-border bg-editor text-editor-text-muted transition-colors hover:border-[#AFC48B] disabled:cursor-not-allowed disabled:opacity-40 dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted workspace-action-neutral"
               >
-                <FiChevronRight aria-hidden="true" />
+                <ChevronRightIcon aria-hidden="true" size={15} duration={0.75} />
               </button>
             </div>
           </div>

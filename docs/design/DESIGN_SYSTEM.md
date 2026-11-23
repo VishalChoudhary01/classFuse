@@ -194,6 +194,11 @@ Use `@animateicons/react/lucide` for semantic UI icons in the landing page, form
 - Animate it on hover/focus while idle, and keep its motion engaged for the actual ordering API request. The existing formatter request lifecycle remains the source of truth.
 - Do not change request payloads, debounce behavior, duplicate-removal dependencies, result handling or error fallback just to animate the icon.
 
+**Admin testimonial moderation**
+- Use Animate Icons for moderation status badges, approve/reject/hide/delete actions, refresh, search, consent indicators and pagination controls.
+- Status icons retain text labels. Action icons animate on their interactive hover state; the refresh icon follows the existing queue-loading state.
+- Keep action labels, disabled states, delete confirmation, moderation API requests, search behavior and pagination unchanged.
+
 **Account menu and admin navigation**
 - Use the matching animated icon for each existing menu destination/action.
 - Detect the current route and expose it with `aria-current="page"`; preserve a persistent active row treatment after pointer exit.
