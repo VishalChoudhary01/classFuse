@@ -42,6 +42,7 @@ test("formats full JSX source and returns diagnostics", async () => {
   assert.ok(result.output.includes('className="flex items-center gap-4"'));
   assert.ok(result.output.includes("initial={{ opacity: 0, y: 12 }}"));
   assert.ok(result.output.includes("animate={{ opacity: 1, y: 0 }}"));
+  assert.equal(result.classCount, 3);
   assert.equal(typeof result.removedCount, "number");
   assert.equal(typeof result.changes.importsCompacted, "number");
 });
@@ -52,6 +53,7 @@ test("returns an empty successful result for empty source", async () => {
 
   assert.equal(response.status, 200);
   assert.equal(result.output, "");
+  assert.equal(result.classCount, 0);
   assert.equal(result.removedCount, 0);
   assert.equal(result.changes.importsCompacted, 0);
 });
