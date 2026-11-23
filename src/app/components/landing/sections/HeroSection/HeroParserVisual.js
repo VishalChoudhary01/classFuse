@@ -115,6 +115,104 @@ function FlowStream({ stream, active, index }) {
   );
 }
 
+function ParserTokenFlow({ active, compact }) {
+  const tokenFontSize = compact ? 24 : 14;
+  const tokenGroupTransition = {
+    duration: 7.2,
+    repeat: active ? Infinity : 0,
+    ease: "linear",
+  };
+
+  return (
+    <g
+      fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+      fontSize={tokenFontSize}
+      fontWeight="600"
+      letterSpacing="-0.25"
+      aria-hidden="true"
+    >
+      {/* Unsorted source: exact repeated utilities are the only red tokens. */}
+      <motion.g
+        fill="var(--hero-token-source)"
+        initial={{ opacity: 0, x: -14 }}
+        animate={
+          active
+            ? {
+                opacity: [0, 1, 1, 0.72, 0, 0],
+                x: [-14, -14, 0, 42, 70, 70],
+              }
+            : { opacity: 0.96, x: 0 }
+        }
+        transition={{
+          ...tokenGroupTransition,
+          times: [0, 0.04, 0.12, 0.22, 0.3, 1],
+        }}
+      >
+        {compact ? (
+          <>
+            <text x="68" y="286">gap-4</text>
+            <text x="160" y="286">flex</text>
+            <text x="235" y="286">px-6</text>
+            <text x="315" y="286">items-center</text>
+            <text x="68" y="324" fill="var(--hero-token-duplicate)">flex</text>
+            <text x="160" y="324">text-sm</text>
+            <text x="260" y="324" fill="var(--hero-token-duplicate)">px-6</text>
+          </>
+        ) : (
+          <>
+            <text x="250" y="270">gap-4</text>
+            <text x="315" y="270">flex</text>
+            <text x="365" y="270">px-6</text>
+            <text x="250" y="300">items-center</text>
+            <text x="380" y="300" fill="var(--hero-token-duplicate)">flex</text>
+            <text x="430" y="300">text-sm</text>
+            <text x="250" y="330" fill="var(--hero-token-duplicate)">px-6</text>
+          </>
+        )}
+      </motion.g>
+
+      {/* Ordered output appears after the duplicate tokens enter the parser. */}
+      <motion.g
+        fill="var(--hero-token-output)"
+        initial={{ opacity: 0, x: -28 }}
+        animate={
+          active
+            ? {
+                opacity: [0, 0, 0, 1, 1, 0, 0],
+                x: [-28, -28, -8, 0, 18, 38, 38],
+              }
+            : { opacity: 0.96, x: 0 }
+        }
+        transition={{
+          ...tokenGroupTransition,
+          times: [0, 0.22, 0.3, 0.36, 0.78, 0.92, 1],
+        }}
+        style={{
+          filter: "drop-shadow(0 0 2px var(--hero-token-output-glow))",
+        }}
+      >
+        {compact ? (
+          <>
+            <text x="670" y="286">flex</text>
+            <text x="730" y="286">items-center</text>
+            <text x="670" y="324">gap-4</text>
+            <text x="760" y="324">px-6</text>
+            <text x="850" y="324">text-sm</text>
+          </>
+        ) : (
+          <>
+            <text x="724" y="280">flex</text>
+            <text x="775" y="280">items-center</text>
+            <text x="724" y="310">gap-4</text>
+            <text x="787" y="310">px-6</text>
+            <text x="846" y="310">text-sm</text>
+          </>
+        )}
+      </motion.g>
+    </g>
+  );
+}
+
 function ParserCore({ active, coreHaloId, coreSurfaceId }) {
   const responseTransition = {
     duration: 7.2,
@@ -255,7 +353,7 @@ export default function HeroParserVisual({
     <div
       ref={visualRef}
       className={
-        "pointer-events-none relative h-full w-full overflow-visible text-foreground-subtle dark:text-dark-foreground-subtle [--hero-thread-base:#344238] dark:[--hero-thread-base:#a4ada2] [--hero-pulse-core:#287A38] dark:[--hero-pulse-core:#CFF078] [--hero-pulse-halo:#74B94D] dark:[--hero-pulse-halo:#9FCB43] [--hero-pulse-highlight:#B5D967] dark:[--hero-pulse-highlight:#EDFFA9] [--hero-core-surface:var(--editor-surface)] dark:[--hero-core-surface:var(--dark-editor-surface)] [--hero-core-background:var(--background)] dark:[--hero-core-background:var(--dark-background)] " +
+        "pointer-events-none relative h-full w-full overflow-visible text-foreground-subtle dark:text-dark-foreground-subtle [--hero-thread-base:#344238] dark:[--hero-thread-base:#a4ada2] [--hero-pulse-core:#287A38] dark:[--hero-pulse-core:#CFF078] [--hero-pulse-halo:#74B94D] dark:[--hero-pulse-halo:#9FCB43] [--hero-pulse-highlight:#B5D967] dark:[--hero-pulse-highlight:#EDFFA9] [--hero-token-source:#405044] dark:[--hero-token-source:#C1CABC] [--hero-token-duplicate:#B43E48] dark:[--hero-token-duplicate:#FF9292] [--hero-token-output:#2E713B] dark:[--hero-token-output:#D6F59A] [--hero-token-output-glow:#81C66D] dark:[--hero-token-output-glow:#A9D950] [--hero-core-surface:var(--editor-surface)] dark:[--hero-core-surface:var(--dark-editor-surface)] [--hero-core-background:var(--background)] dark:[--hero-core-background:var(--dark-background)] " +
         className
       }
       aria-hidden="true"
@@ -288,6 +386,8 @@ export default function HeroParserVisual({
             active={active}
           />
         ))}
+
+        <ParserTokenFlow active={active} compact={compact} />
 
         <ParserCore
           active={active}
