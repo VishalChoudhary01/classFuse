@@ -8,17 +8,18 @@ import {
   useScroll,
 } from "motion/react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
 import { useEffect, useRef, useState } from "react";
+import { FiChevronDown } from "react-icons/fi";
 import {
-  FiChevronDown,
-  FiClock,
-  FiLayers,
-  FiLogOut,
-  FiMessageSquare,
-  FiSettings,
-  FiShield,
-} from "react-icons/fi";
+  HistoryIcon,
+  LayersIcon,
+  LogOutIcon,
+  MessageSquareIcon,
+  SettingsIcon,
+  ShieldCheckIcon,
+} from "@animateicons/react/lucide";
 import { useAuthModal } from "@/app/components/auth/AuthModalProvider";
 import BrandInfo from "@/app/components/UI/BrandInfo";
 import {
@@ -28,6 +29,7 @@ import {
 } from "@/app/components/UI/ctaButtonStyles.js";
 import Logo from "@/app/components/UI/Logo";
 import ThemeToggle from "@/app/components/UI/ThemeToggle";
+import AccountMenuItem from "@/app/components/layout/AccountMenuItem";
 import usePageTransition from "@/app/hooks/usePageTransition";
 import { useFormatterDraft } from "@/app/Provider/FormatterDraftProvider";
 
@@ -35,6 +37,9 @@ export default function Navbar() {
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const isActiveRoute = (href) =>
+    pathname === href || Boolean(pathname?.startsWith(href + "/"));
   const profileMenuRef = useRef(null);
   const profileMenuTriggerRef = useRef(null);
   const { navigate, phase } = usePageTransition();
@@ -198,7 +203,7 @@ export default function Navbar() {
                         data-lenis-prevent
                         role="menu"
                         aria-label="Account menu"
-                        className="absolute right-0 top-[calc(100%+8px)] z-50 max-h-[70vh] w-[min(240px,calc(100vw-24px))] overflow-y-auto overscroll-contain touch-pan-y rounded-xl border border-[#DDE4D8] bg-[#FBFCF9] p-1.5 shadow-[0_12px_34px_rgba(17,25,14,0.14)] dark:border-[#303A30] dark:bg-[#121812] dark:shadow-[0_14px_38px_rgba(0,0,0,0.42)]"
+                        className="absolute right-0 top-[calc(100%+8px)] z-50 max-h-[70vh] w-[min(240px,calc(100vw-24px))] overflow-y-auto overscroll-contain touch-pan-y rounded-[10px] border border-[#DDE4D8] bg-[#FBFCF9] p-1.5 shadow-[0_12px_34px_rgba(17,25,14,0.14)] dark:border-[#303A30] dark:bg-[#121812] dark:shadow-[0_14px_38px_rgba(0,0,0,0.42)]"
                       >
                         <div className="border-b border-[#E8ECE4] px-2.5 py-2.5 dark:border-[#273127]">
                           <p className="truncate text-[11px] font-semibold text-[#30382D] dark:text-[#E5EBE1]">
@@ -209,71 +214,65 @@ export default function Navbar() {
                           </p>
                         </div>
 
-                        <Link
+                        <AccountMenuItem
                           href="/tool"
-                          role="menuitem"
+                          Icon={LayersIcon}
+                          active={isActiveRoute("/tool")}
                           onClick={() => setProfileMenuOpen(false)}
-                          className="flex items-center gap-2 min-h-11 rounded-lg px-2.5 py-3 text-[11px] text-[#475141] transition-colors hover:bg-[#EEF3E9] dark:text-[#D1DCCB] dark:hover:bg-[#202A20]"
                         >
-                          <FiLayers className="text-[13px]" />
                           Open workspace
-                        </Link>
+                        </AccountMenuItem>
 
-                        <Link
+                        <AccountMenuItem
                           href="/history"
-                          role="menuitem"
+                          Icon={HistoryIcon}
+                          active={isActiveRoute("/history")}
                           onClick={() => setProfileMenuOpen(false)}
-                          className="flex items-center gap-2 min-h-11 rounded-lg px-2.5 py-3 text-[11px] text-[#475141] transition-colors hover:bg-[#EEF3E9] dark:text-[#D1DCCB] dark:hover:bg-[#202A20]"
                         >
-                          <FiClock className="text-[13px]" />
                           Formatting history
-                        </Link>
+                        </AccountMenuItem>
 
-                        <Link
+                        <AccountMenuItem
                           href="/settings/testimonial"
-                          role="menuitem"
+                          Icon={MessageSquareIcon}
+                          active={isActiveRoute("/settings/testimonial")}
                           onClick={() => setProfileMenuOpen(false)}
-                          className="flex items-center gap-2 min-h-11 rounded-lg px-2.5 py-3 text-[11px] text-[#475141] transition-colors hover:bg-[#EEF3E9] dark:text-[#D1DCCB] dark:hover:bg-[#202A20]"
                         >
-                          <FiMessageSquare className="text-[13px]" />
                           My testimonial
-                        </Link>
+                        </AccountMenuItem>
 
-                        <Link
+                        <AccountMenuItem
                           href="/settings/accounts"
-                          role="menuitem"
+                          Icon={SettingsIcon}
+                          active={isActiveRoute("/settings/accounts")}
                           onClick={() => setProfileMenuOpen(false)}
-                          className="flex items-center gap-2 min-h-11 rounded-lg px-2.5 py-3 text-[11px] text-[#475141] transition-colors hover:bg-[#EEF3E9] dark:text-[#D1DCCB] dark:hover:bg-[#202A20]"
                         >
-                          <FiSettings className="text-[13px]" />
                           Account settings
-                        </Link>
+                        </AccountMenuItem>
 
                         {session?.user?.role === "admin" && (
-                          <Link
+                          <AccountMenuItem
                             href="/admin"
-                            role="menuitem"
+                            Icon={ShieldCheckIcon}
+                            tone="brand"
+                            active={isActiveRoute("/admin")}
                             onClick={() => setProfileMenuOpen(false)}
-                            className="flex items-center gap-2 min-h-11 rounded-lg px-2.5 py-3 text-[11px] font-semibold text-[#54752E] transition-colors hover:bg-[#EEF3E9] dark:text-[#C4E39A] dark:hover:bg-[#202A20]"
                           >
-                            <FiShield className="text-[13px]" />
                             Admin workspace
-                          </Link>
+                          </AccountMenuItem>
                         )}
 
-                        <button
-                          type="button"
-                          role="menuitem"
+                        <AccountMenuItem
+                          Icon={LogOutIcon}
+                          tone="danger"
                           onClick={() => {
                             setProfileMenuOpen(false);
                             clearDraft();
                             signOut({ callbackUrl: "/" });
                           }}
-                          className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2.5 text-left text-[11px] text-[#8C5148] transition-colors hover:bg-[#F8EEEB] dark:text-[#D79A90] dark:hover:bg-[#2A1D1A]"
                         >
-                          <FiLogOut className="text-[13px]" />
                           Sign out
-                        </button>
+                        </AccountMenuItem>
                       </motion.div>
                     )}
                   </AnimatePresence>

@@ -156,6 +156,31 @@ Guidance:
 - Use a whitespace-preserving pre/code presentation for complete component output.
 - Never add continuous decorative animation that competes with code.
 
+### Animated icon interaction system
+
+Use `@animateicons/react/lucide` for semantic UI icons in the landing page, formatter tool, account menu and admin workspace when a matching icon exists. Do not replace functional controls, labels or accessible names with icons.
+
+**Default interaction contract**
+- Idle icons remain still.
+- Pointer hover and keyboard focus trigger one short, hand-crafted animation; pointer exit/blur returns the icon to its resting pose.
+- Active navigation items retain a visible selected treatment (accent icon/text and a restrained row surface/indicator). Play the icon's animation once when the active route becomes active; do not loop it just because the route remains selected.
+- Processing icons are driven by the real operation state, not a guessed or duplicated local loading flag. They remain animated for the complete request, including when the pointer leaves, and settle when the request finishes.
+- If hover/focus overlaps processing, processing owns the animation lifecycle; leaving the control must not stop an in-flight processing animation.
+- Use the component's imperative `startAnimation()` / `stopAnimation()` handle when animation must be coordinated with asynchronous state. The stock hover helper alone is not sufficient for an icon whose animation must persist during processing.
+- Keep animation decorative: buttons/links retain semantic text, accessible names, focus rings, disabled state and original handlers.
+
+**Tailwind ordering control**
+- The Tailwind ordering control uses `SlidersHorizontalIcon` from `@animateicons/react/lucide`.
+- Animate it on hover/focus while idle, and keep its motion engaged for the actual ordering API request. The existing formatter request lifecycle remains the source of truth.
+- Do not change request payloads, debounce behavior, duplicate-removal dependencies, result handling or error fallback just to animate the icon.
+
+**Account menu and admin navigation**
+- Use the matching animated icon for each existing menu destination/action.
+- Detect the current route and expose it with `aria-current="page"`; preserve a persistent active row treatment after pointer exit.
+- Hover/focus animates only the item being interacted with. Do not animate every menu icon when the dropdown opens.
+- Preserve existing route destinations, role-based visibility, sign-out behavior, outside-click close and Escape handling.
+- Respect reduced-motion behavior provided by the animated icon components. Do not add perpetual icon loops or animate large code/editor content.
+
 ## 7. Responsive behavior
 
 | Viewport | Formatter |

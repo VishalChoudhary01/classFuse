@@ -1,12 +1,13 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { SlidersHorizontalIcon } from "@animateicons/react/lucide";
 import {
   FiCheck,
   FiClipboard,
   FiLayers,
   FiSave,
-  FiSliders,
 } from "react-icons/fi";
 import { TbFilter2Check } from "react-icons/tb";
 
@@ -37,6 +38,51 @@ export default function OutputEditor({
   parser = "jsx",
 }) {
   const hasOutput = Boolean(output?.trim());
+  const sortIconRef = useRef(null);
+  const [sortButtonHovered, setSortButtonHovered] = useState(false);
+  const [sortButtonFocused, setSortButtonFocused] = useState(false);
+  const isOrderingRequest = Boolean(isSorting);
+
+  useEffect(() => {
+    const icon = sortIconRef.current;
+    if (!icon) return undefined;
+
+    const isInteracting = sortButtonHovered || sortButtonFocused;
+
+    if (!isOrderingRequest) {
+      if (isInteracting) icon.startAnimation();
+      else icon.stopAnimation();
+      return undefined;
+    }
+
+    let cancelled = false;
+    let timerId;
+    let frameId;
+
+    // SlidersHorizontalIcon has a finite, hand-crafted motion sequence.
+    // Replay it gently for the lifetime of the real ordering request.
+    const playProcessingCycle = () => {
+      if (cancelled) return;
+
+      icon.stopAnimation();
+      frameId = window.requestAnimationFrame(() => {
+        if (cancelled) return;
+        icon.startAnimation();
+        timerId = window.setTimeout(playProcessingCycle, 980);
+      });
+    };
+
+    playProcessingCycle();
+
+    return () => {
+      cancelled = true;
+      if (timerId !== undefined) window.clearTimeout(timerId);
+      if (frameId !== undefined) window.cancelAnimationFrame(frameId);
+      if (!sortButtonHovered && !sortButtonFocused) {
+        icon.stopAnimation();
+      }
+    };
+  }, [isOrderingRequest, sortButtonHovered, sortButtonFocused]);
 
   /* =========================================================
        TAILWIND ORDER TOGGLE
@@ -267,6 +313,11 @@ export default function OutputEditor({
             type="button"
             disabled={!hasOutput}
             onClick={handleSortToggle}
+            onMouseEnter={() => setSortButtonHovered(true)}
+            onMouseLeave={() => setSortButtonHovered(false)}
+            onFocus={() => setSortButtonFocused(true)}
+            onBlur={() => setSortButtonFocused(false)}
+            aria-busy={isOrderingRequest}
             whileHover={
               hasOutput
                 ? {
@@ -299,18 +350,15 @@ export default function OutputEditor({
           >
             {/* ICON */}
 
-            <motion.span
-              animate={{
-                rotate: isSorting ? 180 : 0,
-              }}
-              transition={{
-                duration: 0.35,
-                ease: "easeOut",
-              }}
-              className="flex items-center justify-center"
-            >
-              <FiSliders aria-hidden="true" className="text-[12px]" />
-            </motion.span>
+            <span className="flex items-center justify-center">
+              <SlidersHorizontalIcon
+                ref={sortIconRef}
+                size={15}
+                duration={1}
+                aria-hidden="true"
+                className="text-current"
+              />
+            </span>
 
             {/* LABEL */}
 

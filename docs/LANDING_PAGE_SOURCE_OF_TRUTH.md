@@ -1081,6 +1081,10 @@ Apply this rule consistently wherever icons are used in future landing-page impl
 **No matching animated icon**
 If Animate Icons does not contain an appropriate semantic match, do not substitute a static icon from another library. Use a small, purpose-built SVG animated with `motion/react`, following the same one-shot interaction and reduced-motion rules. If motion would add no explanatory or interaction value, omit the icon rather than adding decoration.
 
+### Shared application icon behavior
+
+The landing page follows the same interaction contract recorded in `docs/design/DESIGN_SYSTEM.md`: icons animate on hover/focus, active navigation remains visibly selected, and processing animation is driven by the real async operation state. The formatter's Tailwind ordering control specifically uses `SlidersHorizontalIcon`; its animation must continue until the ordering request settles, even if the pointer leaves. This shared rule also governs the account menu and admin navigation. Keep the existing formatter and navigation behavior intact.
+
 ### 6.3 Motion timing
 
 | Interaction | Guideline |
