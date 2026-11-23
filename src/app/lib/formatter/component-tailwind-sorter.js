@@ -1,6 +1,9 @@
 import { twMerge } from "tailwind-merge";
 import { inspectComponentSource } from "./component-parser.js";
-import { countTailwindClasses, formatTailwindValue } from "./tailwind-service.js";
+import {
+  countTailwindClasses,
+  formatTailwindValue,
+} from "./tailwind-service.js";
 
 function applySourceEdits(source, edits) {
   if (edits.length === 0) {
