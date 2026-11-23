@@ -96,9 +96,7 @@ test("returns a useful parser error and location for invalid source", async () =
 });
 
 test("rejects malformed JSON", async () => {
-  const response = await POST(
-    createRequest('{"code":', { raw: true }),
-  );
+  const response = await POST(createRequest('{"code":', { raw: true }));
   const result = await response.json();
 
   assert.equal(response.status, 400);
