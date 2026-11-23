@@ -1,0 +1,154 @@
+import * as prettier from "prettier";
+import { parseComponentSource } from "./component-parser.js";
+import { normalizeStaticClassWhitespace } from "./component-class-normalizer.js";
+
+export const COMPONENT_FORMAT_OPTIONS = Object.freeze({
+  printWidth: 100,
+  tabWidth: 2,
+  useTabs: false,
+  semi: true,
+  singleQuote: false,
+  trailingComma: "all",
+  singleAttributePerLine: false,
+  bracketSameLine: false,
+});
+
+function hasCommentInside(node, comments) {
+  return comments.some(
+    (comment) => comment.start >= node.start && comment.end <= node.end,
+  );
+}
+
+function getSpecifierSource(source, specifier) {
+  return source.slice(specifier.start, specifier.end).trim();
+}
+
+function createImportReplacement(source, node, comments) {
+  if (
+    node.type !== "ImportDeclaration" ||
+    !node.source ||
+    hasCommentInside(node, comments) ||
+    (node.attributes && node.attributes.length > 0) ||
+    (node.assertions && node.assertions.length > 0)
+  ) {
+    return null;
+  }
+
+  if (node.specifiers.length === 0) {
+    return null;
+  }
+
+  const defaultSpecifiers = node.specifiers.filter(
+    (specifier) => specifier.type === "ImportDefaultSpecifier",
+  );
+  const namespaceSpecifiers = node.specifiers.filter(
+    (specifier) => specifier.type === "ImportNamespaceSpecifier",
+  );
+  const namedSpecifiers = node.specifiers.filter(
+    (specifier) => specifier.type === "ImportSpecifier",
+  );
+
+  if (
+    defaultSpecifiers.length > 1 ||
+    namespaceSpecifiers.length > 1 ||
+    (namespaceSpecifiers.length > 0 && namedSpecifiers.length > 0)
+  ) {
+    return null;
+  }
+
+  const specifierGroups = [];
+
+  if (defaultSpecifiers.length === 1) {
+    specifierGroups.push(getSpecifierSource(source, defaultSpecifiers[0]));
+  }
+
+  if (namespaceSpecifiers.length === 1) {
+    specifierGroups.push(getSpecifierSource(source, namespaceSpecifiers[0]));
+  }
+
+  if (namedSpecifiers.length > 0) {
+    const named = namedSpecifiers
+      .map((specifier) => getSpecifierSource(source, specifier))
+      .join(", ");
+
+    specifierGroups.push(`{ ${named} }`);
+  }
+
+  if (specifierGroups.length === 0) {
+    return null;
+  }
+
+  const sourceLiteral = source.slice(node.source.start, node.source.end);
+  const hasSemicolon = source.slice(node.start, node.end).trimEnd().endsWith(";");
+  const importKind = node.importKind === "type" ? "type " : "";
+  const replacement = `import ${importKind}${specifierGroups.join(", ")} from ${sourceLiteral}${hasSemicolon ? ";" : ""}`;
+
+  if (replacement === source.slice(node.start, node.end)) {
+    return null;
+  }
+
+  return {
+    start: node.start,
+    end: node.end,
+    replacement,
+  };
+}
+
+function compactImportDeclarations(source, ast) {
+  const comments = ast.comments || [];
+  const edits = [];
+
+  for (const node of ast.program.body) {
+    if (node.type !== "ImportDeclaration") {
+      continue;
+    }
+
+    const edit = createImportReplacement(source, node, comments);
+
+    if (edit) {
+      edits.push(edit);
+    }
+  }
+
+  if (edits.length === 0) {
+    return {
+      output: source,
+      importsCompacted: 0,
+    };
+  }
+
+  const ordered = edits.sort((left, right) => right.start - left.start);
+  let output = source;
+
+  for (const edit of ordered) {
+    output = output.slice(0, edit.start) + edit.replacement + output.slice(edit.end);
+  }
+
+  return {
+    output,
+    importsCompacted: edits.length,
+  };
+}
+
+export async function formatComponentSource(source, { parser = "jsx" } = {}) {
+  const normalized = normalizeStaticClassWhitespace(source, { parser });
+  const prettierParser = parser === "tsx" ? "babel-ts" : "babel";
+  const formatted = await prettier.format(normalized.output, {
+    ...COMPONENT_FORMAT_OPTIONS,
+    parser: prettierParser,
+  });
+
+  const parsedFormatted = parseComponentSource(formatted, parser);
+  const compacted = compactImportDeclarations(formatted, parsedFormatted);
+  const output = compacted.output;
+
+  parseComponentSource(output, parser);
+
+  return {
+    output,
+    changes: {
+      ...normalized.changes,
+      importsCompacted: compacted.importsCompacted,
+    },
+  };
+}
