@@ -26,7 +26,7 @@ const inputRows = [
     delay: 0.64,
     tokens: [
       { value: '"dark:bg-zinc-950 rounded-xl ', tone: "string" },
-      { value: "px-5 items-center"', tone: "duplicate" },
+      { value: 'px-5 items-center"', tone: "duplicate" },
     ],
   },
   {
@@ -90,7 +90,7 @@ const mobileInputRows = [
     delay: 0.56,
     tokens: [
       { value: '"dark:bg-zinc-950 rounded-xl px-5 ', tone: "string" },
-      { value: "flex"', tone: "duplicate" },
+      { value: 'flex"', tone: "duplicate" },
     ],
   },
 ];
