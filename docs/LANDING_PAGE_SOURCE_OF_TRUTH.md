@@ -897,7 +897,44 @@ Use a predictable local stacking context per section:
 
 Do not add GSAP. Do not add WebGL for effects that can be rendered cleanly with SVG. Do not animate the same transform using both CSS transitions and Motion.
 
-### 6.2 Motion timing
+### 6.2 Animated icon system — required for future sections
+
+Use **Animate Icons** as the default icon system throughout the landing page. When a section needs an icon to communicate a feature, workflow step, capability, preservation cue, FAQ affordance, status or CTA action, use the matching animated icon from `@animateicons/react` rather than a static icon from `react-icons`, `lucide-react` or an improvised text glyph.
+
+**Library and imports**
+- Package: `@animateicons/react` (already installed; current project dependency is `0.13.0`).
+- Lucide-style icons: import named components from `@animateicons/react/lucide`.
+- Hugeicons-style icons: import named components from `@animateicons/react/huge` when that visual family is the better semantic match.
+- Use `useIconHover` from `@animateicons/react` for the standard interaction-driven trigger and attach its returned ref to the Animate Icon component. Attach its trigger props to the icon's meaningful hover/focus surface, not to an unrelated parent.
+- Prefer direct named imports so unused icons can be tree-shaken. Do not import a broad barrel or create a second icon package dependency.
+
+**Interaction rules**
+- Default to one short, hand-crafted animation on hover, then let the icon settle on pointer leave. The icon should not loop continuously.
+- The trigger region should be the complete feature row/card or control that the icon belongs to, so the icon responds when users interact with the item rather than requiring pixel-perfect hovering on the glyph itself.
+- For touch-first controls, use the library's click or both trigger mode only when it adds a meaningful tap interaction. Do not create a fake click target just to animate a decorative icon.
+- Use icon animation as secondary feedback. Text remains the source of meaning; the icon must never be the only way to understand an action or feature.
+- Keep icon sizes, stroke weight, alignment and accent colors consistent within a section. Use the existing brand-lime/green tokens and theme-aware foreground colors rather than hardcoded theme assumptions.
+- Do not animate every icon simultaneously on scroll, autoplay icons, or make all feature cards pulse. Section entrance animation and icon interaction are separate motion layers.
+
+**Reduced motion and accessibility**
+- Preserve the library's reduced-motion behavior and ensure section-level motion also checks `useReducedMotion`.
+- Keep meaningful adjacent text and accessible names on buttons/links. Decorative icon SVGs should be `aria-hidden`; interactive controls need their accessible label on the control itself.
+- Icons must not be the only focus indicator. Preserve visible keyboard focus on the surrounding interactive element.
+- Do not add focusable icon-only wrappers for decoration.
+
+**Coverage**
+Apply this rule consistently wherever icons are used in future landing-page implementation, including:
+- Component demo: JSX/TSX parser, format options, input/output, preserved source and copy affordances.
+- Workflow: the four steps and meaningful transition/status cues.
+- Capabilities and use cases: each capability or scenario that uses an icon to help scanning.
+- Preservation: formatted-vs-preserved cues, only where an icon improves comprehension.
+- FAQ and final CTA: interactive affordances and action icons where they belong.
+- Navbar/footer: only where the existing design uses an icon; do not add icons just to satisfy this rule.
+
+**No matching animated icon**
+If Animate Icons does not contain an appropriate semantic match, do not substitute a static icon from another library. Use a small, purpose-built SVG animated with `motion/react`, following the same one-shot interaction and reduced-motion rules. If motion would add no explanatory or interaction value, omit the icon rather than adding decoration.
+
+### 6.3 Motion timing
 
 | Interaction | Guideline |
 |---|---:|
@@ -980,6 +1017,7 @@ Timing is a design target; tune against real rendering and reading speed.
 - Existing Lenis provider.
 - SVG for the hero's continuous thread paths and parser geometry.
 - Motion (\`motion/react\`) for the in-view animation sequence.
+- `@animateicons/react` for all semantic landing-page icons, with interaction-triggered animation and a Motion SVG fallback only when no suitable library icon exists.
 
 Do not add Three.js, React Three Fiber, Drei or post-processing packages for the current hero artwork. The vector composition is lightweight, scales cleanly across breakpoints and does not need a camera, 3D geometry or a persistent GPU loop. Reconsider WebGL only if a later visual requirement cannot be met without true 3D rendering.
 
@@ -1153,7 +1191,7 @@ Do not delete existing section source until the new implementation is integrated
 - Implement the workflow section.
 - Add keyboard-accessible options and replay controls if required.
 
-**Gate:** A visitor can understand the complete-component workflow without reading documentation.
+**Gate:** A visitor can understand the complete-component workflow without reading documentation. Every icon used by the demo/workflow follows the Animated icon system in §6.2; no static icon-library substitutions or perpetual icon loops.
 
 ### Phase 3 — Capabilities, use cases and preservation
 
@@ -1161,7 +1199,7 @@ Do not delete existing section source until the new implementation is integrated
 - Explain the supported source and Tailwind behavior accurately.
 - Implement the “what changes / what stays” comparison.
 
-**Gate:** No claim implies execution, semantic refactoring or unsupported functionality.
+**Gate:** No claim implies execution, semantic refactoring or unsupported functionality. Any capability/use-case/preservation icons follow §6.2 and use the semantic Animate Icons match with the same interaction and reduced-motion behavior.
 
 ### Phase 4 — Testimonials, FAQ, final CTA and footer
 
