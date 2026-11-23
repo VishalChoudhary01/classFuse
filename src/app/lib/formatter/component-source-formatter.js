@@ -94,6 +94,43 @@ function createImportReplacement(source, node, comments) {
   };
 }
 
+function countImportsCompactedByPrettier(originalSource, originalAst, formattedSource, formattedAst) {
+  const originalImports = originalAst.program.body.filter(
+    (node) => node.type === "ImportDeclaration",
+  );
+  const formattedImports = formattedAst.program.body.filter(
+    (node) => node.type === "ImportDeclaration",
+  );
+
+  if (originalImports.length !== formattedImports.length) {
+    return 0;
+  }
+
+  return originalImports.reduce((count, node, index) => {
+    const originalText = originalSource.slice(node.start, node.end);
+    const formattedNode = formattedImports[index];
+    const formattedText = formattedSource.slice(
+      formattedNode.start,
+      formattedNode.end,
+    );
+
+    const isSafeImport =
+      !hasCommentInside(node, originalAst.comments || []) &&
+      !(node.attributes && node.attributes.length > 0) &&
+      !(node.assertions && node.assertions.length > 0);
+
+    if (
+      isSafeImport &&
+      /[\r\n]/.test(originalText) &&
+      !/[\r\n]/.test(formattedText)
+    ) {
+      return count + 1;
+    }
+
+    return count;
+  }, 0);
+}
+
 function compactImportDeclarations(source, ast) {
   const comments = ast.comments || [];
   const edits = [];
@@ -131,6 +168,7 @@ function compactImportDeclarations(source, ast) {
 }
 
 export async function formatComponentSource(source, { parser = "jsx" } = {}) {
+  const originalAst = parseComponentSource(source, parser);
   const normalized = normalizeStaticClassWhitespace(source, { parser });
   const prettierParser = parser === "tsx" ? "babel-ts" : "babel";
   const formatted = await prettier.format(normalized.output, {
@@ -139,6 +177,12 @@ export async function formatComponentSource(source, { parser = "jsx" } = {}) {
   });
 
   const parsedFormatted = parseComponentSource(formatted, parser);
+  const importsCompactedByPrettier = countImportsCompactedByPrettier(
+    source,
+    originalAst,
+    formatted,
+    parsedFormatted,
+  );
   const compacted = compactImportDeclarations(formatted, parsedFormatted);
   const output = compacted.output;
 
@@ -148,7 +192,7 @@ export async function formatComponentSource(source, { parser = "jsx" } = {}) {
     output,
     changes: {
       ...normalized.changes,
-      importsCompacted: compacted.importsCompacted,
+      importsCompacted: importsCompactedByPrettier + compacted.importsCompacted,
     },
   };
 }
