@@ -140,7 +140,7 @@ test("counts only static Tailwind values from class attributes and template quas
     'const view = <div className="flex items-center" />;',
     `const card = <section className={\`gap-4 ${interpolation}active && "bg-lime-500"} rounded-xl\`} />;`,
     'const label = <span data-className="not-a-class" />;',
-    'const dynamic = <div className={classes} />;',
+    "const dynamic = <div className={classes} />;",
   ].join("\n");
 
   assert.equal(countComponentClassUtilities(source), 4);
