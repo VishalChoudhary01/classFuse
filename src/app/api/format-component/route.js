@@ -2,8 +2,8 @@ import { NextResponse } from "next/server";
 import {
   MAX_COMPONENT_BODY_BYTES,
   validateComponentFormatPayload,
-} from "@/app/lib/formatter/component-request";
-import { formatComponentSource } from "@/app/lib/formatter/component-source-formatter";
+} from "../../lib/formatter/component-request.js";
+import { formatComponentSource } from "../../lib/formatter/component-source-formatter.js";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
