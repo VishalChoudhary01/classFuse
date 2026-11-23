@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  AICodingWorkflow,
+  WorkflowSection,
   BentoFeatures,
   FAQ,
   FinalCTA,
@@ -23,7 +23,7 @@ export default function Home() {
 
         <ComponentDemo />
 
-        <AICodingWorkflow />
+        <WorkflowSection />
 
         <BentoFeatures />
 

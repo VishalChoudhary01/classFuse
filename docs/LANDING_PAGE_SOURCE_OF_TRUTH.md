@@ -461,20 +461,29 @@ Steps:
 
 ### Layout and layering
 
-- Use a horizontal four-step flow on wide screens.
-- Use a vertical sequence on narrow screens.
-- Build a fine connector line behind the step markers.
-- Keep each step to a short title, one sentence and a simple visual cue.
-- Avoid four giant cards that repeat the same border/shadow language.
+- Use a horizontal four-step flow on wide screens, with four aligned columns and a restrained shared connector.
+- Switch to a vertical sequence on narrow screens; the connector becomes a short vertical rail and must not overflow.
+- Build a fine connector line behind the numbered step markers, keeping the line visually subordinate to the content.
+- Keep each step to the exact title, one concise sentence and a matching Animate Icon visual cue.
+- Avoid four giant cards, repeated shadows and excessive rounded surfaces; use open editorial spacing, fine separators and compact markers.
 - Background may use a low-opacity technical grid; the connector carries the section's visual identity.
+
+### Implemented status
+
+Implemented as `WorkflowSection.js`, replacing the former AI-handoff story in the homepage sequence. The section uses the approved four-step content and is anchored at `#workflow`. The copy now describes the actual path: paste complete source, choose JSX/TSX, configure optional Tailwind ordering and duplicate cleanup, then review and copy from the signed-in formatter workspace. Private history is described only as an account feature.
+
+The layout uses four open editorial columns on wide screens with a fine horizontal connector behind the step markers, two columns at tablet sizes and a vertical sequence with a vertical connector on mobile. It uses no heavy card containers. Step icons use Animate Icons components: File Code, Git Branch, Sliders Horizontal and Copy. Their motion is hover-triggered and settles on pointer leave.
+
+The connector draws once on entry, step content reveals with a short stagger, and the section respects reduced-motion preferences. The closing note reinforces that ClassFuse formats the source for review rather than executing or changing its behavior. The legacy `AICodingWorkflow.js` and its old visual subcomponents remain in the repository but are no longer imported by the landing page.
 
 ### Motion
 
-- Draw the connector line as the section enters the viewport.
-- Reveal step markers in sequence with a short stagger.
-- Bring in each short description after its marker.
-- Use a small active-step highlight in the visual demo, not an endless pulsing effect.
-- On mobile, use a short vertical draw rather than a horizontal line that overflows.
+- Draw the connector line as the section enters the viewport: horizontal on wide screens, vertical on mobile.
+- Reveal the four steps in sequence with a short stagger and low-distance opacity/y transitions.
+- Bring in each short description with its step; avoid animating every word separately.
+- Use Animate Icons for the component input, parser choice, formatting options and copy/review cues. Trigger their hand-crafted motion on hover of the relevant step, then let them settle on pointer leave.
+- Use a restrained step-marker and underline hover response, not a persistent pulsing or autoplay effect.
+- Respect reduced motion by presenting the complete static workflow with the connector already visible.
 
 ---
 
