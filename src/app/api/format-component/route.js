@@ -1,4 +1,3 @@
-import { NextResponse } from "next/server";
 import {
   MAX_COMPONENT_BODY_BYTES,
   validateComponentFormatPayload,
@@ -27,7 +26,7 @@ function createErrorResponse({
   line,
   column,
 }) {
-  return NextResponse.json(
+  return Response.json(
     {
       code,
       error,
@@ -83,7 +82,7 @@ export async function POST(request) {
   const { code, parser, sortEnabled, removeDuplicates } = validation.data;
 
   if (!code.trim()) {
-    return NextResponse.json(
+    return Response.json(
       {
         output: "",
         removedCount: 0,
@@ -102,7 +101,7 @@ export async function POST(request) {
       removeDuplicates,
     });
 
-    return NextResponse.json(
+    return Response.json(
       {
         output: result.output,
         removedCount: result.removedCount || 0,
