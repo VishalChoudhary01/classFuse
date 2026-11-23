@@ -1,6 +1,8 @@
 import * as prettier from "prettier";
 import { normalizeStaticClassWhitespace } from "./component-class-normalizer.js";
 import { parseComponentSource } from "./component-parser.js";
+import { sortStaticClassSegments } from "./component-tailwind-sorter.js";
+import { getTailwindSorter } from "./tailwind-service.js";
 
 export const COMPONENT_FORMAT_OPTIONS = Object.freeze({
   printWidth: 100,
@@ -176,11 +178,29 @@ function compactImportDeclarations(source, ast) {
   };
 }
 
-export async function formatComponentSource(source, { parser = "jsx" } = {}) {
+export async function formatComponentSource(
+  source,
+  { parser = "jsx", sortEnabled = false, removeDuplicates = false } = {},
+) {
   const originalAst = parseComponentSource(source, parser);
   const normalized = normalizeStaticClassWhitespace(source, { parser });
+  const sorter = sortEnabled ? await getTailwindSorter() : null;
+  const staticFormatting = sortEnabled
+    ? await sortStaticClassSegments(normalized.output, {
+        parser,
+        sorter,
+        removeDuplicates: removeDuplicates === true,
+      })
+    : {
+        output: normalized.output,
+        changes: {
+          staticClassSegmentsSorted: 0,
+          duplicatesRemoved: 0,
+          skippedUnsafeSegments: 0,
+        },
+      };
   const prettierParser = parser === "tsx" ? "babel-ts" : "babel";
-  const formatted = await prettier.format(normalized.output, {
+  const formatted = await prettier.format(staticFormatting.output, {
     ...COMPONENT_FORMAT_OPTIONS,
     parser: prettierParser,
   });
@@ -199,8 +219,10 @@ export async function formatComponentSource(source, { parser = "jsx" } = {}) {
 
   return {
     output,
+    removedCount: staticFormatting.changes.duplicatesRemoved,
     changes: {
       ...normalized.changes,
+      ...staticFormatting.changes,
       importsCompacted: importsCompactedByPrettier + compacted.importsCompacted,
     },
   };
