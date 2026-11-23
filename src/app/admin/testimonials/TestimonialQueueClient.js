@@ -26,13 +26,13 @@ const FILTERS = [
 
 const STATUS_STYLES = {
   pending:
-    "border-[#D8C99A] bg-[#FAF6E9] text-[#88713A] dark:border-[#594D2E] dark:bg-[#282313] dark:text-[#D8C58C]",
+    "border-[#D8C99A] bg-[#FAF6E9] text-[#88713A] dark:border-[#594D2E] dark:bg-[#282313] dark:text-[#D8C58C] workspace-status-pending",
   approved:
-    "border-[#BDD2A8] bg-[#F0F6E9] text-[#52723A] dark:border-[#405638] dark:bg-[#182516] dark:text-[#B9D69A]",
+    "border-[#BDD2A8] bg-[#F0F6E9] text-[#52723A] dark:border-[#405638] dark:bg-[#182516] dark:text-[#B9D69A] workspace-status-approved",
   rejected:
-    "border-[#E5C7C2] bg-[#FBF0EE] text-[#9E5D54] dark:border-[#573A35] dark:bg-[#271815] dark:text-[#DCA49B]",
+    "border-[#E5C7C2] bg-[#FBF0EE] text-[#9E5D54] dark:border-[#573A35] dark:bg-[#271815] dark:text-[#DCA49B] workspace-status-rejected",
   hidden:
-    "border-editor-border bg-editor-surface text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted workspace-action-neutral",
+    "border-editor-border bg-editor-surface text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted" workspace-action-neutral,
   withdrawn:
     "border-editor-border bg-editor-surface text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted",
 };
@@ -417,7 +417,7 @@ export default function TestimonialQueueClient() {
                             </p>
 
                             <div className="mt-4 flex flex-wrap items-center gap-2">
-                              <span className="inline-flex items-center gap-1.5 rounded-md border border-editor-border bg-editor px-2 py-1 text-[9px] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted">
+                              <span className="inline-flex items-center gap-1.5 rounded-md border border-editor-border bg-editor px-2 py-1 text-[9px] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted" workspace-action-neutral>
                                 <FiShield aria-hidden="true" />
                                 {item.attributionConsent
                                   ? "Attribution consented"

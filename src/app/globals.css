@@ -587,7 +587,6 @@ html.dark::-webkit-scrollbar-thumb:hover {
   );
 }
 
-
 /* ============================================================
    WORKSPACE LIGHT THEME
 
@@ -648,7 +647,9 @@ html.dark::-webkit-scrollbar-thumb:hover {
   box-shadow: 0 1px 2px rgb(45 86 37 / 10%);
 }
 
-:root:not(.dark) .workspace-page .workspace-action-primary:hover:not(:disabled) {
+:root:not(.dark)
+  .workspace-page
+  .workspace-action-primary:hover:not(:disabled) {
   border-color: #6f9256;
   background-color: var(--workspace-action-primary-hover);
 }
@@ -659,7 +660,9 @@ html.dark::-webkit-scrollbar-thumb:hover {
   color: var(--workspace-action-neutral-text);
 }
 
-:root:not(.dark) .workspace-page .workspace-action-neutral:hover:not(:disabled) {
+:root:not(.dark)
+  .workspace-page
+  .workspace-action-neutral:hover:not(:disabled) {
   border-color: #91a386;
   background-color: var(--workspace-action-neutral-hover);
   color: #2d3b29;
@@ -688,7 +691,9 @@ html.dark::-webkit-scrollbar-thumb:hover {
   color: #53614d;
 }
 
-:root:not(.dark) .workspace-page button[aria-pressed="false"]:hover:not(:disabled) {
+:root:not(.dark)
+  .workspace-page
+  button[aria-pressed="false"]:hover:not(:disabled) {
   border-color: #b2c0a9;
   background-color: #d7e0d2;
   color: #2d3b29;
@@ -708,7 +713,7 @@ html.dark::-webkit-scrollbar-thumb:hover {
 
 :root:not(.dark) .workspace-page .workspace-status-rejected {
   border-color: #d3a19a;
-  background-color: #efdAD6;
+  background-color: #efdad6;
   color: #883a31;
 }
 
