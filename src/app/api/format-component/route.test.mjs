@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { POST } from "./route.js";
 import {
   MAX_COMPONENT_BODY_BYTES,
   MAX_COMPONENT_SOURCE_LENGTH,
 } from "../../lib/formatter/component-request.js";
+import { POST } from "./route.js";
 
 function createRequest(body, { raw = false } = {}) {
   return new Request("http://localhost/api/format-component", {
@@ -183,11 +183,11 @@ test("uses twMerge only when sorting and duplicate removal are enabled", async (
 
 test("preserves dynamic template expressions while sorting each static segment", async () => {
   const templateDelimiter = String.fromCharCode(96);
-  const interpolation = String.fromCharCode(36) + "{";
+  const interpolation = `${String.fromCharCode(36)}{"};
   const source =
-    'const view = <div className={' +
+    "const view = <div className={" +
     templateDelimiter +
-    'text-white flex ' +
+    "text-white flex " +
     interpolation +
     'active && "bg-lime-500"} rounded-xl block' +
     templateDelimiter +
