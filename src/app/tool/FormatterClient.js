@@ -53,19 +53,29 @@ export default function Formatter() {
     setToasts((current) => current.filter((toast) => toast.id !== toastId));
   }, []);
 
-  const showToast = useCallback(({ type = "info", title, description = "", action, duration }) => {
-    const toastId = ++toastSequenceRef.current;
-    const lifetime = duration ?? (type === "error" ? 6000 : 3500);
-    const toast = { id: toastId, type, title, description, action, duration: lifetime };
+  const showToast = useCallback(
+    ({ type = "info", title, description = "", action, duration }) => {
+      const toastId = ++toastSequenceRef.current;
+      const lifetime = duration ?? (type === "error" ? 6000 : 3500);
+      const toast = {
+        id: toastId,
+        type,
+        title,
+        description,
+        action,
+        duration: lifetime,
+      };
 
-    setToasts((current) => [...current, toast].slice(-3));
+      setToasts((current) => [...current, toast].slice(-3));
 
-    const timer = setTimeout(() => {
-      toastTimersRef.current.delete(toastId);
-      setToasts((current) => current.filter((item) => item.id !== toastId));
-    }, lifetime);
-    toastTimersRef.current.set(toastId, timer);
-  }, []);
+      const timer = setTimeout(() => {
+        toastTimersRef.current.delete(toastId);
+        setToasts((current) => current.filter((item) => item.id !== toastId));
+      }, lifetime);
+      toastTimersRef.current.set(toastId, timer);
+    },
+    [],
+  );
 
   const handleProcessingAction = useCallback((action) => {
     pendingProcessingActionRef.current = { ...action };
@@ -281,7 +291,14 @@ export default function Formatter() {
 
       clearTimeout(timer);
     };
-  }, [mode, normalizedOutput, sortEnabled, removeDuplicates, notifyProcessingSuccess, notifyProcessingFailure]);
+  }, [
+    mode,
+    normalizedOutput,
+    sortEnabled,
+    removeDuplicates,
+    notifyProcessingSuccess,
+    notifyProcessingFailure,
+  ]);
 
   /* =========================================================
      COMPONENT FORMATTING
@@ -364,7 +381,15 @@ export default function Formatter() {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [mode, input, parser, componentSortEnabled, componentRemoveDuplicates, notifyProcessingSuccess, notifyProcessingFailure]);
+  }, [
+    mode,
+    input,
+    parser,
+    componentSortEnabled,
+    componentRemoveDuplicates,
+    notifyProcessingSuccess,
+    notifyProcessingFailure,
+  ]);
 
   /* =========================================================
      CLASS COUNT
@@ -547,9 +572,10 @@ export default function Formatter() {
       showToast({
         type: "success",
         title: "Copied to clipboard",
-        description: mode === "component"
-          ? "Formatted component source copied successfully."
-          : `${classCount} ${classCount === 1 ? "class" : "classes"} copied successfully.`,
+        description:
+          mode === "component"
+            ? "Formatted component source copied successfully."
+            : `${classCount} ${classCount === 1 ? "class" : "classes"} copied successfully.`,
       });
       setCopied(true);
 
