@@ -589,19 +589,29 @@ Use-case 3 — **Reusable UI and design systems**
 
 > Keep utility-heavy components easier to scan. Apply Tailwind ordering when a consistent sequence helps your team.
 
+### Implemented status
+
+Implemented as `UseCasesSection.js` and rendered directly after Capabilities. The section uses a selectable three-scenario composition instead of an autoplay carousel: AI-assisted component output, everyday React/Next.js work, and reusable UI/design systems. Selecting a scenario crossfades a matching illustrative source fragment into the adjacent code surface.
+
+The copy stays within the product contract: generated JSX/TSX is something a developer can format and review before integration; everyday components may contain long opening tags, nested JSX, props and multiline Tailwind values; reusable UI work benefits from scan-friendly utility classes and optional ordering. The section does not claim an AI integration or automatic design-system enforcement.
+
+Each scenario uses a semantic Animate Icon (Sparkles, Component and Blocks) with interaction-triggered path animation. The selected scenario is exposed with `aria-pressed`, the source fragment is labelled illustrative and not executed, and the active sample updates only when the visitor selects another scenario. The code panel uses existing editor tokens, horizontal overflow for narrow code, a small active-line cue and a short crossfade/translation. The section respects reduced motion and does not autoplay.
+
 ### Layout and visual layering
 
-- Use one large narrative panel with three editorial use-case columns or a split composition with one dominant use case and two supporting use cases.
+- Use a split composition: three selectable editorial use-case rows on the left and one matching source-fragment panel on the right.
+- Keep the choices open and editorial rather than wrapping each one in a large feature card. The active row receives a slim accent rail and restrained surface tint.
 - Use recognizable component fragments as decoration, not external brand logos.
-- Use an accent rail to connect the three scenarios.
-- If a code fragment is shown, make sure it is genuine JSX/TSX and that the displayed behavior is preserved.
+- Use the active source example to connect the three scenarios without requiring an autoplay carousel.
+- Code fragments must be genuine JSX/TSX and must preserve the behavior represented by their props and expressions. Label them as illustrative source, not executed output.
 
 ### Motion
 
-- A single component-source fragment transitions between the three use-case labels.
-- Use crossfade and small horizontal movement, not a full scroll-jacking animation.
-- Each use-case item reveals when visible.
-- Do not autoplay a carousel that changes content while someone is reading.
+- A single component-source fragment changes only when a visitor selects one of the three use cases.
+- Use a short crossfade and small horizontal movement, not a full scroll-jacking animation.
+- Reveal each use-case item once when visible; animate the associated Animate Icon on hover and settle it on pointer leave.
+- Respect reduced motion and keep keyboard focus visible on each selectable use-case control.
+- Do not autoplay a carousel or change content while someone is reading.
 
 ---
 

@@ -3,6 +3,7 @@ import ProductProof from "./ProductProof";
 import ComponentDemo from "./ComponentDemo";
 import WorkflowSection from "./WorkflowSection";
 import CapabilitiesSection from "./CapabilitiesSection";
+import UseCasesSection from "./UseCasesSection";
 import FAQ from "./FAQ";
 import FinalCTA from "./FinalCTA";
 import ScrollTransformation from "./ScrollTransformation";
@@ -16,6 +17,7 @@ export {
   ScrollTransformation,
   WorkflowSection,
   CapabilitiesSection,
+  UseCasesSection,
   TailwindSyntax,
   FinalCTA,
   FAQ,

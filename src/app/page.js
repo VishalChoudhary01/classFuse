@@ -3,6 +3,7 @@
 import {
   WorkflowSection,
   CapabilitiesSection,
+  UseCasesSection,
   FAQ,
   FinalCTA,
   Hero,
@@ -26,6 +27,8 @@ export default function Home() {
         <WorkflowSection />
 
         <CapabilitiesSection />
+
+        <UseCasesSection />
 
         <TailwindSyntax />
         <TestimonialsSection />
