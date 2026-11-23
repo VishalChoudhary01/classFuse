@@ -78,7 +78,10 @@ test("duplicate removal stays inside each static segment and never crosses inter
     removeDuplicates: true,
   });
 
-  assert.equal(result.output, `<div className={\`px-2 ${interpolation}spacing} px-2\`} />;`);
+  assert.equal(
+    result.output,
+    `<div className={\`px-2 ${interpolation}spacing} px-2\`} />;`,
+  );
   assert.deepEqual(sorter.received, ["px-4 px-2", "px-4 px-2"]);
   assert.equal(result.changes.duplicatesRemoved, 2);
   assert.equal(result.changes.staticClassSegmentsSorted, 2);
