@@ -17,10 +17,7 @@ function createStringLiteralEdit(source, literalRange) {
   const rawLiteral = source.slice(start, end);
   const quote = rawLiteral[0];
 
-  if (
-    (quote !== '"' && quote !== "'") ||
-    rawLiteral.at(-1) !== quote
-  ) {
+  if ((quote !== '"' && quote !== "'") || rawLiteral.at(-1) !== quote) {
     return null;
   }
 
@@ -119,16 +116,16 @@ function applySourceEdits(source, edits) {
   let output = source;
 
   for (const edit of ordered) {
-    output =
-      output.slice(0, edit.start) +
-      edit.replacement +
-      output.slice(edit.end);
+    output = output.slice(0, edit.start) + edit.replacement + output.slice(edit.end);
   }
 
   return output;
 }
 
-export function normalizeStaticClassWhitespace(source, { parser = "jsx" } = {}) {
+export function normalizeStaticClassWhitespace(
+  source,
+  { parser = "jsx" } = {},
+) {
   const inspection = inspectComponentSource(source, { parser });
   const edits = [];
   let classAttributesCompacted = 0;
@@ -139,7 +136,10 @@ export function normalizeStaticClassWhitespace(source, { parser = "jsx" } = {}) 
 
   for (const attribute of inspection.attributes) {
     if (attribute.value.kind === "string") {
-      const edit = createStringLiteralEdit(source, attribute.value.literalRange);
+      const edit = createStringLiteralEdit(
+        source,
+        attribute.value.literalRange,
+      );
 
       if (edit) {
         edits.push(edit);
