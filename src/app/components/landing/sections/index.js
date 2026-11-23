@@ -1,4 +1,5 @@
 import Hero from "../sections/HeroSection/Hero";
+import ProductProof from "./ProductProof";
 import AICodingWorkflow from "./AICodingWorkflow";
 import BentoFeatures from "./BentoFeatures";
 import FAQ from "./FAQ";
@@ -9,6 +10,7 @@ import TestimonialsSection from "./TestimonialsSection";
 
 export {
   Hero,
+  ProductProof,
   ScrollTransformation,
   AICodingWorkflow,
   BentoFeatures,

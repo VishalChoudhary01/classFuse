@@ -326,6 +326,12 @@ Four proof points:
 - A fine accent line may draw across the row once.
 - Do not animate individual words or run looping icon animations.
 
+### Implemented status
+
+Implemented as `ProductProof.js`, rendered immediately after the hero with the stable anchor `#product-proof`. The section uses an editorial two-part layout: the primary statement and explanation sit beside a four-column proof band. The proof points cover whole-source formatting, JSX/TSX parser choice, Tailwind-aware static class cleanup and preservation of component behavior.
+
+The proof band uses thin dividers rather than separate feature cards. Its responsive grid becomes two columns at tablet widths and one column on narrow screens. Motion reveals the heading, paragraph and proof points once as they enter view, with a short stagger; the section remains readable without animation when reduced motion is requested. It uses existing theme and editor tokens and introduces no new dependencies.
+
 ---
 
 # 02 — Component demo: Watch a component transform
@@ -1129,6 +1135,7 @@ Do not delete existing section source until the new implementation is integrated
 ### Phase 1 — Hero foundation
 
 - Implement semantic hero content and CTA in the existing left-side content column.
+- Implement the product-proof strip immediately after the hero, using the four approved proof points and compact responsive editorial layout.
 - Replace the editor-style pipeline panel with the unboxed incoming-thread → parser-core → ordered-output composition.
 - Implement responsive SVG curves and Motion-driven moving highlights, Tailwind source/output tokens, duplicate detection color cues and the responsive parser-core pulse.
 - Keep the semantic copy and CTA independent from the decorative visual.

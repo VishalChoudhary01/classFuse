@@ -6,6 +6,7 @@ import {
   FAQ,
   FinalCTA,
   Hero,
+  ProductProof,
   ScrollTransformation,
   TailwindSyntax,
   TestimonialsSection,
@@ -17,6 +18,8 @@ export default function Home() {
     <>
       <main className="relative z-10 bg-background dark:bg-dark-background ">
         <Hero />
+
+        <ProductProof />
 
         <ScrollTransformation />
 
