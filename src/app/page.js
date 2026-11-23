@@ -2,7 +2,7 @@
 
 import {
   WorkflowSection,
-  BentoFeatures,
+  CapabilitiesSection,
   FAQ,
   FinalCTA,
   Hero,
@@ -25,7 +25,7 @@ export default function Home() {
 
         <WorkflowSection />
 
-        <BentoFeatures />
+        <CapabilitiesSection />
 
         <TailwindSyntax />
         <TestimonialsSection />

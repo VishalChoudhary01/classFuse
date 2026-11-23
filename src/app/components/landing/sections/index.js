@@ -2,7 +2,7 @@ import Hero from "../sections/HeroSection/Hero";
 import ProductProof from "./ProductProof";
 import ComponentDemo from "./ComponentDemo";
 import WorkflowSection from "./WorkflowSection";
-import BentoFeatures from "./BentoFeatures";
+import CapabilitiesSection from "./CapabilitiesSection";
 import FAQ from "./FAQ";
 import FinalCTA from "./FinalCTA";
 import ScrollTransformation from "./ScrollTransformation";
@@ -15,7 +15,7 @@ export {
   ComponentDemo,
   ScrollTransformation,
   WorkflowSection,
-  BentoFeatures,
+  CapabilitiesSection,
   TailwindSyntax,
   FinalCTA,
   FAQ,

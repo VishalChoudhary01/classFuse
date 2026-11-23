@@ -530,6 +530,16 @@ Capability cards:
 
 > Copy the formatted result immediately. Sign in when you want to save and revisit your recent work.
 
+### Implemented status
+
+Implemented as `CapabilitiesSection.js` and rendered immediately after the four-step workflow. It replaces the older `CapabilitiesSection.js` homepage section; the legacy file and its child components remain in the repository but are no longer part of the active homepage.
+
+The six capability stories use the approved claims: complete JSX/TSX component formatting; Tailwind-aware cleanup of supported static class values; optional Tailwind ordering; duplicate/conflict cleanup only when ordering is enabled; preservation of dynamic expressions and template interpolations; and copy plus signed-in account history.
+
+The asymmetrical bento layout leads with a large whole-source example, pairs Tailwind cleanup with ordering and duplicate controls, then gives dynamic values and account history their own supporting spaces. Abstract visual artifacts stay small and readable rather than becoming miniature dashboards. Six semantic Animate Icons are used: File Code, Layers, List Ordered, Copy Check, Code and History. Each icon animates on hover only; cards reveal once with a short stagger and a low-distance rise. The section respects reduced motion, uses existing theme/editor tokens and avoids full-card tilt, large shadow jumps and perpetual loops.
+
+The previous BentoFeatures introduction claimed that duplicate utilities disappear during ordinary cleanup. This is corrected: whitespace normalization is always on, Tailwind ordering is optional, and duplicate/conflict cleanup runs only when the user enables it with ordering.
+
 ### Layout and visual layering
 
 - Use a deliberately asymmetrical bento grid; not every card should have identical dimensions.
@@ -544,7 +554,8 @@ Capability cards:
 - Cards reveal once with a gentle stagger as the grid enters the viewport.
 - Use low-distance y translation and opacity.
 - Hover may raise a card by 1–2px and clarify its border; no full-card tilt or large shadow jump.
-- Tiny internal illustrations may animate once on entry.
+- Each capability uses its matching Animate Icon (File Code, Layers, List Ordered, Copy Check, Code or History). Trigger its hand-crafted motion on card hover, then let it settle on pointer leave.
+- Internal visual artifacts remain static, concise and readable; they support the claim rather than simulating a complete app.
 - Avoid infinite particle or icon loops inside every card.
 
 ---
