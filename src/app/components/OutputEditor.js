@@ -252,9 +252,7 @@ export default function OutputEditor({
                       }}
                       className="hidden truncate text-[11px] text-editor-text-muted sm:block dark:text-dark-editor-text-muted"
                     >
-                      {mode === "component"
-                        ? "Formatted JSX / TSX source"
-                        : "Click result or use Copy"}
+                      Click result or use Copy
                     </motion.span>}
           </AnimatePresence>
         </div>
