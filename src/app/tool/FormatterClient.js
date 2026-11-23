@@ -48,7 +48,8 @@ export default function Formatter() {
   const [isSorting, setIsSorting] = useState(false);
   const [componentOutput, setComponentOutput] = useState("");
   const [componentClassCount, setComponentClassCount] = useState(0);
-  const [componentRemovedDuplicatesCount, setComponentRemovedDuplicatesCount] = useState(0);
+  const [componentRemovedDuplicatesCount, setComponentRemovedDuplicatesCount] =
+    useState(0);
   const [isFormattingComponent, setIsFormattingComponent] = useState(false);
   const [componentError, setComponentError] = useState("");
 
@@ -81,10 +82,14 @@ export default function Formatter() {
       : sortEnabled
         ? sortedOutput
         : normalizedOutput;
-  const activeSortEnabled = mode === "component" ? componentSortEnabled : sortEnabled;
-  const activeRemoveDuplicates = mode === "component" ? componentRemoveDuplicates : removeDuplicates;
+  const activeSortEnabled =
+    mode === "component" ? componentSortEnabled : sortEnabled;
+  const activeRemoveDuplicates =
+    mode === "component" ? componentRemoveDuplicates : removeDuplicates;
   const activeRemovedDuplicatesCount =
-    mode === "component" ? componentRemovedDuplicatesCount : removedDuplicatesCount;
+    mode === "component"
+      ? componentRemovedDuplicatesCount
+      : removedDuplicatesCount;
   const isProcessing = mode === "component" ? isFormattingComponent : isSorting;
 
   /* =========================================================
@@ -214,13 +219,16 @@ export default function Formatter() {
 
         if (!response.ok) {
           throw new Error(
-            result?.error || `Component formatting failed (HTTP ${response.status}).`,
+            result?.error ||
+              `Component formatting failed (HTTP ${response.status}).`,
           );
         }
 
         if (!cancelled) {
           setComponentOutput(result.output || "");
-          setComponentClassCount(Number.isInteger(result.classCount) ? result.classCount : 0);
+          setComponentClassCount(
+            Number.isInteger(result.classCount) ? result.classCount : 0,
+          );
           setComponentRemovedDuplicatesCount(result.removedCount || 0);
         }
       } catch (error) {
@@ -228,7 +236,9 @@ export default function Formatter() {
           setComponentOutput("");
           setComponentClassCount(0);
           setComponentRemovedDuplicatesCount(0);
-          setComponentError(error?.message || "The component could not be formatted.");
+          setComponentError(
+            error?.message || "The component could not be formatted.",
+          );
         }
       } finally {
         if (!cancelled) {
@@ -242,13 +252,7 @@ export default function Formatter() {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [
-    mode,
-    input,
-    parser,
-    componentSortEnabled,
-    componentRemoveDuplicates,
-  ]);
+  }, [mode, input, parser, componentSortEnabled, componentRemoveDuplicates]);
 
   /* =========================================================
      CLASS COUNT
@@ -360,7 +364,8 @@ export default function Formatter() {
         body: JSON.stringify({
           originalInput: input,
           formattedOutput: output,
-          options: mode === "component"
+          options:
+            mode === "component"
             ? {
                 mode: "component",
                 parser,
@@ -560,15 +565,24 @@ export default function Formatter() {
               copied={copied}
               handleCopy={handleCopy}
               sortEnabled={activeSortEnabled}
-              setSortEnabled={mode === "component" ? setComponentSortEnabled : setSortEnabled}
+              setSortEnabled={
+                mode === "component" ? setComponentSortEnabled : setSortEnabled
+              }
               removeDuplicates={activeRemoveDuplicates}
-              setRemoveDuplicates={mode === "component" ? setComponentRemoveDuplicates : setRemoveDuplicates}
+              setRemoveDuplicates={
+                mode === "component"
+                  ? setComponentRemoveDuplicates
+                  : setRemoveDuplicates
+              }
               isSorting={isProcessing}
               removedDuplicatesCount={activeRemovedDuplicatesCount}
               mode={mode}
               onSaveHistory={handleSaveHistory}
               canSaveHistory={Boolean(
-                input.trim() && output.trim() && !isProcessing && !isSavingHistory,
+                input.trim() &&
+                  output.trim() &&
+                  !isProcessing &&
+                  !isSavingHistory,
               )}
               isSavingHistory={isSavingHistory}
               isHistorySaved={isHistorySaved}
