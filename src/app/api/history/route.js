@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { getCurrentActiveUser } from "@/app/lib/auth/session";
+import { countComponentClassUtilities } from "@/app/lib/formatter/component-parser.js";
 import {
   createHistoryRecord,
   listHistoryRecords,
@@ -122,13 +123,48 @@ export async function POST(request) {
     const title =
       typeof body?.title === "string" ? body.title.trim().slice(0, 80) : "";
 
+    const requestedMode = body?.options?.mode;
+    const mode = requestedMode === undefined ? "tailwind" : requestedMode;
+
+    if (mode !== "tailwind" && mode !== "component") {
+      return NextResponse.json(
+        { error: "Choose a supported formatter history mode." },
+        { status: 400 },
+      );
+    }
+
+    const parser = body?.options?.parser === undefined ? "jsx" : body.options.parser;
+
+    if (mode === "component" && parser !== "jsx" && parser !== "tsx") {
+      return NextResponse.json(
+        { error: "Choose the JSX or TSX parser for component history." },
+        { status: 400 },
+      );
+    }
+
     const sortEnabled = body?.options?.sortEnabled === true;
     const removeDuplicates =
       sortEnabled && body?.options?.removeDuplicates === true;
-
     const removedCount = isSafeCount(body?.removedCount)
       ? body.removedCount
       : 0;
+
+    let inputClassCount;
+    let outputClassCount;
+
+    try {
+      inputClassCount = mode === "component"
+        ? countComponentClassUtilities(originalInput, { parser })
+        : countUtilities(originalInput);
+      outputClassCount = mode === "component"
+        ? countComponentClassUtilities(formattedOutput, { parser })
+        : countUtilities(formattedOutput);
+    } catch {
+      return NextResponse.json(
+        { error: "The component source is invalid and cannot be saved to history." },
+        { status: 400 },
+      );
+    }
 
     const record = await createHistoryRecord({
       userId: user.id,
@@ -136,12 +172,14 @@ export async function POST(request) {
       originalInput,
       formattedOutput,
       options: {
+        mode,
+        ...(mode === "component" ? { parser } : {}),
         sortEnabled,
         removeDuplicates,
       },
       removedCount,
-      inputClassCount: countUtilities(originalInput),
-      outputClassCount: countUtilities(formattedOutput),
+      inputClassCount,
+      outputClassCount,
     });
 
     if (!record) {
