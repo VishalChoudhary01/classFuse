@@ -34,7 +34,7 @@ function formatDate(value) {
 function Metric({ label, value, description }) {
   return (
     <div className="min-w-0 rounded-lg border border-editor-border bg-editor-surface px-3.5 py-3 dark:border-dark-editor-border dark:bg-dark-editor-surface">
-      <p className="text-[9px] font-medium uppercase tracking-[0.1em] text-editor-text-muted dark:text-dark-editor-text-muted" workspace-action-neutral>
+      <p className="text-[9px] font-medium uppercase tracking-[0.1em] text-editor-text-muted dark:text-dark-editor-text-muted">
         {label}
       </p>
       <p className="mt-2 text-[23px] font-semibold leading-none tracking-[-0.04em] tabular-nums text-editor-text dark:text-dark-editor-text">
@@ -297,7 +297,7 @@ export default function AdminDashboardClient() {
                       </div>
                       <Link
                         href="/admin/users"
-                        className="inline-flex h-8 items-center gap-2 rounded-md border border-editor-border bg-editor px-2.5 text-[10px] font-medium text-editor-text-muted transition-colors hover:border-[#AFC48B] dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted" workspace-action-neutral
+                        className="inline-flex h-8 items-center gap-2 rounded-md border border-editor-border bg-editor px-2.5 text-[10px] font-medium text-editor-text-muted transition-colors hover:border-[#AFC48B] dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted workspace-action-neutral"
                       >
                         Manage users
                         <FiArrowUpRight aria-hidden="true" />

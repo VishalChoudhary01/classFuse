@@ -406,7 +406,7 @@ export default function HistoryClient() {
                 <button
                   type="button"
                   onClick={loadHistory}
-                  className="mt-5 inline-flex h-9 items-center gap-2 rounded-lg border border-editor-border bg-editor-surface px-3 text-[11px] font-medium text-editor-text transition-colors hover:border-editor-border-success dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text" workspace-action-neutral
+                  className="mt-5 inline-flex h-9 items-center gap-2 rounded-lg border border-editor-border bg-editor-surface px-3 text-[11px] font-medium text-editor-text transition-colors hover:border-editor-border-success dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text workspace-action-neutral"
                 >
                   <FiRefreshCw aria-hidden="true" />
                   Try again
@@ -429,7 +429,7 @@ export default function HistoryClient() {
 
                   <Link
                     href="/tool"
-                    className="mt-5 inline-flex h-9 items-center gap-2 rounded-lg border border-[#AFC48B] bg-[#F1F6E9] px-3 text-[11px] font-semibold text-[#4D6534] transition-colors hover:border-[#94AF68] hover:bg-[#EAF2DE] dark:border-[#526640] dark:bg-[#1C2819] dark:text-[#C0D69D]" workspace-action-primary
+                    className="mt-5 inline-flex h-9 items-center gap-2 rounded-lg border border-[#AFC48B] bg-[#F1F6E9] px-3 text-[11px] font-semibold text-[#4D6534] transition-colors hover:border-[#94AF68] hover:bg-[#EAF2DE] dark:border-[#526640] dark:bg-[#1C2819] dark:text-[#C0D69D] workspace-action-primary"
                   >
                     Open formatter
                     <FiArrowUpRight aria-hidden="true" />

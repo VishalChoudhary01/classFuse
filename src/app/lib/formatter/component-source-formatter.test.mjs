@@ -201,7 +201,6 @@ test("formats deterministically and is idempotent", async () => {
   assert.equal(second.output, first.output);
 });
 
-
 test("keeps long template-literal className values on one line after Prettier", async () => {
   const classes = [
     "w-full",
