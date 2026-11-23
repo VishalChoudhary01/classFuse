@@ -133,7 +133,8 @@ export async function POST(request) {
       );
     }
 
-    const parser = body?.options?.parser === undefined ? "jsx" : body.options.parser;
+    const parser =
+      body?.options?.parser === undefined ? "jsx" : body.options.parser;
 
     if (mode === "component" && parser !== "jsx" && parser !== "tsx") {
       return NextResponse.json(
@@ -153,15 +154,20 @@ export async function POST(request) {
     let outputClassCount;
 
     try {
-      inputClassCount = mode === "component"
-        ? countComponentClassUtilities(originalInput, { parser })
-        : countUtilities(originalInput);
-      outputClassCount = mode === "component"
-        ? countComponentClassUtilities(formattedOutput, { parser })
-        : countUtilities(formattedOutput);
+      inputClassCount =
+        mode === "component"
+          ? countComponentClassUtilities(originalInput, { parser })
+          : countUtilities(originalInput);
+      outputClassCount =
+        mode === "component"
+          ? countComponentClassUtilities(formattedOutput, { parser })
+          : countUtilities(formattedOutput);
     } catch {
       return NextResponse.json(
-        { error: "The component source is invalid and cannot be saved to history." },
+        {
+          error:
+            "The component source is invalid and cannot be saved to history.",
+        },
         { status: 400 },
       );
     }
