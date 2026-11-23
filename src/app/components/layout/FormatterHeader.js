@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 
-export default function FormatterHeader({ parser, setParser, mode = "component" }) {
+export default function FormatterHeader({ parser, setParser, setMode }) {
   return (
     <motion.header
       initial={{ opacity: 0, y: 8 }}
@@ -28,8 +28,7 @@ export default function FormatterHeader({ parser, setParser, mode = "component" 
         </p>
       </div>
 
-      {mode === "component" && (
-        <label
+      <label
           htmlFor="formatter-parser"
           className="flex h-9 shrink-0 items-center gap-2.5 self-start rounded-lg border border-editor-border bg-editor-surface px-3 transition-colors dark:border-dark-editor-border dark:bg-dark-editor-surface sm:self-auto"
         >
@@ -40,15 +39,17 @@ export default function FormatterHeader({ parser, setParser, mode = "component" 
           <select
             id="formatter-parser"
             value={parser}
-            onChange={(event) => setParser(event.target.value)}
+            onChange={(event) => {
+              setParser(event.target.value);
+              setMode("component");
+            }}
             aria-label="Source parser"
             className="min-w-[48px] cursor-pointer bg-transparent text-[11px] font-semibold text-editor-text outline-none dark:text-dark-editor-text"
           >
             <option value="jsx">JSX</option>
             <option value="tsx">TSX</option>
           </select>
-        </label>
-      )}
+      </label>
     </motion.header>
   );
 }
