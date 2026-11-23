@@ -559,10 +559,10 @@ export default function Formatter() {
               output={output}
               copied={copied}
               handleCopy={handleCopy}
-              sortEnabled={sortEnabled}
-              setSortEnabled={setSortEnabled}
-              removeDuplicates={removeDuplicates}
-              setRemoveDuplicates={setRemoveDuplicates}
+              sortEnabled={activeSortEnabled}
+              setSortEnabled={mode === "component" ? setComponentSortEnabled : setSortEnabled}
+              removeDuplicates={activeRemoveDuplicates}
+              setRemoveDuplicates={mode === "component" ? setComponentRemoveDuplicates : setRemoveDuplicates}
               isSorting={isProcessing}
               removedDuplicatesCount={activeRemovedDuplicatesCount}
               mode={mode}
