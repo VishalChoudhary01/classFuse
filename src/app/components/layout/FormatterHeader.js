@@ -45,7 +45,7 @@ export default function FormatterHeader({ parser, setParser, setMode }) {
 
         <fieldset
           aria-label="Source parser"
-          className="m-0 flex min-w-0 items-center gap-0.5 rounded-md border border-editor-border bg-editor p-0.5 dark:border-dark-editor-border dark:bg-dark-editor"
+          className="m-0 flex min-w-0 items-center gap-0.5 rounded-md border border-editor-border bg-editor-surface-subtle p-0.5 dark:border-dark-editor-border dark:bg-dark-editor-surface-subtle"
         >
           {PARSERS.map((option) => {
             const isActive = parser === option.value;
@@ -60,7 +60,7 @@ export default function FormatterHeader({ parser, setParser, setMode }) {
                 transition={{ duration: 0.15 }}
                 className={`relative isolate flex h-7 min-w-[48px] items-center justify-center rounded-[5px] px-3 text-[10.5px] font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-lime-green/30 dark:focus-visible:ring-brand-lime/30 ${
                   isActive
-                    ? "text-[#4D6534] dark:text-[#C0D69D]"
+                    ? "text-[#315E26] dark:text-[#C0D69D]"
                     : "text-editor-text-muted hover:text-editor-text dark:text-dark-editor-text-muted dark:hover:text-dark-editor-text"
                 }`}
               >
@@ -68,7 +68,7 @@ export default function FormatterHeader({ parser, setParser, setMode }) {
                   <motion.span
                     layoutId="formatter-parser-active"
                     aria-hidden="true"
-                    className="absolute inset-0 -z-10 rounded-[5px] border border-[#D7E5C3] bg-[#EAF2DE] shadow-[0_1px_2px_rgba(43,64,29,0.06)] dark:border-[#34462D] dark:bg-[#1C2819] dark:shadow-none"
+                    className="absolute inset-0 -z-10 rounded-[5px] border border-[#9EBB83] bg-[#E1EDDA] shadow-[0_1px_2px_rgba(43,64,29,0.06)] dark:border-[#34462D] dark:bg-[#1C2819] dark:shadow-none"
                     transition={{
                       type: "spring",
                       stiffness: 500,

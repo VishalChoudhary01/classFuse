@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { InputEditor, OutputEditor, ToastViewport } from "@/app/components";
+import CopyScreenGlow from "@/app/components/CopyScreenGlow";
 
 import GeminiBorder from "@/app/components/HOC/motion/GeminiBorder";
 import FormatterHeader from "@/app/components/layout/FormatterHeader";
@@ -676,6 +677,7 @@ export default function Formatter() {
             setInput={setInput}
             classCount={classCount}
             mode={mode}
+            parser={parser}
           />
 
           {/* =================================================
@@ -701,6 +703,7 @@ export default function Formatter() {
               isSorting={isProcessing}
               removedDuplicatesCount={activeRemovedDuplicatesCount}
               mode={mode}
+              parser={parser}
               onSaveHistory={handleSaveHistory}
               canSaveHistory={Boolean(
                 input.trim() &&
@@ -721,6 +724,7 @@ export default function Formatter() {
                 TOAST NOTIFICATIONS
             ===================================================== */}
 
+      <CopyScreenGlow active={copied} />
       <ToastViewport toasts={toasts} onDismiss={dismissToast} />
     </>
   );

@@ -5,11 +5,54 @@ import { useEffect, useRef, useState } from "react";
 
 import { FiX } from "react-icons/fi";
 
+import CodeEditor from "./CodeEditor";
+
+const COMPONENT_PLACEHOLDER = [
+  "Paste a React component or source file...",
+  "",
+  'import { motion } from "motion/react";',
+  "",
+  "export function Card({ active }) {",
+  "  return (",
+  "    <motion.div",
+  "      className={`",
+  "        relative",
+  "        flex",
+  "        items-center",
+  "        gap-4",
+  '        ${active ? "bg-lime-500" : "bg-zinc-900"}',
+  "        rounded-xl",
+  "      `}",
+  "      initial={{ opacity: 0, y: 12 }}",
+  "      animate={{ opacity: 1, y: 0 }}",
+  "    >",
+  "      Component content",
+  "    </motion.div>",
+  "  );",
+  "}",
+].join("\n");
+
+const TAILWIND_PLACEHOLDER = [
+  "Paste Tailwind classes here...",
+  "",
+  "-right-[20%]",
+  "absolute",
+  "top-[8%]",
+  "h-[65vw]",
+  "w-[65vw]",
+  "rounded-full",
+  "bg-red-500",
+  "blur-[80px]",
+  "max-md:-right-[55%]",
+  "[&>span]:text-white",
+].join("\n");
+
 export default function InputEditor({
   input,
   setInput,
   classCount,
   mode = "tailwind",
+  parser = "jsx",
 }) {
   const [isClearing, setIsClearing] = useState(false);
 
@@ -369,244 +412,33 @@ export default function InputEditor({
                     lg:min-h-0
                 "
       >
-        {/* =================================================
-                    DOUBLE-CLICK TOOLTIP
-                ================================================= */}
-
-        <AnimatePresence>
-          {input && !isClearing && (
-            <motion.div
-              initial={{
-                opacity: 0,
-                y: 4,
-                scale: 0.97,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-              }}
-              exit={{
-                opacity: 0,
-                y: 4,
-                scale: 0.97,
-              }}
-              transition={{
-                duration: 0.18,
-                ease: "easeOut",
-              }}
-              className="
-                                pointer-events-none
-
-                                absolute
-                                bottom-3
-                                right-3
-
-                                z-10
-
-                                flex
-                                items-center
-                                gap-2
-
-                                translate-y-1
-
-                                rounded-lg
-
-                                border
-                                border-editor-border-success
-
-                                bg-editor-surface-success
-
-                                px-3
-                                py-2
-
-                                font-mono
-                                text-[11.5px]
-                                font-medium
-                                leading-none
-
-                                text-editor-success
-
-                                opacity-0
-
-                                shadow-[0_4px_18px_rgba(52,118,41,0.07)]
-
-                                backdrop-blur-xl
-
-                                transition-all
-                                duration-200
-
-                                group-hover/editor:translate-y-0
-                                group-hover/editor:opacity-100
-
-                                group-focus-within/editor:translate-y-0
-                                group-focus-within/editor:opacity-100
-
-                                dark:border-dark-editor-border-success
-                                dark:bg-dark-editor-surface-success
-                                dark:text-dark-editor-success
-
-                                dark:shadow-none
-                            "
-            >
-              {/* BRAND INDICATOR */}
-
-              <span
-                aria-hidden="true"
-                className="
-                                    relative
-                                    flex
-                                    h-2
-                                    w-2
-                                    items-center
-                                    justify-center
-                                "
-              >
-                <span
-                  className="
-                                        absolute
-                                        h-2.5
-                                        w-2.5
-
-                                        rounded-full
-
-                                        bg-editor-success/15
-
-                                        blur-[2px]
-
-                                        dark:bg-dark-editor-success/15
-                                    "
-                />
-
-                <span
-                  className="
-                                        relative
-                                        h-1.5
-                                        w-1.5
-
-                                        rounded-full
-
-                                        bg-editor-success
-
-                                        dark:bg-dark-editor-success
-                                    "
-                />
-              </span>
-
-              <span>Double-click to clear</span>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* =================================================
-                    TEXTAREA
-                ================================================= */}
-
-        <motion.textarea
-          data-lenis-prevent
-          value={input}
-          onChange={(event) => setInput(event.target.value)}
-          onDoubleClick={handleClear}
+        <motion.div
           animate={{
             opacity: isClearing ? 0 : 1,
-
             filter: isClearing ? "blur(2px)" : "blur(0px)",
-
             y: isClearing ? -2 : 0,
           }}
-          transition={{
-            duration: 0.16,
-            ease: "easeOut",
-          }}
-          spellCheck={false}
-          autoCapitalize="off"
-          autoCorrect="off"
-          autoFocus
-          aria-label={
-            mode === "component"
-              ? "Component source code"
-              : "Multi-line Tailwind classes"
-          }
-          placeholder={
-            mode === "component"
-              ? `Paste a React component or source file...
-
-import { motion } from "motion/react";
-
-export function Card({ active }) {
-  return (
-    <motion.div
-      className={\`
-        relative
-        flex
-        items-center
-        gap-4
-        \${active ? "bg-lime-500" : "bg-zinc-900"}
-        rounded-xl
-      \`}
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-    >
-      Component content
-    </motion.div>
-  );
-}`
-              : `Paste Tailwind classes here...
-
--right-[20%]
-absolute
-top-[8%]
-h-[65vw]
-w-[65vw]
-rounded-full
-bg-red-500
-blur-[80px]
-max-md:-right-[55%]
-[&>span]:text-white`
-          }
-          className="
-                        classfuse-scrollbar
-
-                        min-h-[350px]
-                        w-full
-                        flex-1
-
-                        resize-none
-
-                        bg-transparent
-
-                        p-5
-
-                        font-mono
-                        text-[13.5px]
-                        font-normal
-                        leading-7
-                        tracking-[-0.01em]
-
-                        text-editor-text
-
-                        caret-editor-success
-
-                        outline-none
-
-                        placeholder:text-editor-text-muted
-
-                        selection:bg-brand-lime/20
-                        selection:text-editor-text
-
-                        focus-visible:outline-none
-
-                        dark:text-dark-editor-text
-                        dark:caret-dark-editor-success
-
-                        dark:placeholder:text-dark-editor-text-muted
-
-                        dark:selection:bg-brand-lime/15
-                        dark:selection:text-dark-editor-text
-
-                        lg:min-h-0
-                    "
-        />
+          transition={{ duration: 0.16, ease: "easeOut" }}
+          className="relative min-h-[350px] w-full flex-1 lg:min-h-0"
+        >
+          <CodeEditor
+            value={input}
+            onChange={setInput}
+            mode={mode}
+            parser={parser}
+            autoFocus
+            ariaLabel={
+              mode === "component"
+                ? "Component source code"
+                : "Multi-line Tailwind classes"
+            }
+            placeholder={
+              mode === "component"
+                ? COMPONENT_PLACEHOLDER
+                : TAILWIND_PLACEHOLDER
+            }
+          />
+        </motion.div>
       </div>
     </motion.section>
   );

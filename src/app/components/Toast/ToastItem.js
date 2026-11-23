@@ -14,8 +14,8 @@ const TOAST_VARIANTS = {
   success: {
     Icon: FiCheckCircle,
     panel:
-      "border-[#C7D9BE] bg-[#F7FAF4] text-[#49663C] dark:border-[#344A31] dark:bg-[#121912] dark:text-[#B9D5A8]",
-    icon: "border-[#C7D9BE] bg-[#EAF2E4] text-[#587A46] dark:border-[#344A31] dark:bg-[#1B2919] dark:text-[#B9D5A8]",
+      "border-[#A9C596] bg-[#EDF5E8] text-[#315E26] dark:border-[#344A31] dark:bg-[#121912] dark:text-[#B9D5A8]",
+    icon: "border-[#A9C596] bg-[#DCEBCD] text-[#315E26] dark:border-[#344A31] dark:bg-[#1B2919] dark:text-[#B9D5A8]",
     accent: "bg-brand-lime-green dark:bg-brand-lime",
     progress: "bg-brand-lime-green dark:bg-brand-lime",
   },
