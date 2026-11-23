@@ -42,10 +42,7 @@ export function validateComponentFormatPayload(body) {
     };
   }
 
-  if (
-    body.sortEnabled !== undefined &&
-    typeof body.sortEnabled !== "boolean"
-  ) {
+  if (body.sortEnabled !== undefined && typeof body.sortEnabled !== "boolean") {
     return {
       ok: false,
       status: 400,
