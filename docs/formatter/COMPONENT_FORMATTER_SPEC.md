@@ -101,18 +101,18 @@ Output:
 
 Normalize safe static template quasis in place. Preserve every dynamic interpolation expression, its exact source, and its order.
 
-Input concept:
+Input:
 
 ~~~jsx
 <motion.div
-  className={TEMPLATE[
+  className={`
     relative
     flex
     items-center
     gap-4
-    DYNAMIC(isActive ? "bg-lime-500" : "bg-zinc-900")
+    ${isActive ? "bg-lime-500" : "bg-zinc-900"}
     rounded-xl
-  ]}
+  `}
   initial={{ opacity: 0, y: 12 }}
   animate={{ opacity: 1, y: 0 }}
 >
@@ -120,13 +120,11 @@ Input concept:
 </motion.div>
 ~~~
 
-Expected class value concept:
+Expected class value:
 
 ~~~jsx
-className={TEMPLATE[relative flex items-center gap-4 DYNAMIC(isActive ? "bg-lime-500" : "bg-zinc-900") rounded-xl]}
+className={`relative flex items-center gap-4 ${isActive ? "bg-lime-500" : "bg-zinc-900"} rounded-xl`}
 ~~~
-
-Here TEMPLATE and DYNAMIC are explanatory placeholders for a JavaScript template literal and its embedded expression. They are not literal JavaScript syntax.
 
 Rules:
 
