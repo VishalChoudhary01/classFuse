@@ -1,5 +1,8 @@
 "use client";
 
+import { HistoryIcon, LayersIcon, MessageSquareIcon, ShieldCheckIcon } from "@animateicons/react/lucide";
+import AnimatedBreadcrumbs from "@/app/components/layout/AnimatedBreadcrumbs";
+
 import { motion } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
 import {
@@ -253,12 +256,14 @@ export default function TestimonialQueueClient() {
       <div className="mx-auto w-full max-w-[1180px]">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-2 flex items-center gap-2 font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-[#829076] dark:text-[#8C9A84]">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-lime" />
-              CLASSFUSE / ADMIN
-              <span className="text-[#B3BBAE] dark:text-[#566252]">/</span>
-              TESTIMONIALS
-            </p>
+<AnimatedBreadcrumbs
+              className="mb-2"
+              items={[
+                { href: "/tool", label: "Workspace", Icon: LayersIcon },
+                { href: "/admin", label: "Admin", Icon: ShieldCheckIcon },
+                { label: "Testimonials", Icon: MessageSquareIcon, active: true },
+              ]}
+            />
 
             <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.045em] text-foreground dark:text-dark-foreground sm:text-[30px]">
               Testimonial moderation

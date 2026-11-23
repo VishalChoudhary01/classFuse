@@ -1,5 +1,8 @@
 "use client";
 
+import { LayersIcon, MessageSquareIcon, SettingsIcon } from "@animateicons/react/lucide";
+import AnimatedBreadcrumbs from "@/app/components/layout/AnimatedBreadcrumbs";
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
@@ -286,17 +289,14 @@ export default function TestimonialClient() {
     <main className="workspace-page min-h-[calc(100vh-64px)] bg-background px-3 pb-16 pt-8 transition-colors duration-300 dark:bg-dark-background sm:px-5 sm:pt-10">
       <div className="mx-auto w-full max-w-[900px]">
         <div className="mb-7">
-          <Link
-            href="/tool"
-            className="mb-5 inline-flex items-center gap-2 text-[11px] text-[#788273] transition-colors hover:text-[#3E5631] dark:text-[#9DA997] dark:hover:text-[#C6DDB3]"
-          >
-            <FiArrowLeft aria-hidden="true" />
-            Back to workspace
-          </Link>
-
-          <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-[#8A9584] dark:text-[#879482]">
-            ACCOUNT / COMMUNITY
-          </p>
+<AnimatedBreadcrumbs
+          className="mb-5"
+          items={[
+              { href: "/tool", label: "Workspace", Icon: LayersIcon },
+              { href: "/settings/accounts", label: "Account", Icon: SettingsIcon },
+              { label: "Community", Icon: MessageSquareIcon, active: true },
+            ]}
+        />
 
           <h1 className="mt-2 text-[27px] font-semibold tracking-[-0.045em] text-[#20261E] dark:text-[#EDF2E9]">
             Share your experience

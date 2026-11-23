@@ -1,5 +1,8 @@
 "use client";
 
+import { LayersIcon, SettingsIcon } from "@animateicons/react/lucide";
+import AnimatedBreadcrumbs from "@/app/components/layout/AnimatedBreadcrumbs";
+
 import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { useEffect, useState } from "react";
@@ -138,13 +141,13 @@ export default function AccountsClient({
   return (
     <main className="mx-auto min-h-[calc(100vh-80px)] w-full max-w-[1040px] px-4 pb-20 pt-12 sm:px-6 lg:px-8">
       <div className="mb-7">
-        <Link
-          href="/tool"
-          className="mb-5 inline-flex items-center gap-2 text-[11px] text-[#788273] transition-colors hover:text-[#3E5631] dark:text-[#9DA997] dark:hover:text-[#C6DDB3]"
-        >
-          <FiArrowLeft aria-hidden="true" />
-          Back to workspace
-        </Link>
+<AnimatedBreadcrumbs
+          className="mb-5"
+          items={[
+              { href: "/tool", label: "Workspace", Icon: LayersIcon },
+              { label: "Account settings", Icon: SettingsIcon, active: true },
+            ]}
+        />
 
         <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-[#8A9584] dark:text-[#879482]">
           ACCOUNT

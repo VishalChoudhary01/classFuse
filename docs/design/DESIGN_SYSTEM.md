@@ -164,6 +164,9 @@ Guidance:
 
 ### Animated breadcrumbs
 
+- Roll out the shared breadcrumb component to the admin overview, user directory, testimonial moderation, account settings, and community testimonial pages. Keep the current page as the active final crumb and link ancestor crumbs to their existing destinations.
+
+
 - Use the shared `AnimatedBreadcrumbs` component for nested workspace and admin pages that expose breadcrumb navigation.
 - Each breadcrumb uses a semantic animated icon, a restrained hover/focus surface, and a one-shot animation when the current page mounts. The current crumb remains visually active after pointer exit and exposes `aria-current="page"`.
 - Ancestor crumbs remain real Next.js links. Keep separators decorative and hidden from assistive technology.
