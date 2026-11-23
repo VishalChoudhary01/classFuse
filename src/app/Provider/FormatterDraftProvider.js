@@ -29,7 +29,8 @@ export default function FormatterDraftProvider({ children }) {
   const [sortEnabled, setSortEnabled] = useState(false);
   const [removeDuplicates, setRemoveDuplicates] = useState(false);
   const [componentSortEnabled, setComponentSortEnabled] = useState(false);
-  const [componentRemoveDuplicates, setComponentRemoveDuplicates] = useState(false);
+  const [componentRemoveDuplicates, setComponentRemoveDuplicates] =
+    useState(false);
 
   const clearDraft = useCallback(() => {
     setInput("");
