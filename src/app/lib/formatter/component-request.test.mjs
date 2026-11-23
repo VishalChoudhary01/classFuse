@@ -37,7 +37,7 @@ test("accepts TSX and enables duplicate removal only with sorting", () => {
 
 test("does not enable duplicate removal while Tailwind sorting is disabled", () => {
   const result = validateComponentFormatPayload({
-    code: "<div className=\"px-4 px-2\" />",
+    code: '<div className="px-4 px-2" />',
     sortEnabled: false,
     removeDuplicates: true,
   });
