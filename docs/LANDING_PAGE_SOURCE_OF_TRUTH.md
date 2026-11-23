@@ -849,38 +849,54 @@ Supporting detail:
 
 # 10 — Footer
 
-**Section ID:** \`footer\`  
-**Objective:** Provide useful destinations and a concise product reminder.
+**Component:** `src/app/components/layout/RevealFooter.js`  
+**Section ID:** `footer`  
+**Objective:** Close the page with clear product positioning and a small set of working destinations.
 
 ### Brand statement
 
 > ClassFuse  
-> Complete component formatting for JSX and TSX, with Tailwind-aware class cleanup.
+> Complete JSX and TSX component formatting, with Tailwind-aware cleanup for the class values inside your source.
 
-### Footer navigation
+Supporting line:
+
+> Format the source. Keep the behavior.
+
+### Navigation
 
 **Product**
-- Formatter — \`/tool\`
-- How it works — \`/#workflow\`
-- Capabilities — \`/#capabilities\`
-- FAQ — \`/#faq\`
+- Open formatter — `/tool`
+- How it works — `/#workflow`
+- Capabilities — `/#capabilities`
 
-**Account**
-- Sign in / account entry — use the existing authentication flow.
-- Saved history — use the existing authenticated route and only show links appropriate to current UX.
+**Explore**
+- Component demo — `/#component-demo`
+- Source preservation — `/#preservation`
+- FAQ — `/#faq`
 
 **Elsewhere**
-- GitHub — only if the configured repository URL is verified.
-- LinkedIn — only if the official ClassFuse destination exists and is approved.
+- GitHub profile — `https://github.com/VishalChoudhary01`
+- LinkedIn profile — `https://www.linkedin.com/in/vishal-kumar-choudhary-frontend-developer/`
 
-Legal and contact links should only be added when real destinations exist. Do not invent a support email, legal policy URL or social profile.
+These external links point to the existing creator profiles; do not present them as official ClassFuse brand accounts. Do not add unverified contact, legal or social destinations.
 
-### Layout and motion
+### Layout and visual treatment
 
-- Preserve the existing dark footer reveal concept only if it remains smooth, accessible and does not create an artificial dead-scroll area.
-- Prefer a natural footer in document flow if the fixed reveal technique harms scrolling, mobile height or reduced-motion behavior.
-- Footer content should remain readable on small screens.
-- Animate only the brand mark and a subtle divider reveal; avoid a second hero-like animation at the bottom of the page.
+- Render the footer in normal document flow after the final CTA. Do not use a fixed bottom footer or reserve a large spacer height.
+- Keep a compact, responsive grid: brand statement plus Product, Explore and Elsewhere columns; use two columns on small screens and a balanced multi-column layout on desktop.
+- Use the existing dark footer palette, with restrained grid texture and low-opacity green atmosphere.
+- Keep borders fine, contrast legible and whitespace deliberate. Do not add another oversized slogan or a hero-like visual motif.
+- Keep links as text links with small arrow affordances, not button-like cards.
+- Use subtle 2–4px focus corner radius and visible keyboard focus states.
+- Keep copyright year dynamic.
+
+### Motion and behavior
+
+- Remove the continuous pulsing lines and scaling workflow motif. A footer should remain quiet and readable.
+- Keep only quick color/arrow hover feedback on links; no persistent animation loop.
+- Footer background is decorative and must not intercept input.
+- Preserve normal page scrolling and reduced-motion behavior by avoiding scroll reveal mechanics and fixed-position layering.
+
 
 ---
 
