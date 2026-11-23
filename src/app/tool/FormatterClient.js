@@ -11,6 +11,7 @@ import {
   sortTailwindClasses,
 } from "@/app/lib/formatTailwindClasses";
 import { useFormatterDraft } from "@/app/Provider/FormatterDraftProvider";
+import FormatterHeader from "@/app/components/layout/FormatterHeader";
 
 export default function Formatter() {
   const {
@@ -467,9 +468,11 @@ export default function Formatter() {
 
   return (
     <>
-      <div
+      <main
         className="
+                    flex
                     min-h-[calc(100vh-64px)]
+                    flex-col
 
                     bg-background
 
@@ -479,74 +482,27 @@ export default function Formatter() {
                     dark:bg-dark-background
                 "
       >
+        <FormatterHeader
+          parser={parser}
+          setParser={setParser}
+          mode={mode}
+        />
         <div
           className="
                         mx-auto
-
                         grid
-
-                        min-h-[calc(100vh-64px)]
-
+                        min-h-[400px]
                         w-full
                         max-w-[1900px]
-
+                        flex-1
                         grid-cols-1
-
                         gap-3
-
                         p-3
-
                         sm:p-4
-
+                        lg:min-h-0
                         lg:grid-cols-2
                     "
         >
-          <div className="col-span-1 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-editor-border bg-editor-surface px-3 py-2.5 dark:border-dark-editor-border dark:bg-dark-editor-surface lg:col-span-2">
-            <div className="min-w-0">
-              <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-editor-text-muted dark:text-dark-editor-text-muted">
-                Formatter mode
-              </p>
-              <p className="mt-0.5 text-[10px] text-editor-text-muted dark:text-dark-editor-text-muted">
-                Format Tailwind utilities or complete component source
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="flex items-center rounded-lg border border-editor-border bg-editor p-1 dark:border-dark-editor-border dark:bg-dark-editor">
-                <button
-                  type="button"
-                  aria-pressed={mode === "tailwind"}
-                  onClick={() => setMode("tailwind")}
-                  className={`h-8 rounded-md px-3 text-[10px] font-semibold transition-colors ${mode === "tailwind" ? "bg-[#EAF2DE] text-[#4D6534] dark:bg-[#1C2819] dark:text-[#C0D69D]" : "text-editor-text-muted hover:text-editor-text dark:text-dark-editor-text-muted dark:hover:text-dark-editor-text"}`}
-                >
-                  Tailwind
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={mode === "component"}
-                  onClick={() => setMode("component")}
-                  className={`h-8 rounded-md px-3 text-[10px] font-semibold transition-colors ${mode === "component" ? "bg-[#EAF2DE] text-[#4D6534] dark:bg-[#1C2819] dark:text-[#C0D69D]" : "text-editor-text-muted hover:text-editor-text dark:text-dark-editor-text-muted dark:hover:text-dark-editor-text"}`}
-                >
-                  Component
-                </button>
-              </div>
-              {mode === "component" && (
-                <label className="flex h-10 items-center gap-2 rounded-lg border border-editor-border bg-editor px-2.5 dark:border-dark-editor-border dark:bg-dark-editor">
-                  <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-editor-text-muted dark:text-dark-editor-text-muted">
-                    Parser
-                  </span>
-                  <select
-                    value={parser}
-                    onChange={(event) => setParser(event.target.value)}
-                    aria-label="Component parser"
-                    className="max-w-[90px] bg-transparent text-[10px] font-semibold text-editor-text outline-none dark:text-dark-editor-text"
-                  >
-                    <option value="jsx">JSX</option>
-                    <option value="tsx">TSX</option>
-                  </select>
-                </label>
-              )}
-            </div>
-          </div>
           {mode === "component" && componentError && (
             <output
               aria-live="polite"
@@ -623,7 +579,7 @@ export default function Formatter() {
             )}
           </motion.output>
         )}
-      </div>
+      </main>
 
       {/* =====================================================
                 COPY TOAST
