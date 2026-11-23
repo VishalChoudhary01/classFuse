@@ -1,16 +1,15 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
 import {
   FiArrowUpRight,
   FiChevronLeft,
   FiChevronRight,
-  FiClock,
   FiFileText,
   FiRefreshCw,
   FiSearch,
-  FiShield,
   FiTrash2,
   FiUser,
   FiUserCheck,
@@ -339,7 +338,7 @@ export default function UserDirectoryClient() {
                       <td className="px-4 py-3.5">
                         <div className="flex min-w-0 items-center gap-2.5">
                           <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-editor-border bg-editor-surface text-[10px] font-semibold text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted">
-                            {user.avatar ? <img src={user.avatar} alt="" className="h-full w-full object-cover" /> : (user.name || "U").slice(0, 1).toUpperCase()}
+                            {user.avatar ? <Image src={user.avatar} alt="" width={32} height={32} unoptimized className="h-full w-full object-cover" /> : (user.name || "U").slice(0, 1).toUpperCase()}
                           </div>
                           <div className="min-w-0">
                             <p className="max-w-[230px] truncate text-[11px] font-semibold text-editor-text dark:text-dark-editor-text">{user.name}</p>
