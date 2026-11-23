@@ -1,8 +1,9 @@
 # ClassFuse Authentication, Workspace History & Admin — Implementation Plan
 
-**Document status:** Implementation plan (application changes not started)  
-**Plan version:** 1.3  
-**Target branch:** `develop`  
+**Document status:** Feature plan and current-state implementation record  
+**Plan version:** 1.4  
+**Target branch:** `feature/admin-page`  
+**Current state review:** 23 November 2026  
 **Repository:** https://github.com/VishalChoudhary01/classFuse  
 **Production:** https://class-fuse.vercel.app  
 **Protected formatter:** `/tool`
@@ -47,17 +48,13 @@ This is an incremental enhancement, not a formatter rewrite or a landing-page re
 
 The initial plan is based on repository inspection performed on **21 November 2026**.
 
-### Branch baseline
+### Current branch baseline
 
-The existing `develop` branch is the working branch for this feature. It was verified on **21 November 2026** at commit:
+The active implementation and documentation work for this repository is on feature/admin-page. This branch is the working branch for the current milestone. Keep commits reviewable, do not force-push or reset shared branch history, and do not switch to main for feature implementation. Update this plan if the working branch is intentionally changed.
 
-`a1e46578a59e3996ffaa32b4f8e3f5ab3c1f173d`
+### Current stack
 
-The latest inspected commit message was `docs added temp`. Continue on this existing branch. Do not create a new feature branch, switch this work to `main`, or modify `main` directly. Keep commits reviewable and never force-push or reset shared branch history.
-
-### Existing stack
-
-The inspected `package.json` contains:
+The current package.json contains:
 
 - Next.js `^16.2.12`
 - React / React DOM `19.2.4`
@@ -72,7 +69,7 @@ The inspected `package.json` contains:
 - tailwind-merge `^3.6.0`
 - Biome `2.2.0`
 
-No MongoDB, Mongoose, Auth.js, or authentication adapter dependency was present in the inspected package manifest. Confirm current package compatibility before installing anything; do not follow outdated framework tutorials blindly.
+The current application includes MongoDB, Auth.js, the Auth.js MongoDB adapter, Argon2, Nodemailer, and the formatter dependencies listed in package.json. The exact installed versions in the package manifest are authoritative; do not infer versions from this historical plan snapshot.
 
 ### Relevant source structure
 
@@ -125,16 +122,17 @@ src/
 
 The currently inspected markup extraction targets static quoted `class` and `className` attributes. Dynamic JSX such as `className={condition ? "..." : "..."}`, template literals, `clsx()`, or `cn()` must not be modified by a naive regex. Assess these separately and either support them with a parser-safe strategy or explicitly keep them out of scope for this milestone. Never corrupt dynamic expressions.
 
-### Existing scripts
+### Current scripts
 
-- `npm run lint` → `biome check`
-- `npm run build` → `next build`
+- npm test → node --test
+- npm run lint → biome check
+- npm run build → next build
 
-No dedicated test script was present in the inspected package manifest. Phase 1 must establish an appropriate test approach or use a test convention discovered during the deeper audit.
+The repository now has a Node test suite. New work must extend the existing test convention and keep the full-source Biome check enabled.
 
 ### Existing documentation and architecture alignment
 
-The `develop` branch already contains backend-platform, backend API/database, and frontend/backend integration documents that recommend **Supabase Auth + PostgreSQL + Row Level Security**. Those documents are existing planning material and conflict with the selected architecture for this authentication/workspace milestone.
+The older backend-platform, backend API/database, and frontend/backend integration documents recommended Supabase Auth + PostgreSQL + Row Level Security. They have been superseded by the current MongoDB + Auth.js implementation and are being removed from the active documentation set.
 
 For this milestone, the feature-specific architecture is **MongoDB + Auth.js**, as specified in this plan. MongoDB is the persistence source for application profiles, credential data, history, testimonials, and audit records; Auth.js manages the configured authentication providers and session integration. Do not introduce Supabase as a second identity, session, or history store, and do not build two parallel authorization systems.
 
@@ -144,7 +142,7 @@ The conflicting documents to reconcile or clearly mark as superseded before back
 - `docs/ClassFuse_Backend_API_Database_Business_Logic_Specification.md`
 - `docs/ClassFuse_Frontend_Backend_Integration_Master_Plan.md`
 
-Until those documents are reconciled, this feature plan is the implementation authority for authentication, persistence, history, testimonials, and admin behavior. Preserve unrelated product, formatter, and UX requirements from the other documents where they do not conflict with this architecture.
+This plan remains the feature-specific implementation record for authentication, persistence, history, testimonials, and admin behavior; the current backend implementation reference is docs/backend/BACKEND_ARCHITECTURE.md. Preserve unrelated product, formatter, and UX requirements from the other documents where they do not conflict with this architecture.
 
 ---
 
@@ -567,19 +565,19 @@ Each phase has a scope, deliverables, and acceptance gate. Do not skip a gate to
 
 ### Phase 0 — Plan and working-branch setup
 
-**Status:** Completed — canonical plan v1.3 is being committed to the existing `develop` branch after repository access was enabled.
+**Status:** Completed — the feature plan remains on feature/admin-page and is updated alongside implementation.
 
 Tasks:
 
-- Inspect the current `develop` branch and confirm the repository structure, package versions, formatter entry points, and existing documentation.
+- Inspect the current feature/admin-page branch and confirm the repository structure, package versions, formatter entry points, and existing documentation.
 - Consolidate the authentication/workspace plan into the canonical path `docs/AUTHENTICATION-HISTORY-ADMIN-IMPLEMENTATION-PLAN.md`.
-- Keep all work on the existing `develop` branch; do not create a new branch or modify `main`.
+- Keep all work on the existing feature/admin-page branch; do not create a new branch or modify `main`.
 - Record the Supabase-versus-MongoDB documentation conflict and make the selected MongoDB + Auth.js architecture explicit.
 - Do not add authentication dependencies or modify application source in this documentation-only phase.
 
 Acceptance gate:
 
-- The plan is committed at the canonical `docs/` path on `develop`.
+- The plan is committed at the canonical `docs/` path on feature/admin-page.
 - The duplicate plan file is removed so there is one canonical authentication/workspace plan.
 - No application source files are modified in this phase.
 
@@ -1109,7 +1107,7 @@ Non-negotiable requirements:
 
 ## 12. Git and documentation workflow
 
-All work for this feature must stay on the existing `develop` branch. Do not create a new feature branch for this milestone, and do not modify `main` directly.
+All current feature work must stay on feature/admin-page unless the project owner explicitly changes the branch workflow. Do not modify main directly.
 
 ### Branch workflow
 
@@ -1128,7 +1126,7 @@ git branch --show-current
 git status --short
 ```
 
-The expected branch is `develop`. Commit only the files related to the current phase. Do not force-push, reset shared history, or overwrite unrelated changes.
+The expected branch is feature/admin-page. Commit only the files related to the current phase. Do not force-push, reset shared history, or overwrite unrelated changes.
 
 ### Planning document handling
 
@@ -1138,13 +1136,13 @@ The canonical implementation plan is tracked at:
 docs/AUTHENTICATION-HISTORY-ADMIN-IMPLEMENTATION-PLAN.md
 ```
 
-Keep this document in the repository during collaborative planning and implementation so the agreed scope, architecture decisions, acceptance gates, and progress remain visible on `develop`. It is documentation only: do not import it into application code, include it in a client bundle, or treat it as runtime configuration.
+Keep this document in the repository during collaborative planning and implementation so the agreed scope, architecture decisions, acceptance gates, and progress remain visible on feature/admin-page. It is documentation only: do not import it into application code, include it in a client bundle, or treat it as runtime configuration.
 
 If an app-only local source handoff is requested later, planning-only documents may be omitted from that handoff. Do not delete shared repository documentation or rewrite branch history as part of packaging unless explicitly requested.
 
 ### Implementation commits
 
-Use small, reviewable commits on `develop` as phases are completed. Suggested messages:
+Use small, reviewable commits on feature/admin-page as phases are completed. Suggested messages:
 
 ```text
 docs(auth): align workspace implementation plan
@@ -1169,7 +1167,7 @@ After implementation and verification:
 2. Record only tests and build checks that were actually run, with their real results.
 3. Reconcile or clearly supersede legacy Supabase-based backend documents so future contributors see one selected backend architecture.
 4. Verify that no secrets are present in Git history or client bundles.
-5. Keep the canonical documentation on `develop`; exclude planning-only docs from an app-only local source handoff only when that packaging is requested.
+5. Keep the canonical documentation on feature/admin-page; exclude planning-only docs from an app-only local source handoff only when that packaging is requested.
 
 Do not merge or cherry-pick this work into `main` unless explicitly requested.
 
@@ -1195,7 +1193,7 @@ The feature is complete only when:
 - Themes, responsiveness, Motion, GeminiBorder, and Lenis remain intact.
 - Lint and production build pass.
 - Documentation reflects shipped code.
-- All implementation commits are on the existing `develop` branch; no new feature branch is used for this milestone.
+- All current implementation commits for this milestone are on feature/admin-page.
 - The canonical implementation plan is tracked at `docs/AUTHENTICATION-HISTORY-ADMIN-IMPLEMENTATION-PLAN.md` and kept out of the application runtime/client bundle.
 
 ---
@@ -1218,17 +1216,23 @@ The modal requirement is stricter than a conventional dedicated login page: the 
 
 ## 15. Current phase status
 
-| Phase | Status | Notes |
-|---|---|---|
-| Phase 0 — Plan and branch setup | Completed | `develop` inspected; plan v1.3 committed at the canonical path; duplicate plan copy removed |
-| Phase 1 — Baseline regression audit | Not started | Include reconciliation of the legacy Supabase-based planning documents |
-| Phase 2 — MongoDB and multi-method authentication | Not started | Email/password + GitHub + Google |
-| Phase 3 — Modal auth and protected workspace | Not started | No standalone auth pages |
-| Phase 4 — History API and quota | Not started | Maximum five records per user |
-| Phase 5 — User history/account UI and optimistic interactions | Not started | React 19 `useOptimistic`, rollback and server reconciliation |
-| Phase 6 — User testimonials and homepage display | Not started | Approved and consented testimonials only |
-| Phase 7 — Admin workspace and moderation | Not started | Users, histories, testimonials, audit log |
-| Phase 8 — Security and regression verification | Not started | |
-| Phase 9 — Final documentation update | Not started | Update the canonical plan with verified implementation details |
+Status reflects the repository implementation reviewed on 23 November 2026. It is a code-presence review; do not interpret it as a claim that every production environment variable or external provider is configured correctly.
 
-**Current boundary:** this is a documentation and architecture-planning change only. No application source files or formatter behavior have been changed. The next work starts with Phase 1 on the existing `develop` branch.
+| Phase | Current status | Evidence / note |
+|---|---|---|
+| Phase 0 — Plan and working-branch setup | Completed | Canonical plan retained on feature/admin-page |
+| Phase 1 — Baseline regression audit | Completed for current implementation | Node test suite and full-source Biome workflow exist |
+| Phase 2 — MongoDB and multi-method authentication | Implemented | Auth.js, MongoDB, Credentials, GitHub, Google, Argon2id, token and rate-limit repositories are present |
+| Phase 3 — Modal auth and protected workspace | Implemented | Auth modal, active-user session guard, and protected /tool flow are present |
+| Phase 4 — History API and quota | Implemented | Owner-scoped history APIs, five-record slot index and quota are present |
+| Phase 5 — User history/account UI | Implemented | History list, restore, delete and formatter save interactions are present |
+| Phase 6 — User testimonials and homepage display | Implemented | Owner APIs, moderation status, consent filter, public endpoint, and homepage section are present |
+| Phase 7 — Admin workspace and moderation | Implemented | Overview, users, global history, testimonial moderation, and server-side requireAdmin guards are present |
+| Phase 8 — Security and regression verification | Implemented; continue regression on changes | Auth guards, rate limits, token handling, ownership checks, audit records, Node tests, Biome and build checks exist |
+| Phase 9 — Final documentation update | In progress | This documentation reorganization creates the maintained architecture/API/backend/design references |
+
+### Current next work
+
+The authentication/history/admin feature is implemented in the current branch. The next planned formatter work is to simplify the transitional dual-mode formatter workspace into the single component formatter. Track that separately in docs/plans/FORMATTER_SINGLE_WORKSPACE_IMPLEMENTATION_PLAN.md.
+
+Do not use the original historical repository audit sections as the current package/file baseline if they conflict with the live source tree. The current package manifest and domain references linked from docs/README.md are authoritative.
