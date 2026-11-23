@@ -1,7 +1,7 @@
 import { ObjectId } from "mongodb";
 import { AUTH_COLLECTIONS, ensureAuthIndexes } from "@/app/lib/auth/auth-data";
-import { getMongoClient, DATABASE_NAME, getDb } from "@/app/lib/mongodb";
 import { ensureHistoryIndexes } from "@/app/lib/history/history-repository";
+import { DATABASE_NAME, getDb, getMongoClient } from "@/app/lib/mongodb";
 
 let adminHistoryIndexesPromise;
 
@@ -45,8 +45,14 @@ export async function ensureAdminHistoryIndexes() {
       const auditLogs = db.collection(AUTH_COLLECTIONS.adminAuditLogs);
 
       await Promise.all([
-        histories.createIndex({ createdAt: -1 }, { name: "formatting_histories_admin_created" }),
-        histories.createIndex({ title: 1 }, { name: "formatting_histories_admin_title" }),
+        histories.createIndex(
+          { createdAt: -1 },
+          { name: "formatting_histories_admin_created" },
+        ),
+        histories.createIndex(
+          { title: 1 },
+          { name: "formatting_histories_admin_title" },
+        ),
         auditLogs.createIndex(
           { targetHistoryId: 1, createdAt: -1 },
           { name: "admin_audit_history_created" },
