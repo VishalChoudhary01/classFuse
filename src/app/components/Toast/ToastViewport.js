@@ -20,7 +20,7 @@ export default function ToastViewport({ toasts = [], onDismiss }) {
         <AnimatePresence initial={false}>
           {toasts.map((toast) => (
             <ToastItem key={toast.id} toast={toast} onDismiss={onDismiss} />
-            ))}
+          ))}
         </AnimatePresence>
       </ol>
     </div>
