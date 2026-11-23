@@ -124,7 +124,7 @@ test("preserves existing spaces around template interpolations", () => {
     "  <div",
     "    className={`",
     "      one",
-    "      ${dynamic}",
+    "      " + interpolation + "dynamic}",
     "      two",
     "    `}",
     "  />",
