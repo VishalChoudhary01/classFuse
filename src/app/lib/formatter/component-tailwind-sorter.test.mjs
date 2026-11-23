@@ -47,7 +47,7 @@ test("sorts each template quasi independently and preserves interpolation bounda
   const source = [
     "const view = (",
     "  <div",
-    `    className={`flex items-center ${interpolation}condition ? "bg-lime-500" : "bg-zinc-900"} rounded-xl gap-4`}`,
+    "    className={`" + "flex items-center " + interpolation + 'condition ? "bg-lime-500" : "bg-zinc-900"}' + " rounded-xl gap-4`}",
     "  />",
     ");",
   ].join("\n");
@@ -60,7 +60,7 @@ test("sorts each template quasi independently and preserves interpolation bounda
     [
       "const view = (",
       "  <div",
-      `    className={`items-center flex ${interpolation}condition ? "bg-lime-500" : "bg-zinc-900"} gap-4 rounded-xl`}`,
+      "    className={`" + "items-center flex " + interpolation + 'condition ? "bg-lime-500" : "bg-zinc-900"}' + " gap-4 rounded-xl`}",
       "  />",
       ");",
     ].join("\n"),
