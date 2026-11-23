@@ -45,7 +45,8 @@ export default function FeedbackPrompt() {
   const isFeedbackPage =
     pathname === "/settings/testimonial" ||
     pathname?.startsWith("/settings/testimonial/");
-  const isEligibleSurface = pathname === "/" || pathname === "/tool";
+  const isEligibleSurface =
+    pathname === "/" || pathname === "/tool" || pathname === "/history";
 
   useEffect(() => {
     if (!storageKey || !isFeedbackPage) return;
