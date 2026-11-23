@@ -1,0 +1,56 @@
+name: Apply formatter source formatting
+
+on:
+  push:
+    branches:
+      - feature/admin-page
+    paths:
+      - src/app/tool/FormatterClient.js
+
+permissions:
+  contents: write
+
+jobs:
+  format-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the formatter branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/admin-page
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Apply Biome formatting
+        run: npx biome check --write src
+
+      - name: Verify Biome checks
+        run: npx biome check src
+
+      - name: Run test suite
+        run: npm test
+
+      - name: Build production application
+        run: npm run build
+
+      - name: Commit formatter cleanup
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [[ -n "$(git status --porcelain src)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src
+            git commit -m "style(formatter): apply Biome formatting [skip ci]"
+            git push origin HEAD:feature/admin-page
+          else
+            echo "No formatting changes were required."
+          fi
