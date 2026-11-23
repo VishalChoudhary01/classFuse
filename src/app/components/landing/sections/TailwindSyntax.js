@@ -1067,7 +1067,7 @@ function SyntaxWorkspace({ example }) {
                                 items-center
                                 justify-center
 
-                                rounded-full
+                                rounded-[7px]
 
                                 border
                                 border-[#D2D8CE]
