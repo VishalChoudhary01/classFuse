@@ -500,8 +500,12 @@ export default function Formatter() {
         >
           <div className="col-span-1 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-editor-border bg-editor-surface px-3 py-2.5 dark:border-dark-editor-border dark:bg-dark-editor-surface lg:col-span-2">
             <div className="min-w-0">
-              <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-editor-text-muted dark:text-dark-editor-text-muted">Formatter mode</p>
-              <p className="mt-0.5 text-[10px] text-editor-text-muted dark:text-dark-editor-text-muted">Format Tailwind utilities or complete component source</p>
+              <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-editor-text-muted dark:text-dark-editor-text-muted">
+                Formatter mode
+              </p>
+              <p className="mt-0.5 text-[10px] text-editor-text-muted dark:text-dark-editor-text-muted">
+                Format Tailwind utilities or complete component source
+              </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <div className="flex items-center rounded-lg border border-editor-border bg-editor p-1 dark:border-dark-editor-border dark:bg-dark-editor">
@@ -524,7 +528,9 @@ export default function Formatter() {
               </div>
               {mode === "component" && (
                 <label className="flex h-10 items-center gap-2 rounded-lg border border-editor-border bg-editor px-2.5 dark:border-dark-editor-border dark:bg-dark-editor">
-                  <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-editor-text-muted dark:text-dark-editor-text-muted">Parser</span>
+                  <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-editor-text-muted dark:text-dark-editor-text-muted">
+                    Parser
+                  </span>
                   <select
                     value={parser}
                     onChange={(event) => setParser(event.target.value)}
@@ -539,7 +545,10 @@ export default function Formatter() {
             </div>
           </div>
           {mode === "component" && componentError && (
-            <output aria-live="polite" className="col-span-1 block rounded-lg border border-[#E8CFCB] bg-[#FBF1EF] px-3.5 py-2.5 text-[11px] leading-5 text-[#A04D42] dark:border-[#57342F] dark:bg-[#261714] dark:text-[#E2A49B] lg:col-span-2">
+            <output
+              aria-live="polite"
+              className="col-span-1 block rounded-lg border border-[#E8CFCB] bg-[#FBF1EF] px-3.5 py-2.5 text-[11px] leading-5 text-[#A04D42] dark:border-[#57342F] dark:bg-[#261714] dark:text-[#E2A49B] lg:col-span-2"
+            >
               {componentError}
             </output>
           )}
