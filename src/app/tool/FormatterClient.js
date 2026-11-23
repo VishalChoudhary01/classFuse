@@ -485,7 +485,7 @@ export default function Formatter() {
         <FormatterHeader
           parser={parser}
           setParser={setParser}
-          mode={mode}
+          setMode={setMode}
         />
         <div
           className="
