@@ -7,7 +7,7 @@ import {
   FinalCTA,
   Hero,
   ProductProof,
-  ScrollTransformation,
+  ComponentDemo,
   TailwindSyntax,
   TestimonialsSection,
 } from "./components/landing/sections";
@@ -21,7 +21,7 @@ export default function Home() {
 
         <ProductProof />
 
-        <ScrollTransformation />
+        <ComponentDemo />
 
         <AICodingWorkflow />
 

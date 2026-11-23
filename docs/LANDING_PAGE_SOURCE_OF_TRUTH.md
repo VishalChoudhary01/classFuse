@@ -354,7 +354,7 @@ Heading:
 
 Supporting paragraph:
 
-> ClassFuse formats the source around your Tailwind values. The component remains a component—its props, event handlers, expressions and Motion settings stay in place.
+> This is the actual component formatter, not a pre-baked animation. Run a complete JSX or TSX component through ClassFuse to format its source, compact supported static class values, and preserve props, event handlers, dynamic expressions and Motion settings.
 
 Panel labels:
 
@@ -376,61 +376,61 @@ export function FeatureCard({ active, onSelect, title }) {
   return (
     <motion.button
       type="button"
+      aria-pressed={active}
       initial={{ opacity: 0, y: 8 }}
       whileHover={{ y: -2 }}
       onClick={onSelect}
       className="
-        flex items-center gap-3 rounded-xl
-        border border-zinc-200 bg-white px-4 py-3
+        group relative flex flex-col gap-4 gap-4
+        items-start rounded-xl rounded-xl
+        border border-zinc-200 bg-white px-5 py-4
         dark:border-zinc-800 dark:bg-zinc-950
-        flex
       "
     >
-      <span>{title}</span>
+      <span
+        className={active ? "text-lime-600" : "text-zinc-950"}
+      >
+        {title}
+      </span>
     </motion.button>
   );
 }
 ~~~
 
-Output concept when the duplicate-removal and Tailwind-order options are enabled:
+The TSX parser uses the equivalent sample with a typed `FeatureCardProps` declaration. The source editor remains editable so visitors can inspect the real parser response, switch between JSX and TSX, and test malformed source diagnostics.
 
-~~~jsx
-import { motion } from "motion/react";
+The demo sends the currently visible source and selected options to `POST /api/format-component`. It renders the returned output, static class-token count and removed-duplicate count; it does not use hard-coded output text or a simulated transformation. The initial Tailwind-order and duplicate-removal options are off, matching the formatter defaults.
 
-export function FeatureCard({ active, onSelect, title }) {
-  return (
-    <motion.button
-      type="button"
-      initial={{ opacity: 0, y: 8 }}
-      whileHover={{ y: -2 }}
-      onClick={onSelect}
-      className="flex items-center gap-3 rounded-xl border border-zinc-200 bg-white px-4 py-3 dark:border-zinc-800 dark:bg-zinc-950"
-    >
-      <span>{title}</span>
-    </motion.button>
-  );
-}
-~~~
-
-This is an illustrative marketing example. The actual live demo must use output generated or verified against the current formatter pipeline, with the same options shown in the UI. Do not imply that ordering or deduplication happened when those options are switched off.
+The example contains duplicate utilities in a supported static class value and a conditional dynamic class expression on a nested element. Duplicate cleanup is only effective while Tailwind ordering is enabled. The dynamic conditional class expression, event handler, props and Motion settings remain intact.
 
 ### Layout and layering
 
-- Desktop: two balanced code surfaces side-by-side, input left and output right, with a narrow transformation rail between them.
-- The panels should feel like a refined developer workspace, not generic feature cards.
-- Use editor surface tokens, restrained borders, realistic code line-height and enough padding for readability.
-- Show the full component in a scrollable/code area without clipping code or controls.
-- Use syntax colors from the existing editor palette.
-- Add a compact transformation summary below the output, not a large stats dashboard.
-- Mobile: stack input and output. Keep the transformation rail as a compact inline step marker.
+- Place the editorial heading and explanation above a compact control rail, then use two balanced developer-workspace panes: original source on the left and formatted output on the right.
+- Keep the parser selector in the source-pane context. Keep Tailwind ordering and duplicate-removal options visible but subordinate to the main Format component action.
+- Use existing editor surface tokens, thin borders, monospaced typography and a readable code line-height. Avoid dashboard chrome and oversized rounded cards.
+- Keep both panes independently scrollable with a useful minimum height; controls and status feedback must remain outside their scroll areas.
+- Show an explicit empty output state before the first run, then render the actual API response. Provide copy feedback only when formatted output exists.
+- Show compact result metadata: static class-token count, enabled Tailwind-order state and duplicate/conflict removal count when that option is active.
+- Mobile: stack source then output, let the controls wrap naturally, and keep the format action reachable without horizontal scrolling.
+
+### Implemented status
+
+Implemented as `ComponentDemo.js` and placed directly after Product Proof. The old pinned `ScrollTransformation` is no longer rendered on the homepage; its source remains in the repository during migration and is not deleted as part of this change.
+
+The demo uses an editable, realistic Motion-based `FeatureCard` component with JSX and TSX variants. Visitors can switch parsers, change the source, enable Tailwind ordering, enable duplicate removal when sorting is on, and run the real component formatter endpoint. The output pane displays the response from `POST /api/format-component`; there is no hard-coded or simulated output. Formatting errors include line/column details when the API provides them. The output can be copied after a successful run.
+
+Default options mirror the formatter provider defaults: JSX, Tailwind ordering off and duplicate removal off. Whitespace normalization and whole-source Prettier formatting always run. The sample includes duplicated static class utilities and a conditional dynamic class expression, so the live result can demonstrate safe static processing while showing that runtime logic remains untouched. The UI invalidates stale output when source, parser or options change.
+
+The section uses existing editor color tokens, independently scrollable code panes, a responsive stacked mobile layout and restrained Motion transitions. File, format and copy affordances use Animate Icons and trigger on interaction. The section does not execute or render the component.
 
 ### Motion choreography
 
-- Animate the transformation as a coordinated sequence: source lines settle, class tokens normalize, duplicate tokens receive a visible duplicate cue, and the output panel resolves.
-- Do not animate every character in a component. Keep source lines legible.
-- Use Motion for DOM token transitions and panel state. The Three.js scene is not needed in this section.
-- If the demo has interactive sort/dedupe toggles, update the output and summary deterministically and preserve the meaning of the selected options.
-- Use an explicit pause or replay control if the animation is automatic. Respect keyboard input and reduced motion.
+- Reveal the intro once with a restrained opacity/y transition. Do not animate source characters or constantly move code lines.
+- Formatting is user-triggered. Show a clear in-progress state, then resolve the output pane when the API responds; expose parser errors with line/column details when supplied.
+- Changing the parser, source or options invalidates the previous result so output can never appear to represent stale settings.
+- The Format component control sends the actual `/api/format-component` request. The copy control copies only the returned formatted output.
+- Keep icon use consistent with §6.2: use Animate Icons for the file-code, format-arrow and copy affordances, with hover-triggered motion rather than automatic loops.
+- Respect reduced motion for panel/reveal transitions and maintain keyboard focus, labels and disabled states.
 - Never use scroll progress to pin the whole section for several viewport heights. Let the page scroll naturally.
 
 ---
@@ -1149,7 +1149,7 @@ Do not keyword-stuff the visible page. Metadata must match the actual supported 
 |---|---|
 | `HeroSection/Hero.js` | Keep whole-component messaging and replace the editor mockup with the unboxed SVG thread-to-parser-to-output artwork |
 | \`HeroSection/FuseField_Workplace.js\` | Retire or reuse only code-panel primitives that help the whole-component demo; do not keep an outdated detached-class story |
-| \`ScrollTransformation.js\` | Replace the long pinned class-only story with the readable whole-component demo and short workflow sequence |
+| \`ScrollTransformation.js\` | Replaced in the homepage by \`ComponentDemo.js\`; retain the old source temporarily for safe migration, then remove after regression verification |
 | \`AICodingWorkflow.js\` | Reframe as one use case, not the core product definition |
 | \`BentoFeatures.js\` | Rebuild as the capability grid using the six defined capabilities |
 | \`TailwindSyntax.js\` | Remove redundant long standalone Tailwind-only marketing section; incorporate syntax support into the demo, capabilities and FAQ |

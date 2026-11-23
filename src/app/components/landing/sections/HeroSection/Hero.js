@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { useSession } from "next-auth/react";
-import { FiArrowDown, FiArrowRight } from "react-icons/fi";
+import { ArrowDownIcon, ArrowRightIcon } from "@animateicons/react/lucide";
 import { useContext } from "react";
 import FeatureMicrocopy from "@/app/components/landing/sections/HeroSection/FeatureMicrocopy";
 import HeroParserVisual from "@/app/components/landing/sections/HeroSection/HeroParserVisual";
@@ -86,10 +86,7 @@ function HeroFormatButton() {
     >
       <span aria-hidden="true" className={CTA_BUTTON_GLOW_CLASS} />
       <span className="relative z-10">Format a component</span>
-      <FiArrowRight
-        aria-hidden="true"
-        className="relative z-10 shrink-0 text-[15px] transition-transform duration-200 group-hover:translate-x-0.5"
-      />
+      <ArrowRightIcon aria-hidden="true" size={15} duration={0.8} className="relative z-10 shrink-0" />
     </motion.button>
   );
 }
@@ -162,13 +159,13 @@ export default function Hero() {
               <HeroFormatButton />
 
               <CTALinkButton
-                href="#how-it-works"
+                href="#component-demo"
                 variant="outline"
-                icon={FiArrowDown}
+                icon={ArrowDownIcon}
                 iconHover="down"
                 className="h-11 px-5 text-[12px] sm:min-w-[168px]"
               >
-                See the workflow
+                See the transformation
               </CTALinkButton>
             </motion.div>
 
