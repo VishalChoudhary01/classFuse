@@ -224,14 +224,14 @@ Use an editorial, asymmetrical composition rather than a centered SaaS hero.
 
 1. **Base environment:** the existing theme-aware ClassFuse background with restrained ambient light and no heavy grid.
 2. **Incoming filaments:** multiple fine, continuous, solid curves entering from the left. Vary curvature, spacing and thickness to create depth without resembling connector lines in a flowchart. The static line must remain clearly visible in both themes; use a dark graphite/forest stroke in light mode and a softer pale graphite stroke in dark mode.
-- Place a restrained, floating Tailwind utility sample beside the incoming paths. Keep its order intentionally mixed and color only exact repeated tokens red; all other source tokens use theme-aware neutral text.
+- Attach two or three class labels to each incoming path, following the curve angle and stream position. Keep source order intentionally mixed; color only exact repeated tokens red and use theme-aware neutral text for the rest.
 3. **Parser core:** a restrained circular aperture that responds as each stream passes through. The outer housing gives a subtle pulse, the inner channel briefly tightens and opens, and the central light brightens before settling. Avoid brand badges, orbiting dots, stacked rotating ellipses and constant motion.
 4. **Transformation:** streams gently converge through the core, then separate into ordered, evenly spaced paths on the right.
 5. **Output filaments:** calm, continuous solid paths with one slim, rounded green liquid highlight traveling along each path. After the parser, reveal a small ordered Tailwind utility sequence with a restrained green text glow that remains legible in both themes. Blend a faint soft halo into a narrow brighter center stroke; avoid thick streaks, sharp points and separate traveling dots.
 6. **Atmosphere:** broad, low-opacity radial light around the core, with a soft fade behind the hero copy.
 7. **Content foreground:** all headline, description, CTA and trust content remains ordinary semantic HTML above the artwork.
 
-Do not display editor panels, terminal UI or full JSX snippets in the hero artwork. A small, purpose-built Tailwind token sequence is allowed as the visual transformation: show an unordered source, mark exact repeated utilities in red, then reveal an ordered clean output with a restrained theme-aware green glow. The sample must only imply duplicate removal and Tailwind ordering when those optional settings are enabled. All artwork is decorative, pointer-events-none and must never intercept scrolling, text selection or CTA clicks.
+Do not display editor panels, terminal UI or full JSX snippets in the hero artwork. A small, purpose-built Tailwind token sequence is allowed as the visual transformation: attach multiple class labels directly to each incoming and outgoing thread, mark exact repeated utilities in red, then reveal an ordered clean set on the outgoing threads with a restrained theme-aware green glow. Labels must follow their own curve and never appear as a detached floating token panel. The sample must only imply duplicate removal and Tailwind ordering when those optional settings are enabled. All artwork is decorative, pointer-events-none and must never intercept scrolling, text selection or CTA clicks.
 
 ### Motion choreography
 
@@ -239,11 +239,11 @@ Run a calm, continuous processing loop only while the artwork is near the viewpo
 
 | Motion layer | Behavior |
 |---|---|
-| Incoming threads | Continuous solid filaments carry a small unordered Tailwind token sample; exact duplicates are marked red before entering the parser |
+| Incoming threads | Each solid filament carries multiple unordered Tailwind classes along its own curve; exact repeated classes are red |
 | Convergence | The incoming paths progressively narrow toward the parser aperture without abrupt snapping |
 | Parser pulse | Each incoming liquid highlight triggers a synchronized soft pressure wave; the inner channel contracts and reopens while the center brightens and settles |
 | Orbital detail | Omit rotating ornaments; motion is concentrated in the aperture response so the processing event remains clear |
-| Output threads | Solid paths carry the slim liquid pulse while ordered Tailwind utilities emerge with a restrained green glow |
+| Output threads | Each outgoing filament carries multiple ordered, deduplicated classes with a restrained green glow |
 | Reset | The loop is seamless, with no hard flash, scene wipe or sudden repositioning |
 
 The scene may run continuously while visible, but it must pause off-screen and remain static when reduced motion is enabled. Keep the animation subtle enough that it supports rather than competes with the hero copy.
@@ -268,7 +268,7 @@ The scene may run continuously while visible, but it must pause off-screen and r
 
 - Render the headline, description, links and static SVG threads independently from the animation.
 - Activate Motion-driven movement only while the artwork is near the viewport.
-- Keep the desktop composition expansive and simplify mobile to three principal streams.
+- Keep the desktop composition expansive and simplify mobile to three principal streams, with at least two readable class labels attached to each path; reduce label size and detail without separating labels from their threads.
 - Ensure solid paths and stationary node markers have sufficient contrast in light mode; reserve high-intensity lime for the moving pulse.
 - Keep the headline and body copy scaled to the viewport, with compact spacing between eyebrow, heading, paragraph, CTAs and supporting labels.
 - Use existing CSS variables for parser surfaces so dark and light themes stay synchronized.
