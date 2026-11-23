@@ -32,7 +32,7 @@ const STATUS_STYLES = {
   rejected:
     "border-[#E5C7C2] bg-[#FBF0EE] text-[#9E5D54] dark:border-[#573A35] dark:bg-[#271815] dark:text-[#DCA49B] workspace-status-rejected",
   hidden:
-    "border-editor-border bg-editor-surface text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted" workspace-action-neutral,
+    "border-editor-border bg-editor-surface text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted",
   withdrawn:
     "border-editor-border bg-editor-surface text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted",
 };
@@ -417,7 +417,7 @@ export default function TestimonialQueueClient() {
                             </p>
 
                             <div className="mt-4 flex flex-wrap items-center gap-2">
-                              <span className="inline-flex items-center gap-1.5 rounded-md border border-editor-border bg-editor px-2 py-1 text-[9px] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted" workspace-action-neutral>
+                              <span className="inline-flex items-center gap-1.5 rounded-md border border-editor-border bg-editor px-2 py-1 text-[9px] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted">
                                 <FiShield aria-hidden="true" />
                                 {item.attributionConsent
                                   ? "Attribution consented"
