@@ -162,6 +162,13 @@ Guidance:
 - Use a whitespace-preserving pre/code presentation for complete component output.
 - Never add continuous decorative animation that competes with code.
 
+### Animated breadcrumbs
+
+- Use the shared `AnimatedBreadcrumbs` component for nested workspace and admin pages that expose breadcrumb navigation.
+- Each breadcrumb uses a semantic animated icon, a restrained hover/focus surface, and a one-shot animation when the current page mounts. The current crumb remains visually active after pointer exit and exposes `aria-current="page"`.
+- Ancestor crumbs remain real Next.js links. Keep separators decorative and hidden from assistive technology.
+- Breadcrumbs must wrap safely on narrow screens, preserve the page's existing heading hierarchy, and respect reduced-motion preferences.
+
 ### Animated icon interaction system
 
 Use `@animateicons/react/lucide` for semantic UI icons in the landing page, formatter tool, account menu and admin workspace when a matching icon exists. Do not replace functional controls, labels or accessible names with icons.

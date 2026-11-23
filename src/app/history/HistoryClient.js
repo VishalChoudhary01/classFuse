@@ -1,6 +1,8 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
+import { HistoryIcon, LayersIcon } from "@animateicons/react/lucide";
+import AnimatedBreadcrumbs from "@/app/components/layout/AnimatedBreadcrumbs";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -329,12 +331,13 @@ export default function HistoryClient() {
       <div className="mx-auto w-full max-w-[1180px]">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-2 flex items-center gap-2 font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-[#829076] dark:text-[#8C9A84]">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-lime" />
-              PERSONAL WORKSPACE
-              <span className="text-[#B3BBAE] dark:text-[#566252]">/</span>
-              HISTORY
-            </p>
+            <AnimatedBreadcrumbs
+              className="mb-2"
+              items={[
+                { href: "/tool", label: "Workspace", Icon: LayersIcon },
+                { label: "History", Icon: HistoryIcon, active: true },
+              ]}
+            />
 
             <h1 className="text-[25px] font-semibold leading-tight tracking-[-0.045em] text-foreground dark:text-dark-foreground sm:text-[30px]">
               Formatting history

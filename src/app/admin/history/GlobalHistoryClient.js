@@ -1,6 +1,8 @@
 "use client";
 
 import { motion } from "motion/react";
+import { HistoryIcon, LayersIcon, ShieldCheckIcon } from "@animateicons/react/lucide";
+import AnimatedBreadcrumbs from "@/app/components/layout/AnimatedBreadcrumbs";
 import { useCallback, useEffect, useState } from "react";
 import {
   FiChevronLeft,
@@ -185,10 +187,14 @@ export default function GlobalHistoryClient() {
       <div className="mx-auto w-full max-w-[1280px]">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-2 flex items-center gap-2 font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-[#829076] dark:text-[#8C9A84]">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-lime" />
-              CLASSFUSE / ADMIN / HISTORY
-            </p>
+            <AnimatedBreadcrumbs
+              className="mb-2"
+              items={[
+                { href: "/tool", label: "Workspace", Icon: LayersIcon },
+                { href: "/admin", label: "Admin", Icon: ShieldCheckIcon },
+                { label: "History", Icon: HistoryIcon, active: true },
+              ]}
+            />
             <h1 className="text-[27px] font-semibold leading-tight tracking-[-0.045em] text-foreground dark:text-dark-foreground sm:text-[30px]">
               Global formatting history
             </h1>
