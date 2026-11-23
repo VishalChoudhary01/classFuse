@@ -53,7 +53,7 @@ function ComparisonColumn({
         ease: EASE,
       }}
       className={
-        "group relative flex min-w-0 flex-col border p-5 sm:p-7 lg:p-8 " +
+        "group relative flex min-w-0 flex-col rounded-[4px] border p-5 sm:p-7 lg:p-8 " +
         (isFormatted
           ? "border-brand-lime/25 bg-brand-lime/[0.035] dark:border-brand-lime/20 dark:bg-brand-lime/[0.025]"
           : "border-border bg-surface-subtle/45 dark:border-dark-border dark:bg-dark-surface-subtle/35")
@@ -63,7 +63,7 @@ function ComparisonColumn({
         <div className="flex min-w-0 items-center gap-3">
           <span
             className={
-              "flex size-10 shrink-0 items-center justify-center border " +
+              "flex size-10 shrink-0 items-center justify-center rounded-[3px] border " +
               (isFormatted
                 ? "border-brand-lime/30 text-brand-text-green dark:text-brand-lime"
                 : "border-border text-foreground-muted dark:border-dark-border dark:text-dark-foreground-muted")

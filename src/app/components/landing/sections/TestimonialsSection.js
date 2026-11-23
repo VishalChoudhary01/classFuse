@@ -76,7 +76,7 @@ function TestimonialCard({ item, index, total, reduceMotion, direction }) {
           );
         }
       }}
-      className="relative min-h-[340px] cursor-grab touch-pan-y select-none rounded-[4px] border border-border bg-surface-subtle/55 p-6 active:cursor-grabbing dark:border-dark-border dark:bg-dark-surface-subtle/35 sm:min-h-[370px] sm:p-9 lg:p-11"
+      className="relative min-h-[290px] cursor-grab touch-pan-y select-none rounded-[4px] border border-border bg-surface-subtle/55 p-5 active:cursor-grabbing dark:border-dark-border dark:bg-dark-surface-subtle/35 sm:min-h-[315px] sm:p-7 lg:p-8"
       aria-label={`Testimonial ${index + 1} of ${total}`}
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-brand-lime/70 to-transparent" />
@@ -89,7 +89,7 @@ function TestimonialCard({ item, index, total, reduceMotion, direction }) {
         </span>
       </div>
 
-      <div className="mt-7 flex min-h-[175px] items-start gap-4 sm:mt-9 sm:gap-6">
+      <div className="mt-5 flex min-h-[125px] items-start gap-4 sm:mt-6 sm:min-h-[140px] sm:gap-5">
         <motion.span
           aria-hidden="true"
           initial={reduceMotion ? false : { opacity: 0, scale: 0.7, rotate: -12 }}
@@ -99,12 +99,12 @@ function TestimonialCard({ item, index, total, reduceMotion, direction }) {
         >
           “
         </motion.span>
-        <p className="max-w-[850px] text-pretty text-[clamp(1.2rem,2.4vw,2rem)] font-medium leading-[1.42] tracking-[-0.035em] text-foreground dark:text-dark-foreground sm:leading-[1.38]">
+        <p className="max-w-[780px] text-pretty text-[clamp(1.15rem,2vw,1.75rem)] font-medium leading-[1.42] tracking-[-0.035em] text-foreground dark:text-dark-foreground sm:leading-[1.38]">
           {item.content}
         </p>
       </div>
 
-      <div className="mt-8 flex items-center justify-between gap-4 border-t border-border pt-5 dark:border-dark-border sm:mt-9 sm:pt-6">
+      <div className="mt-6 flex items-center justify-between gap-4 border-t border-border pt-4 dark:border-dark-border sm:mt-7 sm:pt-5">
         <div className="flex min-w-0 items-center gap-3">
           {item.avatarUrl ? (
             <img
@@ -199,7 +199,7 @@ export default function TestimonialsSection() {
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="relative isolate overflow-hidden border-t border-border bg-background py-20 dark:border-dark-border dark:bg-dark-background sm:py-24 lg:py-32"
+      className="relative isolate overflow-hidden border-t border-border bg-background py-16 dark:border-dark-border dark:bg-dark-background sm:py-20 lg:py-24"
     >
       <div
         aria-hidden="true"
@@ -240,7 +240,7 @@ export default function TestimonialsSection() {
           </motion.div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-7 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_190px] lg:items-stretch lg:gap-10">
+        <div className="mx-auto mt-8 grid max-w-[1280px] grid-cols-1 gap-6 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_180px] lg:items-stretch lg:gap-8">
           <div className="min-w-0">
             <div className="relative overflow-hidden">
               <AnimatePresence mode="wait" initial={false} custom={direction}>

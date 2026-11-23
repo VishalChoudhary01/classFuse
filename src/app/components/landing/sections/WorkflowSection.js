@@ -62,7 +62,7 @@ function WorkflowStep({ step, index, reduceMotion }) {
       className="group relative min-w-0"
     >
       <div className="relative z-10 mb-6 flex items-center justify-between">
-        <span className="flex size-10 items-center justify-center border border-brand-lime/30 bg-background font-mono text-[10px] font-semibold tracking-[0.08em] text-brand-text-green transition-colors duration-300 group-hover:border-brand-lime/70 group-hover:bg-brand-lime/[0.09] dark:border-brand-lime/25 dark:bg-dark-background dark:text-brand-lime dark:group-hover:bg-brand-lime/[0.1]">
+        <span className="flex size-10 items-center justify-center rounded-[3px] border border-brand-lime/30 bg-background font-mono text-[10px] font-semibold tracking-[0.08em] text-brand-text-green transition-colors duration-300 group-hover:border-brand-lime/70 group-hover:bg-brand-lime/[0.09] dark:border-brand-lime/25 dark:bg-dark-background dark:text-brand-lime dark:group-hover:bg-brand-lime/[0.1]">
           {step.number}
         </span>
 

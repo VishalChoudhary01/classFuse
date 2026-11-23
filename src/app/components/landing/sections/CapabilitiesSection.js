@@ -76,7 +76,7 @@ function CapabilityArtwork({ kind }) {
   if (kind === "source") {
     return (
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_0.72fr]">
-        <div className="border border-editor-border bg-editor/80 p-3 dark:border-dark-editor-border dark:bg-dark-editor/80">
+        <div className="rounded-[3px] border border-editor-border bg-editor/80 p-3 dark:border-dark-editor-border dark:bg-dark-editor/80">
           <div className="mb-3 flex items-center gap-1.5">
             <span className="size-1.5 rounded-full bg-editor-code-danger/70 dark:bg-dark-editor-code-danger/70" />
             <span className="size-1.5 rounded-full bg-brand-gold/70" />
@@ -104,7 +104,7 @@ function CapabilityArtwork({ kind }) {
     return (
       <div className="flex flex-wrap items-center gap-1.5 border-l border-brand-lime/45 pl-3">
         {["md:grid-cols-2", "dark:bg-zinc-950", "[&>svg]:size-4", "hover:opacity-100"].map((token) => (
-          <span key={token} className="border border-editor-border bg-editor/70 px-2 py-1 font-mono text-[8px] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor/70 dark:text-dark-editor-text-muted">{token}</span>
+          <span key={token} className="rounded-[2px] border border-editor-border bg-editor/70 px-2 py-1 font-mono text-[8px] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor/70 dark:text-dark-editor-text-muted">{token}</span>
         ))}
       </div>
     );
@@ -115,7 +115,7 @@ function CapabilityArtwork({ kind }) {
       <div className="flex items-center gap-2 font-mono text-[8px]">
         <span className="text-foreground-subtle dark:text-dark-foreground-subtle">utilities</span>
         <span className="h-px min-w-3 flex-1 bg-border dark:bg-dark-border" />
-        <span className="border border-brand-lime/25 bg-brand-lime/[0.07] px-2 py-1 text-brand-text-green dark:text-brand-lime">order optional</span>
+        <span className="rounded-[2px] border border-brand-lime/25 bg-brand-lime/[0.07] px-2 py-1 text-brand-text-green dark:text-brand-lime">order optional</span>
       </div>
     );
   }
@@ -123,9 +123,9 @@ function CapabilityArtwork({ kind }) {
   if (kind === "duplicates") {
     return (
       <div className="flex items-center gap-2 font-mono text-[9px]">
-        <span className="border border-editor-code-danger/35 bg-editor-code-danger/[0.07] px-2 py-1 text-editor-code-danger dark:border-dark-editor-code-danger/35 dark:bg-dark-editor-code-danger/[0.07] dark:text-dark-editor-code-danger">gap-4 ×2</span>
+        <span className="rounded-[2px] border border-editor-code-danger/35 bg-editor-code-danger/[0.07] px-2 py-1 text-editor-code-danger dark:border-dark-editor-code-danger/35 dark:bg-dark-editor-code-danger/[0.07] dark:text-dark-editor-code-danger">gap-4 ×2</span>
         <span className="text-foreground-subtle dark:text-dark-foreground-subtle">→</span>
-        <span className="border border-brand-lime/25 bg-brand-lime/[0.07] px-2 py-1 text-brand-text-green dark:text-brand-lime">gap-4</span>
+        <span className="rounded-[2px] border border-brand-lime/25 bg-brand-lime/[0.07] px-2 py-1 text-brand-text-green dark:text-brand-lime">gap-4</span>
         <span className="ml-auto text-[8px] text-foreground-subtle dark:text-dark-foreground-subtle">opt-in</span>
       </div>
     );
@@ -176,7 +176,7 @@ function CapabilityCard({ capability, index, reduceMotion }) {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: reduceMotion ? 0 : 0.48, delay: reduceMotion ? 0 : index * 0.055, ease: EASE }}
       className={
-        "group relative flex min-w-0 flex-col overflow-hidden border border-border bg-surface/55 p-4 transition-colors duration-300 hover:border-brand-lime/35 hover:bg-surface dark:border-dark-border dark:bg-dark-surface/45 dark:hover:border-brand-lime/25 dark:hover:bg-dark-surface sm:p-5 " +
+        "group relative flex min-w-0 flex-col overflow-hidden rounded-[4px] border border-border bg-surface/55 p-4 transition-colors duration-300 hover:border-brand-lime/35 hover:bg-surface dark:border-dark-border dark:bg-dark-surface/45 dark:hover:border-brand-lime/25 dark:hover:bg-dark-surface sm:p-5 " +
         capability.className
       }
     >

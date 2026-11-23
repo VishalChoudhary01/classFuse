@@ -174,13 +174,19 @@ Keep the existing global Navbar and theme toggle. The landing page should not cr
 
 ## 3.3 Corner-radius consistency
 
-Use a restrained **4px radius** as the default for landing-page interactive surfaces and compact cards. Avoid leaving every card, button and control perfectly square.
+Use a restrained **2–4px radius system** across landing-page cards and interactive surfaces. Do not leave every bordered surface perfectly square, but keep the geometry crisp and editorial.
 
-- Buttons, icon buttons, selectable controls and compact progress selectors: `rounded-[4px]`.
-- Editorial cards and comparison surfaces: `rounded-[4px]` where a contained surface is used.
-- Larger ambient artwork and avatars may retain their intentional circular geometry.
+- Small utility chips, code labels and tiny icon tiles: `rounded-[2px]`.
+- Number markers, icon tiles and active selectable rows/tabs: `rounded-[3px]`.
+- Main cards, editor/example panels and comparison surfaces: `rounded-[4px]`.
+- Buttons and navigation controls: `rounded-[3px]` or `rounded-[4px]`, depending on their visual size.
+- Larger ambient artwork and avatars may retain intentional circular geometry.
 - Do not introduce large pill radii or generic 12–24px SaaS card rounding.
 - Keep borders, spacing and typography doing most of the visual work; the small radius should soften corners without changing the editorial design direction.
+
+### Testimonial scale
+
+Keep the testimonial presentation editorial and restrained rather than allowing it to dominate the section. Target a compact card with approximately 290px minimum height on mobile and 315px on larger screens, allowing longer approved quotes to expand naturally. Use a narrower centered content region (about 1280px maximum), moderate internal padding and a quote size that does not overpower the author attribution. Reduce excess section whitespace while preserving comfortable reading space.
 
 ## 4. Section specifications: layout, final copy, layering and motion
 

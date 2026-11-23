@@ -67,7 +67,7 @@ function ProofPoint({ point, index, shouldReduceMotion }) {
           / {point.number}
         </span>
 
-        <span className="flex size-10 items-center justify-center border border-brand-lime/20 bg-brand-lime/[0.07] text-brand-text-green transition-colors duration-300 group-hover:border-brand-lime/40 group-hover:bg-brand-lime/[0.12] dark:text-brand-lime">
+        <span className="flex size-10 items-center justify-center rounded-[3px] border border-brand-lime/20 bg-brand-lime/[0.07] text-brand-text-green transition-colors duration-300 group-hover:border-brand-lime/40 group-hover:bg-brand-lime/[0.12] dark:text-brand-lime">
           <Icon
             ref={ref}
             size={22}
