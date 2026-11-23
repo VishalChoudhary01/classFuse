@@ -22,14 +22,26 @@ export async function GET(request) {
     });
   } catch (error) {
     if (error?.code === "UNAUTHENTICATED") {
-      return NextResponse.json({ error: "Sign in to access the admin workspace." }, { status: 401 });
+      return NextResponse.json(
+        { error: "Sign in to access the admin workspace." },
+        { status: 401 },
+      );
     }
 
     if (error?.code === "FORBIDDEN") {
-      return NextResponse.json({ error: "Administrator access required." }, { status: 403 });
+      return NextResponse.json(
+        { error: "Administrator access required." },
+        { status: 403 },
+      );
     }
 
-    console.error("[ClassFuse] Admin history list failed:", error?.name || "UnknownError");
-    return NextResponse.json({ error: "Global history could not be loaded." }, { status: 503 });
+    console.error(
+      "[ClassFuse] Admin history list failed:",
+      error?.name || "UnknownError",
+    );
+    return NextResponse.json(
+      { error: "Global history could not be loaded." },
+      { status: 503 },
+    );
   }
 }
