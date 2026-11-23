@@ -93,7 +93,7 @@ function getBezierAnchor(start, controlOne, controlTwo, end, progress) {
   return {
     x,
     y: y - 15,
-    angle: Math.max(-12, Math.min(12, (Math.atan2(dy, dx) * 180) / Math.PI)),
+    angle: Number(Math.max(-12, Math.min(12, (Math.atan2(dy, dx) * 180) / Math.PI)).toFixed(2)),
   };
 }
 
@@ -149,6 +149,9 @@ function StreamClassLabels({ stream, active, compact, side }) {
           ease: "linear",
           times: [0, 0.31, 0.39, 0.48, 0.78, 0.94, 1],
         };
+
+        // Keep text at a local origin; move its parent group to the path anchor.
+        // This prevents absolute SVG coordinates from being added twice.
         const initial = isInput
           ? { opacity: 0, x: anchor.x - 8, y: anchor.y + 2 }
           : { opacity: 0, x: anchor.x - 24, y: anchor.y + 2 };
@@ -169,30 +172,33 @@ function StreamClassLabels({ stream, active, compact, side }) {
             : { opacity: 0.96, x: anchor.x, y: anchor.y };
 
         return (
-          <motion.text
+          <motion.g
             key={stream.id + "-" + side + "-" + index}
-            x={anchor.x}
-            y={anchor.y}
-            textAnchor="middle"
-            transform={"rotate(" + anchor.angle + " " + anchor.x + " " + anchor.y + ")"}
-            fill={
-              isInput
-                ? token.duplicate
-                  ? "var(--hero-token-duplicate)"
-                  : "var(--hero-token-source)"
-                : "var(--hero-token-output)"
-            }
             initial={initial}
             animate={animate}
             transition={isInput ? inputTransition : outputTransition}
             style={
               isInput
-                ? {}
+                ? undefined
                 : { filter: "drop-shadow(0 0 2px var(--hero-token-output-glow))" }
             }
           >
-            {token.value || token}
-          </motion.text>
+            <text
+              x="0"
+              y="0"
+              textAnchor="middle"
+              transform={"rotate(" + anchor.angle + ")"}
+              fill={
+                isInput
+                  ? token.duplicate
+                    ? "var(--hero-token-duplicate)"
+                    : "var(--hero-token-source)"
+                  : "var(--hero-token-output)"
+              }
+            >
+              {token.value || token}
+            </text>
+          </motion.g>
         );
       })}
     </g>
