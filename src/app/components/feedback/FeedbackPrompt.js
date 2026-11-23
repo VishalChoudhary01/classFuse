@@ -42,9 +42,10 @@ export default function FeedbackPrompt() {
   const closeIconRef = useRef(null);
   const [closeInteracting, setCloseInteracting] = useState(false);
 
-  const isFeedbackPage = pathname === "/settings/testimonial" ||
+  const isFeedbackPage =
+    pathname === "/settings/testimonial" ||
     pathname?.startsWith("/settings/testimonial/");
-  const isAdminPage = pathname === "/admin" || pathname?.startsWith("/admin/");
+  const isEligibleSurface = pathname === "/" || pathname === "/tool";
 
   useEffect(() => {
     if (!storageKey || !isFeedbackPage) return;
@@ -61,8 +62,7 @@ export default function FeedbackPrompt() {
 
     if (
       status !== "authenticated" ||
-      !identity ||
-      session?.user?.role === "admin"
+      !identity
     ) {
       return undefined;
     }
@@ -108,8 +108,8 @@ export default function FeedbackPrompt() {
       !eligible ||
       status !== "authenticated" ||
       !storageKey ||
-      isFeedbackPage ||
-      isAdminPage
+      !isEligibleSurface ||
+      isFeedbackPage
     ) {
       return undefined;
     }
@@ -124,7 +124,7 @@ export default function FeedbackPrompt() {
     return () => window.clearTimeout(timerId);
   }, [
     eligible,
-    isAdminPage,
+    isEligibleSurface,
     isFeedbackPage,
     pathname,
     status,
@@ -176,7 +176,7 @@ export default function FeedbackPrompt() {
 
   return (
     <AnimatePresence initial={false}>
-      {visible && !isFeedbackPage && !isAdminPage && (
+      {visible && isEligibleSurface && !isFeedbackPage && (
         <motion.aside
           key={storageKey}
           {...motionState}
