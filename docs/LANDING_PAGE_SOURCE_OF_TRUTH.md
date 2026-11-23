@@ -172,62 +172,70 @@ Keep the existing global Navbar and theme toggle. The landing page should not cr
 
 ---
 
-## 3.3 Corner-radius consistency — global landing-page standard
+## 3.3 Global corner-radius system — mandatory across ClassFuse
 
-This radius system is **global and mandatory across the complete landing page, from the Hero through the Final CTA, inclusive**. Apply the same behavior in every section and every nested component; do not invent a different corner style for an individual section or visual.
+This is the **single authoritative radius system for the entire ClassFuse product**. It applies to the public landing page, formatter tool/workspace, and admin pages. It supersedes every older radius instruction in this document, including any earlier 2px–4px or 3px-only guidance. Do not reintroduce sharp 3px surfaces or choose radii ad hoc.
 
-**Rendered section scope (in page order):**
-1. Hero
-2. Product Proof — Beyond class strings
-3. Component Demo
-4. Workflow
-5. Capabilities — The details
-6. Use Cases — Made for component work
-7. Tailwind Syntax
-8. Source Preservation
-9. Testimonials
-10. FAQ
-11. Final CTA
+**Rollout order:** apply and visually audit the landing page first (Hero through Final CTA, including the reveal footer). Once the landing page is consistent, carry the same tokens and behavior into the formatter tool/workspace, then admin pages. The product-wide standard is defined now; the implementation priority is landing page first.
 
-This includes the smaller parts inside those sections: editor panels, preview surfaces, example windows, feature cards, comparison cards, selectable/active tabs, accordion rows, icon buttons, primary/secondary CTAs, status chips and navigation controls.
+### Radius tokens
 
-### Radius hierarchy
+Use these exact values for UI surfaces. Prefer shared CSS variables/design tokens where the project supports them; otherwise use the matching Tailwind arbitrary-value class. Avoid generic radius utilities when they obscure the intended token.
 
-Use exact pixel radii rather than Tailwind's generic `rounded-md`, `rounded-lg`, `rounded-xl` or `rounded-2xl` utilities for landing-page UI surfaces.
-
-| UI element | Standard | Tailwind class |
+| UI element | Standard radius | Tailwind class |
 |---|---:|---|
-| Cards, feature cards, proof cards and comparison cards | **3px** | `rounded-[3px]` |
-| Primary and secondary buttons, icon buttons and inline action controls | **3px** | `rounded-[3px]` |
-| Tabs, active tabs, selectable rows and accordion controls | **3px** | `rounded-[3px]` |
-| Icon tiles, step markers and compact UI controls | **3px** | `rounded-[3px]` |
-| Tiny chips, code labels, status tags and metadata markers | **2px** | `rounded-[2px]` |
-| Outer shell around a composite editor/demo with nested clipped surfaces | **4px maximum** | `rounded-[4px]` |
+| Large section cards, feature cards, proof cards, comparison cards and testimonial surfaces | **12px** | `rounded-[12px]` |
+| Editor/workspace panels, code previews, demo windows and nested content panels | **10px** | `rounded-[10px]` |
+| Primary and secondary buttons, icon buttons and prominent action controls | **8px** | `rounded-[8px]` |
+| Tabs, active tabs, segmented controls, selectable rows and accordion triggers | **7px** | `rounded-[7px]` |
+| Chips, badges, status labels, metadata tags and compact filter controls | **6px** | `rounded-[6px]` |
+| Tiny decorative indicators and compact non-interactive marks | **4px** | `rounded-[4px]` |
 
-### Consistency rules
+Circular avatars, status dots, toggle knobs, parser apertures, orbits and intentionally circular artwork remain circular. Do not force these primitives into the radius scale.
 
-- **3px is the default**, including the active/selected state. Active, hover, focus and pressed states change color, border, background or motion—not the radius.
-- Primary actions must not be rounder than secondary actions. Keep the same 3px geometry across the CTA hierarchy; show hierarchy through fill, contrast, weight and spacing.
-- A card containing inner elements remains 3px. Only a true outer shell that clips multiple nested surfaces may use 4px; do not apply 4px to all cards inside it.
-- The 2px treatment is reserved for micro elements. Do not use it for full-size cards, tabs or buttons.
-- Circular avatars, dots, status indicators, orbits, parser apertures, ambient glow shapes and deliberately circular artwork retain their intentional geometry. These are visual primitives, not card/button exceptions.
-- Keep focus indicators visible and theme-aware. A focus ring may extend beyond the rounded edge; never hide it with clipping.
-- Maintain the same radius in light and dark themes. Theme changes must not alter geometry.
-- Do not make a surface look like a button unless it is genuinely interactive. Radius consistency does not justify adding fake click affordances.
-- When implementing or refining any section from Hero to Final CTA, check every card, button, tab, active tab and nested panel against this table before committing.
+### Non-negotiable consistency rules
 
-### Rendered UI radius audit — applied
+- Apply the same radius token to default, hover, focus, active, selected, pressed, loading and disabled states. States may change color, border, background, elevation or motion; they must not jump to a different radius.
+- Primary buttons may use stronger fill, contrast, typography and spacing than secondary buttons, but both use the **8px** button radius. Do not use pill-shaped CTAs.
+- Cards use **12px** consistently across sections. Do not mix sharp cards with rounded cards in the same visual family.
+- Nested editor/demo panels use **10px**. If a nested panel is itself a card, use the card token only when its visual role is genuinely a standalone card.
+- Tabs and accordion controls use **7px**, including their active state. Chips and badges use **6px**; do not leave them as tiny 2px rectangles or turn them into full pills.
+- The outer edge of a grouped control may follow its parent panel radius, while each individual control follows its own token. Avoid doubled borders and awkward nested corner collisions.
+- Keep the geometry identical in light and dark themes. Theme changes affect surface, border and contrast—not radius.
+- Preserve visible keyboard focus rings. Do not clip focus indicators to make corners appear cleaner.
+- Do not make informational surfaces look clickable. Apply the card radius without inventing hover affordances or button behavior.
+- Avoid excessive rounding: no `rounded-full` for cards, tabs, chips or standard buttons. Reserve full circles for genuinely circular primitives.
+- Review responsive layouts at desktop, tablet and mobile. Radius must remain consistent and should not change at breakpoints.
+- Do not alter scroll architecture, section composition, animation choreography, footer reveal behavior or product functionality as part of a radius-only refinement.
+- Before marking any page complete, inspect every visible card, panel, button, tab, chip, accordion trigger, menu surface and nested preview against this table.
 
-The radius standard has been audited against rendered section components. The Hero status label and shared CTA buttons use 3px; the Hero workplace visual uses 3px; Product Proof cards already use 3px; Component Demo parser selector and option tabs use 3px; Capabilities cards, Source Preservation cards, Testimonial card/navigation controls, FAQ active rows and controls, Tailwind Syntax demo surfaces, Use Case preview surfaces, and Final CTA panel/action use 3px. Micro labels remain 2px where intentionally compact. Circular avatars, status dots, glow fields and decorative circles remain circular. Formatter sample source strings are intentionally not rewritten merely to match landing-page chrome.
+### Landing-page implementation scope — first priority
 
-### Footer boundary
+Apply the system in page order across:
+1. Hero and its CTA/status label/workplace visual.
+2. Product Proof — Beyond class strings.
+3. Component Demo, including editor, preview and parser tabs.
+4. Workflow cards and controls.
+5. Capabilities — The details.
+6. Use Cases — Made for component work.
+7. Tailwind Syntax.
+8. Source Preservation.
+9. Testimonials.
+10. FAQ.
+11. Final CTA.
+12. Scroll-revealed footer, including its actual controls.
 
-The scroll-revealed footer remains a separate, intentional layered composition beneath the Final CTA. Preserve its fixed layer, reveal spacer and scroll-based animation architecture. Footer links and any actual controls should still use the 3px interactive radius where a radius is needed; decorative circles and artwork retain their shape.
+The landing page must be audited in both themes and at desktop/tablet/mobile widths. Keep its current scroll-based motion and layered reveal footer intact.
 
+### Formatter tool and admin rollout — after landing page
 
-### Testimonial scale
+The same radius tokens are mandatory for the formatter tool/workspace and admin pages. Apply them to editor surfaces, output panels, history cards, dialogs, dropdowns, tabs, buttons, filters, form controls, tables, empty states and admin cards. Do not start this rollout until the landing-page radius pass is complete. Preserve all existing formatter, authentication, history, API and admin behavior; this is a visual consistency pass, not a functional redesign.
 
-Keep the testimonial presentation editorial and restrained rather than allowing it to dominate the section. Target a compact card with approximately 290px minimum height on mobile and 315px on larger screens, allowing longer approved quotes to expand naturally. Use a narrower centered content region (about 1280px maximum), moderate internal padding and a quote size that does not overpower the author attribution. Reduce excess section whitespace while preserving comfortable reading space.
+### Migration note
+
+Older section specifications below may contain references to the previous 3px system. **This section takes precedence.** When a section is next refined, update its implementation and any nearby stale wording to the tokens above. Do not interpret an older 3px mention as an exception.
+
+---
 
 ## 4. Section specifications: layout, final copy, layering and motion
 
