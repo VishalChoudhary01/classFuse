@@ -4,23 +4,18 @@ import { motion } from "motion/react";
 import Link from "next/link";
 
 import usePageTransition from "@/app/hooks/usePageTransition";
+import {
+  CTA_BUTTON_BASE_CLASSES,
+  CTA_BUTTON_GLOW_CLASS,
+  CTA_BUTTON_OUTLINE_CLASSES,
+  CTA_BUTTON_PRIMARY_CLASSES,
+} from "./ctaButtonStyles.js";
 
 const MotionLink = motion.create(Link);
 
 const variants = {
-  primary: `
-    border border-transparent
-    bg-foreground dark:bg-dark-foreground
-    text-background dark:text-dark-background
-    shadow-sm hover:shadow-md
-  `,
-
-  outline: `
-    border border-border dark:border-dark-border
-    bg-transparent
-    text-foreground dark:text-dark-foreground
-    hover:bg-surface dark:hover:bg-dark-surface
-  `,
+  primary: CTA_BUTTON_PRIMARY_CLASSES,
+  outline: CTA_BUTTON_OUTLINE_CLASSES,
 };
 
 const iconHoverClasses = {
@@ -105,19 +100,8 @@ export default function CTALinkButton({
         ease: "easeOut",
       }}
       className={`
-        group relative flex h-11
-        items-center justify-center gap-2
-        overflow-hidden rounded-lg px-5
-        text-[13px] font-semibold
-
-        transition-[background-color,border-color,box-shadow]
-        duration-200
-
-        focus-visible:outline-none
-        focus-visible:ring-2
-        focus-visible:ring-focus/50
-        dark:focus-visible:ring-dark-focus/50
-
+        ${CTA_BUTTON_BASE_CLASSES}
+        h-11 px-5 text-[13px]
         ${variants[variant] ?? variants.primary}
         ${className}
       `}
@@ -126,13 +110,7 @@ export default function CTALinkButton({
       {variant === "primary" && (
         <span
           aria-hidden="true"
-          className="
-            absolute inset-0
-            bg-brand-gradient
-            opacity-0
-            transition-opacity duration-300
-            group-hover:opacity-100
-          "
+          className={CTA_BUTTON_GLOW_CLASS}
         />
       )}
 

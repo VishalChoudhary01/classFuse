@@ -284,7 +284,7 @@ export default function TestimonialQueueClient() {
               type="button"
               onClick={loadQueue}
               disabled={isLoading}
-              className="inline-flex h-9 items-center gap-2 rounded-lg border border-editor-border bg-editor-surface px-3 text-[10.5px] font-medium text-editor-text-muted transition-colors hover:border-[#AFC48B] dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted"
+              className="inline-flex h-9 items-center gap-2 rounded-lg border border-editor-border bg-editor-surface px-3 text-[10.5px] font-medium text-editor-text-muted transition-colors hover:border-[#AFC48B] dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted workspace-action-neutral"
             >
               <FiRefreshCw
                 aria-hidden="true"
@@ -325,8 +325,8 @@ export default function TestimonialQueueClient() {
                     aria-pressed={status === filter.value}
                     className={`h-8 rounded-md border px-2.5 text-[10px] font-medium transition-colors ${
                       status === filter.value
-                        ? "border-[#AFC48B] bg-[#F1F6E9] text-[#4D6534] dark:border-[#526640] dark:bg-[#1C2819] dark:text-[#C0D69D]"
-                        : "border-transparent text-editor-text-muted hover:border-editor-border hover:bg-editor dark:text-dark-editor-text-muted dark:hover:border-dark-editor-border dark:hover:bg-dark-editor"
+                        ? "border-[#AFC48B] bg-[#F1F6E9] text-[#4D6534] dark:border-[#526640] dark:bg-[#1C2819] dark:text-[#C0D69D] workspace-action-primary"
+                        : "border-transparent text-editor-text-muted hover:border-editor-border hover:bg-editor dark:text-dark-editor-text-muted dark:hover:border-dark-editor-border dark:hover:bg-dark-editor workspace-action-neutral"
                     }`}
                   >
                     {filter.label}
@@ -355,7 +355,7 @@ export default function TestimonialQueueClient() {
 
                 <button
                   type="submit"
-                  className="inline-flex h-8 items-center justify-center rounded-md border border-editor-border bg-editor-surface px-2.5 text-[10px] font-medium text-editor-text-muted transition-colors hover:border-[#AFC48B] dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted"
+                  className="inline-flex h-8 items-center justify-center rounded-md border border-editor-border bg-editor-surface px-2.5 text-[10px] font-medium text-editor-text-muted transition-colors hover:border-[#AFC48B] dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted workspace-action-neutral"
                 >
                   Search
                 </button>
@@ -560,7 +560,7 @@ export default function TestimonialQueueClient() {
                   setPage((currentPage) => Math.max(1, currentPage - 1))
                 }
                 aria-label="Previous page"
-                className="flex h-8 w-8 items-center justify-center rounded-md border border-editor-border bg-editor text-editor-text-muted transition-colors hover:border-[#AFC48B] disabled:cursor-not-allowed disabled:opacity-40 dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted"
+                className="flex h-8 w-8 items-center justify-center rounded-md border border-editor-border bg-editor text-editor-text-muted transition-colors hover:border-[#AFC48B] disabled:cursor-not-allowed disabled:opacity-40 dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted workspace-action-neutral"
               >
                 <FiChevronLeft aria-hidden="true" />
               </button>
@@ -574,7 +574,7 @@ export default function TestimonialQueueClient() {
                 disabled={page >= pagination.totalPages || isLoading}
                 onClick={() => setPage((currentPage) => currentPage + 1)}
                 aria-label="Next page"
-                className="flex h-8 w-8 items-center justify-center rounded-md border border-editor-border bg-editor text-editor-text-muted transition-colors hover:border-[#AFC48B] disabled:cursor-not-allowed disabled:opacity-40 dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted"
+                className="flex h-8 w-8 items-center justify-center rounded-md border border-editor-border bg-editor text-editor-text-muted transition-colors hover:border-[#AFC48B] disabled:cursor-not-allowed disabled:opacity-40 dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted workspace-action-neutral"
               >
                 <FiChevronRight aria-hidden="true" />
               </button>

@@ -22,6 +22,11 @@ import {
 import { useAuthModal } from "@/app/components/auth/AuthModalProvider";
 import BrandInfo from "@/app/components/UI/BrandInfo";
 import Logo from "@/app/components/UI/Logo";
+import {
+  CTA_BUTTON_BASE_CLASSES,
+  CTA_BUTTON_GLOW_CLASS,
+  CTA_BUTTON_PRIMARY_CLASSES,
+} from "@/app/components/UI/ctaButtonStyles.js";
 import ThemeToggle from "@/app/components/UI/ThemeToggle";
 import usePageTransition from "@/app/hooks/usePageTransition";
 import { useFormatterDraft } from "@/app/Provider/FormatterDraftProvider";
@@ -190,6 +195,7 @@ export default function Navbar() {
                         exit={{ opacity: 0, y: 4, scale: 0.98 }}
                         transition={{ duration: 0.15 }}
                         id="profile-menu"
+                        data-lenis-prevent
                         role="menu"
                         aria-label="Account menu"
                         className="absolute right-0 top-[calc(100%+8px)] z-50 max-h-[70vh] w-[min(240px,calc(100vw-24px))] overflow-y-auto overscroll-contain touch-pan-y rounded-xl border border-[#DDE4D8] bg-[#FBFCF9] p-1.5 shadow-[0_12px_34px_rgba(17,25,14,0.14)] dark:border-[#303A30] dark:bg-[#121812] dark:shadow-[0_14px_38px_rgba(0,0,0,0.42)]"
@@ -278,9 +284,10 @@ export default function Navbar() {
                     whileHover={{ y: -1 }}
                     whileTap={{ scale: 0.97 }}
                     onClick={() => openAuth("login")}
-                    className="flex h-9 items-center justify-center rounded-lg border border-[#A8C83A] bg-brand-lime px-4 text-[11px] font-semibold text-[#202816] shadow-[0_2px_8px_rgba(111,143,31,0.16)] transition-[transform,background-color,box-shadow] duration-150 hover:bg-[#C0E34C] hover:shadow-[0_4px_12px_rgba(111,143,31,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/35 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#090B09]"
+                    className={`${CTA_BUTTON_BASE_CLASSES} h-9 px-4 text-[11px] ${CTA_BUTTON_PRIMARY_CLASSES}`}
                   >
-                    Sign In
+                    <span aria-hidden="true" className={CTA_BUTTON_GLOW_CLASS} />
+                    <span className="relative z-10">Sign In</span>
                   </motion.button>
                 : <span
                     aria-hidden="true"

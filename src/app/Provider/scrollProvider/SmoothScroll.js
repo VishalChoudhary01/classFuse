@@ -14,6 +14,7 @@ export default function SmoothScroll({ children }) {
       gestureOrientation: "vertical",
 
       smoothWheel: true,
+      allowNestedScroll: true,
 
       wheelMultiplier: 0.9,
 

@@ -5,6 +5,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import {
+  CTA_BUTTON_BASE_CLASSES,
+  CTA_BUTTON_GLOW_CLASS,
+  CTA_BUTTON_PRIMARY_CLASSES,
+} from "@/app/components/UI/ctaButtonStyles.js";
+import {
   useCallback,
   useEffect,
   useOptimistic,
@@ -479,14 +484,17 @@ export default function TestimonialClient() {
                         content.trim().length < 20 ||
                         content.trim().length > 1200
                       }
-                      className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[#AFC48B] bg-[#F1F6E9] px-3.5 text-[10.5px] font-semibold text-[#4D6534] transition-colors hover:border-[#94AF68] hover:bg-[#EAF2DE] disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#526640] dark:bg-[#1C2819] dark:text-[#C0D69D] dark:hover:border-[#6B8652] dark:hover:bg-[#22311D] workspace-action-primary"
+                      className={`${CTA_BUTTON_BASE_CLASSES} h-9 px-3.5 text-[10.5px] ${CTA_BUTTON_PRIMARY_CLASSES} disabled:cursor-not-allowed disabled:opacity-50`}
                     >
-                      <FiSend aria-hidden="true" />
-                      {isPending
-                        ? "Saving..."
-                        : hasActiveTestimonial
-                          ? "Save and resubmit"
-                          : "Submit for review"}
+                      <span aria-hidden="true" className={CTA_BUTTON_GLOW_CLASS} />
+                      <FiSend aria-hidden="true" className="relative z-10" />
+                      <span className="relative z-10">
+                        {isPending
+                          ? "Saving..."
+                          : hasActiveTestimonial
+                            ? "Save and resubmit"
+                            : "Submit for review"}
+                      </span>
                     </button>
 
                     {canWithdraw && (

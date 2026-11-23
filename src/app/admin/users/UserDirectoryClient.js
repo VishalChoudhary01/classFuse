@@ -326,7 +326,7 @@ export default function UserDirectoryClient() {
               type="button"
               onClick={loadUsers}
               disabled={isLoading}
-              className="inline-flex h-9 items-center gap-2 rounded-lg border border-editor-border bg-editor-surface px-3 text-[10.5px] font-medium text-editor-text-muted hover:border-[#AFC48B] disabled:opacity-50 dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted"
+              className="inline-flex h-9 items-center gap-2 rounded-lg border border-editor-border bg-editor-surface px-3 text-[10.5px] font-medium text-editor-text-muted hover:border-[#AFC48B] disabled:opacity-50 dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted workspace-action-neutral"
             >
               <FiRefreshCw
                 aria-hidden="true"
@@ -427,14 +427,14 @@ export default function UserDirectoryClient() {
               </label>
               <button
                 type="submit"
-                className="h-8 rounded-md border border-editor-border bg-editor-surface px-2.5 text-[10px] font-medium text-editor-text-muted hover:border-[#AFC48B] dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted"
+                className="h-8 rounded-md border border-editor-border bg-editor-surface px-2.5 text-[10px] font-medium text-editor-text-muted hover:border-[#AFC48B] dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted workspace-action-neutral"
               >
                 Search
               </button>
             </form>
           </div>
 
-          <div className="overflow-x-auto">
+          <div data-lenis-prevent-horizontal className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left">
               <thead className="border-b border-editor-border bg-editor-surface-subtle dark:border-dark-editor-border dark:bg-dark-editor-surface-subtle">
                 <tr className="font-mono text-[8px] uppercase tracking-[0.1em] text-editor-text-muted dark:text-dark-editor-text-muted">
@@ -514,7 +514,7 @@ export default function UserDirectoryClient() {
                           <button
                             type="button"
                             onClick={() => loadDetail(user.id)}
-                            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-editor-border bg-editor-surface px-2.5 text-[10px] font-medium text-editor-text-muted hover:border-[#AFC48B] dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted"
+                            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-editor-border bg-editor-surface px-2.5 text-[10px] font-medium text-editor-text-muted hover:border-[#AFC48B] dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted workspace-action-neutral"
                           >
                             View
                             <FiArrowUpRight aria-hidden="true" />
@@ -555,7 +555,7 @@ export default function UserDirectoryClient() {
                     setRole("all");
                     setPage(1);
                   }}
-                  className="mt-3 h-8 rounded-md border border-editor-border bg-editor-surface px-3 text-[10px] font-medium text-editor-text-muted transition-colors hover:border-[#AFC48B] dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted"
+                  className="mt-3 h-8 rounded-md border border-editor-border bg-editor-surface px-3 text-[10px] font-medium text-editor-text-muted transition-colors hover:border-[#AFC48B] dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted workspace-action-neutral"
                 >
                   Clear filters
                 </button>
@@ -602,7 +602,7 @@ export default function UserDirectoryClient() {
                 disabled={page >= pagination.totalPages || isLoading}
                 onClick={() => setPage((current) => current + 1)}
                 aria-label="Next page"
-                className="flex h-8 w-8 items-center justify-center rounded-md border border-editor-border bg-editor text-editor-text-muted disabled:opacity-40 dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted"
+                className="flex h-8 w-8 items-center justify-center rounded-md border border-editor-border bg-editor text-editor-text-muted disabled:opacity-40 dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted workspace-action-neutral"
               >
                 <FiChevronRight aria-hidden="true" />
               </button>

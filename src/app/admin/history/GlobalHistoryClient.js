@@ -280,7 +280,7 @@ export default function GlobalHistoryClient() {
             </div>
           </form>
 
-          <div className="overflow-x-auto">
+          <div data-lenis-prevent-horizontal className="overflow-x-auto">
             <table className="w-full min-w-[850px] text-left">
               <thead className="border-b border-editor-border bg-editor-surface-subtle dark:border-dark-editor-border dark:bg-dark-editor-surface-subtle">
                 <tr className="font-mono text-[8px] uppercase tracking-[0.1em] text-editor-text-muted dark:text-dark-editor-text-muted">
@@ -383,7 +383,7 @@ export default function GlobalHistoryClient() {
                 disabled={page <= 1 || isLoading}
                 onClick={() => setPage((current) => Math.max(1, current - 1))}
                 aria-label="Previous page"
-                className="flex h-8 w-8 items-center justify-center rounded-md border border-editor-border bg-editor text-editor-text-muted disabled:opacity-40 dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted"
+                className="flex h-8 w-8 items-center justify-center rounded-md border border-editor-border bg-editor text-editor-text-muted disabled:opacity-40 dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted workspace-action-neutral"
               >
                 <FiChevronLeft aria-hidden="true" />
               </button>
@@ -395,7 +395,7 @@ export default function GlobalHistoryClient() {
                 disabled={page >= pagination.totalPages || isLoading}
                 onClick={() => setPage((current) => current + 1)}
                 aria-label="Next page"
-                className="flex h-8 w-8 items-center justify-center rounded-md border border-editor-border bg-editor text-editor-text-muted disabled:opacity-40 dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted"
+                className="flex h-8 w-8 items-center justify-center rounded-md border border-editor-border bg-editor text-editor-text-muted disabled:opacity-40 dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted workspace-action-neutral"
               >
                 <FiChevronRight aria-hidden="true" />
               </button>
@@ -460,7 +460,8 @@ export default function GlobalHistoryClient() {
                         <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.1em] text-editor-text-muted dark:text-dark-editor-text-muted">
                           Original input
                         </p>
-                        <pre className="classfuse-scrollbar max-h-[420px] overflow-auto whitespace-pre-wrap break-words font-mono text-[10px] leading-[1.7] text-editor-text dark:text-dark-editor-text">
+                        <pre data-lenis-prevent
+                            className="classfuse-scrollbar max-h-[420px] overflow-auto whitespace-pre-wrap break-words font-mono text-[10px] leading-[1.7] text-editor-text dark:text-dark-editor-text">
                           {detail.originalInput || "No source saved."}
                         </pre>
                       </div>
@@ -468,7 +469,8 @@ export default function GlobalHistoryClient() {
                         <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.1em] text-editor-text-muted dark:text-dark-editor-text-muted">
                           Formatted output
                         </p>
-                        <pre className="classfuse-scrollbar max-h-[420px] overflow-auto whitespace-pre-wrap break-words font-mono text-[10px] leading-[1.7] text-editor-text dark:text-dark-editor-text">
+                        <pre data-lenis-prevent
+                            className="classfuse-scrollbar max-h-[420px] overflow-auto whitespace-pre-wrap break-words font-mono text-[10px] leading-[1.7] text-editor-text dark:text-dark-editor-text">
                           {detail.formattedOutput ||
                             "No formatted output saved."}
                         </pre>

@@ -105,7 +105,7 @@ function DialogFrame({ children, onClose, labelledBy }) {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 8, scale: 0.99 }}
           transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="my-auto w-full max-w-[720px] overflow-hidden rounded-[16px] border border-editor-border bg-editor shadow-[0_24px_80px_rgba(8,15,7,0.24)] dark:border-[#293329] dark:bg-[#101510] dark:shadow-[0_30px_90px_rgba(0,0,0,0.5)]"
+          className="my-auto w-full max-w-[720px] overflow-hidden rounded-[16px] border border-editor-border bg-editor shadow-[0_20px_64px_rgba(8,15,7,0.16)] dark:border-[#293329] dark:bg-[#101510] dark:shadow-[0_24px_72px_rgba(0,0,0,0.42)]"
         >
           {children}
         </motion.section>
@@ -116,14 +116,14 @@ function DialogFrame({ children, onClose, labelledBy }) {
 
 function DialogHeader({ title, id, onClose }) {
   return (
-    <div className="flex items-center justify-between border-b border-editor-border bg-editor-surface px-4 py-3.5 dark:border-[#252D25] sm:px-5">
+    <div className="flex items-center justify-between border-b border-editor-border bg-editor-surface px-4 py-3.5 text-editor-text dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text sm:px-5">
       <div>
         <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#879181] dark:text-[#7A8777]">
           CLASSFUSE / HISTORY
         </p>
         <h2
           id={id}
-          className="mt-1 text-[15px] font-semibold tracking-[-0.02em] text-[#263023] dark:text-[#E8EEE5]"
+          className="mt-1 text-[15px] font-semibold tracking-[-0.02em] text-editor-text dark:text-dark-editor-text"
         >
           {title}
         </h2>
@@ -554,7 +554,8 @@ export default function HistoryClient() {
               <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.12em] text-[#899284] dark:text-[#899686]">
                 ORIGINAL SOURCE
               </p>
-              <pre className="classfuse-scrollbar max-h-[260px] overflow-auto whitespace-pre-wrap break-words rounded-lg border border-editor-border bg-editor-surface px-3.5 py-3 font-mono text-[10px] leading-[1.7] text-editor-text dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text">
+              <pre data-lenis-prevent
+                className="classfuse-scrollbar max-h-[260px] overflow-auto whitespace-pre-wrap break-words rounded-lg border border-editor-border bg-editor-surface px-3.5 py-3 font-mono text-[10px] leading-[1.7] text-editor-text dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text">
                 {previewItem.originalInput}
               </pre>
             </div>
@@ -563,7 +564,8 @@ export default function HistoryClient() {
               <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.12em] text-[#899284] dark:text-[#899686]">
                 FORMATTED OUTPUT
               </p>
-              <pre className="classfuse-scrollbar max-h-[220px] overflow-auto whitespace-pre-wrap break-words rounded-lg border border-editor-border bg-editor-surface px-3.5 py-3 font-mono text-[10px] leading-[1.7] text-editor-text dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text">
+              <pre data-lenis-prevent
+                className="classfuse-scrollbar max-h-[220px] overflow-auto whitespace-pre-wrap break-words rounded-lg border border-editor-border bg-editor-surface px-3.5 py-3 font-mono text-[10px] leading-[1.7] text-editor-text dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text">
                 {previewItem.formattedOutput}
               </pre>
             </div>
