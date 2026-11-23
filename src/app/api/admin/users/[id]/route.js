@@ -14,16 +14,16 @@ const MAX_REQUEST_BYTES = 2048;
 function authErrorResponse(error) {
   if (error?.code === "UNAUTHENTICATED") {
     return NextResponse.json(
-        { error: "Sign in to access the admin workspace." },
-        { status: 401 },
-      );
+      { error: "Sign in to access the admin workspace." },
+      { status: 401 },
+    );
   }
 
   if (error?.code === "FORBIDDEN") {
     return NextResponse.json(
-        { error: "Administrator access required." },
-        { status: 403 },
-      );
+      { error: "Administrator access required." },
+      { status: 403 },
+    );
   }
 
   return null;
@@ -197,7 +197,10 @@ export async function DELETE(request, { params }) {
     }
 
     if (body?.confirm !== true) {
-      return NextResponse.json({ error: "Explicit deletion confirmation is required." }, { status: 400 });
+      return NextResponse.json(
+        { error: "Explicit deletion confirmation is required." },
+        { status: 400 },
+      );
     }
 
     const result = await deleteAdminUser({ actor: admin, userId });
@@ -205,7 +208,11 @@ export async function DELETE(request, { params }) {
     if (!result.ok) {
       const isSelf = result.reason === "CANNOT_DELETE_SELF";
       return NextResponse.json(
-        { error: isSelf ? "You cannot delete your own administrator account." : "User not found or account cannot be deleted." },
+        {
+          error: isSelf
+            ? "You cannot delete your own administrator account."
+            : "User not found or account cannot be deleted.",
+        },
         { status: isSelf ? 409 : 404 },
       );
     }

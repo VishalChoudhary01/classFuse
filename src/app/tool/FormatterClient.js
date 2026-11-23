@@ -369,11 +369,12 @@ export default function Formatter() {
           options:
             mode === "component"
               ? {
-                mode: "component",
-                parser,
-                sortEnabled: componentSortEnabled,
-                removeDuplicates: componentSortEnabled && componentRemoveDuplicates,
-              }
+                  mode: "component",
+                  parser,
+                  sortEnabled: componentSortEnabled,
+                  removeDuplicates:
+                    componentSortEnabled && componentRemoveDuplicates,
+                }
               : {
                   mode: "tailwind",
                   sortEnabled,

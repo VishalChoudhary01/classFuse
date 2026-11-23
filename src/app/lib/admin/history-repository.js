@@ -148,15 +148,15 @@ export async function listAdminHistoryRecords({
     histories
       .find(filter, {
         projection: {
-        originalInput: 1,
-        title: 1,
-        slot: 1,
-        options: 1,
-        removedCount: 1,
-        inputClassCount: 1,
-        outputClassCount: 1,
-        createdAt: 1,
-        updatedAt: 1,
+          originalInput: 1,
+          title: 1,
+          slot: 1,
+          options: 1,
+          removedCount: 1,
+          inputClassCount: 1,
+          outputClassCount: 1,
+          createdAt: 1,
+          updatedAt: 1,
           userId: 1,
         },
       })
@@ -242,8 +242,8 @@ export async function getAdminHistoryRecord(historyId) {
     .collection(AUTH_COLLECTIONS.profiles)
     .findOne(
       { authUserId: record.userId?.toString() },
-    { projection: { authUserId: 1, name: 1, emailNormalized: 1 } },
-  );
+      { projection: { authUserId: 1, name: 1, emailNormalized: 1 } },
+    );
 
   return {
     id: record._id.toString(),

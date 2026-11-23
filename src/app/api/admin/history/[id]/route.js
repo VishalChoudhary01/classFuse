@@ -11,16 +11,16 @@ export const dynamic = "force-dynamic";
 function authErrorResponse(error) {
   if (error?.code === "UNAUTHENTICATED") {
     return NextResponse.json(
-        { error: "Sign in to access the admin workspace." },
-        { status: 401 },
-      );
+      { error: "Sign in to access the admin workspace." },
+      { status: 401 },
+    );
   }
 
   if (error?.code === "FORBIDDEN") {
     return NextResponse.json(
-        { error: "Administrator access required." },
-        { status: 403 },
-      );
+      { error: "Administrator access required." },
+      { status: 403 },
+    );
   }
 
   return null;
@@ -42,13 +42,19 @@ export async function GET(_request, { params }) {
     const historyId = await readHistoryId(params);
 
     if (!historyId) {
-      return NextResponse.json({ error: "Invalid history ID." }, { status: 400 });
+      return NextResponse.json(
+        { error: "Invalid history ID." },
+        { status: 400 },
+      );
     }
 
     const item = await getAdminHistoryRecord(historyId);
 
     if (!item) {
-      return NextResponse.json({ error: "History record not found." }, { status: 404 });
+      return NextResponse.json(
+        { error: "History record not found." },
+        { status: 404 },
+      );
     }
 
     return NextResponse.json(
@@ -78,7 +84,10 @@ export async function DELETE(_request, { params }) {
     const historyId = await readHistoryId(params);
 
     if (!historyId) {
-      return NextResponse.json({ error: "Invalid history ID." }, { status: 400 });
+      return NextResponse.json(
+        { error: "Invalid history ID." },
+        { status: 400 },
+      );
     }
 
     const result = await deleteAdminHistoryRecord({ actor: admin, historyId });

@@ -36,14 +36,18 @@ async function ensureAdminUserIndexes() {
 
       const db = await getDb();
 
-      await db.collection(AUTH_COLLECTIONS.profiles).createIndex(
-        { status: 1, createdAt: -1 },
-        { name: "app_profiles_status_created" },
-      );
-      await db.collection(AUTH_COLLECTIONS.profiles).createIndex(
-        { emailNormalized: 1 },
-        { name: "app_profiles_email_normalized" },
-      );
+      await db
+        .collection(AUTH_COLLECTIONS.profiles)
+        .createIndex(
+          { status: 1, createdAt: -1 },
+          { name: "app_profiles_status_created" },
+        );
+      await db
+        .collection(AUTH_COLLECTIONS.profiles)
+        .createIndex(
+          { emailNormalized: 1 },
+          { name: "app_profiles_email_normalized" },
+        );
     })();
   }
 
@@ -57,34 +61,56 @@ async function ensureAdminUserIndexes() {
 
 async function getActivityMaps(userIds) {
   if (!userIds.length) {
-    return { historyCounts: new Map(), testimonialCounts: new Map(), activityAvailable: true };
+    return {
+      historyCounts: new Map(),
+      testimonialCounts: new Map(),
+      activityAvailable: true,
+    };
   }
 
   const db = await getDb();
   const objectIds = userIds.map(toUserObjectId).filter(Boolean);
 
   if (!objectIds.length) {
-    return { historyCounts: new Map(), testimonialCounts: new Map(), activityAvailable: false };
+    return {
+      historyCounts: new Map(),
+      testimonialCounts: new Map(),
+      activityAvailable: false,
+    };
   }
 
   const [historyResult, testimonialResult] = await Promise.allSettled([
-    db.collection(AUTH_COLLECTIONS.histories).aggregate([
-      { $match: { userId: { $in: objectIds } } },
-      { $group: { _id: "$userId", count: { $sum: 1 } } },
-    ]).toArray(),
-    db.collection(AUTH_COLLECTIONS.testimonials).aggregate([
-      { $match: { userId: { $in: objectIds } } },
-      { $group: { _id: "$userId", count: { $sum: 1 } } },
-    ]).toArray(),
+    db
+      .collection(AUTH_COLLECTIONS.histories)
+      .aggregate([
+        { $match: { userId: { $in: objectIds } } },
+        { $group: { _id: "$userId", count: { $sum: 1 } } },
+      ])
+      .toArray(),
+    db
+      .collection(AUTH_COLLECTIONS.testimonials)
+      .aggregate([
+        { $match: { userId: { $in: objectIds } } },
+        { $group: { _id: "$userId", count: { $sum: 1 } } },
+      ])
+      .toArray(),
   ]);
 
-  const historyRows = historyResult.status === "fulfilled" ? historyResult.value : [];
-  const testimonialRows = testimonialResult.status === "fulfilled" ? testimonialResult.value : [];
+  const historyRows =
+    historyResult.status === "fulfilled" ? historyResult.value : [];
+  const testimonialRows =
+    testimonialResult.status === "fulfilled" ? testimonialResult.value : [];
 
   return {
-    historyCounts: new Map(historyRows.map((row) => [row._id.toString(), row.count])),
-    testimonialCounts: new Map(testimonialRows.map((row) => [row._id.toString(), row.count])),
-    activityAvailable: historyResult.status === "fulfilled" && testimonialResult.status === "fulfilled",
+    historyCounts: new Map(
+      historyRows.map((row) => [row._id.toString(), row.count]),
+    ),
+    testimonialCounts: new Map(
+      testimonialRows.map((row) => [row._id.toString(), row.count]),
+    ),
+    activityAvailable:
+      historyResult.status === "fulfilled" &&
+      testimonialResult.status === "fulfilled",
   };
 }
 
@@ -151,33 +177,35 @@ export async function listAdminUsers({
     ];
   }
 
-  const [records, total, totalUsers, activeUsers, suspendedUsers] = await Promise.all([
-    profiles
-      .find(filter, {
-        projection: {
-          authUserId: 1,
-          name: 1,
-          emailNormalized: 1,
-          avatar: 1,
-          role: 1,
-          status: 1,
-          createdAt: 1,
-          updatedAt: 1,
-          lastLoginAt: 1,
-        },
-      })
-      .sort({ createdAt: -1 })
-      .skip((safePage - 1) * safeLimit)
-      .limit(safeLimit)
-      .toArray(),
-    profiles.countDocuments(filter),
-    profiles.countDocuments({}),
-    profiles.countDocuments({ status: "active" }),
-    profiles.countDocuments({ status: "suspended" }),
-  ]);
+  const [records, total, totalUsers, activeUsers, suspendedUsers] =
+    await Promise.all([
+      profiles
+        .find(filter, {
+          projection: {
+            authUserId: 1,
+            name: 1,
+            emailNormalized: 1,
+            avatar: 1,
+            role: 1,
+            status: 1,
+            createdAt: 1,
+            updatedAt: 1,
+            lastLoginAt: 1,
+          },
+        })
+        .sort({ createdAt: -1 })
+        .skip((safePage - 1) * safeLimit)
+        .limit(safeLimit)
+        .toArray(),
+      profiles.countDocuments(filter),
+      profiles.countDocuments({}),
+      profiles.countDocuments({ status: "active" }),
+      profiles.countDocuments({ status: "suspended" }),
+    ]);
 
   const userIds = records.map((profile) => profile.authUserId).filter(Boolean);
-  const { historyCounts, testimonialCounts, activityAvailable } = await getActivityMaps(userIds);
+  const { historyCounts, testimonialCounts, activityAvailable } =
+    await getActivityMaps(userIds);
 
   const items = records.map((profile) => ({
     id: profile.authUserId,
@@ -189,8 +217,12 @@ export async function listAdminUsers({
     createdAt: profile.createdAt || null,
     updatedAt: profile.updatedAt || null,
     lastLoginAt: profile.lastLoginAt || null,
-    historyCount: activityAvailable ? historyCounts.get(profile.authUserId) || 0 : null,
-    testimonialCount: activityAvailable ? testimonialCounts.get(profile.authUserId) || 0 : null,
+    historyCount: activityAvailable
+      ? historyCounts.get(profile.authUserId) || 0
+      : null,
+    testimonialCount: activityAvailable
+      ? testimonialCounts.get(profile.authUserId) || 0
+      : null,
   }));
 
   return {
@@ -231,62 +263,70 @@ export async function getAdminUserDetail(userId) {
 
   const [profile, authUser, accounts, passwordCredential] = await Promise.all([
     db.collection(AUTH_COLLECTIONS.profiles).findOne({ authUserId: userId }),
-    db.collection(AUTH_COLLECTIONS.users).findOne(
-      { _id: ownerId },
-      { projection: { name: 1, email: 1, emailVerified: 1, image: 1 } },
-    ),
-    db.collection(AUTH_COLLECTIONS.accounts).find(
-      { userId: ownerId },
-      { projection: { provider: 1, type: 1 } },
-    ).toArray(),
-    db.collection(AUTH_COLLECTIONS.passwords).findOne(
-      { authUserId: userId },
-      { projection: { authUserId: 1 } },
-    ),
+    db
+      .collection(AUTH_COLLECTIONS.users)
+      .findOne(
+        { _id: ownerId },
+        { projection: { name: 1, email: 1, emailVerified: 1, image: 1 } },
+      ),
+    db
+      .collection(AUTH_COLLECTIONS.accounts)
+      .find({ userId: ownerId }, { projection: { provider: 1, type: 1 } })
+      .toArray(),
+    db
+      .collection(AUTH_COLLECTIONS.passwords)
+      .findOne({ authUserId: userId }, { projection: { authUserId: 1 } }),
   ]);
 
   if (!profile || !authUser) {
     return null;
   }
 
-  const [historyCount, testimonialCount, recentHistories, recentTestimonials] = await Promise.all([
-    db.collection(AUTH_COLLECTIONS.histories).countDocuments({ userId: ownerId }),
-    db.collection(AUTH_COLLECTIONS.testimonials).countDocuments({ userId: ownerId }),
-    db.collection(AUTH_COLLECTIONS.histories)
-      .find(
-        { userId: ownerId },
-        {
-          projection: {
-            title: 1,
-            slot: 1,
-            createdAt: 1,
-            inputClassCount: 1,
-            outputClassCount: 1,
-            removedCount: 1,
+  const [historyCount, testimonialCount, recentHistories, recentTestimonials] =
+    await Promise.all([
+      db
+        .collection(AUTH_COLLECTIONS.histories)
+        .countDocuments({ userId: ownerId }),
+      db
+        .collection(AUTH_COLLECTIONS.testimonials)
+        .countDocuments({ userId: ownerId }),
+      db
+        .collection(AUTH_COLLECTIONS.histories)
+        .find(
+          { userId: ownerId },
+          {
+            projection: {
+              title: 1,
+              slot: 1,
+              createdAt: 1,
+              inputClassCount: 1,
+              outputClassCount: 1,
+              removedCount: 1,
+            },
           },
-        },
-      )
-      .sort({ createdAt: -1 })
-      .limit(5)
-      .toArray(),
-    db.collection(AUTH_COLLECTIONS.testimonials)
-      .find(
-        { userId: ownerId },
-        {
-          projection: {
-            content: 1,
-            status: 1,
-            attributionConsent: 1,
-            submittedAt: 1,
-            updatedAt: 1,
-            withdrawnAt: 1,
+        )
+        .sort({ createdAt: -1 })
+        .limit(5)
+        .toArray(),
+      db
+        .collection(AUTH_COLLECTIONS.testimonials)
+        .find(
+          { userId: ownerId },
+          {
+            projection: {
+              content: 1,
+              status: 1,
+              attributionConsent: 1,
+              submittedAt: 1,
+              updatedAt: 1,
+              withdrawnAt: 1,
+            },
           },
-        },
-      )
-      .sort({ submittedAt: -1 })
-      .limit(5)
-      .toArray(),
-  ]);
+        )
+        .sort({ submittedAt: -1 })
+        .limit(5)
+        .toArray(),
+    ]);
 
   return {
     id: userId,
@@ -366,7 +406,10 @@ export async function updateAdminUserStatus({ actor, userId, status }) {
 
       const result = await profiles.updateOne(
         { authUserId: userId, role: "user", status: previous.status },
-        { $inc: { sessionVersion: 1 }, $set: { status, updatedAt: new Date() } },
+        {
+          $inc: { sessionVersion: 1 },
+          $set: { status, updatedAt: new Date() },
+        },
         { session },
       );
 
@@ -425,30 +468,24 @@ export async function deleteAdminUser({ actor, userId }) {
 
       const now = new Date();
 
-      await db.collection(AUTH_COLLECTIONS.histories).deleteMany(
-        { userId: ownerId },
-        { session },
-      );
-      await db.collection(AUTH_COLLECTIONS.testimonials).deleteMany(
-        { userId: ownerId },
-        { session },
-      );
-      await db.collection(AUTH_COLLECTIONS.accounts).deleteMany(
-        { userId: ownerId },
-        { session },
-      );
-      await db.collection(AUTH_COLLECTIONS.passwords).deleteMany(
-        { authUserId: userId },
-        { session },
-      );
-      await db.collection(AUTH_COLLECTIONS.actionTokens).deleteMany(
-        { authUserId: userId },
-        { session },
-      );
-      await db.collection(AUTH_COLLECTIONS.users).deleteOne(
-        { _id: ownerId },
-        { session },
-      );
+      await db
+        .collection(AUTH_COLLECTIONS.histories)
+        .deleteMany({ userId: ownerId }, { session });
+      await db
+        .collection(AUTH_COLLECTIONS.testimonials)
+        .deleteMany({ userId: ownerId }, { session });
+      await db
+        .collection(AUTH_COLLECTIONS.accounts)
+        .deleteMany({ userId: ownerId }, { session });
+      await db
+        .collection(AUTH_COLLECTIONS.passwords)
+        .deleteMany({ authUserId: userId }, { session });
+      await db
+        .collection(AUTH_COLLECTIONS.actionTokens)
+        .deleteMany({ authUserId: userId }, { session });
+      await db
+        .collection(AUTH_COLLECTIONS.users)
+        .deleteOne({ _id: ownerId }, { session });
       await profiles.deleteOne({ _id: profile._id }, { session });
 
       await writeAdminAuditLog({

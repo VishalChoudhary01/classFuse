@@ -264,8 +264,7 @@ export default function HistoryClient() {
   };
 
   const applyRestore = (item) => {
-    const mode =
-      item.options?.mode === "component" ? "component" : "tailwind";
+    const mode = item.options?.mode === "component" ? "component" : "tailwind";
     const sortEnabled = item.options?.sortEnabled === true;
     const removeDuplicates =
       sortEnabled && item.options?.removeDuplicates === true;
