@@ -543,9 +543,11 @@ Steps:
 
 Implemented as `WorkflowSection.js`, replacing the former AI-handoff story in the homepage sequence. The section uses the approved four-step content and is anchored at `#workflow`. The copy now describes the actual path: paste complete source, choose JSX/TSX, configure optional Tailwind ordering and duplicate cleanup, then review and copy from the signed-in formatter workspace. Private history is described only as an account feature.
 
-The layout uses four open editorial columns on wide screens with a fine horizontal connector behind the step markers, two columns at tablet sizes and a vertical sequence with a vertical connector on mobile. It uses no heavy card containers. Step icons use Animate Icons components: File Code, Git Branch, Sliders Horizontal and Copy. Their motion is hover-triggered and settles on pointer leave.
+The layout uses four open editorial columns on wide screens with a fine horizontal connector behind the numbered markers, two columns at tablet sizes and a vertical sequence with a vertical connector on mobile. It avoids heavy card containers and uses a restrained surface wash only while a step is active. Number markers use the compact 7px radius; icon hit-surfaces use the 8px radius.
 
-The connector draws once on entry, step content reveals with a short stagger, and the section respects reduced-motion preferences. The closing note reinforces that ClassFuse formats the source for review rather than executing or changing its behavior. The legacy `AICodingWorkflow.js` and its old visual subcomponents remain in the repository but are no longer imported by the landing page.
+Step cards are keyboard-focusable selection controls with `aria-pressed`. Pointer hover and keyboard focus temporarily activate a step; click/tap pins the selected step until another is selected. The active state coordinates the number marker, icon tint/halo, heading contrast, short underline and a lime progress trace on the connector. Previous steps receive a quieter completed treatment. Animate Icons components (File Code, Git Branch, Sliders Horizontal and Copy) respond to the relevant step hover and settle on pointer leave.
+
+The base connector draws once on entry. Active progress then responds to hover, focus or selection without shifting the layout. Step content reveals with a short stagger, hover lift remains low-amplitude, and every automatic transition respects reduced-motion preferences. Native button keyboard behavior supports Enter and Space. The closing note reinforces that ClassFuse formats the source for review rather than executing or changing its behavior. The legacy `AICodingWorkflow.js` and its old visual subcomponents remain in the repository but are no longer imported by the landing page.
 
 ### Motion
 
