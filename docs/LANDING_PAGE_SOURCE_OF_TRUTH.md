@@ -172,6 +172,16 @@ Keep the existing global Navbar and theme toggle. The landing page should not cr
 
 ---
 
+## 3.3 Corner-radius consistency
+
+Use a restrained **4px radius** as the default for landing-page interactive surfaces and compact cards. Avoid leaving every card, button and control perfectly square.
+
+- Buttons, icon buttons, selectable controls and compact progress selectors: `rounded-[4px]`.
+- Editorial cards and comparison surfaces: `rounded-[4px]` where a contained surface is used.
+- Larger ambient artwork and avatars may retain their intentional circular geometry.
+- Do not introduce large pill radii or generic 12–24px SaaS card rounding.
+- Keep borders, spacing and typography doing most of the visual work; the small radius should soften corners without changing the editorial design direction.
+
 ## 4. Section specifications: layout, final copy, layering and motion
 
 The following copy is the recommended first implementation. Copy may be tuned for fit and readability, but the meaning and product accuracy must remain.
@@ -697,7 +707,7 @@ Footnote:
 - Add a narrow control rail for navigation and a restrained progress indicator.
 - Avoid a uniform multi-card grid, fake five-star ratings, oversized decorative quotation marks, heavy shadows and autoplay.
 - On small screens, preserve readable quote measure and place navigation beneath the card.
-- Use the established ClassFuse surface, border and typography tokens in both themes.
+- Use the established ClassFuse surface, border and typography tokens in both themes. Give the testimonial surface and navigation controls a restrained 4px corner radius; keep the author avatar circular.
 
 ### Interaction and motion
 
