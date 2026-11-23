@@ -1,6 +1,6 @@
 import { createSorter } from "prettier-plugin-tailwindcss/sorter";
 import { twMerge } from "tailwind-merge";
-import { isMarkupSource } from "@/app/lib/formatTailwindClasses";
+import { isMarkupSource } from "../formatTailwindClasses.js";
 
 let sorterPromise = null;
 
