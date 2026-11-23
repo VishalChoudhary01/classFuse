@@ -14,6 +14,7 @@ export default function OutputEditor({
   output,
   copied,
   handleCopy,
+  onProcessingAction,
 
   sortEnabled,
   setSortEnabled,
@@ -55,6 +56,12 @@ export default function OutputEditor({
     const nextValue = !sortEnabled;
 
     setSortEnabled(nextValue);
+    onProcessingAction?.({
+      kind: "order",
+      enabled: nextValue,
+      removeDuplicates: nextValue && removeDuplicates,
+      mode,
+    });
 
     /*
      * Duplicate removal depends
@@ -83,7 +90,13 @@ export default function OutputEditor({
       return;
     }
 
-    setRemoveDuplicates((current) => !current);
+    const nextValue = !removeDuplicates;
+    setRemoveDuplicates(nextValue);
+    onProcessingAction?.({
+      kind: "duplicates",
+      enabled: nextValue,
+      mode,
+    });
   };
 
   return (
@@ -805,55 +818,6 @@ export default function OutputEditor({
                 : "Your one-line Tailwind classes will appear here..."}
             </div>}
       </motion.div>
-
-      {/* =====================================================
-                ACTIVE PROCESSING STATUS
-            ===================================================== */}
-
-      <AnimatePresence initial={false}>
-        {hasOutput && sortEnabled && removeDuplicates && !isSorting && (
-          <motion.div
-            initial={{
-              height: 0,
-              opacity: 0,
-            }}
-            animate={{
-              height: 30,
-              opacity: 1,
-            }}
-            exit={{
-              height: 0,
-              opacity: 0,
-            }}
-            transition={{
-              duration: 0.18,
-              ease: "easeOut",
-            }}
-            className="flex shrink-0 items-center overflow-hidden border-t border-editor-border-success/40 bg-editor-surface-success px-4 dark:border-dark-editor-border-success/30 dark:bg-dark-editor-surface-success"
-          >
-            <div className="flex items-center gap-2 text-[10px] font-medium text-editor-success dark:text-dark-editor-success">
-              <FiCheck aria-hidden="true" className="text-[11px]" />
-
-              <span>Tailwind ordered</span>
-
-              <span
-                aria-hidden="true"
-                className="text-editor-success/40 dark:text-dark-editor-success/40"
-              >
-                •
-              </span>
-
-              <span>
-                {removedDuplicatesCount > 0
-                  ? `${removedDuplicatesCount} ${
-                      removedDuplicatesCount === 1 ? "duplicate" : "duplicates"
-                    } removed`
-                  : "no duplicates found"}
-              </span>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* =====================================================
                 COPIED RING
