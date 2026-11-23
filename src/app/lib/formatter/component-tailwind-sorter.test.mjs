@@ -73,7 +73,10 @@ test("duplicate removal stays inside each static segment and never crosses inter
   const source = `<div className={\`px-4 px-2 ${interpolation}spacing} px-4 px-2\`} />;`;
   const sorter = createSorter((value) => value);
 
-  const result = await sortStaticClassSegments(source, { sorter, removeDuplicates: true });
+  const result = await sortStaticClassSegments(source, {
+    sorter,
+    removeDuplicates: true,
+  });
 
   assert.equal(result.output, `<div className={\`px-2 ${interpolation}spacing} px-2\`} />;`);
   assert.deepEqual(sorter.received, ["px-4 px-2", "px-4 px-2"]);
@@ -85,7 +88,10 @@ test("does not merge utilities on opposite sides of a dynamic interpolation", as
   const source = `<div className={\`px-4 ${interpolation}spacing} px-2\`} />;`;
   const sorter = createSorter((value) => value);
 
-  const result = await sortStaticClassSegments(source, { sorter, removeDuplicates: true });
+  const result = await sortStaticClassSegments(source, {
+    sorter,
+    removeDuplicates: true,
+  });
 
   assert.equal(result.output, source);
   assert.equal(result.changes.duplicatesRemoved, 0);
