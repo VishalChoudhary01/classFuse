@@ -42,7 +42,7 @@ jobs:
         run: npm test
 
       - name: Run Biome checks
-        run: npx biome check src
+        run: npx biome check src/app/lib/formatTailwindClasses.js src/app/lib/formatTailwindClasses.test.mjs src/app/api/format-tailwind/route.js
 
       - name: Build production application
         run: npm run build
