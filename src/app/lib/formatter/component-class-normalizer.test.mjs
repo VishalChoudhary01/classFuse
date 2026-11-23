@@ -78,7 +78,7 @@ test("compacts template quasis without changing interpolation expressions", () =
     "export function Button({ active, open }) {",
     "  return (",
     "    <motion.button",
-    "      className={`gap-3 " + interpolation + 'active ? "bg-lime-500" : "bg-zinc-900"}' + " rounded-xl " + interpolation + 'open && "shadow-lg"`}',
+    "      className={`gap-3 " + interpolation + 'active ? "bg-lime-500" : "bg-zinc-900"}' + " rounded-xl " + interpolation + 'open && "shadow-lg"}' + "`}",
     '      className={active ? "block" : "hidden"}',
     '      className={cn("underline", open && "shadow-sm")}',
     "      data-label={`",
