@@ -42,20 +42,35 @@ test("formats complete TSX source and keeps each safe import on one line", async
 
   const result = await formatComponentSource(source, { parser: "tsx" });
 
-  assert.match(result.output, /import React, \{ memo as memoComponent, useState \} from "react";/);
+  assert.match(
+    result.output,
+    /import React, \{ memo as memoComponent, useState \} from "react";/,
+  );
   assert.match(result.output, /import \* as Motion from "motion\/react";/);
   assert.match(result.output, /import type \{ CSSProperties, ReactNode \} from "types";/);
   assert.match(result.output, /import "some-library\/styles\.css";/);
 
-  const importLines = result.output.split("\n").filter((line) => line.startsWith("import "));
+  const importLines = result.output
+    .split("\n")
+    .filter((line) => line.startsWith("import "));
   assert.equal(importLines.length, 4);
   assert.ok(importLines.every((line) => !line.endsWith("{")));
 
-  assert.ok(result.output.includes(`className={\`relative flex ${interpolation}active ? "bg-lime-500" : "bg-zinc-900"} items-center\`}`));
+  assert.ok(
+    result.output.includes(
+      `className={\`relative flex ${interpolation}active ? "bg-lime-500" : "bg-zinc-900"} items-center\`}`,
+    ),
+  );
   assert.match(result.output, /initial=\{\{ opacity: 0, y: 12 \}\}/);
   assert.match(result.output, /animate=\{\{ opacity: 1, y: 0 \}\}/);
-  assert.match(result.output, /onClick=\{\(\) => setOpen\(\(value\) => !value\)\}/);
-  assert.ok(result.output.indexOf("useState(false)") < result.output.indexOf("setOpen((value)"));
+  assert.match(
+    result.output,
+    /onClick=\{\(\) => setOpen\(\(value\) => !value\)\}/,
+  );
+  assert.ok(
+    result.output.indexOf("useState(false)") <
+      result.output.indexOf("setOpen((value)"),
+  );
   assert.equal(result.changes.importsCompacted, 2);
   assert.equal(result.changes.templateLiteralsCompacted, 1);
 });
@@ -67,7 +82,7 @@ test("keeps each import declaration separate and preserves specifier order", asy
     "  secondUtility as renamedUtility,",
     "  thirdUtility,",
     '} from "first-package";',
-    'import defaultThing, {',
+    "import defaultThing, {",
     "  namedThing,",
     '} from "second-package";',
     'import * as Namespace from "third-package";',
@@ -76,7 +91,9 @@ test("keeps each import declaration separate and preserves specifier order", asy
   ].join("\n");
 
   const result = await formatComponentSource(source, { parser: "tsx" });
-  const imports = result.output.split("\n").filter((line) => line.startsWith("import "));
+  const imports = result.output
+    .split("\n")
+    .filter((line) => line.startsWith("import "));
 
   assert.deepEqual(imports, [
     'import { firstUtility, secondUtility as renamedUtility, thirdUtility } from "first-package";',
@@ -101,7 +118,9 @@ test("keeps comments inside imports and does not force unsafe compaction", async
 
   const result = await formatComponentSource(source);
 
-  assert.ok(result.output.includes("// Keep this explanation next to the imported item."));
+  assert.ok(
+    result.output.includes("// Keep this explanation next to the imported item."),
+  );
   assert.ok(result.output.includes("motion"));
   assert.equal(result.changes.importsCompacted, 0);
 });
