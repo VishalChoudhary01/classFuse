@@ -54,102 +54,105 @@ export default function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--foreground)_1px,transparent_1px),linear-gradient(to_bottom,var(--foreground)_1px,transparent_1px)] [background-size:56px_56px] opacity-[0.025] dark:opacity-[0.035]" />
-        <div className="absolute -left-[18%] top-[-24%] h-[460px] w-[460px] rounded-full bg-brand-yellow/[0.045] blur-[130px] dark:bg-brand-yellow/[0.025]" />
-        <div className="absolute -right-[12%] top-[4%] h-[620px] w-[620px] rounded-full bg-brand-lime/[0.055] blur-[150px] dark:bg-brand-lime/[0.035]" />
-        <div className="absolute inset-x-0 bottom-0 h-44 bg-linear-to-t from-background via-background/70 to-transparent dark:from-dark-background dark:via-dark-background/70" />
+        <div className="absolute -left-[22%] top-[-30%] h-[520px] w-[520px] rounded-full bg-brand-yellow/[0.035] blur-[150px] dark:bg-brand-yellow/[0.02]" />
+        <div className="absolute -right-[12%] top-[2%] h-[620px] w-[620px] rounded-full bg-brand-lime/[0.055] blur-[160px] dark:bg-brand-lime/[0.035]" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-background via-background/65 to-transparent dark:from-dark-background dark:via-dark-background/65" />
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-[1600px] flex-col px-5 pb-8 pt-11 sm:px-8 sm:pb-10 sm:pt-14 lg:px-10 lg:pb-9 lg:pt-16 xl:px-14 2xl:px-16">
-        <motion.div
-          initial="hidden"
-          animate={introComplete ? "visible" : "hidden"}
-          variants={contentVariants}
-          className="relative z-20 mx-auto flex w-full max-w-[1040px] flex-col items-center text-center"
-        >
-          <motion.div
-            variants={itemVariants}
-            className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-editor-border bg-editor-surface/80 px-3 py-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-editor-text-muted backdrop-blur-sm dark:border-dark-editor-border dark:bg-dark-editor/75 dark:text-dark-editor-text-muted sm:text-[10px]"
-          >
-            <span className="relative flex h-2 w-2 items-center justify-center">
-              <span className="absolute h-full w-full rounded-full bg-brand-lime/35 blur-[2px]" />
-              <span className="relative h-1.5 w-1.5 rounded-full bg-brand-lime" />
-            </span>
-            Whole-component formatting · JSX / TSX
-          </motion.div>
-
-          <motion.h1
-            variants={itemVariants}
-            className="max-w-[1040px] text-balance font-sans text-[clamp(2.55rem,6.1vw,5.65rem)] font-semibold leading-[0.96] tracking-[-0.065em] text-foreground dark:text-dark-foreground"
-          >
-            Format the whole component.
-            <span className="mt-2 block bg-linear-to-r from-[#617F32] via-[#8CAF36] to-[#477C36] bg-clip-text text-transparent dark:from-[#D7EBA2] dark:via-[#AED222] dark:to-[#70C94B]">
-              Keep the intent.
-            </span>
-          </motion.h1>
-
-          <motion.p
-            variants={itemVariants}
-            className="mt-6 max-w-[740px] text-pretty text-[14px] leading-7 text-foreground-muted dark:text-dark-foreground-muted sm:mt-7 sm:text-[16px] sm:leading-[1.85]"
-          >
-            ClassFuse formats complete JSX and TSX source, cleans supported
-            Tailwind class values, and keeps your component logic, props and
-            dynamic expressions in place.
-          </motion.p>
+      <div className="relative mx-auto w-full max-w-[1600px] px-5 pb-7 pt-11 sm:px-8 sm:pb-9 sm:pt-14 lg:px-10 lg:py-12 xl:px-14 2xl:px-16">
+        <div className="relative flex w-full flex-col lg:min-h-[min(720px,calc(100svh-5rem))] lg:justify-center">
+          <div className="pointer-events-none absolute inset-y-0 -right-[8%] z-0 hidden w-[80%] lg:block xl:-right-[10%] xl:w-[82%]">
+            <HeroParserVisual
+              startAnimation={introComplete}
+              className="h-full w-full opacity-[0.92] [mask-image:linear-gradient(to_right,transparent_0%,black_13%,black_100%)]"
+            />
+            <div className="absolute inset-0 bg-linear-to-r from-background via-background/50 to-transparent dark:from-dark-background dark:via-dark-background/50" />
+            <div className="absolute inset-x-0 bottom-0 h-[24%] bg-linear-to-t from-background/90 to-transparent dark:from-dark-background/90" />
+          </div>
 
           <motion.div
-            variants={itemVariants}
-            className="mt-7 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center"
+            initial="hidden"
+            animate={introComplete ? "visible" : "hidden"}
+            variants={contentVariants}
+            className="relative z-20 mx-auto flex w-full max-w-[650px] flex-col items-center text-center lg:mx-0 lg:max-w-[590px] lg:items-start lg:text-left"
           >
-            <CTALinkButton
-              href="/tool"
-              variant="primary"
-              icon={FiArrowRight}
-              className="h-12 px-6 text-[13px] sm:min-w-[190px]"
+            <motion.div
+              variants={itemVariants}
+              className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-editor-border bg-editor-surface/80 px-3 py-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-editor-text-muted backdrop-blur-sm dark:border-dark-editor-border dark:bg-dark-editor/75 dark:text-dark-editor-text-muted sm:text-[10px]"
             >
-              Format a component
-            </CTALinkButton>
+              <span className="relative flex h-2 w-2 items-center justify-center">
+                <span className="absolute h-full w-full rounded-full bg-brand-lime/35 blur-[2px]" />
+                <span className="relative h-1.5 w-1.5 rounded-full bg-brand-lime" />
+              </span>
+              Whole-component formatting · JSX / TSX
+            </motion.div>
 
-            <CTALinkButton
-              href="#how-it-works"
-              variant="outline"
-              icon={FiArrowDown}
-              iconHover="down"
-              className="h-12 px-6 text-[13px] sm:min-w-[180px]"
+            <motion.h1
+              variants={itemVariants}
+              className="max-w-[650px] text-balance font-sans text-[clamp(2.75rem,5.5vw,5.55rem)] font-semibold leading-[0.96] tracking-[-0.065em] text-foreground dark:text-dark-foreground"
             >
-              See the workflow
-            </CTALinkButton>
+              Format the whole component.
+              <span className="mt-2 block bg-linear-to-r from-[#617F32] via-[#8CAF36] to-[#477C36] bg-clip-text text-transparent dark:from-[#D7EBA2] dark:via-[#AED222] dark:to-[#70C94B]">
+                Keep the intent.
+              </span>
+            </motion.h1>
+
+            <motion.p
+              variants={itemVariants}
+              className="mt-6 max-w-[540px] text-pretty text-[14px] leading-7 text-foreground-muted dark:text-dark-foreground-muted sm:mt-7 sm:text-[16px] sm:leading-[1.85]"
+            >
+              ClassFuse formats complete JSX and TSX source, cleans supported
+              Tailwind class values, and keeps your component logic, props and
+              dynamic expressions in place.
+            </motion.p>
+
+            <motion.div
+              variants={itemVariants}
+              className="mt-7 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center lg:justify-start"
+            >
+              <CTALinkButton
+                href="/tool"
+                variant="primary"
+                icon={FiArrowRight}
+                className="h-12 px-6 text-[13px] sm:min-w-[190px]"
+              >
+                Format a component
+              </CTALinkButton>
+
+              <CTALinkButton
+                href="#how-it-works"
+                variant="outline"
+                icon={FiArrowDown}
+                iconHover="down"
+                className="h-12 px-6 text-[13px] sm:min-w-[180px]"
+              >
+                See the workflow
+              </CTALinkButton>
+            </motion.div>
+
+            <motion.div
+              variants={featureVariants}
+              className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:justify-start"
+            >
+              <FeatureMicrocopy>Complete source</FeatureMicrocopy>
+              <FeatureMicrocopy>Tailwind-aware cleanup</FeatureMicrocopy>
+              <FeatureMicrocopy>Optional sort &amp; dedupe</FeatureMicrocopy>
+            </motion.div>
+
+            <motion.p
+              variants={itemVariants}
+              className="mt-3 font-mono text-[9px] tracking-[0.01em] text-foreground-subtle dark:text-dark-foreground-subtle sm:text-[10px]"
+            >
+              No sign-in needed to format. Save when you want.
+            </motion.p>
           </motion.div>
-
-          <motion.div
-            variants={featureVariants}
-            className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2"
-          >
-            <FeatureMicrocopy>Complete source</FeatureMicrocopy>
-            <FeatureMicrocopy>Tailwind-aware cleanup</FeatureMicrocopy>
-            <FeatureMicrocopy>Optional sort &amp; dedupe</FeatureMicrocopy>
-          </motion.div>
-
-          <motion.p
-            variants={itemVariants}
-            className="mt-3 font-mono text-[9px] tracking-[0.01em] text-foreground-subtle dark:text-dark-foreground-subtle sm:text-[10px]"
-          >
-            No sign-in needed to format. Save when you want.
-          </motion.p>
-        </motion.div>
-
-        <div className="relative z-10 mt-8 w-full sm:mt-10 lg:mt-9">
-          <HeroParserVisual startAnimation={introComplete} />
         </div>
 
-        <div className="relative z-10 mt-3 hidden items-center justify-center gap-2 font-mono text-[9px] uppercase tracking-[0.13em] text-foreground-subtle dark:text-dark-foreground-subtle sm:flex">
-          <span>Source in</span>
-          <span className="h-px w-8 bg-editor-border dark:bg-dark-editor-border" />
-          <span className="text-editor-success dark:text-dark-editor-success">
-            Parse &amp; transform
-          </span>
-          <span className="h-px w-8 bg-editor-border dark:bg-dark-editor-border" />
-          <span>Formatted source out</span>
+        <div className="relative -mx-2 mt-1 h-[245px] sm:mx-0 sm:mt-3 sm:h-[300px] lg:hidden">
+          <HeroParserVisual
+            startAnimation={introComplete}
+            className="h-full w-full"
+          />
         </div>
       </div>
     </section>

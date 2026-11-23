@@ -212,63 +212,50 @@ Optional compact capability labels:
 
 ### Layout and composition
 
-Use an editorial, asymmetrical desktop composition rather than a generic centered SaaS hero.
+Use an editorial, asymmetrical composition rather than a centered SaaS hero.
 
-- Desktop: two-part composition. Left column owns the headline and CTA. Right/central area owns the parser visualization and readable code tokens.
-- The visual should be large enough to establish the product metaphor without pushing the headline below the fold.
-- The hero should have a strong first-screen composition at common laptop widths.
-- Keep the headline width controlled; use deliberate line breaks, not arbitrary word-by-word wrapping.
-- Keep the CTA group close to the supporting paragraph.
-- The parser visualization should not collide with the headline, Navbar or viewport edges.
-- On mobile, stack content first and a simplified parser visual second. Do not scale the desktop canvas down without redesigning its composition.
+- Desktop: keep the headline, paragraph and CTAs in a left-aligned content column. Let the parser artwork occupy the right half and extend behind the content only as a low-opacity atmospheric layer.
+- The artwork must be unboxed: no editor frame, browser chrome, dashboard panel, code card or pipeline container.
+- The parser should sit to the right of the copy, with the strongest visual activity concentrated around its core and output paths.
+- Keep a controlled headline measure and deliberate line breaks. The artwork must never reduce text contrast or overlap interactive controls.
+- Keep the CTA group close to the supporting paragraph and align it with the copy column.
+- The hero should establish the complete input → parser → clean output metaphor in the first screen at common laptop widths.
+- On mobile, keep the copy first and place a compact, simplified thread composition below it. Reduce stream count and detail rather than scaling the desktop artwork down.
 
 ### Visual layers
 
-1. **Base environment:** theme-aware background using existing ClassFuse surfaces.
-2. **Atmosphere:** low-opacity radial gradients and restrained grid geometry.
-3. **Input paths:** several thin streams with readable HTML utility tokens moving toward the center.
-4. **Parser core:** a compact, engineered 3D object with layered rails/aperture geometry, not a generic glowing orb.
-5. **Output path:** one clear path leaving the parser, resolving into a clean component/output panel.
-6. **DOM overlay:** readable source/output text, state labels and optional chips. Keep all critical content in HTML.
-7. **Content foreground:** headline, description, CTA and trust note above the visual layers.
+1. **Base environment:** the existing theme-aware ClassFuse background with restrained ambient light and no heavy grid.
+2. **Incoming filaments:** multiple fine, continuous curves entering from the left. Vary curvature, spacing, opacity and thickness to create depth without resembling connector lines in a flowchart.
+3. **Parser core:** a small geometric ClassFuse mark surrounded by delicate orbital ellipses and one restrained pulse. It is the convergence point, not a card or large glowing orb.
+4. **Transformation:** streams gently converge through the core, then separate into ordered, evenly spaced paths on the right.
+5. **Output filaments:** calmer, cleaner paths with subtle moving highlights and less visual turbulence than the incoming side.
+6. **Atmosphere:** broad, low-opacity radial light around the core, with a soft fade behind the hero copy.
+7. **Content foreground:** all headline, description, CTA and trust content remains ordinary semantic HTML above the artwork.
 
-Use a deliberate z-index scale. Canvas and ambient effects remain behind readable HTML and must never intercept page scroll, selection or CTA clicks.
+Do not display source code, JSX fragments, Tailwind tokens, code panels, terminal UI or syntax-highlighted text in the hero artwork. The visual itself communicates processing through the change in the threads. All artwork is decorative, pointer-events-none and must never intercept scrolling, text selection or CTA clicks.
 
 ### Motion choreography
 
-Target one deterministic 8–9 second story cycle:
+Run a calm, continuous processing loop only while the artwork is near the viewport and the intro transition has completed. The animation should feel like one living parser, not a step-by-step UI demonstration.
 
-| Beat | Approximate timing | Visual action |
-|---|---:|---|
-| Input arrives | 0–1.6s | Three or four class-token streams move into the scene along distinct paths |
-| Core wakes | 1.6–2.8s | The parser aperture illuminates; a restrained scanning arc travels through it |
-| Normalize | 2.8–4.0s | Spacing visibly compresses and token groups align |
-| Dedupe | 4.0–5.2s | Repeated utility tokens receive a duplicate cue and dissolve/merge out |
-| Optional order | 5.2–6.5s | Remaining tokens align in the Tailwind ordering sequence |
-| Output reveal | 6.5–7.6s | One clean class value appears inside a component context |
-| Hold | 7.6–8.8s | Completed output holds; the scene resets gently for the next cycle |
+| Motion layer | Behavior |
+|---|---|
+| Incoming threads | Fine dash highlights and small particles travel along softly bending paths at staggered speeds |
+| Convergence | The incoming paths progressively narrow toward the parser aperture without abrupt snapping |
+| Parser pulse | A low-amplitude halo breathes as particles pass through the center |
+| Orbital detail | Two delicate ellipses rotate in opposite directions at different, slow speeds |
+| Output threads | Paths leave the core in clean, evenly distributed arcs; motion is calmer and more directional |
+| Reset | The loop is seamless, with no hard flash, scene wipe or sudden repositioning |
 
-The visual story can run automatically once when the hero becomes visible and replay at a calm cadence while it remains visible. It must not compete with the content or run continuously when off-screen.
+The scene may run continuously while visible, but it must pause off-screen and remain static when reduced motion is enabled. Keep the animation subtle enough that it supports rather than competes with the hero copy.
 
-### Three.js/WebGL boundary
+### Rendering boundary
 
-Three.js owns:
-
-- Parser geometry.
-- Technical rails and rings.
-- Data paths and a limited number of particles.
-- Lighting, camera and depth.
-- Subtle core activation.
-
-HTML/CSS/Motion owns:
-
-- Actual Tailwind utility names.
-- JSX/TSX snippets.
-- Readable source and output.
-- Labels, counters and controls.
-- Headline and CTA choreography.
-
-Never render the utility text into a texture. Keep text crisp, selectable and accessible.
+- Use SVG paths for the continuous filaments, gradients and small moving particles.
+- Use \`motion/react\` for dash movement, particle travel, orbital rotation and the core pulse.
+- Keep the artwork in one isolated decorative client component.
+- Do not add Three.js/WebGL for this specific visual unless a later measured requirement needs real geometry, camera movement or lighting that SVG cannot provide. The current thread composition does not justify the dependency or a persistent GPU render loop.
+- Do not render code, labels or important product copy into SVG textures or canvas. Keep all meaningful content in the semantic hero HTML.
 
 ### Theme direction
 
@@ -976,9 +963,10 @@ Timing is a design target; tune against real rendering and reading speed.
 - Motion (\`motion/react\`).
 - Existing \`next-themes\` provider.
 - Existing Lenis provider.
-- Three.js for the hero 3D scene only if the final visual benefits from it.
+- SVG for the hero's continuous thread paths and parser geometry.
+- Motion (\`motion/react\`) for the in-view animation sequence.
 
-Three.js is not currently listed in the package manifest at the time of this document. Add it only when implementing the WebGL scene, and update the lockfile in the same change. Prefer direct Three.js; do not add React Three Fiber, Drei, physics libraries or post-processing libraries without a measured need.
+Do not add Three.js, React Three Fiber, Drei or post-processing packages for the current hero artwork. The vector composition is lightweight, scales cleanly across breakpoints and does not need a camera, 3D geometry or a persistent GPU loop. Reconsider WebGL only if a later visual requirement cannot be met without true 3D rendering.
 
 ### 8.2 Component ownership
 
@@ -1020,39 +1008,37 @@ The structure is a responsibility guide, not permission to create one file for e
 ### 8.3 Server/client boundaries
 
 - Keep the homepage composition server-renderable where possible.
-- Use client boundaries only for interactive Motion sections, theme-aware canvas, demo controls and existing interactive testimonials/FAQ.
+- Use client boundaries only for interactive Motion sections, the decorative hero SVG animation, demo controls and existing interactive testimonials/FAQ.
 - Do not mark the whole home page as a client component just to animate one section.
-- The semantic hero content and CTA must exist before the WebGL scene loads.
+- The semantic hero content and CTA must not depend on the decorative artwork mounting or animating.
 - Do not use browser APIs during server rendering.
-- Avoid theme hydration mismatch. The scene may synchronize its theme after mounting while semantic content stays stable.
+- Use the existing theme classes and CSS variables; avoid introducing a second theme state or theme hydration dependency.
 
-### 8.4 Hero scene lifecycle
+### 8.4 Hero artwork lifecycle
 
-- Dynamically import the scene.
-- Keep a fixed-aspect-ratio CSS fallback so scene initialization does not shift layout.
-- Use IntersectionObserver to start work when approaching the viewport.
-- Use \`requestIdleCallback\` only as a progressive enhancement, with a fallback; never wait indefinitely before loading an above-the-fold visual.
-- Cap pixel ratio: target maximum around 1.5 on desktop and 1.0–1.25 on mobile, then tune using measurements.
-- Use reusable geometry/materials and InstancedMesh for repeated elements.
-- No unbounded allocations inside the render loop.
-- Pause while off-screen or when the document is hidden.
-- Reduce scene quality based on observed frame performance/device capability.
-- Handle WebGL context loss and dynamic-import failure.
-- Dispose renderer, geometries, materials, textures, observers and listeners on cleanup.
-- Reduced-motion mode renders a meaningful static visual and does not run the automatic story cycle.
+- Render a stable SVG composition with a fixed viewBox and responsive container; do not create layout shift when the artwork becomes visible.
+- Use \`useInView\` to activate movement only when the artwork is near the viewport.
+- Respect \`useReducedMotion\`: render the same meaningful static thread composition without automatic animation.
+- Keep the component decorative, \`aria-hidden\` and pointer-events-none.
+- Use stable stream definitions and precomputed particle keyframes; do not allocate geometry or arrays inside a per-frame render loop.
+- Use theme-aware CSS variables for thread, core and background colors.
+- Generate unique SVG gradient IDs per component instance so desktop and mobile instances can coexist safely.
+- Keep mobile stream count and detail restrained. Avoid scaling or rendering a second high-cost scene.
+- There is no WebGL context to create or dispose. Clean up the IntersectionObserver behavior through the existing Motion hook lifecycle.
 
 ### 8.5 Performance budgets and verification
 
 These are project targets to measure, not current claims:
 
-- Initial semantic content and CTA render without waiting for Three.js.
-- No layout shift when replacing the fallback with WebGL.
-- Good Core Web Vitals targets at the 75th percentile: LCP ≤ 2.5s, INP ≤ 200ms and CLS ≤ 0.1.
-- Initial JavaScript must not include the hero's full Three.js scene.
-- Keep the 3D scene chunk and GPU work as small as practical; record actual bundle size and frame rate rather than guessing.
-- Aim for smooth 60fps on capable desktop hardware. Use a lower frame cap and simplified visual on mobile/low-capability devices.
-- No persistent rendering loop when the scene is hidden or static.
+- Initial semantic content and CTA render independently from the decorative hero visual.
+- No layout shift when the hero artwork becomes visible.
+- Do not add a separate WebGL dependency or persistent GPU render loop for the current hero.
+- Animate SVG stroke offsets, transforms and opacity; avoid expensive blur animation, layout properties and large filter regions.
+- Keep particle count and SVG path count limited, with a simpler mobile composition.
+- Pause motion off-screen and render a static scene under reduced-motion preferences.
 - No horizontal document overflow at any target viewport.
+- Measure actual page performance after implementation rather than assuming vector artwork is free.
+
 
 ---
 
@@ -1182,8 +1168,8 @@ Do not delete existing section source until the new implementation is integrated
 
 - Review each section in dark and light theme.
 - Verify mobile/tablet compositions.
-- Test reduced motion, keyboard operation, scroll and WebGL fallback.
-- Measure page load, bundle size, Core Web Vitals and frame performance.
+- Test reduced motion, keyboard operation, natural scroll and the static SVG state.
+- Measure page load, bundle size, Core Web Vitals and animation smoothness.
 
 **Gate:** No visual or functional regression across themes and viewport sizes.
 
