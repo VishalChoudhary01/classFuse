@@ -677,38 +677,42 @@ Footnote:
 
 # 07 — Testimonials: Developer feedback
 
-**Section ID:** \`testimonials\`  
-**Objective:** Add grounded social proof only when real data exists.
+**Section ID:** `testimonials`  
+**Objective:** Present genuine developer feedback with a premium editorial experience, without manufacturing social proof.
 
-### Content rules
+### Content and data contract
 
-- Keep the current approved/consented public testimonial API as the source.
-- Render only returned approved testimonials.
-- Do not fabricate quotes, names, job titles, organizations, ratings or profile images.
-- If the API returns no displayable items, omit the section entirely.
-- Keep attribution exactly as supplied and consented.
+- The public `/api/testimonials` endpoint is the only source of displayed testimonial content.
+- Render only records returned by the endpoint (the repository already limits this to approved, consented, non-withdrawn submissions).
+- Never fabricate quotes, names, roles, companies, avatars, ratings, logos, counts or customer claims.
+- Keep the section hidden until the request resolves and when no approved items are returned.
+- Use only attribution fields supplied by the API. If no avatar is supplied, generate initials from the approved display name.
+- Keep attribution consent and moderation rules in the existing API/repository; the landing component must not bypass them.
 
-Recommended heading:
+### Layout and visual direction
 
-> A clearer workflow, in developers' own words.
+- Use a premium editorial header with a compact section eyebrow and large two-line headline.
+- Feature one testimonial at a time in a wide, quiet quote surface. Let the testimonial copy own the visual hierarchy.
+- Keep the author identity anchored to the bottom edge with avatar/initials, name and optional role/company.
+- Add a narrow control rail for navigation and a restrained progress indicator.
+- Avoid a uniform multi-card grid, fake five-star ratings, oversized decorative quotation marks, heavy shadows and autoplay.
+- On small screens, preserve readable quote measure and place navigation beneath the card.
+- Use the established ClassFuse surface, border and typography tokens in both themes.
 
-Supporting paragraph:
+### Interaction and motion
 
-> Feedback from people using ClassFuse in their component workflows.
+- Use a user-controlled, finite carousel with previous/next buttons and direct progress selectors.
+- Support horizontal drag/swipe with a deliberate threshold; do not change slides on small accidental movement.
+- Animate slide changes with a short directional x/opacity transition and a restrained blur resolve. Avoid 3D flips and spring overshoot.
+- Animate the progress rail when the active item changes.
+- Keep navigation controls keyboard accessible with visible focus states and descriptive labels.
+- No autoplay, ticker, scroll-jacking or forced focus.
+- Respect `prefers-reduced-motion`: remove directional movement and blur, retaining a quick opacity/state change.
+- If only one testimonial exists, omit navigation and progress controls while keeping the same editorial composition.
 
-### Layout and layering
+### Implementation status
 
-- Use a quiet editorial header and a restrained testimonial grid.
-- Keep cards at a readable width with consistent attribution alignment.
-- Do not force a carousel when only one or two testimonials exist.
-- Avoid large quote glyphs overpowering the actual words.
-
-### Motion
-
-- Reveal the header and visible cards once.
-- Stagger cards lightly.
-- No autoplay, infinite ticker or moving carousel by default.
-- Respect reduced motion.
+Implemented in `TestimonialsSection.js`. The component fetches the existing public endpoint, hides itself when no approved testimonials exist, supports optional avatar/initials attribution, directional transitions, touch/drag navigation, previous/next controls, direct progress selectors, theme-aware surfaces and reduced-motion behavior. No API, moderation, consent or testimonial records were changed.
 
 ---
 
