@@ -1,0 +1,48 @@
+name: Formatter Regression Checks
+
+on:
+  push:
+    branches:
+      - feature/admin-page
+  pull_request:
+    branches:
+      - develop
+
+permissions:
+  contents: read
+
+concurrency:
+  group: formatter-regression-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Tests, Biome, and production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MONGODB_URI: mongodb://127.0.0.1:27017/classfuse
+      MONGODB_DB: classfuse
+      AUTH_SECRET: classfuse-ci-only-secret-do-not-use-in-production
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Node tests
+        run: npm test
+
+      - name: Run Biome checks
+        run: npx biome check src
+
+      - name: Build production application
+        run: npm run build

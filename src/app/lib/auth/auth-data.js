@@ -8,6 +8,8 @@ export const AUTH_COLLECTIONS = Object.freeze({
   actionTokens: "auth_action_tokens",
   rateLimits: "auth_rate_limits",
   histories: "formatting_histories",
+  testimonials: "testimonials",
+  adminAuditLogs: "admin_audit_logs",
 });
 
 export function normalizeEmail(value) {

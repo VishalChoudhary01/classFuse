@@ -17,6 +17,11 @@ import {
   FiX,
 } from "react-icons/fi";
 
+import {
+  CTA_BUTTON_BASE_CLASSES,
+  CTA_BUTTON_GLOW_CLASS,
+  CTA_BUTTON_PRIMARY_CLASSES,
+} from "@/app/components/UI/ctaButtonStyles.js";
 import Logo from "@/app/components/UI/Logo";
 import { getPasswordStrength } from "@/app/lib/auth/password-strength.mjs";
 
@@ -742,22 +747,28 @@ export default function AuthModal({
                       ((isRegister || isReset) &&
                         (password.length < 12 || !passwordsMatch))
                     }
-                    className="group flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#9DBA2E] bg-brand-lime px-4 text-[12px] font-semibold text-[#1D2514] shadow-[0_2px_8px_rgba(94,129,24,0.13)] transition-[transform,box-shadow,background-color] duration-150 hover:-translate-y-px hover:bg-[#B9D94A] hover:shadow-[0_5px_14px_rgba(94,129,24,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFBF8] disabled:cursor-not-allowed disabled:opacity-60 dark:focus-visible:ring-offset-[#101510]"
+                    className={`${CTA_BUTTON_BASE_CLASSES} h-11 w-full px-4 text-[12px] ${CTA_BUTTON_PRIMARY_CLASSES} disabled:cursor-not-allowed disabled:opacity-60`}
                   >
-                    {isSubmitting
-                      ? "Please wait..."
-                      : isLogin
-                        ? "Sign in to ClassFuse"
-                        : isRegister
-                          ? "Create account"
-                          : isForgot
-                            ? "Send reset link"
-                            : "Update password"}
+                    <span
+                      aria-hidden="true"
+                      className={CTA_BUTTON_GLOW_CLASS}
+                    />
+                    <span className="relative z-10">
+                      {isSubmitting
+                        ? "Please wait..."
+                        : isLogin
+                          ? "Sign in to ClassFuse"
+                          : isRegister
+                            ? "Create account"
+                            : isForgot
+                              ? "Send reset link"
+                              : "Update password"}
+                    </span>
 
                     {!isSubmitting && (
                       <FiArrowRight
                         aria-hidden="true"
-                        className="text-[14px] transition-transform duration-150 group-hover:translate-x-0.5"
+                        className="relative z-10 text-[14px] transition-transform duration-150 group-hover:translate-x-0.5"
                       />
                     )}
                   </button>

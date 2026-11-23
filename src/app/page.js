@@ -8,6 +8,7 @@ import {
   Hero,
   ScrollTransformation,
   TailwindSyntax,
+  TestimonialsSection,
 } from "./components/landing/sections";
 import RevealFooter from "./components/layout/RevealFooter";
 
@@ -24,6 +25,7 @@ export default function Home() {
         <BentoFeatures />
 
         <TailwindSyntax />
+        <TestimonialsSection />
 
         <FinalCTA />
 

@@ -10,10 +10,13 @@ import {
 } from "react-icons/fi";
 import { TbFilter2Check } from "react-icons/tb";
 
+import CodeEditor from "./CodeEditor";
+
 export default function OutputEditor({
   output,
   copied,
   handleCopy,
+  onProcessingAction,
 
   sortEnabled,
   setSortEnabled,
@@ -30,18 +33,9 @@ export default function OutputEditor({
   isHistorySaved = false,
   historyQuotaUsed = 0,
   historyQuotaLimit = 5,
+  mode = "tailwind",
+  parser = "jsx",
 }) {
-  const outputWords = output ? output.split(" ") : [];
-
-  const wordOccurrences = new Map();
-
-  const outputWordItems = outputWords.map((word) => {
-    const occurrence = wordOccurrences.get(word) ?? 0;
-    wordOccurrences.set(word, occurrence + 1);
-
-    return { word, key: `${word}-${occurrence}` };
-  });
-
   const hasOutput = Boolean(output?.trim());
 
   /* =========================================================
@@ -54,6 +48,12 @@ export default function OutputEditor({
     const nextValue = !sortEnabled;
 
     setSortEnabled(nextValue);
+    onProcessingAction?.({
+      kind: "order",
+      enabled: nextValue,
+      removeDuplicates: nextValue && removeDuplicates,
+      mode,
+    });
 
     /*
      * Duplicate removal depends
@@ -82,20 +82,18 @@ export default function OutputEditor({
       return;
     }
 
-    setRemoveDuplicates((current) => !current);
+    const nextValue = !removeDuplicates;
+    setRemoveDuplicates(nextValue);
+    onProcessingAction?.({
+      kind: "duplicates",
+      enabled: nextValue,
+      mode,
+    });
   };
 
   return (
-    <motion.section
-      layout
+    <section
       aria-labelledby="one-line-editor-title"
-      animate={{
-        scale: copied ? 0.998 : 1,
-      }}
-      transition={{
-        duration: 0.18,
-        ease: "easeOut",
-      }}
       className={`relative flex min-h-[400px] h-full shrink-0 flex-col overflow-hidden rounded-xl border bg-editor transition-colors duration-300 dark:bg-dark-editor lg:min-h-0 ${copied ? ` border-editor-border-success dark:border-dark-editor-border-success ` : ` border-editor-border dark:border-dark-editor-border `}`}
     >
       {/* =====================================================
@@ -151,7 +149,7 @@ export default function OutputEditor({
               id="one-line-editor-title"
               className="text-[13px] font-semibold tracking-[-0.01em] text-editor-text dark:text-dark-editor-text"
             >
-              One-line
+              {mode === "component" ? "Formatted component" : "One-line"}
             </h2>
           </div>
 
@@ -202,9 +200,11 @@ export default function OutputEditor({
                     }}
                     className="hidden truncate text-[11px] font-medium text-editor-success sm:block dark:text-dark-editor-success"
                   >
-                    {removeDuplicates
-                      ? "Ordering & removing duplicates..."
-                      : "Applying Tailwind order..."}
+                    {mode === "component"
+                      ? "Formatting component..."
+                      : removeDuplicates
+                        ? "Ordering & removing duplicates..."
+                        : "Applying Tailwind order..."}
                   </motion.span>
                 : sortEnabled
                   ? <motion.span
@@ -485,7 +485,7 @@ export default function OutputEditor({
                 ? "Saved to private history"
                 : `Save to history · ${historyQuotaUsed} of ${historyQuotaLimit} used`
             }
-            className={`group flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-md border px-2 text-[11px] font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/20 sm:px-2.5 ${!canSaveHistory || isSavingHistory ? ` cursor-not-allowed border-editor-border bg-editor-surface-subtle text-editor-text-muted opacity-60 dark:border-dark-editor-border dark:bg-dark-editor-surface-subtle dark:text-dark-editor-text-muted ` : isHistorySaved ? ` border-editor-border-success bg-editor-surface-success text-editor-success dark:border-dark-editor-border-success dark:bg-dark-editor-surface-success dark:text-dark-editor-success ` : ` border-brand-lime/70 bg-brand-lime/15 text-[#526D28] hover:border-brand-lime hover:bg-brand-lime/25 dark:text-[#C5DA9A] `}`}
+            className={`group flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-md border px-2 text-[11px] font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/20 sm:px-2.5 ${!canSaveHistory || isSavingHistory ? ` cursor-not-allowed border-editor-border bg-editor-surface-subtle text-editor-text-muted opacity-60 dark:border-dark-editor-border dark:bg-dark-editor-surface-subtle dark:text-dark-editor-text-muted ` : isHistorySaved ? ` border-editor-border-success bg-editor-surface-success text-editor-success dark:border-dark-editor-border-success dark:bg-dark-editor-surface-success dark:text-dark-editor-success ` : ` border-editor-border-success bg-editor-surface-success text-editor-success shadow-[0_1px_3px_rgba(49,94,38,0.10)] hover:border-editor-border-success hover:bg-editor-surface-success dark:border-dark-editor-border-success dark:bg-dark-editor-surface-success dark:text-dark-editor-success `}`}
           >
             {isSavingHistory
               ? <>
@@ -538,7 +538,7 @@ export default function OutputEditor({
             aria-label={
               copied ? "Copied to clipboard" : "Copy one-line Tailwind classes"
             }
-            className={`group flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-md border px-2 text-[11px] font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/20 sm:min-w-[80px] sm:px-3 ${!hasOutput ? ` cursor-not-allowed border-editor-border bg-editor-surface-subtle text-editor-text-muted opacity-60 dark:border-dark-editor-border dark:bg-dark-editor-surface-subtle dark:text-dark-editor-text-muted ` : copied ? ` border-editor-border-success/80 bg-editor-surface-success text-editor-success shadow-[0_1px_3px_rgba(52,118,41,0.08)] dark:border-dark-editor-border-success/80 dark:bg-dark-editor-surface-success dark:text-dark-editor-success ` : ` border-editor-border bg-editor-surface-subtle text-editor-text-muted hover:border-editor-border-success/70 hover:bg-editor-surface hover:text-editor-text hover:shadow-[0_2px_8px_rgba(15,23,42,0.06)] dark:border-dark-editor-border dark:bg-dark-editor-surface-subtle dark:text-dark-editor-text-muted dark:hover:border-dark-editor-border-success/70 dark:hover:bg-dark-editor-surface dark:hover:text-dark-editor-text dark:hover:shadow-[0_2px_10px_rgba(0,0,0,0.22)] `}`}
+            className={`group flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-md border px-2 text-[11px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/20 sm:w-[84px] sm:min-w-[84px] sm:px-3 ${!hasOutput ? ` cursor-not-allowed border-editor-border bg-editor-surface-subtle text-editor-text-muted opacity-60 dark:border-dark-editor-border dark:bg-dark-editor-surface-subtle dark:text-dark-editor-text-muted ` : copied ? ` border-editor-border-success/80 bg-editor-surface-success text-editor-success shadow-[0_1px_3px_rgba(52,118,41,0.08)] dark:border-dark-editor-border-success/80 dark:bg-dark-editor-surface-success dark:text-dark-editor-success ` : ` border-editor-border bg-editor-surface-subtle text-editor-text-muted hover:border-editor-border-success/70 hover:bg-editor-surface hover:text-editor-text hover:shadow-[0_2px_8px_rgba(15,23,42,0.06)] dark:border-dark-editor-border dark:bg-dark-editor-surface-subtle dark:text-dark-editor-text-muted dark:hover:border-dark-editor-border-success/70 dark:hover:bg-dark-editor-surface dark:hover:text-dark-editor-text dark:hover:shadow-[0_2px_10px_rgba(0,0,0,0.22)] `}`}
           >
             <AnimatePresence mode="wait" initial={false}>
               {copied
@@ -674,33 +674,9 @@ export default function OutputEditor({
                 OUTPUT AREA
             ===================================================== */}
 
-      <motion.div
+      <div
         data-lenis-prevent
-        onClick={() => {
-          if (output) {
-            handleCopy();
-          }
-        }}
-        role={output ? "button" : undefined}
-        tabIndex={output ? 0 : -1}
-        aria-label={
-          output ? "Copy generated one-line Tailwind classes" : undefined
-        }
-        whileTap={
-          output
-            ? {
-                scale: 0.999,
-              }
-            : undefined
-        }
-        onKeyDown={(event) => {
-          if (output && (event.key === "Enter" || event.key === " ")) {
-            event.preventDefault();
-
-            handleCopy();
-          }
-        }}
-        className={`classfuse-scrollbar relative min-h-[350px] w-full flex-1 overflow-auto bg-editor p-5 font-mono text-[13.5px] font-normal leading-7 tracking-[-0.01em] outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-editor-success/20 dark:bg-dark-editor dark:focus-visible:ring-dark-editor-success/20 lg:min-h-0 ${output ? "cursor-pointer" : "cursor-default"} ${output && !copied ? ` hover:bg-editor-surface-subtle dark:hover:bg-dark-editor-surface-subtle ` : ""}`}
+        className="relative flex min-h-[350px] w-full flex-1 overflow-hidden bg-editor transition-colors duration-300 dark:bg-dark-editor lg:min-h-0"
       >
         {/* =================================================
                     PROCESSING OVERLAY
@@ -709,27 +685,15 @@ export default function OutputEditor({
         <AnimatePresence>
           {isSorting && (
             <motion.div
-              initial={{
-                opacity: 0,
-              }}
-              animate={{
-                opacity: 1,
-              }}
-              exit={{
-                opacity: 0,
-              }}
-              transition={{
-                duration: 0.15,
-              }}
-              className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px overflow-hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.15 }}
+              className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px overflow-hidden"
             >
               <motion.div
-                initial={{
-                  x: "-100%",
-                }}
-                animate={{
-                  x: "300%",
-                }}
+                initial={{ x: "-100%" }}
+                animate={{ x: "300%" }}
                 transition={{
                   duration: 1,
                   ease: "easeInOut",
@@ -741,125 +705,24 @@ export default function OutputEditor({
           )}
         </AnimatePresence>
 
-        {/* =================================================
-                    OUTPUT
-                ================================================= */}
-
-        {output
-          ? <motion.div
-              key={output}
-              initial="hidden"
-              animate="visible"
-              className={`break-words transition-colors duration-200 ${copied ? ` text-editor-success selection:bg-editor-surface-success dark:text-dark-editor-success dark:selection:bg-dark-editor-surface-success ` : ` text-editor-text selection:bg-editor-surface-success dark:text-dark-editor-text dark:selection:bg-dark-editor-surface-success `}`}
-            >
-              {outputWordItems.map(({ word, key }, index) => (
-                <motion.span
-                  key={key}
-                  variants={{
-                    hidden: {
-                      opacity: 0,
-                      filter: "blur(5px)",
-                      y: 4,
-                    },
-                    visible: {
-                      opacity: 1,
-                      filter: "blur(0px)",
-                      y: 0,
-                    },
-                  }}
-                  transition={{
-                    duration: 0.28,
-                    delay: Math.min(index * 0.018, 0.3),
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="inline"
-                >
-                  {word}
-                  {index < outputWordItems.length - 1 ? " " : ""}
-                </motion.span>
-              ))}
-            </motion.div>
-          : /* =============================================
-                        EMPTY STATE
-                    ============================================= */
-
-            <div className="select-none text-editor-text-muted dark:text-dark-editor-text-muted">
-              Your one-line Tailwind classes will appear here...
-            </div>}
-      </motion.div>
-
-      {/* =====================================================
-                ACTIVE PROCESSING STATUS
-            ===================================================== */}
-
-      <AnimatePresence initial={false}>
-        {hasOutput && sortEnabled && removeDuplicates && !isSorting && (
-          <motion.div
-            initial={{
-              height: 0,
-              opacity: 0,
-            }}
-            animate={{
-              height: 30,
-              opacity: 1,
-            }}
-            exit={{
-              height: 0,
-              opacity: 0,
-            }}
-            transition={{
-              duration: 0.18,
-              ease: "easeOut",
-            }}
-            className="flex shrink-0 items-center overflow-hidden border-t border-editor-border-success/40 bg-editor-surface-success px-4 dark:border-dark-editor-border-success/30 dark:bg-dark-editor-surface-success"
-          >
-            <div className="flex items-center gap-2 text-[10px] font-medium text-editor-success dark:text-dark-editor-success">
-              <FiCheck aria-hidden="true" className="text-[11px]" />
-
-              <span>Tailwind ordered</span>
-
-              <span
-                aria-hidden="true"
-                className="text-editor-success/40 dark:text-dark-editor-success/40"
-              >
-                •
-              </span>
-
-              <span>
-                {removedDuplicatesCount > 0
-                  ? `${removedDuplicatesCount} ${
-                      removedDuplicatesCount === 1 ? "duplicate" : "duplicates"
-                    } removed`
-                  : "no duplicates found"}
-              </span>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* =====================================================
-                COPIED RING
-            ===================================================== */}
-
-      <AnimatePresence>
-        {copied && (
-          <motion.div
-            initial={{
-              opacity: 0,
-            }}
-            animate={{
-              opacity: 1,
-            }}
-            exit={{
-              opacity: 0,
-            }}
-            transition={{
-              duration: 0.18,
-            }}
-            className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-editor-border-success/50 dark:ring-dark-editor-border-success/40"
-          />
-        )}
-      </AnimatePresence>
-    </motion.section>
+        <CodeEditor
+          value={output}
+          mode={mode}
+          parser={parser}
+          readOnly
+          onClickCopy={handleCopy}
+          ariaLabel={
+            mode === "component"
+              ? "Formatted component output. Click to copy all, or drag to select code."
+              : "Formatted Tailwind output. Click to copy all, or drag to select classes."
+          }
+          placeholder={
+            mode === "component"
+              ? "Your formatted component will appear here..."
+              : "Your one-line Tailwind classes will appear here..."
+          }
+        />
+      </div>
+    </section>
   );
 }

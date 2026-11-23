@@ -14,13 +14,21 @@
 ============================================================ */
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
   scrollbar-width: thin;
   scrollbar-color: var(--brand-green) var(--background);
+}
+
+html.lenis {
+  height: auto;
+}
+
+html.lenis.lenis-smooth {
+  scroll-behavior: auto;
 }
 
 /* ============================================================
@@ -56,49 +64,49 @@ html {
      BASE
   ========================================================== */
 
-  --background: #f7f7f6;
+  --background: #f1f3ef;
   --dark-background: #0b0b0c;
 
   /* ==========================================================
      SURFACES
   ========================================================== */
 
-  --surface: #fbfbfa;
+  --surface: #f8faf6;
   --dark-surface: #111113;
 
-  --surface-subtle: #f3f3f1;
+  --surface-subtle: #e9ede6;
   --dark-surface-subtle: #18181a;
 
-  --surface-hover: #eeeeec;
+  --surface-hover: #e1e8dc;
   --dark-surface-hover: #202023;
 
-  --surface-elevated: #ffffff;
+  --surface-elevated: #fcfdfb;
   --dark-surface-elevated: #18181a;
 
   /* ==========================================================
      TYPOGRAPHY
   ========================================================== */
 
-  --foreground: #20201f;
+  --foreground: #202a1e;
   --dark-foreground: #ededed;
 
-  --foreground-secondary: #484848;
+  --foreground-secondary: #465343;
   --dark-foreground-secondary: #aca7a7;
 
-  --foreground-muted: #6f706d;
+  --foreground-muted: #5f6c5a;
   --dark-foreground-muted: #a1a1aa;
 
-  --foreground-subtle: #969793;
+  --foreground-subtle: #7d8978;
   --dark-foreground-subtle: #71717a;
 
   /* ==========================================================
      BORDERS
   ========================================================== */
 
-  --border: #e3e3e0;
+  --border: #d4ddce;
   --dark-border: #27272a;
 
-  --border-strong: #d1d1cd;
+  --border-strong: #b9c8ae;
   --dark-border-strong: #3f3f46;
 
   /* ==========================================================
@@ -125,56 +133,56 @@ html {
      SUCCESS
   ========================================================== */
 
-  --success: #059669;
+  --success: #247d4d;
   --dark-success: #34d399;
 
-  --success-soft: #ecfdf5;
+  --success-soft: #e7f2e8;
   --dark-success-soft: #052e24;
 
-  --success-border: #a7f3d0;
+  --success-border: #a8c6a5;
   --dark-success-border: #065f46;
 
   /* ==========================================================
    EDITOR / CODE DEMOS
 ========================================================== */
 
-  --editor: #f2f2f0;
+  --editor: #e9ede7;
   --dark-editor: #101012;
 
-  --editor-surface: #e8e9e6;
+  --editor-surface: #dce4d6;
   --dark-editor-surface: #121413;
 
-  --editor-surface-subtle: #dedfdb;
+  --editor-surface-subtle: #d2dbca;
   --dark-editor-surface-subtle: #171a18;
 
-  --editor-surface-success: #e1e7df;
+  --editor-surface-success: #e1edda;
   --dark-editor-surface-success: #101610;
 
-  --editor-border: #d9dbd6;
+  --editor-border: #c9d4c2;
   --dark-editor-border: #202421;
 
-  --editor-border-success: #c7d5c2;
+  --editor-border-success: #9ebb83;
   --dark-editor-border-success: #315a30;
 
-  --editor-text: #30332f;
+  --editor-text: #293426;
   --dark-editor-text: #dce7d8;
 
-  --editor-text-muted: #686b65;
+  --editor-text-muted: #566450;
   --dark-editor-text-muted: #929b95;
 
-  --editor-code-green: #2f6328;
+  --editor-code-green: #315e26;
   --dark-editor-code-green: #91c826;
 
-  --editor-code-lime: #566b00;
+  --editor-code-lime: #596d18;
   --dark-editor-code-lime: #aed222;
 
-  --editor-code-gold: #8a6100;
+  --editor-code-gold: #8c6416;
   --dark-editor-code-gold: #fab50e;
 
-  --editor-code-danger: #95594f;
+  --editor-code-danger: #a14c43;
   --dark-editor-code-danger: #d98a7e;
 
-  --editor-success: #347629;
+  --editor-success: #315e26;
   --dark-editor-success: #61c53b;
 
   /* ==========================================================
@@ -183,6 +191,10 @@ html {
 
   --focus: #0284c7;
   --dark-focus: #38bdf8;
+
+  /* Full-viewport copy confirmation glow */
+  --copy-edge-border: rgb(87 132 58 / 38%);
+  --copy-edge-glow: rgb(113 164 76 / 15%);
 }
 
 @theme inline {
@@ -356,6 +368,17 @@ html {
 
 html.dark {
   scrollbar-color: var(--brand-green) var(--dark-background);
+  --copy-edge-border: rgb(145 200 38 / 40%);
+  --copy-edge-glow: rgb(145 200 38 / 16%);
+}
+
+.copy-screen-glow {
+  position: fixed;
+  z-index: 90;
+  pointer-events: none;
+  inset: 0;
+  border: 1px solid var(--copy-edge-border);
+  box-shadow: inset 0 0 24px 1px var(--copy-edge-glow);
 }
 
 /*
@@ -567,4 +590,235 @@ html.dark::-webkit-scrollbar-thumb:hover {
     rgb(49 134 255 / 0.1) 200deg,
     rgb(52 168 82 / 0) 360deg
   );
+}
+
+/* ============================================================
+   WORKSPACE LIGHT THEME
+
+   Scoped to personal history, testimonial workflows and admin
+   pages. The rest of the product and all dark-theme tokens stay
+   unchanged.
+============================================================ */
+
+:root:not(.dark) .workspace-page {
+  --background: #edf0ea;
+  --surface: #e5eae2;
+  --surface-subtle: #dce3d8;
+  --surface-hover: #d2dbcc;
+  --surface-elevated: #f0f3ee;
+
+  --foreground: #202a1e;
+  --foreground-secondary: #455241;
+  --foreground-muted: #53614d;
+  --foreground-subtle: #687662;
+
+  --border: #c3cebd;
+  --border-strong: #aab9a2;
+
+  --editor: #e2e8df;
+  --editor-surface: #d6dfd2;
+  --editor-surface-subtle: #cad6c5;
+  --editor-surface-success: #dcead2;
+  --editor-border: #b8c7b0;
+  --editor-border-success: #86a56b;
+  --editor-text: #273323;
+  --editor-text-muted: #4b5a45;
+  --editor-success: #2e5d26;
+
+  --success: #286c43;
+  --success-soft: #dcead2;
+  --success-border: #91ad79;
+
+  --workspace-action-primary-bg: #d5e5c8;
+  --workspace-action-primary-hover: #c9ddbb;
+  --workspace-action-primary-border: #86a56b;
+  --workspace-action-primary-text: #2d5625;
+
+  --workspace-action-neutral-bg: #d7e0d2;
+  --workspace-action-neutral-hover: #ccd8c7;
+  --workspace-action-neutral-border: #b2c0a9;
+  --workspace-action-neutral-text: #43513e;
+
+  --workspace-action-danger-bg: #f1dfdc;
+  --workspace-action-danger-hover: #ebd1cc;
+  --workspace-action-danger-border: #d7a79d;
+  --workspace-action-danger-text: #883b32;
+}
+
+:root:not(.dark) .workspace-page .workspace-action-primary {
+  border-color: var(--workspace-action-primary-border);
+  background-color: var(--workspace-action-primary-bg);
+  color: var(--workspace-action-primary-text);
+  box-shadow: 0 1px 2px rgb(45 86 37 / 10%);
+}
+
+:root:not(.dark)
+  .workspace-page
+  .workspace-action-primary:hover:not(:disabled) {
+  border-color: #6f9256;
+  background-color: var(--workspace-action-primary-hover);
+}
+
+:root:not(.dark) .workspace-page .workspace-action-neutral {
+  border-color: var(--workspace-action-neutral-border);
+  background-color: var(--workspace-action-neutral-bg);
+  color: var(--workspace-action-neutral-text);
+}
+
+:root:not(.dark)
+  .workspace-page
+  .workspace-action-neutral:hover:not(:disabled) {
+  border-color: #91a386;
+  background-color: var(--workspace-action-neutral-hover);
+  color: #2d3b29;
+}
+
+:root:not(.dark) .workspace-page .workspace-action-danger {
+  border-color: var(--workspace-action-danger-border);
+  background-color: var(--workspace-action-danger-bg);
+  color: var(--workspace-action-danger-text);
+}
+
+:root:not(.dark) .workspace-page .workspace-action-danger:hover:not(:disabled) {
+  border-color: #c68e83;
+  background-color: var(--workspace-action-danger-hover);
+  color: #762f28;
+}
+
+:root:not(.dark) .workspace-page button[aria-pressed="true"] {
+  border-color: #829f68;
+  background-color: #cfe0c0;
+  color: #2f5726;
+  box-shadow: inset 0 0 0 1px rgb(74 112 51 / 10%);
+}
+
+:root:not(.dark) .workspace-page button[aria-pressed="false"] {
+  color: #53614d;
+}
+
+:root:not(.dark)
+  .workspace-page
+  button[aria-pressed="false"]:hover:not(:disabled) {
+  border-color: #b2c0a9;
+  background-color: #d7e0d2;
+  color: #2d3b29;
+}
+
+:root:not(.dark) .workspace-page .workspace-status-pending {
+  border-color: #cbb36f;
+  background-color: #f1e9d1;
+  color: #745d21;
+}
+
+:root:not(.dark) .workspace-page .workspace-status-approved {
+  border-color: #8fac73;
+  background-color: #d4e5c8;
+  color: #2e5925;
+}
+
+:root:not(.dark) .workspace-page .workspace-status-rejected {
+  border-color: #d3a19a;
+  background-color: #efdad6;
+  color: #883a31;
+}
+
+:root:not(.dark) .workspace-page .workspace-feedback-success {
+  border-color: #91ad79;
+  background-color: #dcead2;
+  color: #315e26;
+}
+
+:root:not(.dark) .workspace-page button:focus-visible,
+:root:not(.dark) .workspace-page a:focus-visible,
+:root:not(.dark) .workspace-page input:focus-visible,
+:root:not(.dark) .workspace-page textarea:focus-visible {
+  outline: 2px solid rgb(91 132 62 / 55%);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   WORKSPACE ACTION STATES — DARK
+============================================================ */
+
+:root.dark .workspace-page button.workspace-action-primary {
+  border-color: #526640;
+  background-color: #1c2819;
+  color: #c0d69d;
+  box-shadow: inset 0 1px 0 rgb(220 238 201 / 4%);
+}
+
+:root.dark
+  .workspace-page
+  button.workspace-action-primary:hover:not(:disabled) {
+  border-color: #6b8652;
+  background-color: #22311d;
+  color: #d1e6b0;
+  box-shadow: 0 2px 8px rgb(96 135 55 / 12%);
+}
+
+:root.dark .workspace-page button.workspace-action-neutral {
+  border-color: #303a30;
+  background-color: #171d17;
+  color: #d1dccb;
+}
+
+:root.dark
+  .workspace-page
+  button.workspace-action-neutral:hover:not(:disabled) {
+  border-color: #52624f;
+  background-color: #202a20;
+  color: #e5ece1;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
+}
+
+:root.dark .workspace-page button.workspace-action-danger {
+  border-color: #573a35;
+  background-color: #271815;
+  color: #dca49b;
+}
+
+:root.dark .workspace-page button.workspace-action-danger:hover:not(:disabled) {
+  border-color: #87584f;
+  background-color: #321f1b;
+  color: #e8b0a7;
+}
+
+:root.dark .workspace-page button[aria-pressed="true"] {
+  border-color: #526640;
+  background-color: #1c2819;
+  color: #c0d69d;
+}
+
+:root.dark .workspace-page button[aria-pressed="true"]:hover:not(:disabled) {
+  border-color: #6b8652;
+  background-color: #22311d;
+  color: #d1e6b0;
+}
+
+:root.dark .workspace-page button[aria-pressed="false"] {
+  color: #aeb9a8;
+}
+
+:root.dark .workspace-page button[aria-pressed="false"]:hover:not(:disabled) {
+  border-color: #394739;
+  background-color: #171d17;
+  color: #e0e9db;
+}
+
+:root.dark .workspace-page button:focus-visible,
+:root.dark .workspace-page a:focus-visible,
+:root.dark .workspace-page input:focus-visible,
+:root.dark .workspace-page textarea:focus-visible {
+  outline: 2px solid rgb(145 200 38 / 45%);
+  outline-offset: 2px;
+}
+
+/* Lenis keeps the document smooth and releases wheel input to nested panes. */
+html.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent],
+.lenis.lenis-smooth [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
 }

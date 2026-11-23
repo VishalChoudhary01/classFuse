@@ -1,11 +1,11 @@
 "use client";
 
-import { motion } from "motion/react";
-import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { CopyToast, InputEditor, OutputEditor } from "@/app/components";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { InputEditor, OutputEditor, ToastViewport } from "@/app/components";
+import CopyScreenGlow from "@/app/components/CopyScreenGlow";
 
 import GeminiBorder from "@/app/components/HOC/motion/GeminiBorder";
+import FormatterHeader from "@/app/components/layout/FormatterHeader";
 import {
   normalizeClasses,
   sortTailwindClasses,
@@ -16,24 +16,202 @@ export default function Formatter() {
   const {
     input,
     setInput,
+    mode,
+    setMode,
+    parser,
+    setParser,
     sortEnabled,
     setSortEnabled,
     removeDuplicates,
     setRemoveDuplicates,
+    componentSortEnabled,
+    setComponentSortEnabled,
+    componentRemoveDuplicates,
+    setComponentRemoveDuplicates,
   } = useFormatterDraft();
-  const previousDraftRef = useRef({ input, sortEnabled, removeDuplicates });
+  const previousDraftRef = useRef({
+    input,
+    mode,
+    parser,
+    sortEnabled,
+    removeDuplicates,
+    componentSortEnabled,
+    componentRemoveDuplicates,
+  });
 
   const [copied, setCopied] = useState(false);
+  const [toasts, setToasts] = useState([]);
+  const toastTimersRef = useRef(new Map());
+  const toastSequenceRef = useRef(0);
+  const toastDedupeRef = useRef(new Map());
+  const toastDedupeByIdRef = useRef(new Map());
+  const pendingProcessingActionRef = useRef(null);
+
+  const dismissToast = useCallback((toastId) => {
+    const timer = toastTimersRef.current.get(toastId);
+    if (timer) {
+      clearTimeout(timer);
+      toastTimersRef.current.delete(toastId);
+    }
+
+    const dedupeKey = toastDedupeByIdRef.current.get(toastId);
+    if (dedupeKey && toastDedupeRef.current.get(dedupeKey) === toastId) {
+      toastDedupeRef.current.delete(dedupeKey);
+    }
+    toastDedupeByIdRef.current.delete(toastId);
+
+    setToasts((current) => current.filter((toast) => toast.id !== toastId));
+  }, []);
+
+  const showToast = useCallback(
+    ({
+      type = "info",
+      title,
+      description = "",
+      action,
+      duration,
+      dedupeKey,
+    }) => {
+      const existingToastId = dedupeKey
+        ? toastDedupeRef.current.get(dedupeKey)
+        : null;
+      const toastId = existingToastId ?? ++toastSequenceRef.current;
+      const lifetime = duration ?? (type === "error" ? 6000 : 3500);
+      const toast = {
+        id: toastId,
+        type,
+        title,
+        description,
+        action,
+        duration: lifetime,
+        dedupeKey,
+      };
+
+      const existingTimer = toastTimersRef.current.get(toastId);
+      if (existingTimer) {
+        clearTimeout(existingTimer);
+      }
+
+      setToasts((current) => {
+        const alreadyVisible = current.some((item) => item.id === toastId);
+        return alreadyVisible
+          ? current.map((item) => (item.id === toastId ? toast : item))
+          : [...current, toast].slice(-3);
+      });
+
+      if (dedupeKey) {
+        toastDedupeRef.current.set(dedupeKey, toastId);
+        toastDedupeByIdRef.current.set(toastId, dedupeKey);
+      }
+
+      const timer = setTimeout(() => {
+        toastTimersRef.current.delete(toastId);
+
+        if (dedupeKey && toastDedupeRef.current.get(dedupeKey) === toastId) {
+          toastDedupeRef.current.delete(dedupeKey);
+        }
+        toastDedupeByIdRef.current.delete(toastId);
+        setToasts((current) => current.filter((item) => item.id !== toastId));
+      }, lifetime);
+      toastTimersRef.current.set(toastId, timer);
+    },
+    [],
+  );
+
+  const handleProcessingAction = useCallback((action) => {
+    pendingProcessingActionRef.current = { ...action };
+  }, []);
+
+  const notifyProcessingSuccess = useCallback(
+    (currentMode, result = {}) => {
+      const pending = pendingProcessingActionRef.current;
+      if (!pending) return;
+      if (pending.mode !== currentMode) {
+        pendingProcessingActionRef.current = null;
+        return;
+      }
+      pendingProcessingActionRef.current = null;
+
+      if (pending.kind === "order" && !pending.enabled) {
+        showToast({
+          type: "success",
+          title:
+            currentMode === "component"
+              ? "Original component class order preserved"
+              : "Original class order restored",
+          description: "Your source order has been preserved.",
+        });
+        return;
+      }
+
+      if (pending.kind === "order") {
+        showToast({
+          type: "success",
+          title:
+            currentMode === "component"
+              ? "Component source formatted"
+              : "Tailwind classes ordered",
+          description: pending.removeDuplicates
+            ? result.removedCount > 0
+              ? `${result.removedCount} duplicate ${result.removedCount === 1 ? "class" : "classes"} removed.`
+              : "Ordering completed. No duplicate classes found."
+            : "Recommended utility order applied.",
+        });
+        return;
+      }
+
+      if (pending.kind === "duplicates") {
+        showToast({
+          type: "success",
+          title: pending.enabled
+            ? "Duplicate removal complete"
+            : "Duplicate removal disabled",
+          description: pending.enabled
+            ? result.removedCount > 0
+              ? `${result.removedCount} duplicate ${result.removedCount === 1 ? "class" : "classes"} removed.`
+              : "No duplicate classes were found."
+            : "Duplicate classes are preserved in the output.",
+        });
+      }
+    },
+    [showToast],
+  );
+
+  const notifyProcessingFailure = useCallback(
+    (currentMode, error) => {
+      const pending = pendingProcessingActionRef.current;
+      if (!pending) return;
+      if (pending.mode !== currentMode) {
+        pendingProcessingActionRef.current = null;
+        return;
+      }
+      pendingProcessingActionRef.current = null;
+      showToast({
+        type: "error",
+        title:
+          currentMode === "component"
+            ? "Component formatting failed"
+            : "Tailwind ordering failed",
+        description: error?.message || "Please try again.",
+      });
+    },
+    [showToast],
+  );
 
   const [sortedOutput, setSortedOutput] = useState("");
 
   const [removedDuplicatesCount, setRemovedDuplicatesCount] = useState(0);
 
   const [isSorting, setIsSorting] = useState(false);
+  const [componentOutput, setComponentOutput] = useState("");
+  const [componentClassCount, setComponentClassCount] = useState(0);
+  const [componentRemovedDuplicatesCount, setComponentRemovedDuplicatesCount] =
+    useState(0);
+  const [isFormattingComponent, setIsFormattingComponent] = useState(false);
+  const [componentError, setComponentError] = useState("");
 
   const [isSavingHistory, setIsSavingHistory] = useState(false);
   const [isHistorySaved, setIsHistorySaved] = useState(false);
-  const [historyFeedback, setHistoryFeedback] = useState("");
   const [historyQuota, setHistoryQuota] = useState({
     used: 0,
     limit: 5,
@@ -47,20 +225,39 @@ export default function Formatter() {
   ========================================================= */
 
   const normalizedOutput = useMemo(() => {
-    return normalizeClasses(input);
-  }, [input]);
+    return mode === "tailwind" ? normalizeClasses(input) : "";
+  }, [input, mode]);
 
   /* =========================================================
      OUTPUT
   ========================================================= */
 
-  const output = sortEnabled ? sortedOutput : normalizedOutput;
+  const output =
+    mode === "component"
+      ? componentOutput
+      : sortEnabled
+        ? sortedOutput
+        : normalizedOutput;
+  const activeSortEnabled =
+    mode === "component" ? componentSortEnabled : sortEnabled;
+  const activeRemoveDuplicates =
+    mode === "component" ? componentRemoveDuplicates : removeDuplicates;
+  const activeRemovedDuplicatesCount =
+    mode === "component"
+      ? componentRemovedDuplicatesCount
+      : removedDuplicatesCount;
+  const isProcessing = mode === "component" ? isFormattingComponent : isSorting;
 
   /* =========================================================
      TAILWIND SORTING
   ========================================================= */
 
   useEffect(() => {
+    if (mode !== "tailwind") {
+      setIsSorting(false);
+      return undefined;
+    }
+
     /*
      * Tailwind order disabled.
      *
@@ -74,6 +271,7 @@ export default function Formatter() {
       setRemovedDuplicatesCount(0);
 
       setIsSorting(false);
+      notifyProcessingSuccess("tailwind", { removedCount: 0 });
 
       return;
     }
@@ -111,6 +309,7 @@ export default function Formatter() {
           setSortedOutput(result.output);
 
           setRemovedDuplicatesCount(removeDuplicates ? result.removedCount : 0);
+          notifyProcessingSuccess("tailwind", result);
         }
       } catch (error) {
         console.error("Tailwind formatting failed:", error);
@@ -119,6 +318,7 @@ export default function Formatter() {
           setSortedOutput(normalizedOutput);
 
           setRemovedDuplicatesCount(0);
+          notifyProcessingFailure("tailwind", error);
         }
       } finally {
         if (!cancelled) {
@@ -132,19 +332,121 @@ export default function Formatter() {
 
       clearTimeout(timer);
     };
-  }, [normalizedOutput, sortEnabled, removeDuplicates]);
+  }, [
+    mode,
+    normalizedOutput,
+    sortEnabled,
+    removeDuplicates,
+    notifyProcessingSuccess,
+    notifyProcessingFailure,
+  ]);
+
+  /* =========================================================
+     COMPONENT FORMATTING
+  ========================================================= */
+
+  useEffect(() => {
+    if (mode !== "component") {
+      setIsFormattingComponent(false);
+      setComponentError("");
+      return undefined;
+    }
+
+    if (!input.trim()) {
+      setComponentOutput("");
+      setComponentClassCount(0);
+      setComponentRemovedDuplicatesCount(0);
+      setComponentError("");
+      setIsFormattingComponent(false);
+      return undefined;
+    }
+
+    let cancelled = false;
+    const controller = new AbortController();
+
+    setIsFormattingComponent(true);
+    setComponentError("");
+    setComponentOutput("");
+    setComponentClassCount(0);
+    setComponentRemovedDuplicatesCount(0);
+
+    const timer = setTimeout(async () => {
+      try {
+        const response = await fetch("/api/format-component", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify({
+            code: input,
+            parser,
+            sortEnabled: componentSortEnabled,
+            removeDuplicates: componentSortEnabled && componentRemoveDuplicates,
+          }),
+        });
+        const result = await response.json().catch(() => null);
+
+        if (!response.ok) {
+          throw new Error(
+            result?.error ||
+              `Component formatting failed (HTTP ${response.status}).`,
+          );
+        }
+
+        if (!cancelled) {
+          setComponentOutput(result.output || "");
+          setComponentClassCount(
+            Number.isInteger(result.classCount) ? result.classCount : 0,
+          );
+          setComponentRemovedDuplicatesCount(result.removedCount || 0);
+          notifyProcessingSuccess("component", result);
+        }
+      } catch (error) {
+        if (!cancelled && error?.name !== "AbortError") {
+          setComponentOutput("");
+          setComponentClassCount(0);
+          setComponentRemovedDuplicatesCount(0);
+          setComponentError(
+            error?.message || "The component could not be formatted.",
+          );
+          notifyProcessingFailure("component", error);
+        }
+      } finally {
+        if (!cancelled) {
+          setIsFormattingComponent(false);
+        }
+      }
+    }, 300);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [
+    mode,
+    input,
+    parser,
+    componentSortEnabled,
+    componentRemoveDuplicates,
+    notifyProcessingSuccess,
+    notifyProcessingFailure,
+  ]);
 
   /* =========================================================
      CLASS COUNT
   ========================================================= */
 
   const classCount = useMemo(() => {
+    if (mode === "component") {
+      return componentClassCount;
+    }
+
     if (!output) {
       return 0;
     }
 
     return output.split(/\s+/).filter(Boolean).length;
-  }, [output]);
+  }, [mode, output, componentClassCount]);
 
   /* =========================================================
      HISTORY QUOTA
@@ -183,16 +485,35 @@ export default function Formatter() {
 
     const hasDraftChanged =
       previousDraft.input !== input ||
+      previousDraft.mode !== mode ||
+      previousDraft.parser !== parser ||
       previousDraft.sortEnabled !== sortEnabled ||
-      previousDraft.removeDuplicates !== removeDuplicates;
+      previousDraft.removeDuplicates !== removeDuplicates ||
+      previousDraft.componentSortEnabled !== componentSortEnabled ||
+      previousDraft.componentRemoveDuplicates !== componentRemoveDuplicates;
 
     if (hasDraftChanged) {
       setIsHistorySaved(false);
-      setHistoryFeedback("");
     }
 
-    previousDraftRef.current = { input, sortEnabled, removeDuplicates };
-  }, [input, sortEnabled, removeDuplicates]);
+    previousDraftRef.current = {
+      input,
+      mode,
+      parser,
+      sortEnabled,
+      removeDuplicates,
+      componentSortEnabled,
+      componentRemoveDuplicates,
+    };
+  }, [
+    input,
+    mode,
+    parser,
+    sortEnabled,
+    removeDuplicates,
+    componentSortEnabled,
+    componentRemoveDuplicates,
+  ]);
   /* =========================================================
      SAVE HISTORY
   ========================================================= */
@@ -201,7 +522,7 @@ export default function Formatter() {
     if (
       !input.trim() ||
       !output.trim() ||
-      isSorting ||
+      isProcessing ||
       isSavingHistory ||
       isHistorySaved
     ) {
@@ -209,7 +530,6 @@ export default function Formatter() {
     }
 
     setIsSavingHistory(true);
-    setHistoryFeedback("");
 
     try {
       const response = await fetch("/api/history", {
@@ -220,11 +540,21 @@ export default function Formatter() {
         body: JSON.stringify({
           originalInput: input,
           formattedOutput: output,
-          options: {
-            sortEnabled,
-            removeDuplicates: sortEnabled && removeDuplicates,
-          },
-          removedCount: removedDuplicatesCount,
+          options:
+            mode === "component"
+              ? {
+                  mode: "component",
+                  parser,
+                  sortEnabled: componentSortEnabled,
+                  removeDuplicates:
+                    componentSortEnabled && componentRemoveDuplicates,
+                }
+              : {
+                  mode: "tailwind",
+                  sortEnabled,
+                  removeDuplicates: sortEnabled && removeDuplicates,
+                },
+          removedCount: activeRemovedDuplicatesCount,
         }),
       });
 
@@ -236,9 +566,13 @@ export default function Formatter() {
           limit: result.limit || historyQuota.limit,
           remaining: 0,
         });
-        setHistoryFeedback(
-          "Your saved history is full. Remove an item to save another.",
-        );
+        showToast({
+          type: "warning",
+          title: "Private history is full",
+          description: "Remove a saved item before saving another result.",
+          action: { label: "Manage history", href: "/history" },
+          duration: 6000,
+        });
         return;
       }
 
@@ -248,13 +582,17 @@ export default function Formatter() {
 
       setHistoryQuota(result.quota);
       setIsHistorySaved(true);
-      setHistoryFeedback(
-        `Saved to your private history · ${result.quota.used}/${result.quota.limit}`,
-      );
+      showToast({
+        type: "success",
+        title: "Saved to private history",
+        description: `Your result is saved · ${result.quota.used}/${result.quota.limit} slots used.`,
+      });
     } catch (error) {
-      setHistoryFeedback(
-        error?.message || "This result could not be saved. Try again.",
-      );
+      showToast({
+        type: "error",
+        title: "Could not save to history",
+        description: error?.message || "Please try again.",
+      });
     } finally {
       setIsSavingHistory(false);
     }
@@ -272,6 +610,15 @@ export default function Formatter() {
     try {
       await navigator.clipboard.writeText(output);
 
+      showToast({
+        type: "success",
+        dedupeKey: "copy-success",
+        title: "Copied to clipboard",
+        description:
+          mode === "component"
+            ? "Formatted component source copied successfully."
+            : `${classCount} ${classCount === 1 ? "class" : "classes"} copied successfully.`,
+      });
       setCopied(true);
 
       if (timeoutRef.current) {
@@ -283,6 +630,11 @@ export default function Formatter() {
       }, 1400);
     } catch (error) {
       console.error("Failed to copy:", error);
+      showToast({
+        type: "error",
+        title: "Copy failed",
+        description: "Clipboard access was unavailable. Please try again.",
+      });
     }
   };
 
@@ -292,9 +644,11 @@ export default function Formatter() {
 
   useEffect(() => {
     return () => {
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+      for (const timer of toastTimersRef.current.values()) {
+        clearTimeout(timer);
       }
+      toastTimersRef.current.clear();
     };
   }, []);
 
@@ -311,9 +665,11 @@ export default function Formatter() {
 
   return (
     <>
-      <div
+      <main
         className="
+                    flex
                     min-h-[calc(100vh-64px)]
+                    flex-col
 
                     bg-background
 
@@ -323,28 +679,36 @@ export default function Formatter() {
                     dark:bg-dark-background
                 "
       >
+        <FormatterHeader
+          parser={parser}
+          setParser={setParser}
+          setMode={setMode}
+        />
         <div
           className="
                         mx-auto
-
                         grid
-
-                        min-h-[calc(100vh-64px)]
-
+                        min-h-[400px]
                         w-full
                         max-w-[1900px]
-
+                        flex-1
                         grid-cols-1
-
                         gap-3
-
                         p-3
-
                         sm:p-4
-
+                        lg:min-h-0
                         lg:grid-cols-2
                     "
         >
+          {mode === "component" && componentError && (
+            <output
+              aria-live="polite"
+              className="col-span-1 block rounded-lg border border-[#E8CFCB] bg-[#FBF1EF] px-3.5 py-2.5 text-[11px] leading-5 text-[#A04D42] dark:border-[#57342F] dark:bg-[#261714] dark:text-[#E2A49B] lg:col-span-2"
+            >
+              {componentError}
+            </output>
+          )}
+
           {/* =================================================
                         INPUT
                     ================================================= */}
@@ -353,6 +717,8 @@ export default function Formatter() {
             input={input}
             setInput={setInput}
             classCount={classCount}
+            mode={mode}
+            parser={parser}
           />
 
           {/* =================================================
@@ -364,15 +730,27 @@ export default function Formatter() {
               output={output}
               copied={copied}
               handleCopy={handleCopy}
-              sortEnabled={sortEnabled}
-              setSortEnabled={setSortEnabled}
-              removeDuplicates={removeDuplicates}
-              setRemoveDuplicates={setRemoveDuplicates}
-              isSorting={isSorting}
-              removedDuplicatesCount={removedDuplicatesCount}
+              onProcessingAction={handleProcessingAction}
+              sortEnabled={activeSortEnabled}
+              setSortEnabled={
+                mode === "component" ? setComponentSortEnabled : setSortEnabled
+              }
+              removeDuplicates={activeRemoveDuplicates}
+              setRemoveDuplicates={
+                mode === "component"
+                  ? setComponentRemoveDuplicates
+                  : setRemoveDuplicates
+              }
+              isSorting={isProcessing}
+              removedDuplicatesCount={activeRemovedDuplicatesCount}
+              mode={mode}
+              parser={parser}
               onSaveHistory={handleSaveHistory}
               canSaveHistory={Boolean(
-                input.trim() && output.trim() && !isSorting && !isSavingHistory,
+                input.trim() &&
+                  output.trim() &&
+                  !isProcessing &&
+                  !isSavingHistory,
               )}
               isSavingHistory={isSavingHistory}
               isHistorySaved={isHistorySaved}
@@ -381,33 +759,14 @@ export default function Formatter() {
             />
           </GeminiBorder>
         </div>
-
-        {historyFeedback && (
-          <motion.output
-            initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            aria-live="polite"
-            className="mx-3 mb-3 flex items-center justify-between gap-3 rounded-lg border border-editor-border bg-editor-surface px-3.5 py-2.5 text-[11px] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted sm:mx-4"
-          >
-            <span className="min-w-0">{historyFeedback}</span>
-
-            {historyFeedback.includes("history is full") && (
-              <Link
-                href="/history"
-                className="shrink-0 font-semibold text-editor-success underline decoration-editor-success/30 underline-offset-4 dark:text-dark-editor-success"
-              >
-                Manage history
-              </Link>
-            )}
-          </motion.output>
-        )}
-      </div>
+      </main>
 
       {/* =====================================================
-                COPY TOAST
+                TOAST NOTIFICATIONS
             ===================================================== */}
 
-      <CopyToast copied={copied} classCount={classCount} />
+      <CopyScreenGlow active={copied} />
+      <ToastViewport toasts={toasts} onDismiss={dismissToast} />
     </>
   );
 }

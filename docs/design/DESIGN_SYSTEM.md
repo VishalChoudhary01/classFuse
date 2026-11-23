@@ -1,0 +1,203 @@
+# ClassFuse design system
+
+**Implementation source:** src/app/globals.css, shared UI components, and current formatter/admin screens.
+
+This document records the existing visual language. It does not introduce a new palette or replace the Tailwind classes already used by the application.
+
+## 1. Visual principles
+
+- Developer-tool aesthetic, not a generic analytics SaaS dashboard.
+- Near-black and charcoal editor surfaces in dark mode.
+- Light neutral surfaces in light mode.
+- Lime/green is the primary brand and successful-action accent.
+- Yellow/gold is used for brand detail and secondary emphasis.
+- Technical metadata uses compact uppercase monospace labels.
+- Thin borders, restrained shadows, subtle glows, and clear text hierarchy.
+- Motion communicates state changes and transitions; it must not obstruct code editing or reading.
+
+## 2. Existing CSS tokens
+
+The exact values below are defined in src/app/globals.css. Use existing semantic Tailwind token classes rather than inventing per-page hex values.
+
+### Brand
+
+| Token | Value |
+|---|---|
+| --brand-yellow | #ffd101 |
+| --brand-gold | #fab50e |
+| --brand-lime | #aed222 |
+| --brand-lime-green | #91c826 |
+| --brand-green | #61c53b |
+| --brand-deep-green | #5ebc3a |
+
+Brand gradient: yellow → gold → lime → green, defined by --brand-gradient.
+
+### Base, surfaces, typography, and borders
+
+| Token | Light | Dark |
+|---|---|---|
+| Background | #f7f7f6 | #0b0b0c |
+| Surface | #fbfbfa | #111113 |
+| Surface subtle | #f3f3f1 | #18181a |
+| Surface hover | #eeeeec | #202023 |
+| Surface elevated | #ffffff | #18181a |
+| Foreground | #20201f | #ededed |
+| Foreground secondary | #484848 | #aca7a7 |
+| Foreground muted | #6f706d | #a1a1aa |
+| Foreground subtle | #969793 | #71717a |
+| Border | #e3e3e0 | #27272a |
+| Border strong | #d1d1cd | #3f3f46 |
+
+### Input/output accents and success
+
+| Token | Light | Dark |
+|---|---|---|
+| Primary | #0284c7 | #38bdf8 |
+| Primary soft | #e8f6fc | #082f49 |
+| Secondary | #7c3aed | #a78bfa |
+| Secondary soft | #f1edff | #2e1065 |
+| Success | #059669 | #34d399 |
+| Success soft | #ecfdf5 | #052e24 |
+| Success border | #a7f3d0 | #065f46 |
+
+### Editor and code surfaces
+
+| Token | Light | Dark |
+|---|---|---|
+| Editor | #f2f2f0 | #101012 |
+| Editor surface | #e8e9e6 | #121413 |
+| Editor surface subtle | #dedfdb | #171a18 |
+| Editor success surface | #e1e7df | #101610 |
+| Editor border | #d9dbd6 | #202421 |
+| Editor success border | #c7d5c2 | #315a30 |
+| Editor text | #30332f | #dce7d8 |
+| Editor muted text | #686b65 | #929b95 |
+| Editor code green | #2f6328 | #91c826 |
+| Editor code lime | #566b00 | #aed222 |
+| Editor code gold | #8a6100 | #fab50e |
+| Editor code danger | #95594f | #d98a7e |
+| Editor success text | #347629 | #61c53b |
+
+Focus token: light #0284c7, dark #38bdf8.
+
+## 3. Typography
+
+The root layout loads:
+
+- Geist for the primary sans-serif UI.
+- Geist Mono for code and technical metadata.
+- Exo 2 for the ClassFuse wordmark.
+
+Use:
+
+| Context | Treatment |
+|---|---|
+| Marketing hero | Large editorial sans-serif |
+| Application page title | Compact sans-serif, clear hierarchy |
+| Editor title | 12–14px semibold |
+| Body/helper text | 11–14px muted |
+| Technical metadata | 9–11px uppercase monospace with tracking |
+| Source/output | Monospace, preserve source whitespace |
+
+Do not use marketing-heading sizes for editor panels. The primary work area is code, not a hero section.
+
+## 4. Application layout
+
+### Formatter target layout
+
+- Do not show a separate full-width Formatter Mode card.
+- Show the JSX/TSX parser choice in the source editor header.
+- The source and output panels share the remaining available desktop height.
+- Desktop: two columns, input first and output second.
+- Mobile/tablet: stacked panels, source before output.
+- Use explicit grid rows and min-height constraints to prevent implicit rows from consuming the viewport with empty space.
+- Keep each editor header compact; controls should wrap naturally on narrow screens.
+- Internal editor scrolling must not break page scrolling or Lenis behavior.
+
+### Panel surfaces
+
+- Header: editor-surface token, thin bottom border.
+- Body: editor token.
+- Source and output: monospace.
+- Success state: editor success tokens.
+- Error state: use the existing semantic danger treatment; do not invent a new red palette for a single page.
+
+## 5. Buttons and controls
+
+- Use compact heights and consistent radii for editor controls.
+- Primary action: lime/green treatment, readable contrast.
+- Secondary actions: neutral editor-surface treatment with border.
+- Destructive actions: muted danger treatment, confirmation for irreversible actions.
+- Disabled controls must visually and functionally communicate disabled state.
+- Keyboard focus must remain visible.
+
+Avoid oversized toolbar buttons and duplicated labels.
+
+## 6. Motion language
+
+Motion is used through motion/react.
+
+Existing application micro-interactions include:
+
+- Copy confirmation.
+- Save confirmation.
+- Clear-input transitions.
+- Status feedback.
+- Auth modal open/close.
+- Profile dropdown interactions.
+- Page transition and scroll storytelling.
+
+Guidance:
+
+- Micro interaction: about 120–180ms.
+- Small panel/row transition: about 180–280ms.
+- Larger section transitions: about 500–700ms when content requires it.
+- Avoid word-by-word animation for full source code because it destroys line breaks and makes code harder to scan.
+- Use a whitespace-preserving pre/code presentation for complete component output.
+- Never add continuous decorative animation that competes with code.
+
+## 7. Responsive behavior
+
+| Viewport | Formatter |
+|---|---|
+| Desktop | Input and output side-by-side, equal flexible columns |
+| Tablet | Stacked or two columns only when both remain comfortably readable |
+| Mobile | Single column, source first, output second; controls wrap within headers |
+
+For all screen sizes:
+
+- Use min-width: 0 on flex/grid children.
+- Use min-height: 0 where panels are in constrained grid/flex layouts.
+- Keep editor code scrollable without clipping action controls.
+- Keep the parser selector accessible in the input header.
+- Avoid horizontal page overflow.
+
+## 8. Accessibility
+
+- Every textarea/editor has an explicit accessible label.
+- Parser selection uses a labeled native select or equivalent keyboard-accessible control.
+- Buttons use semantic button elements and clear labels.
+- Loading/success/error status uses aria-live="polite" where appropriate.
+- Errors preserve source input.
+- Dialogs support Escape, focus management, and return focus to the trigger.
+- Color is never the only indicator of status.
+
+## 9. Component design rules
+
+- Prefer existing tokens and reusable editor primitives.
+- Use single-purpose components and preserve current interactions.
+- Do not introduce a parallel theme system.
+- Do not put large decorative headers above the two editor panels.
+- Keep code panels visually dominant and supporting controls secondary.
+
+## 10. Change control
+
+When adding a new color or token:
+
+1. Confirm no existing semantic token fits.
+2. Add the paired light/dark value to globals.css.
+3. Expose it through @theme inline if it is needed as a Tailwind utility.
+4. Reference the token in components.
+5. Update this document.
+
+This avoids hard-coded color drift.

@@ -9,16 +9,23 @@ import {
 } from "motion/react";
 import Link from "next/link";
 import { signOut, useSession } from "next-auth/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   FiChevronDown,
   FiClock,
   FiLayers,
   FiLogOut,
+  FiMessageSquare,
   FiSettings,
+  FiShield,
 } from "react-icons/fi";
 import { useAuthModal } from "@/app/components/auth/AuthModalProvider";
 import BrandInfo from "@/app/components/UI/BrandInfo";
+import {
+  CTA_BUTTON_BASE_CLASSES,
+  CTA_BUTTON_GLOW_CLASS,
+  CTA_BUTTON_PRIMARY_CLASSES,
+} from "@/app/components/UI/ctaButtonStyles.js";
 import Logo from "@/app/components/UI/Logo";
 import ThemeToggle from "@/app/components/UI/ThemeToggle";
 import usePageTransition from "@/app/hooks/usePageTransition";
@@ -28,6 +35,8 @@ export default function Navbar() {
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const profileMenuRef = useRef(null);
+  const profileMenuTriggerRef = useRef(null);
   const { navigate, phase } = usePageTransition();
   const { data: session, status } = useSession();
   const { openAuth } = useAuthModal();
@@ -36,6 +45,31 @@ export default function Navbar() {
   useMotionValueEvent(scrollY, "change", (latest) => {
     setScrolled(latest > 20);
   });
+
+  useEffect(() => {
+    if (!profileMenuOpen) return undefined;
+
+    const handleOutsidePointer = (event) => {
+      if (!profileMenuRef.current?.contains(event.target)) {
+        setProfileMenuOpen(false);
+      }
+    };
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setProfileMenuOpen(false);
+        profileMenuTriggerRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("pointerdown", handleOutsidePointer, true);
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("pointerdown", handleOutsidePointer, true);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [profileMenuOpen]);
 
   const handleHomeNavigation = (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
@@ -125,14 +159,16 @@ export default function Navbar() {
 
           <div className="flex items-center gap-2">
             {status === "authenticated"
-              ? <div className="relative">
+              ? <div ref={profileMenuRef} className="relative shrink-0">
                   <motion.button
+                    ref={profileMenuTriggerRef}
                     type="button"
                     whileTap={{ scale: 0.97 }}
                     onClick={() => setProfileMenuOpen((value) => !value)}
                     aria-haspopup="menu"
                     aria-expanded={profileMenuOpen}
-                    className="flex h-9 items-center gap-2 rounded-full border border-[#DCE3D7] bg-white/80 py-1 pl-1 pr-2.5 text-[11px] font-medium text-[#394235] transition-colors hover:border-[#B8C8AE] dark:border-[#303A30] dark:bg-[#151A15] dark:text-[#DDE6D7] dark:hover:border-[#52624F]"
+                    aria-controls="profile-menu"
+                    className="flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-[#DCE3D7] bg-white/80 py-1 pl-1 pr-2.5 text-[11px] font-medium text-[#394235] transition-colors hover:border-[#B8C8AE] dark:border-[#303A30] dark:bg-[#151A15] dark:text-[#DDE6D7] dark:hover:border-[#52624F]"
                   >
                     <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#BBD18E] bg-[#EAF2DF] font-mono text-[9px] font-semibold text-[#54752E] dark:border-[#536B3E] dark:bg-[#26351F] dark:text-[#C4E39A]">
                       {initials || "CF"}
@@ -158,8 +194,11 @@ export default function Navbar() {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 4, scale: 0.98 }}
                         transition={{ duration: 0.15 }}
+                        id="profile-menu"
+                        data-lenis-prevent
                         role="menu"
-                        className="absolute right-0 top-[calc(100%+10px)] z-50 w-52 overflow-hidden rounded-xl border border-[#DDE4D8] bg-[#FBFCF9] p-1.5 shadow-[0_12px_34px_rgba(17,25,14,0.14)] dark:border-[#303A30] dark:bg-[#121812] dark:shadow-[0_14px_38px_rgba(0,0,0,0.42)]"
+                        aria-label="Account menu"
+                        className="absolute right-0 top-[calc(100%+8px)] z-50 max-h-[70vh] w-[min(240px,calc(100vw-24px))] overflow-y-auto overscroll-contain touch-pan-y rounded-xl border border-[#DDE4D8] bg-[#FBFCF9] p-1.5 shadow-[0_12px_34px_rgba(17,25,14,0.14)] dark:border-[#303A30] dark:bg-[#121812] dark:shadow-[0_14px_38px_rgba(0,0,0,0.42)]"
                       >
                         <div className="border-b border-[#E8ECE4] px-2.5 py-2.5 dark:border-[#273127]">
                           <p className="truncate text-[11px] font-semibold text-[#30382D] dark:text-[#E5EBE1]">
@@ -174,7 +213,7 @@ export default function Navbar() {
                           href="/tool"
                           role="menuitem"
                           onClick={() => setProfileMenuOpen(false)}
-                          className="flex items-center gap-2 rounded-lg px-2.5 py-2.5 text-[11px] text-[#475141] transition-colors hover:bg-[#EEF3E9] dark:text-[#D1DCCB] dark:hover:bg-[#202A20]"
+                          className="flex items-center gap-2 min-h-11 rounded-lg px-2.5 py-3 text-[11px] text-[#475141] transition-colors hover:bg-[#EEF3E9] dark:text-[#D1DCCB] dark:hover:bg-[#202A20]"
                         >
                           <FiLayers className="text-[13px]" />
                           Open workspace
@@ -184,26 +223,49 @@ export default function Navbar() {
                           href="/history"
                           role="menuitem"
                           onClick={() => setProfileMenuOpen(false)}
-                          className="flex items-center gap-2 rounded-lg px-2.5 py-2.5 text-[11px] text-[#475141] transition-colors hover:bg-[#EEF3E9] dark:text-[#D1DCCB] dark:hover:bg-[#202A20]"
+                          className="flex items-center gap-2 min-h-11 rounded-lg px-2.5 py-3 text-[11px] text-[#475141] transition-colors hover:bg-[#EEF3E9] dark:text-[#D1DCCB] dark:hover:bg-[#202A20]"
                         >
                           <FiClock className="text-[13px]" />
                           Formatting history
                         </Link>
 
                         <Link
+                          href="/settings/testimonial"
+                          role="menuitem"
+                          onClick={() => setProfileMenuOpen(false)}
+                          className="flex items-center gap-2 min-h-11 rounded-lg px-2.5 py-3 text-[11px] text-[#475141] transition-colors hover:bg-[#EEF3E9] dark:text-[#D1DCCB] dark:hover:bg-[#202A20]"
+                        >
+                          <FiMessageSquare className="text-[13px]" />
+                          My testimonial
+                        </Link>
+
+                        <Link
                           href="/settings/accounts"
                           role="menuitem"
                           onClick={() => setProfileMenuOpen(false)}
-                          className="flex items-center gap-2 rounded-lg px-2.5 py-2.5 text-[11px] text-[#475141] transition-colors hover:bg-[#EEF3E9] dark:text-[#D1DCCB] dark:hover:bg-[#202A20]"
+                          className="flex items-center gap-2 min-h-11 rounded-lg px-2.5 py-3 text-[11px] text-[#475141] transition-colors hover:bg-[#EEF3E9] dark:text-[#D1DCCB] dark:hover:bg-[#202A20]"
                         >
                           <FiSettings className="text-[13px]" />
                           Account settings
                         </Link>
 
+                        {session?.user?.role === "admin" && (
+                          <Link
+                            href="/admin"
+                            role="menuitem"
+                            onClick={() => setProfileMenuOpen(false)}
+                            className="flex items-center gap-2 min-h-11 rounded-lg px-2.5 py-3 text-[11px] font-semibold text-[#54752E] transition-colors hover:bg-[#EEF3E9] dark:text-[#C4E39A] dark:hover:bg-[#202A20]"
+                          >
+                            <FiShield className="text-[13px]" />
+                            Admin workspace
+                          </Link>
+                        )}
+
                         <button
                           type="button"
                           role="menuitem"
                           onClick={() => {
+                            setProfileMenuOpen(false);
                             clearDraft();
                             signOut({ callbackUrl: "/" });
                           }}
@@ -222,9 +284,13 @@ export default function Navbar() {
                     whileHover={{ y: -1 }}
                     whileTap={{ scale: 0.97 }}
                     onClick={() => openAuth("login")}
-                    className="flex h-9 items-center justify-center rounded-lg border border-[#A8C83A] bg-brand-lime px-4 text-[11px] font-semibold text-[#202816] shadow-[0_2px_8px_rgba(111,143,31,0.16)] transition-[transform,background-color,box-shadow] duration-150 hover:bg-[#C0E34C] hover:shadow-[0_4px_12px_rgba(111,143,31,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/35 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#090B09]"
+                    className={`${CTA_BUTTON_BASE_CLASSES} h-9 px-4 text-[11px] ${CTA_BUTTON_PRIMARY_CLASSES}`}
                   >
-                    Sign In
+                    <span
+                      aria-hidden="true"
+                      className={CTA_BUTTON_GLOW_CLASS}
+                    />
+                    <span className="relative z-10">Sign In</span>
                   </motion.button>
                 : <span
                     aria-hidden="true"
