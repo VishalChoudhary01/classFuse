@@ -3,7 +3,7 @@ import test from "node:test";
 
 import { sortStaticClassSegments } from "./component-tailwind-sorter.js";
 
-const interpolation = String.fromCharCode(36) + "{";
+const interpolation = "\u0024{";
 
 function createSorter(transform = (value) => value) {
   const received = [];
@@ -47,7 +47,7 @@ test("sorts each template quasi independently and preserves interpolation bounda
   const source = [
     "const view = (",
     "  <div",
-    "    className={`" + "flex items-center " + interpolation + 'condition ? "bg-lime-500" : "bg-zinc-900"}' + " rounded-xl gap-4`}",
+    `    className={\`flex items-center ${interpolation}condition ? "bg-lime-500" : "bg-zinc-900"} rounded-xl gap-4\`}`,
     "  />",
     ");",
   ].join("\n");
@@ -60,7 +60,7 @@ test("sorts each template quasi independently and preserves interpolation bounda
     [
       "const view = (",
       "  <div",
-      "    className={`" + "items-center flex " + interpolation + 'condition ? "bg-lime-500" : "bg-zinc-900"}' + " gap-4 rounded-xl`}",
+      `    className={\`items-center flex ${interpolation}condition ? "bg-lime-500" : "bg-zinc-900"} gap-4 rounded-xl\`}`,
       "  />",
       ");",
     ].join("\n"),
@@ -70,19 +70,19 @@ test("sorts each template quasi independently and preserves interpolation bounda
 });
 
 test("duplicate removal stays inside each static segment and never crosses interpolation", async () => {
-  const source = "<div className={`px-4 px-2 ${spacing} px-4 px-2`} />;";
+  const source = `<div className={\`px-4 px-2 ${interpolation}spacing} px-4 px-2\`} />;`;
   const sorter = createSorter((value) => value);
 
   const result = await sortStaticClassSegments(source, { sorter, removeDuplicates: true });
 
-  assert.equal(result.output, "<div className={`px-2 ${spacing} px-2`} />;");
+  assert.equal(result.output, `<div className={\`px-2 ${interpolation}spacing} px-2\`} />;`);
   assert.deepEqual(sorter.received, ["px-4 px-2", "px-4 px-2"]);
   assert.equal(result.changes.duplicatesRemoved, 2);
   assert.equal(result.changes.staticClassSegmentsSorted, 2);
 });
 
 test("does not merge utilities on opposite sides of a dynamic interpolation", async () => {
-  const source = "<div className={`px-4 ${spacing} px-2`} />;";
+  const source = `<div className={\`px-4 ${interpolation}spacing} px-2\`} />;`;
   const sorter = createSorter((value) => value);
 
   const result = await sortStaticClassSegments(source, { sorter, removeDuplicates: true });
