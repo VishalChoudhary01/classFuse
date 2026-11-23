@@ -138,7 +138,7 @@ test("parses TypeScript and TSX with typed props and component children", () => 
 test("counts only static Tailwind values from class attributes and template quasis", () => {
   const source = [
     'const view = <div className="flex items-center" />;',
-    'const card = <section className={`gap-4 ${active && "bg-lime-500"} rounded-xl`} />;',
+    `const card = <section className={\`gap-4 ${interpolation}active && "bg-lime-500"} rounded-xl\`} />;`,
     'const label = <span data-className="not-a-class" />;',
     'const dynamic = <div className={classes} />;',
   ].join("\n");
