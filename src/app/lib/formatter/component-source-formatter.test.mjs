@@ -75,7 +75,7 @@ test("keeps each import declaration separate and preserves specifier order", asy
     'import "styles.css";',
   ].join("\n");
 
-  const result = await formatComponentSource(source);
+  const result = await formatComponentSource(source, { parser: "tsx" });
   const imports = result.output.split("\n").filter((line) => line.startsWith("import "));
 
   assert.deepEqual(imports, [
