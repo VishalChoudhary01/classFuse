@@ -252,7 +252,9 @@ export default function OutputEditor({
                       }}
                       className="hidden truncate text-[11px] text-editor-text-muted sm:block dark:text-dark-editor-text-muted"
                     >
-                      {mode === "component" ? "Formatted JSX / TSX source" : "Click result or use Copy"}
+                      {mode === "component"
+                        ? "Formatted JSX / TSX source"
+                        : "Click result or use Copy"}
                     </motion.span>}
           </AnimatePresence>
         </div>
@@ -800,7 +802,9 @@ export default function OutputEditor({
                     ============================================= */
 
             <div className="select-none text-editor-text-muted dark:text-dark-editor-text-muted">
-              {mode === "component" ? "Your formatted component will appear here..." : "Your one-line Tailwind classes will appear here..."}
+              {mode === "component"
+                ? "Your formatted component will appear here..."
+                : "Your one-line Tailwind classes will appear here..."}
             </div>}
       </motion.div>
 
