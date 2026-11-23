@@ -1,5 +1,6 @@
+import { twMerge } from "tailwind-merge";
 import { inspectComponentSource } from "./component-parser.js";
-import { formatTailwindValue } from "./tailwind-service.js";
+import { countTailwindClasses, formatTailwindValue } from "./tailwind-service.js";
 
 function applySourceEdits(source, edits) {
   if (edits.length === 0) {
@@ -19,10 +20,31 @@ function applySourceEdits(source, edits) {
 }
 
 async function formatStaticValue(value, { sorter, removeDuplicates }) {
-  return formatTailwindValue(value, {
+  if (!removeDuplicates) {
+    return formatTailwindValue(value, { sorter, removeDuplicates: false });
+  }
+
+  const normalized = value.trim().replace(/\s+/g, " ");
+
+  if (!normalized) {
+    return { output: "", removedCount: 0 };
+  }
+
+  // Resolve conflicts before sorting so source-order precedence is retained.
+  const merged = twMerge(normalized);
+  const removedCount = Math.max(
+    0,
+    countTailwindClasses(normalized) - countTailwindClasses(merged),
+  );
+  const sorted = await formatTailwindValue(merged, {
     sorter,
-    removeDuplicates,
+    removeDuplicates: false,
   });
+
+  return {
+    output: sorted.output,
+    removedCount,
+  };
 }
 
 export async function sortStaticClassSegments(
