@@ -1,5 +1,5 @@
 export const CTA_BUTTON_BASE_CLASSES = [
-  "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-[3px]",
+  "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-[8px]",
   "font-semibold transition-[background-color,border-color,box-shadow] duration-200",
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/50",
   "dark:focus-visible:ring-dark-focus/50",

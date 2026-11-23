@@ -29,7 +29,7 @@ function SyntaxButton({
                 gap-3
 
                 overflow-hidden
-                rounded-lg
+                rounded-[7px]
 
                 border
                 border-transparent
@@ -60,7 +60,7 @@ function SyntaxButton({
                         inset-0
                         z-0
 
-                        rounded-lg
+                        rounded-[7px]
 
                         border
                         border-[#C8D0C4]
@@ -130,7 +130,7 @@ function SyntaxButton({
                     items-center
                     justify-center
 
-                    rounded-md
+                    rounded-[6px]
 
                     border
 

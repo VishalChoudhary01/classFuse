@@ -68,7 +68,7 @@ function ExpandMark({ active, reduceMotion }) {
     <span
       aria-hidden="true"
       className={
-        "flex size-8 shrink-0 items-center justify-center rounded-[3px] border transition-colors duration-200 " +
+        "flex size-8 shrink-0 items-center justify-center rounded-[7px] border transition-colors duration-200 " +
         (active
           ? "border-brand-lime/35 bg-brand-lime/[0.08] text-brand-text-green dark:text-brand-lime"
           : "border-border bg-surface-subtle/55 text-foreground-muted group-hover:border-brand-lime/35 group-hover:text-brand-text-green dark:border-dark-border dark:bg-dark-surface-subtle/35 dark:text-dark-foreground-muted dark:group-hover:text-brand-lime")
@@ -104,7 +104,7 @@ function FAQItem({ faq, index, active, onToggle, reduceMotion }) {
     <div className="border-b border-border last:border-b-0 dark:border-dark-border">
       <div
         className={
-          "relative rounded-[3px] px-2 transition-colors duration-200 sm:px-3 " +
+          "relative rounded-[7px] px-2 transition-colors duration-200 sm:px-3 " +
           (active
             ? "bg-brand-lime/[0.045] dark:bg-brand-lime/[0.035]"
             : "bg-transparent")
@@ -113,7 +113,7 @@ function FAQItem({ faq, index, active, onToggle, reduceMotion }) {
         <span
           aria-hidden="true"
           className={
-            "absolute bottom-3 left-0 top-3 w-[2px] rounded-[2px] bg-brand-lime transition-opacity duration-200 " +
+            "absolute bottom-3 left-0 top-3 w-[2px] rounded-[4px] bg-brand-lime transition-opacity duration-200 " +
             (active ? "opacity-100" : "opacity-0")
           }
         />
@@ -124,7 +124,7 @@ function FAQItem({ faq, index, active, onToggle, reduceMotion }) {
           onClick={onToggle}
           aria-expanded={active}
           aria-controls={panelId}
-          className="group flex w-full items-start gap-3 rounded-[3px] px-2 py-4 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand-green dark:focus-visible:ring-brand-lime sm:gap-4 sm:px-3 sm:py-[18px]"
+          className="group flex w-full items-start gap-3 rounded-[7px] px-2 py-4 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand-green dark:focus-visible:ring-brand-lime sm:gap-4 sm:px-3 sm:py-[18px]"
         >
           <span
             className={

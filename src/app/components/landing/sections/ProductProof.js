@@ -67,7 +67,7 @@ function ProofPoint({ point, index, reduceMotion }) {
         delay: reduceMotion ? 0 : index * 0.085,
         ease: EASE,
       }}
-      className="group relative isolate flex min-w-0 flex-col overflow-hidden rounded-[3px] border-b border-border px-4 py-5 transition-colors duration-300 hover:bg-surface-subtle/40 dark:border-dark-border dark:hover:bg-dark-surface-subtle/35 sm:min-h-[205px] sm:px-5 sm:py-6 sm:odd:border-r sm:even:border-r-0 xl:min-h-[220px] xl:border-b-0 xl:border-r xl:px-5 xl:py-5 xl:last:border-r-0"
+      className="group relative isolate flex min-w-0 flex-col overflow-hidden rounded-[12px] border-b border-border px-4 py-5 transition-colors duration-300 hover:bg-surface-subtle/40 dark:border-dark-border dark:hover:bg-dark-surface-subtle/35 sm:min-h-[205px] sm:px-5 sm:py-6 sm:odd:border-r sm:even:border-r-0 xl:min-h-[220px] xl:border-b-0 xl:border-r xl:px-5 xl:py-5 xl:last:border-r-0"
     >
       <div
         aria-hidden="true"
@@ -79,7 +79,7 @@ function ProofPoint({ point, index, reduceMotion }) {
           / {point.number}
         </span>
 
-        <span className="relative flex size-11 items-center justify-center overflow-hidden rounded-[3px] border border-brand-lime/20 bg-brand-lime/[0.055] text-brand-text-green shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] transition-[border-color,background-color,transform] duration-300 group-hover:scale-[1.035] group-hover:border-brand-lime/45 group-hover:bg-brand-lime/[0.11] dark:text-brand-lime">
+        <span className="relative flex size-11 items-center justify-center overflow-hidden rounded-[7px] border border-brand-lime/20 bg-brand-lime/[0.055] text-brand-text-green shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] transition-[border-color,background-color,transform] duration-300 group-hover:scale-[1.035] group-hover:border-brand-lime/45 group-hover:bg-brand-lime/[0.11] dark:text-brand-lime">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute -inset-3 rounded-full bg-brand-lime/15 opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-100"

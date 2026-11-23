@@ -302,7 +302,7 @@ export default function ComponentDemo() {
             <span className="mr-1 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-foreground-subtle dark:text-dark-foreground-subtle">
               Parser
             </span>
-            <div className="inline-flex items-center rounded-[3px] border border-border bg-surface-subtle p-0.5 dark:border-dark-border dark:bg-dark-surface-subtle">
+            <div className="inline-flex items-center rounded-[7px] border border-border bg-surface-subtle p-0.5 dark:border-dark-border dark:bg-dark-surface-subtle">
               {["jsx", "tsx"].map((option) => (
                 <button
                   key={option}
@@ -310,7 +310,7 @@ export default function ComponentDemo() {
                   aria-pressed={parser === option}
                   onClick={() => handleParserChange(option)}
                   className={
-                    "min-w-14 rounded-[3px] px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] transition-colors " +
+                    "min-w-14 rounded-[7px] px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] transition-colors " +
                     (parser === option
                       ? "bg-foreground text-background dark:bg-dark-foreground dark:text-dark-background"
                       : "text-foreground-muted hover:text-foreground dark:text-dark-foreground-muted dark:hover:text-dark-foreground")
@@ -360,7 +360,7 @@ export default function ComponentDemo() {
               }
               whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
               transition={{ duration: 0.18, ease: "easeOut" }}
-              className="group inline-flex h-9 items-center justify-center gap-2 border border-transparent bg-foreground px-3.5 text-[11px] font-semibold text-background transition-colors hover:bg-foreground/90 disabled:cursor-wait disabled:opacity-55 dark:bg-dark-foreground dark:text-dark-background dark:hover:bg-dark-foreground/90"
+              className="group inline-flex h-9 items-center justify-center gap-2 rounded-[8px] border border-transparent bg-foreground px-3.5 text-[11px] font-semibold text-background transition-colors hover:bg-foreground/90 disabled:cursor-wait disabled:opacity-55 dark:bg-dark-foreground dark:text-dark-background dark:hover:bg-dark-foreground/90"
             >
               <span>
                 {formatStatus === "formatting" ? "Formatting…" : "Format component"}
@@ -384,7 +384,7 @@ export default function ComponentDemo() {
         </div>
 
         <div className="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1fr)_34px_minmax(0,1fr)] xl:items-stretch">
-          <div className="min-w-0 overflow-hidden border border-editor-border bg-editor-surface dark:border-dark-editor-border dark:bg-dark-editor">
+          <div className="min-w-0 overflow-hidden rounded-[10px] border border-editor-border bg-editor-surface dark:border-dark-editor-border dark:bg-dark-editor">
             <CodePaneHeader
               label="01 / Original component"
               fileName={sourceFileName}
@@ -410,7 +410,7 @@ export default function ComponentDemo() {
             <div className="h-px w-full bg-linear-to-r from-transparent via-brand-lime/55 to-transparent" />
           </div>
 
-          <div className="min-w-0 overflow-hidden border border-editor-border bg-editor-surface dark:border-dark-editor-border dark:bg-dark-editor">
+          <div className="min-w-0 overflow-hidden rounded-[10px] border border-editor-border bg-editor-surface dark:border-dark-editor-border dark:bg-dark-editor">
             <CodePaneHeader
               label="02 / Formatted component"
               fileName={sourceFileName.replace(".", ".formatted.")}
@@ -498,7 +498,7 @@ export default function ComponentDemo() {
                 onClick={handleCopy}
                 disabled={!result?.output}
                 aria-label="Copy formatted component"
-                className="inline-flex shrink-0 items-center gap-1.5 py-2 text-[10px] font-semibold text-editor-text-muted transition-colors hover:text-editor-success disabled:cursor-not-allowed disabled:opacity-35 dark:text-dark-editor-text-muted dark:hover:text-dark-editor-success"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-[8px] px-2 py-2 text-[10px] font-semibold text-editor-text-muted transition-colors hover:text-editor-success disabled:cursor-not-allowed disabled:opacity-35 dark:text-dark-editor-text-muted dark:hover:text-dark-editor-success"
               >
                 <CopyIcon
                   ref={copyIcon.ref}

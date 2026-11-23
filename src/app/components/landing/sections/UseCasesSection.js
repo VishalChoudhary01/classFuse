@@ -121,7 +121,7 @@ function UseCaseSelector({ item, active, onSelect, index, reduceMotion }) {
         ease: EASE,
       }}
       className={
-        "group relative flex w-full items-start gap-3.5 rounded-[3px] border-b border-border px-3 py-4 text-left transition-colors duration-300 dark:border-dark-border sm:gap-4 sm:px-4 " +
+        "group relative flex w-full items-start gap-3.5 rounded-[7px] border-b border-border px-3 py-4 text-left transition-colors duration-300 dark:border-dark-border sm:gap-4 sm:px-4 " +
         (active
           ? "bg-brand-lime/[0.07] dark:bg-brand-lime/[0.055]"
           : "hover:bg-surface-subtle/70 dark:hover:bg-dark-surface-subtle/60")
@@ -137,7 +137,7 @@ function UseCaseSelector({ item, active, onSelect, index, reduceMotion }) {
 
       <span
         className={
-          "mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-[2px] border transition-colors duration-300 " +
+          "mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-[7px] border transition-colors duration-300 " +
           (active
             ? "border-brand-lime/35 text-brand-text-green dark:text-brand-lime"
             : "border-border text-foreground-muted group-hover:text-brand-text-green dark:border-dark-border dark:text-dark-foreground-muted dark:group-hover:text-brand-lime")
@@ -195,10 +195,10 @@ function ExamplePanel({ activeCase, reduceMotion }) {
   const Icon = activeCase.Icon;
 
   return (
-    <div className="relative min-w-0 overflow-hidden rounded-[3px] border border-editor-border bg-editor-surface dark:border-dark-editor-border dark:bg-dark-editor">
+    <div className="relative min-w-0 overflow-hidden rounded-[10px] border border-editor-border bg-editor-surface dark:border-dark-editor-border dark:bg-dark-editor">
       <div className="flex min-h-12 items-center justify-between gap-3 border-b border-editor-border px-3 dark:border-dark-editor-border sm:px-4">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex size-7 shrink-0 items-center justify-center rounded-[2px] border border-brand-lime/20 text-brand-text-green dark:text-brand-lime">
+          <span className="flex size-7 shrink-0 items-center justify-center rounded-[6px] border border-brand-lime/20 text-brand-text-green dark:text-brand-lime">
             <Icon size={15} duration={0.75} aria-hidden="true" />
           </span>
           <div className="min-w-0">
@@ -210,7 +210,7 @@ function ExamplePanel({ activeCase, reduceMotion }) {
             </p>
           </div>
         </div>
-        <span className="shrink-0 rounded-[2px] border border-editor-border px-2 py-1 font-mono text-[8px] uppercase tracking-[0.1em] text-editor-text-muted dark:border-dark-editor-border dark:text-dark-editor-text-muted">
+        <span className="shrink-0 rounded-[6px] border border-editor-border px-2 py-1 font-mono text-[8px] uppercase tracking-[0.1em] text-editor-text-muted dark:border-dark-editor-border dark:text-dark-editor-text-muted">
           JSX
         </span>
       </div>
