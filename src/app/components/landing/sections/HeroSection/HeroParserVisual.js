@@ -7,27 +7,27 @@ const streams = [
   {
     id: "north", startY: 92, coreY: 258, outputY: 112, delay: 0.1,
     inputClasses: [{ value: "gap-4" }, { value: "flex" }, { value: "items-center" }],
-    outputClasses: ["flex", "items-center"],
+    outputClasses: ["flex"],
   },
   {
     id: "upper", startY: 194, coreY: 284, outputY: 210, delay: 0.65,
     inputClasses: [{ value: "px-6" }, { value: "flex", duplicate: true }, { value: "text-sm" }],
-    outputClasses: ["w-full", "gap-4"],
+    outputClasses: ["items-center"],
   },
   {
     id: "center", startY: 310, coreY: 310, outputY: 310, delay: 1.2,
     inputClasses: [{ value: "rounded-lg" }, { value: "gap-4", duplicate: true }, { value: "font-medium" }],
-    outputClasses: ["rounded-lg", "bg-green-500"],
+    outputClasses: ["gap-4"],
   },
   {
     id: "lower", startY: 426, coreY: 336, outputY: 410, delay: 0.4,
     inputClasses: [{ value: "w-full" }, { value: "px-6", duplicate: true }, { value: "text-base" }],
-    outputClasses: ["text-base", "text-sm"],
+    outputClasses: ["px-6"],
   },
   {
     id: "south", startY: 536, coreY: 362, outputY: 508, delay: 0.9,
     inputClasses: [{ value: "bg-green-500" }, { value: "font-medium", duplicate: true }, { value: "text-white" }],
-    outputClasses: ["text-white", "px-6", "font-medium"],
+    outputClasses: ["text-sm"],
   },
 ];
 
