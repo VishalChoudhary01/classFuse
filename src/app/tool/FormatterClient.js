@@ -43,6 +43,8 @@ export default function Formatter() {
   const [toasts, setToasts] = useState([]);
   const toastTimersRef = useRef(new Map());
   const toastSequenceRef = useRef(0);
+  const toastDedupeRef = useRef(new Map());
+  const toastDedupeByIdRef = useRef(new Map());
   const pendingProcessingActionRef = useRef(null);
 
   const dismissToast = useCallback((toastId) => {
@@ -51,12 +53,29 @@ export default function Formatter() {
       clearTimeout(timer);
       toastTimersRef.current.delete(toastId);
     }
+
+    const dedupeKey = toastDedupeByIdRef.current.get(toastId);
+    if (dedupeKey && toastDedupeRef.current.get(dedupeKey) === toastId) {
+      toastDedupeRef.current.delete(dedupeKey);
+    }
+    toastDedupeByIdRef.current.delete(toastId);
+
     setToasts((current) => current.filter((toast) => toast.id !== toastId));
   }, []);
 
   const showToast = useCallback(
-    ({ type = "info", title, description = "", action, duration }) => {
-      const toastId = ++toastSequenceRef.current;
+    ({
+      type = "info",
+      title,
+      description = "",
+      action,
+      duration,
+      dedupeKey,
+    }) => {
+      const existingToastId = dedupeKey
+        ? toastDedupeRef.current.get(dedupeKey)
+        : null;
+      const toastId = existingToastId ?? ++toastSequenceRef.current;
       const lifetime = duration ?? (type === "error" ? 6000 : 3500);
       const toast = {
         id: toastId,
@@ -65,12 +84,36 @@ export default function Formatter() {
         description,
         action,
         duration: lifetime,
+        dedupeKey,
       };
 
-      setToasts((current) => [...current, toast].slice(-3));
+      const existingTimer = toastTimersRef.current.get(toastId);
+      if (existingTimer) {
+        clearTimeout(existingTimer);
+      }
+
+      setToasts((current) => {
+        const alreadyVisible = current.some((item) => item.id === toastId);
+        return alreadyVisible
+          ? current.map((item) => (item.id === toastId ? toast : item))
+          : [...current, toast].slice(-3);
+      });
+
+      if (dedupeKey) {
+        toastDedupeRef.current.set(dedupeKey, toastId);
+        toastDedupeByIdRef.current.set(toastId, dedupeKey);
+      }
 
       const timer = setTimeout(() => {
         toastTimersRef.current.delete(toastId);
+
+        if (
+          dedupeKey &&
+          toastDedupeRef.current.get(dedupeKey) === toastId
+        ) {
+          toastDedupeRef.current.delete(dedupeKey);
+        }
+        toastDedupeByIdRef.current.delete(toastId);
         setToasts((current) => current.filter((item) => item.id !== toastId));
       }, lifetime);
       toastTimersRef.current.set(toastId, timer);
@@ -572,6 +615,7 @@ export default function Formatter() {
 
       showToast({
         type: "success",
+        dedupeKey: "copy-success",
         title: "Copied to clipboard",
         description:
           mode === "component"

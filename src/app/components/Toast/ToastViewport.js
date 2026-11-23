@@ -15,7 +15,7 @@ export default function ToastViewport({ toasts = [], onDismiss }) {
         aria-label="Notifications"
         aria-live="polite"
         aria-relevant="additions removals"
-        className="flex max-h-[calc(100dvh-32px)] flex-col gap-2.5 overflow-y-auto overscroll-contain py-1 pr-1"
+        className="flex max-h-[calc(100dvh-32px)] min-w-0 flex-col gap-2.5 overflow-x-hidden overflow-y-auto overscroll-contain py-1 pr-1"
       >
         <AnimatePresence initial={false}>
           {toasts.map((toast) => (
