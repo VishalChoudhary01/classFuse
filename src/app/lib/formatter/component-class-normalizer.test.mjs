@@ -105,7 +105,7 @@ test("compacts template quasis without changing interpolation expressions", () =
 });
 
 test("does not invent whitespace at template interpolation boundaries", () => {
-  const source = "const view = <div className={`prefix" + interpolation + "suffix}tail`} />;
+  const source = "const view = <div className={`prefix" + interpolation + "suffix}tail`} />;";
   const result = normalizeStaticClassWhitespace(source);
 
   assert.equal(result.output, source);
