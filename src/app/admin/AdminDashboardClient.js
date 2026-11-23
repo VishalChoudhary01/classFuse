@@ -125,7 +125,7 @@ export default function AdminDashboardClient() {
               className="mb-2"
               items={[
                 { href: "/tool", label: "Workspace", Icon: LayersIcon },
-                { label: "Admin", Icon: ShieldCheckIcon },
+                { label: "Admin", Icon: ShieldCheckIcon, active: true },
               ]}
             />
 

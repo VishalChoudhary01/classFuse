@@ -165,6 +165,7 @@ Guidance:
 ### Animated breadcrumbs
 
 - The formatter workspace header uses the same shared breadcrumb treatment for its current Formatter location; keep the parser selector and formatter controls independent from breadcrumb interaction.
+- A breadcrumb without a valid destination is treated as the current page automatically. Mark current items with `active: true` explicitly for clarity; never render a Next.js link with an undefined or empty `href`.
 
 
 - Roll out the shared breadcrumb component to the admin overview, user directory, testimonial moderation, account settings, and community testimonial pages. Keep the current page as the active final crumb and link ancestor crumbs to their existing destinations.
