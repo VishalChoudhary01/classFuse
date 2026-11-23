@@ -3,6 +3,7 @@ import test from "node:test";
 
 import {
   COMPONENT_PARSERS,
+  countComponentClassUtilities,
   inspectComponentSource,
   parseComponentSource,
 } from "./component-parser.js";
@@ -132,6 +133,17 @@ test("parses TypeScript and TSX with typed props and component children", () => 
   assert.equal(inspection.parser, "tsx");
   assert.equal(inspection.attributes.length, 1);
   assert.equal(inspection.attributes[0].value.kind, "dynamic-expression");
+});
+
+test("counts only static Tailwind values from class attributes and template quasis", () => {
+  const source = [
+    'const view = <div className="flex items-center" />;',
+    'const card = <section className={`gap-4 ${active && "bg-lime-500"} rounded-xl`} />;',
+    'const label = <span data-className="not-a-class" />;',
+    'const dynamic = <div className={classes} />;',
+  ].join("\n");
+
+  assert.equal(countComponentClassUtilities(source), 4);
 });
 
 test("rejects unsupported parser modes explicitly", () => {
