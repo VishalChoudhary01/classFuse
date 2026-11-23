@@ -1,6 +1,9 @@
 import * as prettier from "prettier";
 import { normalizeStaticClassWhitespace } from "./component-class-normalizer.js";
-import { parseComponentSource } from "./component-parser.js";
+import {
+  countComponentClassUtilities,
+  parseComponentSource,
+} from "./component-parser.js";
 import { sortStaticClassSegments } from "./component-tailwind-sorter.js";
 import { getTailwindSorter } from "./tailwind-service.js";
 
@@ -219,6 +222,7 @@ export async function formatComponentSource(
 
   return {
     output,
+    classCount: countComponentClassUtilities(output, { parser }),
     removedCount: staticFormatting.changes.duplicatesRemoved,
     changes: {
       ...normalized.changes,
