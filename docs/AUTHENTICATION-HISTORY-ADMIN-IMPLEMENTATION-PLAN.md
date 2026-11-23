@@ -136,13 +136,14 @@ The older backend-platform, backend API/database, and frontend/backend integrati
 
 For this milestone, the feature-specific architecture is **MongoDB + Auth.js**, as specified in this plan. MongoDB is the persistence source for application profiles, credential data, history, testimonials, and audit records; Auth.js manages the configured authentication providers and session integration. Do not introduce Supabase as a second identity, session, or history store, and do not build two parallel authorization systems.
 
-The conflicting documents to reconcile or clearly mark as superseded before backend implementation are:
+The former Supabase/PostgreSQL planning documents have been removed from the active documentation set. Their current, repository-aligned replacements are:
 
-- `docs/ClassFuse_Backend_Platform_Documentation.md`
-- `docs/ClassFuse_Backend_API_Database_Business_Logic_Specification.md`
-- `docs/ClassFuse_Frontend_Backend_Integration_Master_Plan.md`
+- Overall system and flows: docs/architecture/SYSTEM_ARCHITECTURE.md
+- Current backend implementation: docs/backend/BACKEND_ARCHITECTURE.md
+- Implemented route contracts: docs/api/API_REFERENCE.md
+- Product and formatter decisions: docs/CLASSFUSE_SOURCE_OF_TRUTH.md and docs/formatter/COMPONENT_FORMATTER_SPEC.md
 
-This plan remains the feature-specific implementation record for authentication, persistence, history, testimonials, and admin behavior; the current backend implementation reference is docs/backend/BACKEND_ARCHITECTURE.md. Preserve unrelated product, formatter, and UX requirements from the other documents where they do not conflict with this architecture.
+This plan remains the feature-specific implementation record for authentication, persistence, history, testimonials, and admin behavior. The documentation index at docs/README.md is the entry point for maintained project references.
 
 ---
 
