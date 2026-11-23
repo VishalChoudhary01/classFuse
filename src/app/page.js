@@ -35,9 +35,9 @@ export default function Home() {
         <PreservationSection />
         <TestimonialsSection />
 
-        <FinalCTA />
-
         <FAQ />
+
+        <FinalCTA />
       </main>
 
       <RevealFooter />

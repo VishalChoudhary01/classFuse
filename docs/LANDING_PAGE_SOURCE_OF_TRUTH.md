@@ -734,14 +734,14 @@ Implemented in `TestimonialsSection.js`. The component fetches the existing publ
 
 # 08 — FAQ: Practical questions
 
-**Section ID:** \`faq\`  
-**Objective:** Resolve real product questions and remove uncertainty before the final CTA.
+**Section ID:** `faq`  
+**Objective:** Resolve real product questions accurately before the final conversion action.
 
-### Final FAQ content
+### Approved FAQ content
 
 **What does ClassFuse format?**
 
-> ClassFuse formats complete JavaScript/JSX and TypeScript/TSX component source. It also applies Tailwind-aware cleanup to supported static class values inside the component.
+> ClassFuse formats complete JavaScript/JSX and TypeScript/TSX component source. It also applies Tailwind-aware cleanup to supported static class and className values inside the component.
 
 **Is ClassFuse only for HTML class strings?**
 
@@ -753,43 +753,44 @@ Implemented in `TestimonialsSection.js`. The component fetches the existing publ
 
 **Will it change my component logic?**
 
-> No. ClassFuse formats source; it does not run or refactor your component. It preserves functions, hooks, props, handlers, expressions, children and Motion properties.
+> No. ClassFuse formats source; it does not run or refactor your component. It preserves functions, hooks, props, event handlers, expressions, JSX children and Motion properties.
 
 **What happens to dynamic class values?**
 
-> Runtime expressions and template interpolations remain intact and in their original order. Safe static portions of a template literal can be normalized.
+> Runtime expressions and template interpolations remain intact and in their original order. Safe static portions of a template literal can be normalized independently. Helper calls such as cn() and clsx() are preserved in the current version.
 
 **Can I sort Tailwind classes?**
 
-> Yes. Tailwind ordering is optional. When it is off, the formatter keeps the original utility sequence while compacting supported whitespace.
+> Yes. Tailwind ordering is optional. When it is off, supported class values have their whitespace normalized while their original utility sequence is kept.
 
-**Can it remove duplicates?**
+**Can it remove duplicate or conflicting utilities?**
 
-> Yes. Duplicate/conflict cleanup is available with the Tailwind-aware options and is effective when sorting is enabled.
+> Yes, when duplicate/conflict cleanup is enabled with Tailwind ordering. This cleanup is not silently applied when sorting is off.
 
 **Do I need an account?**
 
-> An active signed-in account is required to open the formatter workspace. Signed-out visitors who select the primary CTA see the login modal and return to `/tool` after successful sign-in.
+> An active signed-in account is required to open the formatter workspace. Signed-out visitors use the existing sign-in flow and return to /tool after authentication.
 
 **Does ClassFuse execute or preview my component?**
 
-> No. ClassFuse parses and formats source code. It does not execute pasted code or mount the component.
+> No. ClassFuse parses and formats source code only. It does not execute pasted code, mount the component or render a live preview.
 
-### Layout and layering
+### Layout and visual treatment
 
-- Desktop: editorial intro on one side and the accordion on the other.
-- Mobile: intro first, then a full-width accordion.
-- Keep rows generous enough for touch and keyboard navigation.
-- Use a thin border and small active-state accent, not heavy card shadows.
+- Desktop: editorial introduction on the left and a quiet, full-width accordion list on the right.
+- Mobile: introduction first, followed by the complete accordion list.
+- Do not wrap all questions in a large rounded card or heavy shadow surface. Use fine dividers and a restrained active-row tint.
+- Use the global 2–4px radius system: 3px for question controls and 4px for the active row surface; no pill-shaped controls.
+- Keep question rows comfortably touchable and keyboard accessible.
 
-### Motion
+### Interaction and accessibility
 
-- Accordion height transitions should be controlled and respect reduced motion.
-- Animate opacity lightly as an answer appears.
-- Keep only the intentional active panel open if that matches current UX; do not change keyboard or accessibility behavior without testing.
-- Do not animate the entire FAQ section on every scroll.
-
----
+- One answer is open at a time; the first item is open by default.
+- Native buttons expose `aria-expanded` and `aria-controls`; each answer region is labelled by its question and made inert while closed.
+- Keep a visible focus ring and do not make the icon the only indication of state.
+- Use a simple plus-to-minus Motion SVG affordance rather than a static icon-library glyph.
+- Collapse and expand answer height with a light opacity transition. Respect reduced-motion preferences and avoid blur-heavy movement.
+- Do not animate the whole section repeatedly on scroll.
 
 # 09 — Final CTA: Put a component through ClassFuse
 

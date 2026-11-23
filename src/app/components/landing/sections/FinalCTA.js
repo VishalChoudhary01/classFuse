@@ -127,7 +127,7 @@ export default function FinalCTA() {
                     EYEBROW
                 ================================================= */}
 
-        <SectionTitle title={"Back to building"} titleNum={"06"} />
+        <SectionTitle title={"Back to building"} titleNum={"09"} />
 
         {/* =================================================
                     MAIN CTA STAGE
@@ -758,15 +758,15 @@ export default function FinalCTA() {
 
               <FiArrowRight className="opacity-40" />
 
-              <WorkflowStep>Clean</WorkflowStep>
+              <WorkflowStep>Choose parser</WorkflowStep>
 
               <FiArrowRight className="opacity-40" />
 
-              <WorkflowStep>Dedupe</WorkflowStep>
+              <WorkflowStep>Format</WorkflowStep>
 
               <FiArrowRight className="opacity-40" />
 
-              <WorkflowStep optional>Order if needed</WorkflowStep>
+              <WorkflowStep optional>Sort / cleanup</WorkflowStep>
 
               <FiArrowRight className="opacity-40" />
 
@@ -814,7 +814,7 @@ export default function FinalCTA() {
                                 gap-2.5
 
                                 overflow-hidden
-                                rounded-xl
+                                rounded-[4px]
 
                                 border
                                 border-[#4F8D36]
@@ -915,7 +915,7 @@ export default function FinalCTA() {
                                 dark:text-dark-foreground-subtle
                             "
             >
-              <SupportItem>No signup</SupportItem>
+              <SupportItem>Sign-in required</SupportItem>
 
               <SupportItem>No setup</SupportItem>
 
@@ -936,7 +936,7 @@ function WorkflowStep({ children, optional = false }) {
   return (
     <span
       className={`
-                rounded-md
+                rounded-[2px]
                 border
 
                 px-2
@@ -1023,7 +1023,7 @@ function FloatingClass({ value, position, rotate, index, duplicate = false }) {
 
                 ${position}
 
-                rounded-lg
+                rounded-[3px]
                 border
 
                 px-3
