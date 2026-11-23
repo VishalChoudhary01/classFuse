@@ -3,7 +3,7 @@ import test from "node:test";
 
 import { normalizeStaticClassWhitespace } from "./component-class-normalizer.js";
 
-const interpolation = String.fromCharCode(36) + "{";
+const interpolation = `\${`;
 
 test("compacts quoted class attributes and JSX string expressions only", () => {
   const source = [
@@ -57,9 +57,9 @@ test("compacts template quasis without changing interpolation expressions", () =
     "    <motion.button",
     "      className={`",
     "        gap-3",
-    "        " + interpolation + 'active ? "bg-lime-500" : "bg-zinc-900"}',
+    `        ${interpolation}active ? "bg-lime-500" : "bg-zinc-900"}`,
     "        rounded-xl",
-    "        " + interpolation + 'open && "shadow-lg"}',
+    `        ${interpolation}open && "shadow-lg"}`,
     "      `}",
     '      className={active ? "block" : "hidden"}',
     '      className={cn("underline", open && "shadow-sm")}',
@@ -78,7 +78,7 @@ test("compacts template quasis without changing interpolation expressions", () =
     "export function Button({ active, open }) {",
     "  return (",
     "    <motion.button",
-    "      className={`gap-3 " + interpolation + 'active ? "bg-lime-500" : "bg-zinc-900"}' + " rounded-xl " + interpolation + 'open && "shadow-lg"}' + "`}",
+    `      className={\`gap-3 ${interpolation}active ? "bg-lime-500" : "bg-zinc-900"} rounded-xl ${interpolation}open && "shadow-lg"}\`}`,
     '      className={active ? "block" : "hidden"}',
     '      className={cn("underline", open && "shadow-sm")}',
     "      data-label={`",
@@ -105,7 +105,7 @@ test("compacts template quasis without changing interpolation expressions", () =
 });
 
 test("does not invent whitespace at template interpolation boundaries", () => {
-  const source = "const view = <div className={`prefix" + interpolation + "suffix}tail`} />;";
+  const source = `const view = <div className={\`prefix${interpolation}suffix}tail\`} />;`;
   const result = normalizeStaticClassWhitespace(source);
 
   assert.equal(result.output, source);
@@ -124,7 +124,7 @@ test("preserves existing spaces around template interpolations", () => {
     "  <div",
     "    className={`",
     "      one",
-    "      " + interpolation + "dynamic}",
+    `      ${interpolation}dynamic}`,
     "      two",
     "    `}",
     "  />",
@@ -134,7 +134,7 @@ test("preserves existing spaces around template interpolations", () => {
   const expected = [
     "const view = (",
     "  <div",
-    "    className={`one " + interpolation + "dynamic} two`}",
+    `    className={\`one ${interpolation}dynamic} two\`}`,
     "  />",
     ");",
   ].join("\n");
@@ -224,7 +224,7 @@ test("is idempotent for the same component source", () => {
     "    <div",
     '      className={`',
     "        flex",
-    "        " + interpolation + 'active && "bg-lime-500"}',
+    `        ${interpolation}active && "bg-lime-500"}`,
     "        gap-4",
     "      `}",
     "    />",
