@@ -224,9 +224,9 @@ Use an editorial, asymmetrical composition rather than a centered SaaS hero.
 
 1. **Base environment:** the existing theme-aware ClassFuse background with restrained ambient light and no heavy grid.
 2. **Incoming filaments:** multiple fine, continuous, solid curves entering from the left. Vary curvature, spacing and thickness to create depth without resembling connector lines in a flowchart. The static line must remain clearly visible in both themes; use a dark graphite/forest stroke in light mode and a softer pale graphite stroke in dark mode.
-3. **Parser core:** a small geometric ClassFuse mark surrounded by delicate orbital ellipses and one restrained pulse. It is the convergence point, not a card or large glowing orb.
+3. **Parser core:** a restrained circular aperture with a quiet central core. Avoid brand badges, orbiting dots, stacked rotating ellipses and multiple competing pulse rings.
 4. **Transformation:** streams gently converge through the core, then separate into ordered, evenly spaced paths on the right.
-5. **Output filaments:** calmer, cleaner solid paths with a distinct bright lime-green pulse traveling along each path. The moving light should feel like a short, luminous impulse with a soft halo, not a dotted or dashed line.
+5. **Output filaments:** calm, continuous solid paths with one slim, rounded green liquid highlight traveling along each path. Blend a faint soft halo into a narrow brighter center stroke; avoid thick streaks, sharp points and separate traveling dots.
 6. **Atmosphere:** broad, low-opacity radial light around the core, with a soft fade behind the hero copy.
 7. **Content foreground:** all headline, description, CTA and trust content remains ordinary semantic HTML above the artwork.
 
@@ -238,11 +238,11 @@ Run a calm, continuous processing loop only while the artwork is near the viewpo
 
 | Motion layer | Behavior |
 |---|---|
-| Incoming threads | Continuous solid filaments remain visible; a bright lime-green impulse travels along each path at staggered speeds |
+| Incoming threads | Continuous solid filaments remain visible; one narrow, soft-edged liquid highlight moves along each path |
 | Convergence | The incoming paths progressively narrow toward the parser aperture without abrupt snapping |
-| Parser pulse | A low-amplitude halo breathes as particles pass through the center |
-| Orbital detail | Two delicate ellipses rotate in opposite directions at different, slow speeds |
-| Output threads | Solid paths leave the core in clean, evenly distributed arcs; a concentrated green pulse crosses each path before the output settles |
+| Parser pulse | A restrained central light remains steady; avoid extra animated particles and competing rings |
+| Orbital detail | Omit decorative orbiting particles and excessive rotation; keep the parser aperture minimal |
+| Output threads | Solid output paths carry a subtle, rounded green liquid pulse that blends into the thread |
 | Reset | The loop is seamless, with no hard flash, scene wipe or sudden repositioning |
 
 The scene may run continuously while visible, but it must pause off-screen and remain static when reduced motion is enabled. Keep the animation subtle enough that it supports rather than competes with the hero copy.
@@ -259,7 +259,7 @@ The scene may run continuously while visible, but it must pause off-screen and r
 
 **Dark:** charcoal/near-black environment, graphite geometry, muted green reflections and low-intensity lime emissive accents.
 
-**Light:** warm off-white/sage-neutral environment, clearly visible graphite/forest-green thread lines and node markers, soft ambient shadows, and lime-green traveling pulses. Never rely on low-opacity lime dots or pale gray lines for the primary path.
+**Light:** warm off-white/sage-neutral environment, clearly visible graphite/forest-green thread lines, and a medium-deep green liquid pulse with a soft green halo. The moving core must remain distinct without relying on a tiny lime dot.
 
 ### Performance and accessibility
 
