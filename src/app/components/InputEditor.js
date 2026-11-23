@@ -5,7 +5,12 @@ import { useEffect, useRef, useState } from "react";
 
 import { FiX } from "react-icons/fi";
 
-export default function InputEditor({ input, setInput, classCount, mode = "tailwind" }) {
+export default function InputEditor({
+  input,
+  setInput,
+  classCount,
+  mode = "tailwind",
+}) {
   const [isClearing, setIsClearing] = useState(false);
 
   const clearTimeoutRef = useRef(null);
@@ -517,8 +522,14 @@ export default function InputEditor({ input, setInput, classCount, mode = "tailw
           autoCapitalize="off"
           autoCorrect="off"
           autoFocus
-          aria-label={mode === "component" ? "Component source code" : "Multi-line Tailwind classes"}
-          placeholder={mode === "component" ? `Paste a React component or source file...
+          aria-label={
+            mode === "component"
+              ? "Component source code"
+              : "Multi-line Tailwind classes"
+          }
+          placeholder={
+            mode === "component"
+              ? `Paste a React component or source file...
 
 import { motion } from "motion/react";
 
@@ -539,7 +550,8 @@ export function Card({ active }) {
       Component content
     </motion.div>
   );
-}` : `Paste Tailwind classes here...
+}`
+              : `Paste Tailwind classes here...
 
 -right-[20%]
 absolute
@@ -550,7 +562,8 @@ rounded-full
 bg-red-500
 blur-[80px]
 max-md:-right-[55%]
-[&>span]:text-white`}
+[&>span]:text-white`
+          }
           className="
                         classfuse-scrollbar
 
