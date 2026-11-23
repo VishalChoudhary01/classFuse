@@ -11,6 +11,7 @@ import {
   ComponentDemo,
   TailwindSyntax,
   TestimonialsSection,
+  PreservationSection,
 } from "./components/landing/sections";
 import RevealFooter from "./components/layout/RevealFooter";
 
@@ -31,6 +32,7 @@ export default function Home() {
         <UseCasesSection />
 
         <TailwindSyntax />
+        <PreservationSection />
         <TestimonialsSection />
 
         <FinalCTA />

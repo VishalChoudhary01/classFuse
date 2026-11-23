@@ -620,6 +620,8 @@ Each scenario uses a semantic Animate Icon (Sparkles, Component and Blocks) with
 **Section ID:** \`preservation\`  
 **Objective:** Establish trust by explaining the boundary of transformation.
 
+**Implementation status:** Implemented in `PreservationSection.js` and rendered after the use-case/Tailwind syntax content, before conditional testimonials. The two-column comparison, Animate Icons, staggered list reveals, responsive stacking, theme tokens and reduced-motion behavior are implemented.
+
 ### Final content
 
 Eyebrow: **SOURCE PRESERVATION**
