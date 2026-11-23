@@ -7,6 +7,8 @@ import {
   parseComponentSource,
 } from "./component-parser.js";
 
+const interpolation = String.fromCharCode(36) + "{";
+
 test("supports the documented JSX and TSX parser modes", () => {
   assert.deepEqual(COMPONENT_PARSERS, ["jsx", "tsx"]);
 });
@@ -35,9 +37,9 @@ test("parses a complete JSX component without changing the source", () => {
     "      <motion.button",
     "        className={`",
     "          gap-3",
-    '          ${active ? "bg-lime-500" : "bg-zinc-900"}',
+    "          " + interpolation + 'active ? "bg-lime-500" : "bg-zinc-900"}',
     "          rounded-xl",
-    '          ${open && "shadow-lg"}',
+    "          " + interpolation + 'open && "shadow-lg"}',
     "        `}",
     '        className={"text-sm"}',
     '        className={active ? "block" : "hidden"}',
