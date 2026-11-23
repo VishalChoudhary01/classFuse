@@ -200,3 +200,52 @@ test("formats deterministically and is idempotent", async () => {
 
   assert.equal(second.output, first.output);
 });
+
+
+test("keeps long template-literal className values on one line after Prettier", async () => {
+  const classes = [
+    "w-full",
+    "rounded-2xl",
+    "p-7",
+    "border-slate-800",
+    "relative",
+    "max-w-lg",
+    "overflow-hidden",
+    "bg-slate-900/90",
+    "border",
+    "text-slate-100",
+    "shadow-2xl",
+    "rounded-2xl",
+    "p-7",
+    "relative",
+    "border-slate-800",
+  ].join(" ");
+
+  const source = [
+    "export function LongClassName() {",
+    "  return (",
+    "    <div",
+    "      className={`",
+    ...classes.split(" ").map((utility) => `        ${utility}`),
+    "      `}",
+    "    />",
+    "  );",
+    "}",
+  ].join("\n");
+
+  const result = await formatComponentSource(source, {
+    sortEnabled: true,
+    removeDuplicates: true,
+  });
+  const classNameStart = result.output.indexOf("className={`");
+  const templateEnd = result.output.indexOf("`}", classNameStart);
+
+  assert.notEqual(classNameStart, -1);
+  assert.ok(templateEnd > classNameStart);
+  assert.equal(
+    result.output.slice(classNameStart, templateEnd).includes("\n"),
+    false,
+  );
+  assert.ok(result.output.includes("w-full"));
+  assert.ok(result.output.includes("bg-slate-900/90"));
+});

@@ -208,14 +208,23 @@ export async function formatComponentSource(
     parser: prettierParser,
   });
 
-  const parsedFormatted = parseComponentSource(formatted, parser);
+  // Prettier can reflow long template-literal class values after the initial
+  // normalization. Compact only safe class/className values again so Tailwind
+  // utilities remain on one line without touching dynamic expressions.
+  const compactedClassValues = normalizeStaticClassWhitespace(formatted, {
+    parser,
+  }).output;
+  const parsedFormatted = parseComponentSource(compactedClassValues, parser);
   const importsCompactedByPrettier = countImportsCompactedByPrettier(
     source,
     originalAst,
-    formatted,
+    compactedClassValues,
     parsedFormatted,
   );
-  const compacted = compactImportDeclarations(formatted, parsedFormatted);
+  const compacted = compactImportDeclarations(
+    compactedClassValues,
+    parsedFormatted,
+  );
   const output = compacted.output;
 
   parseComponentSource(output, parser);
