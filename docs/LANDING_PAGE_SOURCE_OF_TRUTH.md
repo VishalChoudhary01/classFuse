@@ -4,7 +4,7 @@
 **Working branch:** \`feature/landing-page\`  
 **Product name:** ClassFuse  
 **Scope:** Public homepage, its sections, copy, visual system, interaction and motion engineering  
-**Last updated:** 23 November 2026
+**Last updated:** 24 November 2026
 
 This is the single authoritative brief for the ClassFuse public landing page. It owns the landing page's information architecture, product messaging, section content, visual composition, layering, motion choreography, responsive behavior, theme behavior and performance acceptance criteria.
 
@@ -312,25 +312,28 @@ Four proof points:
 
 ### Layout and visual layering
 
-- Use a full-width editorial strip or a compact four-column proof band.
-- Avoid oversized feature cards directly beneath the hero; the hero already carries the visual weight.
-- Use one dominant statement with four concise proof points.
-- Add a thin dividing rail or subtle numbered markers to tie the strip to the parser visual.
-- Background should be quieter than the hero and clearly signal the beginning of the page body.
+- Use a compact editorial two-part composition: the main statement and explanation on the left, with four concise proof points on the right.
+- Give the headline a clear two-line measure and keep the supporting paragraph comfortably readable; do not let the heading dominate the full section height.
+- Arrange proof points in four equal columns on wide screens, two columns on tablets, and a clean vertical sequence on narrow screens.
+- Use restrained separators, numbered markers and a small icon surface rather than four heavy feature cards.
+- Keep the section visually quieter than the hero and reduce vertical padding so the next transformation section is visible sooner.
 
 ### Motion
 
-- Reveal the statement once as it enters the viewport.
-- Bring proof points in with a short stagger (roughly 70–100ms between items).
-- Use opacity and small y translation; no blur-heavy entrance.
-- A fine accent line may draw across the row once.
-- Do not animate individual words or run looping icon animations.
+- Reveal the statement and paragraph once with a low-distance opacity/y entrance.
+- Stagger the four proof points by roughly 75–90ms; use a short 10–14px rise and no blur-heavy entrance.
+- Use AnimateIcons (`@animateicons/react`) path-level icons: Code, Git Branch, Layers and Shield Check map to the four proof points.
+- Trigger icon motion from the proof-point hover region, not as a perpetual loop. Let each icon settle on pointer leave; the library's own reduced-motion handling remains active.
+- Add only a restrained hover lift, title/accent-color response and short underline draw. Keep the card body and overall layout still.
+- Do not animate individual words, add icon loops or make non-interactive proof points look like buttons.
 
 ### Implemented status
 
-Implemented as `ProductProof.js`, rendered immediately after the hero with the stable anchor `#product-proof`. The section uses an editorial two-part layout: the primary statement and explanation sit beside a four-column proof band. The proof points cover whole-source formatting, JSX/TSX parser choice, Tailwind-aware static class cleanup and preservation of component behavior.
+Implemented as `ProductProof.js`, rendered immediately after the hero with the stable anchor `#product-proof`. The current composition uses a compact asymmetrical grid: a restrained editorial headline and explanatory copy sit beside four aligned proof points. The proof points cover whole-source formatting, JSX/TSX parser choice, Tailwind-aware static class cleanup and preservation of component behavior.
 
-The proof band uses thin dividers rather than separate feature cards. Its responsive grid becomes two columns at tablet widths and one column on narrow screens. Motion reveals the heading, paragraph and proof points once as they enter view, with a short stagger; the section remains readable without animation when reduced motion is requested. It uses existing theme and editor tokens and introduces no new dependencies.
+The cards use a fine top rail, subtle vertical separators, compact number markers and a small lime-tinted icon surface. They form four columns on wide screens, two columns on tablets and a vertical sequence on mobile. Vertical section padding is intentionally shorter than the hero to keep the page's transition into the next section tight.
+
+The four icons come from Animate Icons `@animateicons/react`: `CodeIcon`, `GitBranchIcon`, `LayersIcon` and `ShieldCheckIcon`. The `useIconHover` helper triggers their path-level motion when a proof point is hovered; the icons settle when the pointer leaves and do not loop continuously. The library and section both respect reduced-motion preferences. Motion on the section itself is limited to a short reveal and subtle card lift.
 
 ---
 
