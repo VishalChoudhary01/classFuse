@@ -92,16 +92,8 @@ export default function OutputEditor({
   };
 
   return (
-    <motion.section
-      layout
+    <section
       aria-labelledby="one-line-editor-title"
-      animate={{
-        scale: copied ? 0.998 : 1,
-      }}
-      transition={{
-        duration: 0.18,
-        ease: "easeOut",
-      }}
       className={`relative flex min-h-[400px] h-full shrink-0 flex-col overflow-hidden rounded-xl border bg-editor transition-colors duration-300 dark:bg-dark-editor lg:min-h-0 ${copied ? ` border-editor-border-success dark:border-dark-editor-border-success ` : ` border-editor-border dark:border-dark-editor-border `}`}
     >
       {/* =====================================================
@@ -546,7 +538,7 @@ export default function OutputEditor({
             aria-label={
               copied ? "Copied to clipboard" : "Copy one-line Tailwind classes"
             }
-            className={`group flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-md border px-2 text-[11px] font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/20 sm:min-w-[80px] sm:px-3 ${!hasOutput ? ` cursor-not-allowed border-editor-border bg-editor-surface-subtle text-editor-text-muted opacity-60 dark:border-dark-editor-border dark:bg-dark-editor-surface-subtle dark:text-dark-editor-text-muted ` : copied ? ` border-editor-border-success/80 bg-editor-surface-success text-editor-success shadow-[0_1px_3px_rgba(52,118,41,0.08)] dark:border-dark-editor-border-success/80 dark:bg-dark-editor-surface-success dark:text-dark-editor-success ` : ` border-editor-border bg-editor-surface-subtle text-editor-text-muted hover:border-editor-border-success/70 hover:bg-editor-surface hover:text-editor-text hover:shadow-[0_2px_8px_rgba(15,23,42,0.06)] dark:border-dark-editor-border dark:bg-dark-editor-surface-subtle dark:text-dark-editor-text-muted dark:hover:border-dark-editor-border-success/70 dark:hover:bg-dark-editor-surface dark:hover:text-dark-editor-text dark:hover:shadow-[0_2px_10px_rgba(0,0,0,0.22)] `}`}
+            className={`group flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-md border px-2 text-[11px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/20 sm:w-[84px] sm:min-w-[84px] sm:px-3 ${!hasOutput ? ` cursor-not-allowed border-editor-border bg-editor-surface-subtle text-editor-text-muted opacity-60 dark:border-dark-editor-border dark:bg-dark-editor-surface-subtle dark:text-dark-editor-text-muted ` : copied ? ` border-editor-border-success/80 bg-editor-surface-success text-editor-success shadow-[0_1px_3px_rgba(52,118,41,0.08)] dark:border-dark-editor-border-success/80 dark:bg-dark-editor-surface-success dark:text-dark-editor-success ` : ` border-editor-border bg-editor-surface-subtle text-editor-text-muted hover:border-editor-border-success/70 hover:bg-editor-surface hover:text-editor-text hover:shadow-[0_2px_8px_rgba(15,23,42,0.06)] dark:border-dark-editor-border dark:bg-dark-editor-surface-subtle dark:text-dark-editor-text-muted dark:hover:border-dark-editor-border-success/70 dark:hover:bg-dark-editor-surface dark:hover:text-dark-editor-text dark:hover:shadow-[0_2px_10px_rgba(0,0,0,0.22)] `}`}
           >
             <AnimatePresence mode="wait" initial={false}>
               {copied
@@ -732,29 +724,6 @@ export default function OutputEditor({
         />
       </div>
 
-      {/* =====================================================
-                COPIED RING
-            ===================================================== */}
-
-      <AnimatePresence>
-        {copied && (
-          <motion.div
-            initial={{
-              opacity: 0,
-            }}
-            animate={{
-              opacity: 1,
-            }}
-            exit={{
-              opacity: 0,
-            }}
-            transition={{
-              duration: 0.18,
-            }}
-            className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-editor-border-success/50 dark:ring-dark-editor-border-success/40"
-          />
-        )}
-      </AnimatePresence>
-    </motion.section>
+    </section>
   );
 }
