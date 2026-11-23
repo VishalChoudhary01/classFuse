@@ -1,7 +1,7 @@
 # ClassFuse — project source of truth
 
 **Repository:** VishalChoudhary01/classFuse  
-**Working branch for this implementation:** feature/admin-page  
+**Current focused implementation branch:** feature/landing-page (public landing page)  
 **Last documentation review:** 23 November 2026  
 **Product:** ClassFuse
 
@@ -54,7 +54,11 @@ ClassFuse is one component formatter. JSX and TSX are parser choices, not separa
 
 These documents are separated by responsibility. This file owns cross-product decisions and document hierarchy, not every low-level API or CSS detail.
 
-## 4. Current technology baseline
+## 4. Public landing page
+
+The authoritative homepage strategy, full section sequence, approved messaging, layouts, layering, motion choreography, responsive behavior, theme direction and performance acceptance criteria are maintained in [the Landing Page Source of Truth](./LANDING_PAGE_SOURCE_OF_TRUTH.md). Do not create parallel landing-page plans or use class-string-only messaging as the product definition. ClassFuse formats complete JSX/TSX component source with Tailwind-aware processing inside supported static class values.
+
+## 5. Current technology baseline
 
 The repository currently uses:
 
@@ -75,7 +79,7 @@ The repository currently uses:
 
 The package manifest is the authority for exact dependency versions.
 
-## 5. System boundary
+## 6. System boundary
 
 ClassFuse remains a single Next.js application. The browser UI calls Next.js route handlers. Route handlers validate requests, enforce identity/authorization where required, call server-side repositories or formatter services, and return JSON or navigation responses.
 
@@ -83,7 +87,7 @@ MongoDB stores Auth.js identity records plus ClassFuse application data. The for
 
 There is no active Supabase/PostgreSQL architecture in the current implementation. Do not use the old Supabase planning documents as implementation instructions.
 
-## 6. Important product boundaries
+## 7. Important product boundaries
 
 ### Formatter
 
@@ -113,7 +117,7 @@ There is no active Supabase/PostgreSQL architecture in the current implementatio
 - User, history, and testimonial management actions are audited where implemented.
 - Admin metrics are based on profile, history, and testimonial records. Do not invent event analytics, DAU/MAU, revenue, or subscription data that the current system does not collect.
 
-## 7. Repository ownership map
+## 8. Repository ownership map
 
 | Responsibility | Main location |
 |---|---|
@@ -134,7 +138,7 @@ There is no active Supabase/PostgreSQL architecture in the current implementatio
 | API route handlers | src/app/api |
 | Product and engineering documentation | docs |
 
-## 8. Engineering rules
+## 9. Engineering rules
 
 - Inspect the actual implementation before writing or changing a contract.
 - Keep UI components free of direct MongoDB access.
@@ -148,7 +152,7 @@ There is no active Supabase/PostgreSQL architecture in the current implementatio
 - Preserve existing tests and build gates. Add tests for each new behavior rather than weakening existing checks.
 - Make changes in small phases and verify Node tests, Biome, and the production build before considering a phase complete.
 
-## 9. Next agreed work
+## 10. Next agreed work
 
 The next formatter change is to simplify the current dual-mode UI into the single component formatter described in the formatter specification:
 

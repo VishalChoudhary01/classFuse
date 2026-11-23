@@ -11,6 +11,8 @@ This folder contains the maintained product and engineering documentation. Start
 5. **[API reference](./api/API_REFERENCE.md)** — implemented HTTP endpoints, request/response contracts, and access requirements.
 6. **[Backend architecture](./backend/BACKEND_ARCHITECTURE.md)** — Auth.js, MongoDB, collections, email, session enforcement, and repository services.
 
+7. **[Landing page source of truth](./LANDING_PAGE_SOURCE_OF_TRUTH.md)** — complete homepage positioning, section order, final copy, layout/layering, motion choreography, themes and performance contract.
+
 ## Implementation plans
 
 - **[Single-workspace formatter implementation plan](./plans/FORMATTER_SINGLE_WORKSPACE_IMPLEMENTATION_PLAN.md)** — the next UI/state/history simplification, with phase gates.
