@@ -20,7 +20,7 @@ const COMPONENT_PLACEHOLDER = [
   "        flex",
   "        items-center",
   "        gap-4",
-  '        ${active ? "bg-lime-500" : "bg-zinc-900"}',
+  "        bg-lime-500",
   "        rounded-xl",
   "      `}",
   "      initial={{ opacity: 0, y: 12 }}",
