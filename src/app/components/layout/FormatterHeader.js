@@ -2,7 +2,17 @@
 
 import { motion } from "motion/react";
 
+const PARSERS = [
+  { value: "jsx", label: "JSX" },
+  { value: "tsx", label: "TSX" },
+];
+
 export default function FormatterHeader({ parser, setParser, setMode }) {
+  const handleParserChange = (value) => {
+    setParser(value);
+    setMode("component");
+  };
+
   return (
     <motion.header
       initial={{ opacity: 0, y: 8 }}
@@ -28,28 +38,52 @@ export default function FormatterHeader({ parser, setParser, setMode }) {
         </p>
       </div>
 
-      <label
-          htmlFor="formatter-parser"
-          className="flex h-9 shrink-0 items-center gap-2.5 self-start rounded-lg border border-editor-border bg-editor-surface px-3 transition-colors dark:border-dark-editor-border dark:bg-dark-editor-surface sm:self-auto"
-        >
-          <span className="font-mono text-[9px] font-medium uppercase tracking-[0.1em] text-editor-text-muted dark:text-dark-editor-text-muted">
-            Parser
-          </span>
+      <div className="flex h-10 shrink-0 items-center gap-3 self-start rounded-lg border border-editor-border bg-editor-surface px-2.5 dark:border-dark-editor-border dark:bg-dark-editor-surface sm:self-auto">
+        <span className="font-mono text-[9px] font-medium uppercase tracking-[0.1em] text-editor-text-muted dark:text-dark-editor-text-muted">
+          Parser
+        </span>
 
-          <select
-            id="formatter-parser"
-            value={parser}
-            onChange={(event) => {
-              setParser(event.target.value);
-              setMode("component");
-            }}
-            aria-label="Source parser"
-            className="min-w-[48px] cursor-pointer bg-transparent text-[11px] font-semibold text-editor-text outline-none dark:text-dark-editor-text"
-          >
-            <option value="jsx">JSX</option>
-            <option value="tsx">TSX</option>
-          </select>
-      </label>
+        <div
+          role="group"
+          aria-label="Source parser"
+          className="flex items-center gap-0.5 rounded-md border border-editor-border bg-editor p-0.5 dark:border-dark-editor-border dark:bg-dark-editor"
+        >
+          {PARSERS.map((option) => {
+            const isActive = parser === option.value;
+
+            return (
+              <motion.button
+                key={option.value}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => handleParserChange(option.value)}
+                whileTap={{ scale: 0.97 }}
+                transition={{ duration: 0.15 }}
+                className={`relative isolate flex h-7 min-w-[48px] items-center justify-center rounded-[5px] px-3 text-[10.5px] font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-lime-green/30 dark:focus-visible:ring-brand-lime/30 ${
+                  isActive
+                    ? "text-[#4D6534] dark:text-[#C0D69D]"
+                    : "text-editor-text-muted hover:text-editor-text dark:text-dark-editor-text-muted dark:hover:text-dark-editor-text"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="formatter-parser-active"
+                    aria-hidden="true"
+                    className="absolute inset-0 -z-10 rounded-[5px] border border-[#D7E5C3] bg-[#EAF2DE] shadow-[0_1px_2px_rgba(43,64,29,0.06)] dark:border-[#34462D] dark:bg-[#1C2819] dark:shadow-none"
+                    transition={{
+                      type: "spring",
+                      stiffness: 500,
+                      damping: 38,
+                    }}
+                  />
+                )}
+
+                <span className="relative z-10">{option.label}</span>
+              </motion.button>
+            );
+          })}
+        </div>
+      </div>
     </motion.header>
   );
 }
