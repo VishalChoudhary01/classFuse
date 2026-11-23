@@ -687,7 +687,11 @@ export default function OutputEditor({
         role={output ? "button" : undefined}
         tabIndex={output ? 0 : -1}
         aria-label={
-          output ? "Copy generated one-line Tailwind classes" : undefined
+          output
+            ? mode === "component"
+              ? "Copy formatted component source"
+              : "Copy generated one-line Tailwind classes"
+            : undefined
         }
         whileTap={
           output
@@ -749,45 +753,54 @@ export default function OutputEditor({
                 ================================================= */}
 
         {output
-          ? <motion.div
-              key={output}
-              initial="hidden"
-              animate="visible"
-              className={`break-words transition-colors duration-200 ${copied ? ` text-editor-success selection:bg-editor-surface-success dark:text-dark-editor-success dark:selection:bg-dark-editor-surface-success ` : ` text-editor-text selection:bg-editor-surface-success dark:text-dark-editor-text dark:selection:bg-dark-editor-surface-success `}`}
-            >
-              {outputWordItems.map(({ word, key }, index) => (
-                <motion.span
-                  key={key}
-                  variants={{
-                    hidden: {
-                      opacity: 0,
-                      filter: "blur(5px)",
-                      y: 4,
-                    },
-                    visible: {
-                      opacity: 1,
-                      filter: "blur(0px)",
-                      y: 0,
-                    },
-                  }}
-                  transition={{
-                    duration: 0.28,
-                    delay: Math.min(index * 0.018, 0.3),
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="inline"
-                >
-                  {word}
-                  {index < outputWordItems.length - 1 ? " " : ""}
-                </motion.span>
-              ))}
-            </motion.div>
+          ? mode === "component"
+            ? <motion.pre
+                key={output}
+                initial={{ opacity: 0, y: 3 }}
+                animate={{ opacity: 1, y: 0 }}
+                className={`m-0 whitespace-pre-wrap break-words font-mono text-[12px] leading-[1.8] transition-colors duration-200 sm:text-[13px] ${copied ? "text-editor-success selection:bg-editor-surface-success dark:text-dark-editor-success dark:selection:bg-dark-editor-surface-success" : "text-editor-text selection:bg-editor-surface-success dark:text-dark-editor-text dark:selection:bg-dark-editor-surface-success"}`}
+              >
+                {output}
+              </motion.pre>
+            : <motion.div
+                key={output}
+                initial="hidden"
+                animate="visible"
+                className={`break-words transition-colors duration-200 ${copied ? ` text-editor-success selection:bg-editor-surface-success dark:text-dark-editor-success dark:selection:bg-dark-editor-surface-success ` : ` text-editor-text selection:bg-editor-surface-success dark:text-dark-editor-text dark:selection:bg-dark-editor-surface-success `}`}
+              >
+                {outputWordItems.map(({ word, key }, index) => (
+                  <motion.span
+                    key={key}
+                    variants={{
+                      hidden: {
+                        opacity: 0,
+                        filter: "blur(5px)",
+                        y: 4,
+                      },
+                      visible: {
+                        opacity: 1,
+                        filter: "blur(0px)",
+                        y: 0,
+                      },
+                    }}
+                    transition={{
+                      duration: 0.28,
+                      delay: Math.min(index * 0.018, 0.3),
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="inline"
+                  >
+                    {word}
+                    {index < outputWordItems.length - 1 ? " " : ""}
+                  </motion.span>
+                ))}
+              </motion.div>
           : /* =============================================
                         EMPTY STATE
                     ============================================= */
 
             <div className="select-none text-editor-text-muted dark:text-dark-editor-text-muted">
-              Your one-line Tailwind classes will appear here...
+              {mode === "component" ? "Your formatted component will appear here..." : "Your one-line Tailwind classes will appear here..."}
             </div>}
       </motion.div>
 
