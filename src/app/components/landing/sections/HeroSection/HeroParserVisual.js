@@ -84,53 +84,48 @@ function FlowStream({
       <path
         d={getStreamPath(stream)}
         fill="none"
-        stroke="currentColor"
-        strokeWidth="1.1"
+        stroke="var(--hero-thread-base)"
+        strokeWidth={index === 2 ? "2.1" : "1.65"}
         strokeLinecap="round"
-        opacity={0.12}
+        opacity={0.62}
       />
 
       <motion.path
         d={getStreamPath(stream)}
         fill="none"
         stroke={"url(#" + threadGradientId + ")"}
-        strokeWidth={index === 2 ? "1.7" : "1.35"}
+        strokeWidth={index === 2 ? "1.65" : "1.3"}
         strokeLinecap="round"
-        strokeDasharray="2 22"
-        initial={{ opacity: 0.15, strokeDashoffset: 0 }}
-        animate={
-          active
-            ? {
-                opacity: [0.22, 0.58, 0.22],
-                strokeDashoffset: [0, -144],
-              }
-            : { opacity: 0.2, strokeDashoffset: 0 }
-        }
+        initial={{ opacity: 0.48 }}
+        animate={active ? { opacity: [0.38, 0.76, 0.38] } : { opacity: 0.48 }}
         transition={{
-          duration: 7.4,
-          delay: stream.delay,
+          duration: 5.8,
+          delay: stream.delay * 0.35,
           repeat: active ? Infinity : 0,
-          ease: "linear",
+          ease: "easeInOut",
         }}
       />
 
       <motion.circle
-        r={index === 2 ? 3.2 : 2.5}
+        r={index === 2 ? 4.8 : 4.1}
         fill={"url(#" + particleGradientId + ")"}
         stroke="var(--brand-lime)"
-        strokeWidth="0.7"
+        strokeWidth="1.2"
+        style={{ filter: "drop-shadow(0 0 5px var(--brand-lime))" }}
         initial={{ cx: points[0][0], cy: points[0][1], opacity: 0 }}
         animate={
           active
             ? {
                 cx: points.map((point) => point[0]),
                 cy: points.map((point) => point[1]),
-                opacity: [0.15, 1, 1, 0.9],
+                r: [3.4, 5.2, 3.8],
+                opacity: [0.15, 1, 1, 0.72],
               }
             : {
                 cx: points[8][0],
                 cy: points[8][1],
-                opacity: 0.65,
+                r: 3.8,
+                opacity: 0.95,
               }
         }
         transition={{
@@ -186,10 +181,9 @@ function ParserCore({
           rx="104"
           ry="47"
           fill="none"
-          stroke="var(--brand-green)"
-          strokeWidth="1"
-          strokeDasharray="2 9"
-          opacity="0.62"
+          stroke="var(--hero-thread-base)"
+          strokeWidth="1.25"
+          opacity="0.72"
           transform="rotate(-18 580 310)"
         />
         <circle
@@ -339,7 +333,7 @@ export default function HeroParserVisual({
     <div
       ref={visualRef}
       className={
-        "pointer-events-none relative h-full w-full overflow-visible text-foreground-subtle dark:text-dark-foreground-subtle [--hero-core-surface:var(--editor-surface)] dark:[--hero-core-surface:var(--dark-editor-surface)] [--hero-core-background:var(--background)] dark:[--hero-core-background:var(--dark-background)] " +
+        "pointer-events-none relative h-full w-full overflow-visible text-foreground-subtle dark:text-dark-foreground-subtle [--hero-thread-base:#344238] dark:[--hero-thread-base:#a4ada2] [--hero-node-color:#28392e] dark:[--hero-node-color:#b0baa8] [--hero-core-surface:var(--editor-surface)] dark:[--hero-core-surface:var(--dark-editor-surface)] [--hero-core-background:var(--background)] dark:[--hero-core-background:var(--dark-background)] " +
         className
       }
       aria-hidden="true"
@@ -360,10 +354,10 @@ export default function HeroParserVisual({
             y2="0"
             gradientUnits="objectBoundingBox"
           >
-            <stop offset="0" stopColor="currentColor" stopOpacity="0.08" />
-            <stop offset="0.42" stopColor="var(--brand-green)" stopOpacity="0.58" />
-            <stop offset="0.58" stopColor="var(--brand-lime)" stopOpacity="0.95" />
-            <stop offset="1" stopColor="currentColor" stopOpacity="0.24" />
+            <stop offset="0" stopColor="var(--hero-thread-base)" stopOpacity="0.42" />
+            <stop offset="0.42" stopColor="var(--brand-green)" stopOpacity="0.78" />
+            <stop offset="0.58" stopColor="var(--brand-lime)" stopOpacity="1" />
+            <stop offset="1" stopColor="var(--hero-thread-base)" stopOpacity="0.72" />
           </linearGradient>
 
           <radialGradient id={particleGradientId}>
@@ -389,21 +383,6 @@ export default function HeroParserVisual({
           </linearGradient>
         </defs>
 
-        <g opacity="0.2">
-          <path
-            d="M 115 310 C 290 310 355 310 430 310"
-            stroke="currentColor"
-            strokeWidth="0.7"
-            strokeDasharray="1 12"
-          />
-          <path
-            d="M 700 310 C 820 310 930 310 1050 310"
-            stroke="var(--brand-green)"
-            strokeWidth="0.7"
-            strokeDasharray="1 12"
-          />
-        </g>
-
         {(compact ? streams.slice(1, 4) : streams).map((stream, index) => (
           <FlowStream
             key={stream.id}
@@ -422,12 +401,12 @@ export default function HeroParserVisual({
           coreMarkId={coreMarkId}
         />
 
-        <g fill="var(--brand-lime)" opacity="0.45">
-          <circle cx="770" cy="152" r="1.3" />
-          <circle cx="846" cy="468" r="1.2" />
-          <circle cx="940" cy="252" r="1" />
-          <circle cx="200" cy="470" r="1.1" />
-          <circle cx="318" cy="125" r="1" />
+        <g fill="var(--hero-node-color)" opacity="0.78">
+          <circle cx="770" cy="152" r="2.2" />
+          <circle cx="846" cy="468" r="2" />
+          <circle cx="940" cy="252" r="1.8" />
+          <circle cx="200" cy="470" r="2" />
+          <circle cx="318" cy="125" r="1.8" />
         </g>
       </svg>
     </div>

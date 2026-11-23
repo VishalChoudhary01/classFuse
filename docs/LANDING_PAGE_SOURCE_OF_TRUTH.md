@@ -217,6 +217,7 @@ Use an editorial, asymmetrical composition rather than a centered SaaS hero.
 - Desktop: keep the headline, paragraph and CTAs in a left-aligned content column. Let the parser artwork occupy the right half and extend behind the content only as a low-opacity atmospheric layer.
 - The artwork must be unboxed: no editor frame, browser chrome, dashboard panel, code card or pipeline container.
 - The parser should sit to the right of the copy, with the strongest visual activity concentrated around its core and output paths.
+- Keep the hero proportionate to a typical laptop viewport: use a controlled headline scale, compact vertical rhythm and a shorter minimum desktop height rather than making the first section fill an oversized screen.
 - Keep a controlled headline measure and deliberate line breaks. The artwork must never reduce text contrast or overlap interactive controls.
 - Keep the CTA group close to the supporting paragraph and align it with the copy column.
 - The hero should establish the complete input → parser → clean output metaphor in the first screen at common laptop widths.
@@ -225,10 +226,10 @@ Use an editorial, asymmetrical composition rather than a centered SaaS hero.
 ### Visual layers
 
 1. **Base environment:** the existing theme-aware ClassFuse background with restrained ambient light and no heavy grid.
-2. **Incoming filaments:** multiple fine, continuous curves entering from the left. Vary curvature, spacing, opacity and thickness to create depth without resembling connector lines in a flowchart.
+2. **Incoming filaments:** multiple fine, continuous, solid curves entering from the left. Vary curvature, spacing and thickness to create depth without resembling connector lines in a flowchart. The static line must remain clearly visible in both themes; use a dark graphite/forest stroke in light mode and a softer pale graphite stroke in dark mode.
 3. **Parser core:** a small geometric ClassFuse mark surrounded by delicate orbital ellipses and one restrained pulse. It is the convergence point, not a card or large glowing orb.
 4. **Transformation:** streams gently converge through the core, then separate into ordered, evenly spaced paths on the right.
-5. **Output filaments:** calmer, cleaner paths with subtle moving highlights and less visual turbulence than the incoming side.
+5. **Output filaments:** calmer, cleaner solid paths with a distinct bright lime-green pulse traveling along each path. The moving light should feel like a short, luminous impulse with a soft halo, not a dotted or dashed line.
 6. **Atmosphere:** broad, low-opacity radial light around the core, with a soft fade behind the hero copy.
 7. **Content foreground:** all headline, description, CTA and trust content remains ordinary semantic HTML above the artwork.
 
@@ -240,11 +241,11 @@ Run a calm, continuous processing loop only while the artwork is near the viewpo
 
 | Motion layer | Behavior |
 |---|---|
-| Incoming threads | Fine dash highlights and small particles travel along softly bending paths at staggered speeds |
+| Incoming threads | Continuous solid filaments remain visible; a bright lime-green impulse travels along each path at staggered speeds |
 | Convergence | The incoming paths progressively narrow toward the parser aperture without abrupt snapping |
 | Parser pulse | A low-amplitude halo breathes as particles pass through the center |
 | Orbital detail | Two delicate ellipses rotate in opposite directions at different, slow speeds |
-| Output threads | Paths leave the core in clean, evenly distributed arcs; motion is calmer and more directional |
+| Output threads | Solid paths leave the core in clean, evenly distributed arcs; a concentrated green pulse crosses each path before the output settles |
 | Reset | The loop is seamless, with no hard flash, scene wipe or sudden repositioning |
 
 The scene may run continuously while visible, but it must pause off-screen and remain static when reduced motion is enabled. Keep the animation subtle enough that it supports rather than competes with the hero copy.
@@ -261,13 +262,15 @@ The scene may run continuously while visible, but it must pause off-screen and r
 
 **Dark:** charcoal/near-black environment, graphite geometry, muted green reflections and low-intensity lime emissive accents.
 
-**Light:** warm off-white/sage-neutral environment, darker outlined geometry, soft ambient shadows and smaller/less saturated green highlights. The light scene must be composed intentionally rather than simply inverting dark mode.
+**Light:** warm off-white/sage-neutral environment, clearly visible graphite/forest-green thread lines and node markers, soft ambient shadows, and lime-green traveling pulses. Never rely on low-opacity lime dots or pale gray lines for the primary path.
 
 ### Performance and accessibility
 
 - Render the headline, description, links and static SVG threads independently from the animation.
 - Activate Motion-driven movement only while the artwork is near the viewport.
 - Keep the desktop composition expansive and simplify mobile to three principal streams.
+- Ensure solid paths and stationary node markers have sufficient contrast in light mode; reserve high-intensity lime for the moving pulse.
+- Keep the headline and body copy scaled to the viewport, with compact spacing between eyebrow, heading, paragraph, CTAs and supporting labels.
 - Use existing CSS variables for parser surfaces so dark and light themes stay synchronized.
 - Avoid large blur filters, excessive particles and continuous layout-property animation.
 - Respect reduced-motion preferences by rendering the same thread composition in a static state.
