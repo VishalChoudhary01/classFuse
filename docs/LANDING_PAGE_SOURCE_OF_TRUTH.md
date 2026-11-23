@@ -792,49 +792,60 @@ Implemented in `TestimonialsSection.js`. The component fetches the existing publ
 - Collapse and expand answer height with a light opacity transition. Respect reduced-motion preferences and avoid blur-heavy movement.
 - Do not animate the whole section repeatedly on scroll.
 
-# 09 — Final CTA: Put a component through ClassFuse
+# 09 — Final CTA: Give your next component a cleaner finish
 
-**Section ID:** \`final-cta\`  
-**Objective:** Convert interest into a clear first action.
+**Section ID:** `get-started`  
+**Objective:** Offer one confident next action after the visitor has reviewed the FAQ.
 
 ### Final content
 
 Eyebrow:
 
-> READY WHEN YOUR COMPONENT IS
+> JSX / TSX COMPONENT FORMATTER
 
 Heading:
 
-> Give your component a cleaner finish.
+> Give your next component a cleaner finish.
 
 Supporting paragraph:
 
-> Sign in to open your workspace, paste your JSX or TSX, choose how to handle Tailwind utilities, and review the formatted source.
+> Bring your complete JSX or TSX source. ClassFuse formats the component and cleans supported Tailwind class values while keeping your component logic intact.
 
-Primary CTA: **Format a component**
+Primary CTA: **Format a component** — link to `/tool`.
 
-Secondary text link: **Back to top**
+Supporting sign-in note:
 
-Small reassurance:
+> Sign in to open your formatter workspace.
 
-> Your code stays yours. ClassFuse formats the source; it does not execute it.
+### Workflow reminder
 
-### Layout and layering
+1. **Paste** — bring the complete component source.
+2. **Choose** — select the JSX or TSX parser.
+3. **Format** — review formatted source and optional Tailwind processing.
+4. **Use** — copy the result back into the project.
 
-- Use one strong final conversion surface, not another feature grid.
-- Keep CTA centered or slightly offset within a restrained, full-width visual band.
-- Add one quiet parser/output motif as a background detail.
-- Avoid huge neon glow, overly large button clusters or fake metrics.
-- Ensure this section hands off cleanly to the footer.
+Supporting detail:
 
-### Motion
+> Tailwind ordering is optional. Duplicate and conflict cleanup is available with ordering.
 
-- Reveal heading and paragraph with a short stagger.
-- CTA appears last, with a modest opacity/y transition.
-- A thin line may resolve from parser icon to output mark.
-- No auto-scroll or scroll interception.
+### Layout and visual treatment
 
----
+- One contained conversion surface with a small 4px radius, not a large 28px rounded hero card.
+- Desktop: editorial CTA copy on the left, compact four-step flow on the right.
+- Mobile: stack copy and flow, keeping the CTA visible before the flow detail.
+- Use the existing theme-aware surface, border and text tokens. Accent green is reserved for the primary action and small step markers.
+- No hard-coded duplicate counts, fake formatter output or unsupported proof points.
+- Avoid a full-height stage, floating class confetti, constant pings and excessive ambient glow.
+- The CTA must clearly describe whole-component JSX/TSX formatting rather than presenting ClassFuse as only a Tailwind class string cleaner.
+
+### Motion and interaction
+
+- Reveal the panel and four steps once as they enter the viewport.
+- Use low-amplitude opacity/vertical or horizontal movement only.
+- Respect `prefers-reduced-motion`.
+- Keep the CTA as a normal accessible link to `/tool`; the existing authentication redirect handles signed-out visitors.
+- Keep a visible keyboard focus ring and the global 2–4px corner-radius system.
+- The section follows the FAQ and hands off directly to the existing footer.
 
 # 10 — Footer
 

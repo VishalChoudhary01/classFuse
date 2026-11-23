@@ -51,7 +51,7 @@ const faqs = [
     id: "account",
     question: "Do I need an account?",
     answer:
-      "An active signed-in account is required to open the formatter workspace. When you are signed out, the existing sign-in flow takes you back to /tool after authentication.",
+      "Yes. Sign in to open your formatter workspace. Once you’re signed in, we’ll take you straight to the tool.",
   },
   {
     id: "execution",
