@@ -80,6 +80,7 @@ export async function POST(request) {
     return Response.json(
       {
         output: "",
+        classCount: 0,
         removedCount: 0,
         changes: EMPTY_CHANGES,
       },
@@ -99,6 +100,7 @@ export async function POST(request) {
     return Response.json(
       {
         output: result.output,
+        classCount: result.classCount,
         removedCount: result.removedCount || 0,
         changes: result.changes,
       },
