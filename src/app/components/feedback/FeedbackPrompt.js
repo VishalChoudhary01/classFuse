@@ -47,6 +47,15 @@ export default function FeedbackPrompt() {
   const isAdminPage = pathname === "/admin" || pathname?.startsWith("/admin/");
 
   useEffect(() => {
+    if (!storageKey || !isFeedbackPage) return;
+
+    // A direct visit to the testimonial flow is already an explicit feedback
+    // action, so don't show the invitation later in the same account session.
+    setStorageValue(storageKey);
+    setVisible(false);
+  }, [isFeedbackPage, storageKey]);
+
+  useEffect(() => {
     setEligible(false);
     setVisible(false);
 

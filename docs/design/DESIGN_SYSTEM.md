@@ -144,7 +144,7 @@ Avoid oversized toolbar buttons and duplicated labels.
 - Authenticated non-admin users who have not submitted an active testimonial receive a single, non-modal feedback invitation anchored to the bottom-right after a short 15-second delay.
 - The invitation links to the existing `/settings/testimonial` submission flow. It explains that submissions are reviewed and public attribution is optional.
 - Show at most once per signed-in account in that browser. Persist the shown/dismissed state in local storage; the invitation remains visible until the user chooses “Share feedback”, “Not now”, or closes it.
-- Do not show while the user is on the testimonial submission page or admin pages, or when an active testimonial already exists. Respect reduced-motion preferences and preserve the existing toast/modal stacking order.
+- Do not show while the user is on the testimonial submission page or admin pages, or when an active testimonial already exists. A direct visit to the testimonial page also counts as having reached the feedback flow and suppresses a later invitation. Respect reduced-motion preferences and preserve the existing toast/modal stacking order.
 
 ## 6. Motion language
 
