@@ -122,7 +122,9 @@ test("keeps comments inside imports and does not force unsafe compaction", async
   const result = await formatComponentSource(source);
 
   assert.ok(
-    result.output.includes("// Keep this explanation next to the imported item."),
+    result.output.includes(
+      "// Keep this explanation next to the imported item.",
+    ),
   );
   assert.ok(result.output.includes("motion"));
   assert.equal(result.changes.importsCompacted, 0);
