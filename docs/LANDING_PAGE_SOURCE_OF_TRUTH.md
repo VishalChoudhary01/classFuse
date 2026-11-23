@@ -852,13 +852,9 @@ Implemented in `TestimonialsSection.js`. The component fetches the existing publ
 # 09 — Final CTA: Give your next component a cleaner finish
 
 **Section ID:** `get-started`  
-**Objective:** Offer one confident next action after the visitor has reviewed the FAQ.
+**Objective:** Close the page with one clear, low-friction action. This section is a conversion moment, not another workflow explanation.
 
 ### Final content
-
-Eyebrow:
-
-> JSX / TSX COMPONENT FORMATTER
 
 Heading:
 
@@ -866,42 +862,32 @@ Heading:
 
 Supporting paragraph:
 
-> Bring your complete JSX or TSX source. ClassFuse formats the component and cleans supported Tailwind class values while keeping your component logic intact.
+> Format complete JSX or TSX with optional Tailwind controls. Your component logic stays intact.
 
 Primary CTA: **Format a component** — link to `/tool`.
 
-Supporting sign-in note:
+Supporting access note:
 
-> Sign in to open your formatter workspace.
-
-### Workflow reminder
-
-1. **Paste** — bring the complete component source.
-2. **Choose** — select the JSX or TSX parser.
-3. **Format** — review formatted source and optional Tailwind processing.
-4. **Use** — copy the result back into the project.
-
-Supporting detail:
-
-> Tailwind ordering is optional. Duplicate and conflict cleanup is available with ordering.
+> Sign-in is handled when you need access to your workspace.
 
 ### Layout and visual treatment
 
-- One contained conversion surface using the 12px card radius, not an oversized rounded hero card.
-- Desktop: editorial CTA copy on the left, compact four-step flow on the right.
-- Mobile: stack copy and flow, keeping the CTA visible before the flow detail.
-- Use the existing theme-aware surface, border and text tokens. Accent green is reserved for the primary action and small step markers.
-- No hard-coded duplicate counts, fake formatter output or unsupported proof points.
-- Avoid a full-height stage, floating class confetti, constant pings and excessive ambient glow.
-- The CTA must clearly describe whole-component JSX/TSX formatting rather than presenting ClassFuse as only a Tailwind class string cleaner.
+- Use one quiet, contained conversion surface with the 12px card radius.
+- Desktop: generous editorial copy on the left and one decisive CTA on the right, separated by a fine divider.
+- Mobile: stack the copy first and the action second; keep the CTA prominent without adding extra content blocks.
+- Remove the repeated four-step workflow, repeated JSX/TSX eyebrow and repeated Tailwind-option explanation. Those details already have dedicated sections above.
+- Keep only one primary action. Do not add a secondary CTA, feature list, badges, extra workflow labels, statistics or decorative UI cards.
+- Use the existing theme-aware surface, border and typography tokens. Reserve green for the primary action and a restrained accent edge.
+- Keep ambient light extremely subtle and static. Do not add a full-height stage, floating class confetti, constant pings or large moving background elements.
+- Keep the headline as the dominant element; the supporting paragraph should be short enough to scan in one breath.
 
 ### Motion and interaction
 
-- Reveal the panel and four steps once as they enter the viewport.
-- Use low-amplitude opacity/vertical or horizontal movement only.
+- Reveal the single conversion surface once with a small opacity/vertical entrance and restrained stagger between copy and action.
+- Keep hover movement on the CTA to a subtle 1px lift; the arrow may shift a few pixels. Avoid pulsing, repeated loops, large scale changes or attention-grabbing sheen sweeps.
 - Respect `prefers-reduced-motion`.
 - Keep the CTA as a normal accessible link to `/tool`; the existing authentication redirect handles signed-out visitors.
-- Keep a visible keyboard focus ring and follow the global radius tokens: 12px card, 10px nested panel, 8px button, 7px compact control, 6px chip.
+- Keep a visible keyboard focus ring and follow the global radius tokens: 12px card and 8px button.
 - The section follows the FAQ and hands off directly to the existing footer.
 
 # 10 — Footer: Scroll-revealed finish
