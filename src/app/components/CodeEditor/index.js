@@ -45,6 +45,16 @@ export default function CodeEditor({
   }, []);
 
   useEffect(() => {
+    if (!autoFocus || !isMobile || readOnly) return undefined;
+
+    const frameId = window.requestAnimationFrame(() => {
+      textareaRef.current?.focus({ preventScroll: true });
+    });
+
+    return () => window.cancelAnimationFrame(frameId);
+  }, [autoFocus, isMobile, readOnly]);
+
+  useEffect(() => {
     return () => {
       if (clickCopyTimerRef.current) {
         clearTimeout(clickCopyTimerRef.current);
@@ -94,7 +104,10 @@ export default function CodeEditor({
 
   const handlePointerDown = useCallback(
     (event) => {
-      if (!onClickCopy || (event.pointerType === "mouse" && event.button !== 0)) {
+      if (
+        !onClickCopy ||
+        (event.pointerType === "mouse" && event.button !== 0)
+      ) {
         return;
       }
 
@@ -194,7 +207,7 @@ export default function CodeEditor({
       clickCopyTimerRef.current = setTimeout(() => {
         clickCopyTimerRef.current = null;
         onClickCopy();
-      }, 190);
+      }, 350);
     },
     [onClickCopy],
   );
@@ -227,9 +240,8 @@ export default function CodeEditor({
     resolvedTheme === "dark" ? "classfuse-dark" : "classfuse-light";
 
   return (
-    <div
+    <section
       data-lenis-prevent
-      role="region"
       aria-label={ariaLabel}
       onPointerDown={onClickCopy ? handlePointerDown : undefined}
       onPointerMove={onClickCopy ? handlePointerMove : undefined}
@@ -239,41 +251,38 @@ export default function CodeEditor({
       onKeyDown={onClickCopy ? handleKeyDown : undefined}
       className={`relative h-full min-h-[350px] w-full flex-1 overflow-hidden bg-editor dark:bg-dark-editor ${className}`}
     >
-      {isMobile === true ? (
-        <textarea
-          ref={textareaRef}
-          data-lenis-prevent
-          value={value}
-          onChange={(event) => onChange?.(event.target.value)}
-          readOnly={readOnly}
-          autoFocus={autoFocus}
-          spellCheck={false}
-          autoCapitalize="off"
-          autoCorrect="off"
-          aria-label={ariaLabel}
-          placeholder={placeholder}
-          className="classfuse-scrollbar h-full min-h-[350px] w-full resize-none bg-transparent p-5 font-mono text-[13.5px] leading-7 tracking-[-0.01em] text-editor-text outline-none selection:bg-brand-lime/20 placeholder:text-editor-text-muted dark:text-dark-editor-text dark:selection:bg-brand-lime/15 dark:placeholder:text-dark-editor-text-muted"
-        />
-      ) : isMobile === false ? (
-        <MonacoEditor
-          value={value}
-          onChange={onChange}
-          language={language}
-          theme={editorTheme}
-          readOnly={readOnly}
-          autoFocus={autoFocus}
-          ariaLabel={ariaLabel}
-          showLineNumbers={mode === "component"}
-          onMount={(editor) => {
-            editorRef.current = editor;
-          }}
-        />
-      ) : (
-        <div
-          aria-hidden="true"
-          className="h-full min-h-[350px] w-full animate-pulse bg-editor dark:bg-dark-editor"
-        />
-      )}
+      {isMobile === true
+        ? <textarea
+            ref={textareaRef}
+            data-lenis-prevent
+            value={value}
+            onChange={(event) => onChange?.(event.target.value)}
+            readOnly={readOnly}
+            spellCheck={false}
+            autoCapitalize="off"
+            autoCorrect="off"
+            aria-label={ariaLabel}
+            placeholder={placeholder}
+            className="classfuse-scrollbar h-full min-h-[350px] w-full resize-none bg-transparent p-5 font-mono text-[13.5px] leading-7 tracking-[-0.01em] text-editor-text outline-none selection:bg-brand-lime/20 placeholder:text-editor-text-muted dark:text-dark-editor-text dark:selection:bg-brand-lime/15 dark:placeholder:text-dark-editor-text-muted"
+          />
+        : isMobile === false
+          ? <MonacoEditor
+              value={value}
+              onChange={onChange}
+              language={language}
+              theme={editorTheme}
+              readOnly={readOnly}
+              autoFocus={autoFocus}
+              ariaLabel={ariaLabel}
+              showLineNumbers={mode === "component"}
+              onMount={(editor) => {
+                editorRef.current = editor;
+              }}
+            />
+          : <div
+              aria-hidden="true"
+              className="h-full min-h-[350px] w-full animate-pulse bg-editor dark:bg-dark-editor"
+            />}
 
       {!value && placeholder && (
         <pre
@@ -283,6 +292,6 @@ export default function CodeEditor({
           {placeholder}
         </pre>
       )}
-    </div>
+    </section>
   );
 }
