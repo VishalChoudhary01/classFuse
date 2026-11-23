@@ -47,7 +47,10 @@ test("formats complete TSX source and keeps each safe import on one line", async
     /import React, \{ memo as memoComponent, useState \} from "react";/,
   );
   assert.match(result.output, /import \* as Motion from "motion\/react";/);
-  assert.match(result.output, /import type \{ CSSProperties, ReactNode \} from "types";/);
+  assert.match(
+    result.output,
+    /import type \{ CSSProperties, ReactNode \} from "types";/,
+  );
   assert.match(result.output, /import "some-library\/styles\.css";/);
 
   const importLines = result.output
@@ -141,7 +144,9 @@ test("compacts long safe imports to one line even beyond print width", async () 
   ].join("\n");
 
   const result = await formatComponentSource(source);
-  const imports = result.output.split("\n").filter((line) => line.startsWith("import "));
+  const imports = result.output
+    .split("\n")
+    .filter((line) => line.startsWith("import "));
 
   assert.equal(imports.length, 1);
   assert.ok(imports[0].length > 100);
