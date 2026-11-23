@@ -143,8 +143,16 @@ function DialogHeader({ title, id, onClose }) {
 
 export default function HistoryClient() {
   const router = useRouter();
-  const { input, setInput, setSortEnabled, setRemoveDuplicates } =
-    useFormatterDraft();
+  const {
+    input,
+    setInput,
+    setMode,
+    setParser,
+    setSortEnabled,
+    setRemoveDuplicates,
+    setComponentSortEnabled,
+    setComponentRemoveDuplicates,
+  } = useFormatterDraft();
 
   const [items, setItems] = useState([]);
   const [quota, setQuota] = useState({
@@ -256,12 +264,17 @@ export default function HistoryClient() {
   };
 
   const applyRestore = (item) => {
+    const mode = item.options?.mode === "component" ? "component" : "tailwind";
+    const sortEnabled = item.options?.sortEnabled === true;
+    const removeDuplicates = sortEnabled && item.options?.removeDuplicates === true;
+
     setInput(item.originalInput || "");
-    setSortEnabled(item.options?.sortEnabled === true);
-    setRemoveDuplicates(
-      item.options?.sortEnabled === true &&
-        item.options?.removeDuplicates === true,
-    );
+    setMode(mode);
+    setParser(item.options?.parser === "tsx" ? "tsx" : "jsx");
+    setSortEnabled(mode === "tailwind" && sortEnabled);
+    setRemoveDuplicates(mode === "tailwind" && removeDuplicates);
+    setComponentSortEnabled(mode === "component" && sortEnabled);
+    setComponentRemoveDuplicates(mode === "component" && removeDuplicates);
     setRestoreTarget(null);
     router.push("/tool");
   };
@@ -466,6 +479,9 @@ export default function HistoryClient() {
                                 {item.removedCount} removed
                               </span>
                             )}
+                            <span className="rounded-md border border-editor-border bg-editor-surface px-2 py-1 font-mono text-[9px] uppercase tracking-[0.06em] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted">
+                              {item.options?.mode === "component" ? `Component · ${item.options?.parser === "tsx" ? "TSX" : "JSX"}` : "Tailwind"}
+                            </span>
                             {item.options?.sortEnabled && (
                               <span className="rounded-md border border-editor-border bg-editor-surface px-2 py-1 font-mono text-[9px] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted">
                                 Sorted
@@ -550,6 +566,11 @@ export default function HistoryClient() {
             </div>
 
             <div className="flex flex-wrap gap-2">
+              <span className="rounded-md border border-editor-border bg-editor-surface px-2 py-1 font-mono text-[9px] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted">
+                {previewItem.options?.mode === "component"
+                  ? `Component · ${previewItem.options?.parser === "tsx" ? "TSX" : "JSX"}`
+                  : "Tailwind formatter"}
+              </span>
               <span className="rounded-md border border-editor-border bg-editor-surface px-2 py-1 font-mono text-[9px] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted">
                 {previewItem.options?.sortEnabled
                   ? "Tailwind sort on"
