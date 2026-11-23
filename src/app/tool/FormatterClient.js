@@ -107,10 +107,7 @@ export default function Formatter() {
       const timer = setTimeout(() => {
         toastTimersRef.current.delete(toastId);
 
-        if (
-          dedupeKey &&
-          toastDedupeRef.current.get(dedupeKey) === toastId
-        ) {
+        if (dedupeKey && toastDedupeRef.current.get(dedupeKey) === toastId) {
           toastDedupeRef.current.delete(dedupeKey);
         }
         toastDedupeByIdRef.current.delete(toastId);
