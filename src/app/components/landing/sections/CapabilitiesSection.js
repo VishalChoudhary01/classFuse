@@ -176,7 +176,7 @@ function CapabilityCard({ capability, index, reduceMotion }) {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: reduceMotion ? 0 : 0.48, delay: reduceMotion ? 0 : index * 0.055, ease: EASE }}
       className={
-        "group relative flex min-w-0 flex-col overflow-hidden rounded-[4px] border border-border bg-surface/55 p-4 transition-colors duration-300 hover:border-brand-lime/35 hover:bg-surface dark:border-dark-border dark:bg-dark-surface/45 dark:hover:border-brand-lime/25 dark:hover:bg-dark-surface sm:p-5 " +
+        "group relative flex min-w-0 flex-col overflow-hidden rounded-[3px] border border-border bg-surface/55 p-4 transition-colors duration-300 hover:border-brand-lime/35 hover:bg-surface dark:border-dark-border dark:bg-dark-surface/45 dark:hover:border-brand-lime/25 dark:hover:bg-dark-surface sm:p-5 " +
         capability.className
       }
     >

@@ -216,6 +216,10 @@ Use exact pixel radii rather than Tailwind's generic `rounded-md`, `rounded-lg`,
 - Do not make a surface look like a button unless it is genuinely interactive. Radius consistency does not justify adding fake click affordances.
 - When implementing or refining any section from Hero to Final CTA, check every card, button, tab, active tab and nested panel against this table before committing.
 
+### Rendered UI radius audit — applied
+
+The radius standard has been audited against rendered section components. The Hero status label and shared CTA buttons use 3px; the Hero workplace visual uses 3px; Product Proof cards already use 3px; Component Demo parser selector and option tabs use 3px; Capabilities cards, Source Preservation cards, Testimonial card/navigation controls, FAQ active rows and controls, Tailwind Syntax demo surfaces, Use Case preview surfaces, and Final CTA panel/action use 3px. Micro labels remain 2px where intentionally compact. Circular avatars, status dots, glow fields and decorative circles remain circular. Formatter sample source strings are intentionally not rewritten merely to match landing-page chrome.
+
 ### Footer boundary
 
 The scroll-revealed footer remains a separate, intentional layered composition beneath the Final CTA. Preserve its fixed layer, reveal spacer and scroll-based animation architecture. Footer links and any actual controls should still use the 3px interactive radius where a radius is needed; decorative circles and artwork retain their shape.

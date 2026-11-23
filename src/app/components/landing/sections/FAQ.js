@@ -104,7 +104,7 @@ function FAQItem({ faq, index, active, onToggle, reduceMotion }) {
     <div className="border-b border-border last:border-b-0 dark:border-dark-border">
       <div
         className={
-          "relative rounded-[4px] px-2 transition-colors duration-200 sm:px-3 " +
+          "relative rounded-[3px] px-2 transition-colors duration-200 sm:px-3 " +
           (active
             ? "bg-brand-lime/[0.045] dark:bg-brand-lime/[0.035]"
             : "bg-transparent")

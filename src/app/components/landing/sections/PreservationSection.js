@@ -53,7 +53,7 @@ function ComparisonColumn({
         ease: EASE,
       }}
       className={
-        "group relative flex min-w-0 flex-col rounded-[4px] border p-5 sm:p-7 lg:p-8 " +
+        "group relative flex min-w-0 flex-col rounded-[3px] border p-5 sm:p-7 lg:p-8 " +
         (isFormatted
           ? "border-brand-lime/25 bg-brand-lime/[0.035] dark:border-brand-lime/20 dark:bg-brand-lime/[0.025]"
           : "border-border bg-surface-subtle/45 dark:border-dark-border dark:bg-dark-surface-subtle/35")

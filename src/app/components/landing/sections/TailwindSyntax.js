@@ -270,7 +270,7 @@ export default function TailwindSyntax() {
 
                         overflow-hidden
 
-                        rounded-[22px]
+                        rounded-[3px]
 
                         border
                         border-[#D9E0D5]
@@ -386,7 +386,7 @@ export default function TailwindSyntax() {
                                 mt-5
                                 hidden
 
-                                rounded-xl
+                                rounded-[3px]
 
                                 border
                                 border-[#DCE3D8]
@@ -465,7 +465,7 @@ export default function TailwindSyntax() {
 
                         overflow-hidden
 
-                        rounded-xl
+                        rounded-[3px]
 
                         border
                         border-[#DCE2D8]
@@ -773,7 +773,7 @@ function SyntaxWorkspace({ example }) {
             className="
                             mb-6
 
-                            rounded-xl
+                            rounded-[3px]
 
                             border
                             border-[#D9DDD7]
@@ -979,7 +979,7 @@ function SyntaxWorkspace({ example }) {
 
                                 overflow-hidden
 
-                                rounded-xl
+                                rounded-[3px]
 
                                 border
                                 border-[#D7DBD5]
@@ -1154,7 +1154,7 @@ function SyntaxWorkspace({ example }) {
 
                                 overflow-hidden
 
-                                rounded-xl
+                                rounded-[3px]
 
                                 border
                                 border-[#C8D8C4]
@@ -1264,7 +1264,7 @@ function SyntaxWorkspace({ example }) {
                                     items-center
                                     gap-1.5
 
-                                    rounded-md
+                                    rounded-[3px]
 
                                     border
                                     border-[#CBD8C7]

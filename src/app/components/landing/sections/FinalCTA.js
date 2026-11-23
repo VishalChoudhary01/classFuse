@@ -55,7 +55,7 @@ export default function FinalCTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: reduceMotion ? 0 : 0.52, ease: EASE }}
-          className="relative mt-8 grid overflow-hidden rounded-[4px] border border-border bg-surface-subtle/55 dark:border-dark-border dark:bg-dark-surface/45 lg:mt-10 lg:grid-cols-[1.08fr_0.92fr]"
+          className="relative mt-8 grid overflow-hidden rounded-[3px] border border-border bg-surface-subtle/55 dark:border-dark-border dark:bg-dark-surface/45 lg:mt-10 lg:grid-cols-[1.08fr_0.92fr]"
         >
           <div className="relative flex flex-col items-start justify-center p-6 sm:p-9 lg:p-12 xl:p-14">
             <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-brand-text-green dark:text-brand-lime">
@@ -88,7 +88,7 @@ export default function FinalCTA() {
               whileHover={reduceMotion ? undefined : { y: -1 }}
               whileTap={reduceMotion ? undefined : { scale: 0.985 }}
               transition={{ duration: 0.16, ease: EASE }}
-              className="group mt-7 inline-flex min-h-11 items-center justify-center gap-3 rounded-[4px] border border-brand-green/70 bg-brand-green px-5 py-3 text-[12px] font-semibold text-[#0B1609] outline-none transition-[background-color,border-color] duration-200 hover:border-brand-lime hover:bg-brand-lime focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:border-brand-green/60 dark:bg-brand-green dark:text-[#0B1609] dark:hover:border-brand-lime dark:hover:bg-brand-lime dark:focus-visible:ring-brand-lime"
+              className="group mt-7 inline-flex min-h-11 items-center justify-center gap-3 rounded-[3px] border border-brand-green/70 bg-brand-green px-5 py-3 text-[12px] font-semibold text-[#0B1609] outline-none transition-[background-color,border-color] duration-200 hover:border-brand-lime hover:bg-brand-lime focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:border-brand-green/60 dark:bg-brand-green dark:text-[#0B1609] dark:hover:border-brand-lime dark:hover:bg-brand-lime dark:focus-visible:ring-brand-lime"
             >
               <span>Format a component</span>
               <FiArrowRight className="text-[14px] transition-transform duration-200 group-hover:translate-x-1" />

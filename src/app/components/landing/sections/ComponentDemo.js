@@ -302,7 +302,7 @@ export default function ComponentDemo() {
             <span className="mr-1 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-foreground-subtle dark:text-dark-foreground-subtle">
               Parser
             </span>
-            <div className="inline-flex items-center border border-border bg-surface-subtle p-0.5 dark:border-dark-border dark:bg-dark-surface-subtle">
+            <div className="inline-flex items-center rounded-[3px] border border-border bg-surface-subtle p-0.5 dark:border-dark-border dark:bg-dark-surface-subtle">
               {["jsx", "tsx"].map((option) => (
                 <button
                   key={option}
@@ -310,7 +310,7 @@ export default function ComponentDemo() {
                   aria-pressed={parser === option}
                   onClick={() => handleParserChange(option)}
                   className={
-                    "min-w-14 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] transition-colors " +
+                    "min-w-14 rounded-[3px] px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] transition-colors " +
                     (parser === option
                       ? "bg-foreground text-background dark:bg-dark-foreground dark:text-dark-background"
                       : "text-foreground-muted hover:text-foreground dark:text-dark-foreground-muted dark:hover:text-dark-foreground")

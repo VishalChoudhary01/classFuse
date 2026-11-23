@@ -124,7 +124,7 @@ export default function Hero() {
           >
             <motion.div
               variants={itemVariants}
-              className="mb-4 inline-flex items-center gap-2.5 rounded-full border border-editor-border bg-editor-surface/80 px-3 py-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-editor-text-muted backdrop-blur-sm dark:border-dark-editor-border dark:bg-dark-editor/75 dark:text-dark-editor-text-muted sm:text-[10px]"
+              className="mb-4 inline-flex items-center gap-2.5 rounded-[3px] border border-editor-border bg-editor-surface/80 px-3 py-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-editor-text-muted backdrop-blur-sm dark:border-dark-editor-border dark:bg-dark-editor/75 dark:text-dark-editor-text-muted sm:text-[10px]"
             >
               <span className="relative flex h-2 w-2 items-center justify-center">
                 <span className="absolute h-full w-full rounded-full bg-brand-lime/35 blur-[2px]" />

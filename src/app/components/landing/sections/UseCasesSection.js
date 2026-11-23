@@ -195,7 +195,7 @@ function ExamplePanel({ activeCase, reduceMotion }) {
   const Icon = activeCase.Icon;
 
   return (
-    <div className="relative min-w-0 overflow-hidden rounded-[4px] border border-editor-border bg-editor-surface dark:border-dark-editor-border dark:bg-dark-editor">
+    <div className="relative min-w-0 overflow-hidden rounded-[3px] border border-editor-border bg-editor-surface dark:border-dark-editor-border dark:bg-dark-editor">
       <div className="flex min-h-12 items-center justify-between gap-3 border-b border-editor-border px-3 dark:border-dark-editor-border sm:px-4">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="flex size-7 shrink-0 items-center justify-center rounded-[2px] border border-brand-lime/20 text-brand-text-green dark:text-brand-lime">

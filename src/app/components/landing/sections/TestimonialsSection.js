@@ -76,7 +76,7 @@ function TestimonialCard({ item, index, total, reduceMotion, direction }) {
           );
         }
       }}
-      className="relative min-h-[290px] cursor-grab touch-pan-y select-none rounded-[4px] border border-border bg-surface-subtle/55 p-5 active:cursor-grabbing dark:border-dark-border dark:bg-dark-surface-subtle/35 sm:min-h-[315px] sm:p-7 lg:p-8"
+      className="relative min-h-[290px] cursor-grab touch-pan-y select-none rounded-[3px] border border-border bg-surface-subtle/55 p-5 active:cursor-grabbing dark:border-dark-border dark:bg-dark-surface-subtle/35 sm:min-h-[315px] sm:p-7 lg:p-8"
       aria-label={`Testimonial ${index + 1} of ${total}`}
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-brand-lime/70 to-transparent" />
@@ -290,7 +290,7 @@ export default function TestimonialsSection() {
                   type="button"
                   onClick={() => goTo(activeIndex - 1)}
                   aria-label="Previous testimonial"
-                  className="group flex size-11 items-center justify-center rounded-[4px] border border-border text-foreground transition-colors hover:border-brand-green/50 hover:bg-brand-green/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green dark:border-dark-border dark:text-dark-foreground dark:hover:border-brand-lime/50 dark:hover:bg-brand-lime/[0.06] dark:focus-visible:ring-brand-lime"
+                  className="group flex size-11 items-center justify-center rounded-[3px] border border-border text-foreground transition-colors hover:border-brand-green/50 hover:bg-brand-green/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green dark:border-dark-border dark:text-dark-foreground dark:hover:border-brand-lime/50 dark:hover:bg-brand-lime/[0.06] dark:focus-visible:ring-brand-lime"
                 >
                   <ArrowIcon direction="previous" />
                 </button>
@@ -298,7 +298,7 @@ export default function TestimonialsSection() {
                   type="button"
                   onClick={() => goTo(activeIndex + 1)}
                   aria-label="Next testimonial"
-                  className="group flex size-11 items-center justify-center rounded-[4px] border border-foreground bg-foreground text-background transition-colors hover:bg-brand-green hover:text-white hover:border-brand-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green dark:border-dark-foreground dark:bg-dark-foreground dark:text-dark-background dark:hover:border-brand-lime dark:hover:bg-brand-lime dark:hover:text-dark-background dark:focus-visible:ring-brand-lime"
+                  className="group flex size-11 items-center justify-center rounded-[3px] border border-foreground bg-foreground text-background transition-colors hover:bg-brand-green hover:text-white hover:border-brand-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green dark:border-dark-foreground dark:bg-dark-foreground dark:text-dark-background dark:hover:border-brand-lime dark:hover:bg-brand-lime dark:hover:text-dark-background dark:focus-visible:ring-brand-lime"
                 >
                   <ArrowIcon />
                 </button>
@@ -316,7 +316,7 @@ export default function TestimonialsSection() {
                 onClick={() => goTo(index)}
                 aria-label={`Show testimonial ${index + 1}`}
                 aria-current={index === activeIndex ? "true" : undefined}
-                className="group flex h-8 items-center rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green dark:focus-visible:ring-brand-lime"
+                className="group flex h-8 items-center rounded-[3px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green dark:focus-visible:ring-brand-lime"
               >
                 <span
                   className={

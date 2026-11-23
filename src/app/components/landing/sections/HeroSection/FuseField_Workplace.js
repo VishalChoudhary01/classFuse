@@ -40,7 +40,7 @@ function FuseField_Workplace({ startAnimation = false }) {
   });
 
   return (
-    <div className="relative h-[410px] w-full cursor-pointer overflow-hidden rounded-[22px] border border-editor-border bg-editor-surface shadow-[0_20px_70px_rgba(24,33,22,0.055),inset_0_1px_0_rgba(255,255,255,0.65)] sm:h-[460px] lg:h-[560px] dark:border-dark-editor-border dark:bg-[#111311] dark:shadow-[0_24px_80px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.03)]">
+    <div className="relative h-[410px] w-full cursor-pointer overflow-hidden rounded-[3px] border border-editor-border bg-editor-surface shadow-[0_20px_70px_rgba(24,33,22,0.055),inset_0_1px_0_rgba(255,255,255,0.65)] sm:h-[460px] lg:h-[560px] dark:border-dark-editor-border dark:bg-[#111311] dark:shadow-[0_24px_80px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.03)]">
       {/* =====================================================
                 TOP BAR
             ===================================================== */}
@@ -215,7 +215,7 @@ function FuseField_Workplace({ startAnimation = false }) {
                 duration: 0.45,
                 ease,
               }}
-              className="flex items-center gap-1.5 rounded-full border border-editor-border-success bg-editor-surface-success px-2 py-1 font-mono text-[8px] font-semibold uppercase tracking-[0.1em] text-editor-success dark:border-brand-green/20 dark:bg-brand-green/[0.06] dark:text-brand-green"
+              className="flex items-center gap-1.5 rounded-[3px] border border-editor-border-success bg-editor-surface-success px-2 py-1 font-mono text-[8px] font-semibold uppercase tracking-[0.1em] text-editor-success dark:border-brand-green/20 dark:bg-brand-green/[0.06] dark:text-brand-green"
             >
               <FiCheck aria-hidden="true" className="text-[9px]" />
               Duplicates removed
@@ -246,7 +246,7 @@ function FuseField_Workplace({ startAnimation = false }) {
                 duration: 0.45,
                 ease,
               }}
-              className="flex items-center gap-1.5 rounded-full border border-editor-border bg-editor-surface px-2 py-1 font-mono text-[8px] font-semibold uppercase tracking-[0.1em] text-editor-code-lime dark:border-brand-lime/20 dark:bg-brand-lime/[0.07] dark:text-brand-lime"
+              className="flex items-center gap-1.5 rounded-[3px] border border-editor-border bg-editor-surface px-2 py-1 font-mono text-[8px] font-semibold uppercase tracking-[0.1em] text-editor-code-lime dark:border-brand-lime/20 dark:bg-brand-lime/[0.07] dark:text-brand-lime"
             >
               <span className="h-1 w-1 rounded-full bg-current" />
               Tailwind order available
