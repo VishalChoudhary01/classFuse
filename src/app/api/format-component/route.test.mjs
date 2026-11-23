@@ -184,14 +184,14 @@ test("uses twMerge only when sorting and duplicate removal are enabled", async (
 test("preserves dynamic template expressions while sorting each static segment", async () => {
   const response = await POST(
     createRequest({
-      code: 'const view = <div className={`text-white flex ${active && "bg-lime-500"} rounded-xl block`} />;',
+      code: String.raw`const view = <div className={`text-white flex \${active && "bg-lime-500"} rounded-xl block`} />;`,
       sortEnabled: true,
     }),
   );
   const result = await response.json();
 
   assert.equal(response.status, 200);
-  assert.ok(result.output.includes('${active && "bg-lime-500"}'));
+  assert.ok(result.output.includes(String.raw`\${active && "bg-lime-500"}`));
   assert.ok(result.output.includes("flex text-white"));
   assert.ok(result.output.includes("block rounded-xl"));
   assert.equal(result.changes.staticClassSegmentsSorted, 2);
