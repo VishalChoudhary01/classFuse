@@ -1,5 +1,5 @@
-import CopyToast from "./CopyToast";
 import InputEditor from "./InputEditor";
 import OutputEditor from "./OutputEditor";
+import ToastViewport from "./Toast";
 
-export { CopyToast, InputEditor, OutputEditor };
+export { InputEditor, OutputEditor, ToastViewport };
