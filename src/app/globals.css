@@ -14,13 +14,21 @@
 ============================================================ */
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
   scrollbar-width: thin;
   scrollbar-color: var(--brand-green) var(--background);
+}
+
+html.lenis {
+  height: auto;
+}
+
+html.lenis.lenis-smooth {
+  scroll-behavior: auto;
 }
 
 /* ============================================================
@@ -732,39 +740,41 @@ html.dark::-webkit-scrollbar-thumb:hover {
    WORKSPACE ACTION STATES — DARK
 ============================================================ */
 
-:root.dark .workspace-page .workspace-action-primary {
+:root.dark .workspace-page button.workspace-action-primary {
   border-color: #526640;
   background-color: #1c2819;
   color: #c0d69d;
   box-shadow: inset 0 1px 0 rgb(220 238 201 / 4%);
 }
 
-:root.dark .workspace-page .workspace-action-primary:hover:not(:disabled) {
+:root.dark .workspace-page button.workspace-action-primary:hover:not(:disabled) {
   border-color: #6b8652;
   background-color: #22311d;
   color: #d1e6b0;
+  box-shadow: 0 2px 8px rgb(96 135 55 / 12%);
 }
 
-:root.dark .workspace-page .workspace-action-neutral {
+:root.dark .workspace-page button.workspace-action-neutral {
   border-color: #303a30;
   background-color: #171d17;
   color: #d1dccb;
 }
 
-:root.dark .workspace-page .workspace-action-neutral:hover:not(:disabled) {
+:root.dark .workspace-page button.workspace-action-neutral:hover:not(:disabled) {
   border-color: #52624f;
   background-color: #202a20;
   color: #e5ece1;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
 }
 
-:root.dark .workspace-page .workspace-action-danger {
+:root.dark .workspace-page button.workspace-action-danger {
   border-color: #573a35;
   background-color: #271815;
   color: #dca49b;
 }
 
-:root.dark .workspace-page .workspace-action-danger:hover:not(:disabled) {
-  border-color: #72504a;
+:root.dark .workspace-page button.workspace-action-danger:hover:not(:disabled) {
+  border-color: #87584f;
   background-color: #321f1b;
   color: #e8b0a7;
 }

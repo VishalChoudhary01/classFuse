@@ -349,7 +349,7 @@ export default function UserDirectoryClient() {
               type="button"
               onClick={loadUsers}
               disabled={isLoading}
-              className="h-8 shrink-0 rounded-md border border-[#D9B8B2] px-3 text-[10px] font-semibold text-[#8D4D44] transition-colors hover:bg-[#F5E5E2] disabled:opacity-50 dark:border-[#704A44] dark:text-[#E2A49B] dark:hover:bg-[#321F1B]"
+              className="h-8 shrink-0 rounded-md border border-[#D9B8B2] px-3 text-[10px] font-semibold text-[#8D4D44] transition-colors hover:bg-[#F5E5E2] disabled:opacity-50 dark:border-[#704A44] dark:bg-[#271815] dark:text-[#E2A49B] dark:hover:bg-[#321F1B] workspace-action-danger"
             >
               Try again
             </button>
@@ -628,7 +628,7 @@ export default function UserDirectoryClient() {
                   setSelectedId("");
                   setDetail(null);
                 }}
-                className="text-[10px] text-editor-text-muted hover:text-editor-text dark:text-dark-editor-text-muted dark:hover:text-dark-editor-text"
+                className="rounded-md border border-editor-border bg-editor px-2.5 py-1 text-[10px] text-editor-text-muted transition-colors hover:border-editor-border-success hover:bg-editor-surface dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted dark:hover:border-dark-editor-border-success dark:hover:bg-dark-editor-surface dark:hover:text-dark-editor-text workspace-action-neutral"
               >
                 Close
               </button>

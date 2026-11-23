@@ -183,9 +183,9 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${brandLogo.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${brandLogo.variable} ${geistMono.variable} antialiased`}
     >
-      <body className="min-h-full bg-background font-sans text-foreground dark:bg-dark-background dark:text-dark-foreground ">
+      <body className="min-h-screen bg-background font-sans text-foreground dark:bg-dark-background dark:text-dark-foreground">
         <AppProvider>
           <div className="flex min-h-screen flex-col">
             <Navbar />

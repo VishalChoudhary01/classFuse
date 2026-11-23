@@ -422,7 +422,7 @@ export default function GlobalHistoryClient() {
                   setDetail(null);
                 }}
                 aria-label="Close history detail"
-                className="flex h-7 w-7 items-center justify-center rounded-md border border-editor-border bg-editor text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted"
+                className="flex h-7 w-7 items-center justify-center rounded-md border border-editor-border bg-editor text-editor-text-muted transition-colors hover:border-editor-border-success hover:bg-editor-surface dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted dark:hover:border-dark-editor-border-success dark:hover:bg-dark-editor-surface workspace-action-neutral"
               >
                 <FiX aria-hidden="true" />
               </button>
