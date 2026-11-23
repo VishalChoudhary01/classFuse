@@ -151,6 +151,7 @@ export default function Hero() {
         <div className="relative -mx-2 mt-1 h-[245px] sm:mx-0 sm:mt-3 sm:h-[300px] lg:hidden">
           <HeroParserVisual
             startAnimation={introComplete}
+            compact
             className="h-full w-full"
           />
         </div>

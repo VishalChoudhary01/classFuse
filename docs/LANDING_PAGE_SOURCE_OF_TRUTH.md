@@ -977,18 +977,7 @@ src/app/components/landing/
   sections/
     HeroSection/
       Hero.js
-      HeroContent.js
-      HeroVisual/
-        HeroVisual.js
-        HeroVisualFallback.js
-        HeroSceneLoader.js
-        ParserScene.js
-        ParserGeometry.js
-        InputStreams.js
-        OutputStream.js
-        sceneConfig.js
-        performanceConfig.js
-        useHeroVisibility.js
+      HeroParserVisual.js
     ProductProof.js
     ComponentDemo.js
     WorkflowSection.js
@@ -1131,13 +1120,13 @@ Do not delete existing section source until the new implementation is integrated
 
 ### Phase 1 — Hero foundation
 
-- Implement semantic hero content and CTA.
-- Build the static parser fallback first.
-- Implement the Three.js processing core as a progressive enhancement.
-- Add deterministic input → parse → normalize → dedupe/order → output choreography.
-- Implement dark/light scene materials and responsive quality profiles.
+- Implement semantic hero content and CTA in the existing left-side content column.
+- Replace the editor-style pipeline panel with the unboxed incoming-thread → parser-core → ordered-output composition.
+- Implement responsive SVG curves and Motion-driven moving highlights, particles, orbital details and core pulse.
+- Keep the semantic copy and CTA independent from the decorative visual.
+- Verify dark/light theme variables, in-view activation and reduced-motion static rendering.
 
-**Gate:** Hero works with and without WebGL, loads progressively, and does not block scrolling or CTA interaction.
+**Gate:** No code/editor artwork remains in the hero; the thread composition is visible at desktop and mobile sizes and does not block scrolling or CTA interaction.
 
 ### Phase 2 — Component transformation and workflow
 
@@ -1202,8 +1191,8 @@ Update this document only when a deliberate product/content decision changes.
 1. ClassFuse remains the product name and brand.
 2. The landing page describes whole-component JSX/TSX formatting, not only HTML or standalone Tailwind strings.
 3. Every capability claim reflects the actual formatter specification and implementation.
-4. Real code remains HTML text and is never baked into WebGL textures.
-5. WebGL is progressive enhancement; semantic content and CTAs do not depend on it.
+4. The hero artwork contains no code snippets or fake editor interface; it communicates processing through flowing filaments.
+5. The hero artwork is decorative; semantic content and CTAs never depend on its animation.
 6. Both dark and light themes are first-class designs.
 7. Every section has a clear purpose, one content hierarchy and deliberate motion.
 8. The document scroll remains natural; no wheel hijacking or scroll locking for storytelling.

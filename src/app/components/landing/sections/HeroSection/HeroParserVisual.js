@@ -319,6 +319,7 @@ function ParserCore({
 export default function HeroParserVisual({
   startAnimation = false,
   className = "",
+  compact = false,
 }) {
   const visualRef = useRef(null);
   const generatedId = useId().replace(/:/g, "");
@@ -338,7 +339,7 @@ export default function HeroParserVisual({
     <div
       ref={visualRef}
       className={
-        "relative h-full w-full overflow-visible text-foreground-subtle dark:text-dark-foreground-subtle " +
+        "pointer-events-none relative h-full w-full overflow-visible text-foreground-subtle dark:text-dark-foreground-subtle [--hero-core-surface:var(--editor-surface)] dark:[--hero-core-surface:var(--dark-editor-surface)] [--hero-core-background:var(--background)] dark:[--hero-core-background:var(--dark-background)] " +
         className
       }
       aria-hidden="true"
@@ -378,8 +379,8 @@ export default function HeroParserVisual({
           </radialGradient>
 
           <radialGradient id={coreSurfaceId} cx="42%" cy="34%" r="72%">
-            <stop offset="0" stopColor="var(--editor-surface, #dce4d6)" stopOpacity="0.94" />
-            <stop offset="1" stopColor="var(--background, #f1f3ef)" stopOpacity="0.86" />
+            <stop offset="0" stopColor="var(--hero-core-surface)" stopOpacity="0.94" />
+            <stop offset="1" stopColor="var(--hero-core-background)" stopOpacity="0.86" />
           </radialGradient>
 
           <linearGradient id={coreMarkId} x1="0" y1="0" x2="1" y2="1">
@@ -403,7 +404,7 @@ export default function HeroParserVisual({
           />
         </g>
 
-        {streams.map((stream, index) => (
+        {(compact ? streams.slice(1, 4) : streams).map((stream, index) => (
           <FlowStream
             key={stream.id}
             stream={stream}
