@@ -43,10 +43,9 @@ export default function FormatterHeader({ parser, setParser, setMode }) {
           Parser
         </span>
 
-        <div
-          role="group"
+        <fieldset
           aria-label="Source parser"
-          className="flex items-center gap-0.5 rounded-md border border-editor-border bg-editor p-0.5 dark:border-dark-editor-border dark:bg-dark-editor"
+          className="m-0 flex min-w-0 items-center gap-0.5 rounded-md border border-editor-border bg-editor p-0.5 dark:border-dark-editor-border dark:bg-dark-editor"
         >
           {PARSERS.map((option) => {
             const isActive = parser === option.value;
@@ -82,7 +81,7 @@ export default function FormatterHeader({ parser, setParser, setMode }) {
               </motion.button>
             );
           })}
-        </div>
+        </fieldset>
       </div>
     </motion.header>
   );
