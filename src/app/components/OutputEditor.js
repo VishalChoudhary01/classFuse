@@ -30,6 +30,7 @@ export default function OutputEditor({
   isHistorySaved = false,
   historyQuotaUsed = 0,
   historyQuotaLimit = 5,
+  mode = "tailwind",
 }) {
   const outputWords = output ? output.split(" ") : [];
 
@@ -151,7 +152,7 @@ export default function OutputEditor({
               id="one-line-editor-title"
               className="text-[13px] font-semibold tracking-[-0.01em] text-editor-text dark:text-dark-editor-text"
             >
-              One-line
+              {mode === "component" ? "Formatted component" : "One-line"}
             </h2>
           </div>
 
@@ -202,9 +203,11 @@ export default function OutputEditor({
                     }}
                     className="hidden truncate text-[11px] font-medium text-editor-success sm:block dark:text-dark-editor-success"
                   >
-                    {removeDuplicates
-                      ? "Ordering & removing duplicates..."
-                      : "Applying Tailwind order..."}
+                    {mode === "component"
+                      ? "Formatting component..."
+                      : removeDuplicates
+                        ? "Ordering & removing duplicates..."
+                        : "Applying Tailwind order..."}
                   </motion.span>
                 : sortEnabled
                   ? <motion.span
@@ -249,7 +252,7 @@ export default function OutputEditor({
                       }}
                       className="hidden truncate text-[11px] text-editor-text-muted sm:block dark:text-dark-editor-text-muted"
                     >
-                      Click result or use Copy
+                      {mode === "component" ? "Formatted JSX / TSX source" : "Click result or use Copy"}
                     </motion.span>}
           </AnimatePresence>
         </div>
