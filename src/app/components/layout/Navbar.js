@@ -21,12 +21,12 @@ import {
 } from "react-icons/fi";
 import { useAuthModal } from "@/app/components/auth/AuthModalProvider";
 import BrandInfo from "@/app/components/UI/BrandInfo";
-import Logo from "@/app/components/UI/Logo";
 import {
   CTA_BUTTON_BASE_CLASSES,
   CTA_BUTTON_GLOW_CLASS,
   CTA_BUTTON_PRIMARY_CLASSES,
 } from "@/app/components/UI/ctaButtonStyles.js";
+import Logo from "@/app/components/UI/Logo";
 import ThemeToggle from "@/app/components/UI/ThemeToggle";
 import usePageTransition from "@/app/hooks/usePageTransition";
 import { useFormatterDraft } from "@/app/Provider/FormatterDraftProvider";
@@ -286,7 +286,10 @@ export default function Navbar() {
                     onClick={() => openAuth("login")}
                     className={`${CTA_BUTTON_BASE_CLASSES} h-9 px-4 text-[11px] ${CTA_BUTTON_PRIMARY_CLASSES}`}
                   >
-                    <span aria-hidden="true" className={CTA_BUTTON_GLOW_CLASS} />
+                    <span
+                      aria-hidden="true"
+                      className={CTA_BUTTON_GLOW_CLASS}
+                    />
                     <span className="relative z-10">Sign In</span>
                   </motion.button>
                 : <span

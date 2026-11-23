@@ -554,8 +554,10 @@ export default function HistoryClient() {
               <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.12em] text-[#899284] dark:text-[#899686]">
                 ORIGINAL SOURCE
               </p>
-              <pre data-lenis-prevent
-                className="classfuse-scrollbar max-h-[260px] overflow-auto whitespace-pre-wrap break-words rounded-lg border border-editor-border bg-editor-surface px-3.5 py-3 font-mono text-[10px] leading-[1.7] text-editor-text dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text">
+              <pre
+                data-lenis-prevent
+                className="classfuse-scrollbar max-h-[260px] overflow-auto whitespace-pre-wrap break-words rounded-lg border border-editor-border bg-editor-surface px-3.5 py-3 font-mono text-[10px] leading-[1.7] text-editor-text dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text"
+              >
                 {previewItem.originalInput}
               </pre>
             </div>
@@ -564,8 +566,10 @@ export default function HistoryClient() {
               <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.12em] text-[#899284] dark:text-[#899686]">
                 FORMATTED OUTPUT
               </p>
-              <pre data-lenis-prevent
-                className="classfuse-scrollbar max-h-[220px] overflow-auto whitespace-pre-wrap break-words rounded-lg border border-editor-border bg-editor-surface px-3.5 py-3 font-mono text-[10px] leading-[1.7] text-editor-text dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text">
+              <pre
+                data-lenis-prevent
+                className="classfuse-scrollbar max-h-[220px] overflow-auto whitespace-pre-wrap break-words rounded-lg border border-editor-border bg-editor-surface px-3.5 py-3 font-mono text-[10px] leading-[1.7] text-editor-text dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text"
+              >
                 {previewItem.formattedOutput}
               </pre>
             </div>

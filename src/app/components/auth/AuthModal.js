@@ -17,12 +17,12 @@ import {
   FiX,
 } from "react-icons/fi";
 
-import Logo from "@/app/components/UI/Logo";
 import {
   CTA_BUTTON_BASE_CLASSES,
   CTA_BUTTON_GLOW_CLASS,
   CTA_BUTTON_PRIMARY_CLASSES,
 } from "@/app/components/UI/ctaButtonStyles.js";
+import Logo from "@/app/components/UI/Logo";
 import { getPasswordStrength } from "@/app/lib/auth/password-strength.mjs";
 
 function getProviderErrorMessage(error) {
@@ -749,7 +749,10 @@ export default function AuthModal({
                     }
                     className={`${CTA_BUTTON_BASE_CLASSES} h-11 w-full px-4 text-[12px] ${CTA_BUTTON_PRIMARY_CLASSES} disabled:cursor-not-allowed disabled:opacity-60`}
                   >
-                    <span aria-hidden="true" className={CTA_BUTTON_GLOW_CLASS} />
+                    <span
+                      aria-hidden="true"
+                      className={CTA_BUTTON_GLOW_CLASS}
+                    />
                     <span className="relative z-10">
                       {isSubmitting
                         ? "Please wait..."

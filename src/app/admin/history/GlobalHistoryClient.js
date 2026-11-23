@@ -460,8 +460,10 @@ export default function GlobalHistoryClient() {
                         <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.1em] text-editor-text-muted dark:text-dark-editor-text-muted">
                           Original input
                         </p>
-                        <pre data-lenis-prevent
-                            className="classfuse-scrollbar max-h-[420px] overflow-auto whitespace-pre-wrap break-words font-mono text-[10px] leading-[1.7] text-editor-text dark:text-dark-editor-text">
+                        <pre
+                          data-lenis-prevent
+                          className="classfuse-scrollbar max-h-[420px] overflow-auto whitespace-pre-wrap break-words font-mono text-[10px] leading-[1.7] text-editor-text dark:text-dark-editor-text"
+                        >
                           {detail.originalInput || "No source saved."}
                         </pre>
                       </div>
@@ -469,8 +471,10 @@ export default function GlobalHistoryClient() {
                         <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.1em] text-editor-text-muted dark:text-dark-editor-text-muted">
                           Formatted output
                         </p>
-                        <pre data-lenis-prevent
-                            className="classfuse-scrollbar max-h-[420px] overflow-auto whitespace-pre-wrap break-words font-mono text-[10px] leading-[1.7] text-editor-text dark:text-dark-editor-text">
+                        <pre
+                          data-lenis-prevent
+                          className="classfuse-scrollbar max-h-[420px] overflow-auto whitespace-pre-wrap break-words font-mono text-[10px] leading-[1.7] text-editor-text dark:text-dark-editor-text"
+                        >
                           {detail.formattedOutput ||
                             "No formatted output saved."}
                         </pre>

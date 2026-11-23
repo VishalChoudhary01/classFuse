@@ -1,14 +1,8 @@
 "use client";
 
 import Link from "next/link";
-
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
-import {
-  CTA_BUTTON_BASE_CLASSES,
-  CTA_BUTTON_GLOW_CLASS,
-  CTA_BUTTON_PRIMARY_CLASSES,
-} from "@/app/components/UI/ctaButtonStyles.js";
 import {
   useCallback,
   useEffect,
@@ -25,6 +19,12 @@ import {
   FiShield,
   FiTrash2,
 } from "react-icons/fi";
+
+import {
+  CTA_BUTTON_BASE_CLASSES,
+  CTA_BUTTON_GLOW_CLASS,
+  CTA_BUTTON_PRIMARY_CLASSES,
+} from "@/app/components/UI/ctaButtonStyles.js";
 
 function formatDate(value) {
   if (!value) return "Not available";
@@ -486,7 +486,10 @@ export default function TestimonialClient() {
                       }
                       className={`${CTA_BUTTON_BASE_CLASSES} h-9 px-3.5 text-[10.5px] ${CTA_BUTTON_PRIMARY_CLASSES} disabled:cursor-not-allowed disabled:opacity-50`}
                     >
-                      <span aria-hidden="true" className={CTA_BUTTON_GLOW_CLASS} />
+                      <span
+                        aria-hidden="true"
+                        className={CTA_BUTTON_GLOW_CLASS}
+                      />
                       <FiSend aria-hidden="true" className="relative z-10" />
                       <span className="relative z-10">
                         {isPending

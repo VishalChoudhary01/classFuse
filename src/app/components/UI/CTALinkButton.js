@@ -108,10 +108,7 @@ export default function CTALinkButton({
       {...props}
     >
       {variant === "primary" && (
-        <span
-          aria-hidden="true"
-          className={CTA_BUTTON_GLOW_CLASS}
-        />
+        <span aria-hidden="true" className={CTA_BUTTON_GLOW_CLASS} />
       )}
 
       {iconPosition === "left" && icon}
