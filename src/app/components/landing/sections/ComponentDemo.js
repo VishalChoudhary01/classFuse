@@ -160,6 +160,11 @@ export default function ComponentDemo() {
     setSource(nextParser === "tsx" ? TSX_SAMPLE : JSX_SAMPLE);
   };
 
+  const handleSourceChange = (event) => {
+    invalidateResult();
+    setSource(event.target.value);
+  };
+
   const handleFormat = async () => {
     if (!source.trim() || formatStatus === "formatting") return;
 
