@@ -172,17 +172,54 @@ Keep the existing global Navbar and theme toggle. The landing page should not cr
 
 ---
 
-## 3.3 Corner-radius consistency — finalized
+## 3.3 Corner-radius consistency — global landing-page standard
 
-Use **3px as the default radius** for the landing page. The system should feel crisp, tactile and consistent rather than changing radius arbitrarily between sections.
+This radius system is **global and mandatory across the complete landing page, from the Hero through the Final CTA, inclusive**. Apply the same behavior in every section and every nested component; do not invent a different corner style for an individual section or visual.
 
-- **3px standard:** cards, feature/proof surfaces, primary and secondary buttons, icon buttons, active tabs, selected rows, icon tiles and compact navigation controls. Use `rounded-[3px]`.
-- **2px micro:** tiny status chips, code labels, metadata tags and very small utility markers. Use `rounded-[2px]`.
-- **4px maximum:** large enclosing workspace shells or composite editor panels where clipping multiple inner surfaces benefits from a slightly softer outside edge. Use `rounded-[4px]` only for the outer shell, not as a competing default.
-- Circular avatars, dots, ambient glow shapes and deliberately circular artwork keep their intended geometry.
-- Do not use pill-shaped buttons, oversized 12–28px card corners or generic SaaS rounding.
-- Preserve a visible focus ring. Radius does not replace keyboard focus, hover or selected-state contrast.
-- When a section is refined, update its card, button and active-tab surfaces to this rule rather than inventing a new radius scale.
+**Rendered section scope (in page order):**
+1. Hero
+2. Product Proof — Beyond class strings
+3. Component Demo
+4. Workflow
+5. Capabilities — The details
+6. Use Cases — Made for component work
+7. Tailwind Syntax
+8. Source Preservation
+9. Testimonials
+10. FAQ
+11. Final CTA
+
+This includes the smaller parts inside those sections: editor panels, preview surfaces, example windows, feature cards, comparison cards, selectable/active tabs, accordion rows, icon buttons, primary/secondary CTAs, status chips and navigation controls.
+
+### Radius hierarchy
+
+Use exact pixel radii rather than Tailwind's generic `rounded-md`, `rounded-lg`, `rounded-xl` or `rounded-2xl` utilities for landing-page UI surfaces.
+
+| UI element | Standard | Tailwind class |
+|---|---:|---|
+| Cards, feature cards, proof cards and comparison cards | **3px** | `rounded-[3px]` |
+| Primary and secondary buttons, icon buttons and inline action controls | **3px** | `rounded-[3px]` |
+| Tabs, active tabs, selectable rows and accordion controls | **3px** | `rounded-[3px]` |
+| Icon tiles, step markers and compact UI controls | **3px** | `rounded-[3px]` |
+| Tiny chips, code labels, status tags and metadata markers | **2px** | `rounded-[2px]` |
+| Outer shell around a composite editor/demo with nested clipped surfaces | **4px maximum** | `rounded-[4px]` |
+
+### Consistency rules
+
+- **3px is the default**, including the active/selected state. Active, hover, focus and pressed states change color, border, background or motion—not the radius.
+- Primary actions must not be rounder than secondary actions. Keep the same 3px geometry across the CTA hierarchy; show hierarchy through fill, contrast, weight and spacing.
+- A card containing inner elements remains 3px. Only a true outer shell that clips multiple nested surfaces may use 4px; do not apply 4px to all cards inside it.
+- The 2px treatment is reserved for micro elements. Do not use it for full-size cards, tabs or buttons.
+- Circular avatars, dots, status indicators, orbits, parser apertures, ambient glow shapes and deliberately circular artwork retain their intentional geometry. These are visual primitives, not card/button exceptions.
+- Keep focus indicators visible and theme-aware. A focus ring may extend beyond the rounded edge; never hide it with clipping.
+- Maintain the same radius in light and dark themes. Theme changes must not alter geometry.
+- Do not make a surface look like a button unless it is genuinely interactive. Radius consistency does not justify adding fake click affordances.
+- When implementing or refining any section from Hero to Final CTA, check every card, button, tab, active tab and nested panel against this table before committing.
+
+### Footer boundary
+
+The scroll-revealed footer remains a separate, intentional layered composition beneath the Final CTA. Preserve its fixed layer, reveal spacer and scroll-based animation architecture. Footer links and any actual controls should still use the 3px interactive radius where a radius is needed; decorative circles and artwork retain their shape.
+
 
 ### Testimonial scale
 
