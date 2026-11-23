@@ -1,16 +1,15 @@
 "use client";
 
-import { motion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { InputEditor, OutputEditor, ToastViewport } from "@/app/components";
 
 import GeminiBorder from "@/app/components/HOC/motion/GeminiBorder";
+import FormatterHeader from "@/app/components/layout/FormatterHeader";
 import {
   normalizeClasses,
   sortTailwindClasses,
 } from "@/app/lib/formatTailwindClasses";
 import { useFormatterDraft } from "@/app/Provider/FormatterDraftProvider";
-import FormatterHeader from "@/app/components/layout/FormatterHeader";
 
 export default function Formatter() {
   const {
@@ -72,56 +71,81 @@ export default function Formatter() {
     pendingProcessingActionRef.current = { ...action };
   }, []);
 
-  const notifyProcessingSuccess = useCallback((currentMode, result = {}) => {
-    const pending = pendingProcessingActionRef.current;
-    if (!pending || pending.mode !== currentMode) return;
-    pendingProcessingActionRef.current = null;
+  const notifyProcessingSuccess = useCallback(
+    (currentMode, result = {}) => {
+      const pending = pendingProcessingActionRef.current;
+      if (!pending) return;
+      if (pending.mode !== currentMode) {
+        pendingProcessingActionRef.current = null;
+        return;
+      }
+      pendingProcessingActionRef.current = null;
 
-    if (pending.kind === "order" && !pending.enabled) {
+      if (pending.kind === "order" && !pending.enabled) {
+        showToast({
+          type: "success",
+          title:
+            currentMode === "component"
+              ? "Original component class order preserved"
+              : "Original class order restored",
+          description: "Your source order has been preserved.",
+        });
+        return;
+      }
+
+      if (pending.kind === "order") {
+        showToast({
+          type: "success",
+          title:
+            currentMode === "component"
+              ? "Component source formatted"
+              : "Tailwind classes ordered",
+          description: pending.removeDuplicates
+            ? result.removedCount > 0
+              ? `${result.removedCount} duplicate ${result.removedCount === 1 ? "class" : "classes"} removed.`
+              : "Ordering completed. No duplicate classes found."
+            : "Recommended utility order applied.",
+        });
+        return;
+      }
+
+      if (pending.kind === "duplicates") {
+        showToast({
+          type: "success",
+          title: pending.enabled
+            ? "Duplicate removal complete"
+            : "Duplicate removal disabled",
+          description: pending.enabled
+            ? result.removedCount > 0
+              ? `${result.removedCount} duplicate ${result.removedCount === 1 ? "class" : "classes"} removed.`
+              : "No duplicate classes were found."
+            : "Duplicate classes are preserved in the output.",
+        });
+      }
+    },
+    [showToast],
+  );
+
+  const notifyProcessingFailure = useCallback(
+    (currentMode, error) => {
+      const pending = pendingProcessingActionRef.current;
+      if (!pending) return;
+      if (pending.mode !== currentMode) {
+        pendingProcessingActionRef.current = null;
+        return;
+      }
+      pendingProcessingActionRef.current = null;
       showToast({
-        type: "success",
-        title: "Original class order restored",
-        description: "Your source order has been preserved.",
+        type: "error",
+        title:
+          currentMode === "component"
+            ? "Component formatting failed"
+            : "Tailwind ordering failed",
+        description: error?.message || "Please try again.",
       });
-      return;
-    }
-
-    if (pending.kind === "order") {
-      showToast({
-        type: "success",
-        title: currentMode === "component" ? "Component source formatted" : "Tailwind classes ordered",
-        description: pending.removeDuplicates
-          ? result.removedCount > 0
-            ? `${result.removedCount} duplicate ${result.removedCount === 1 ? "class" : "classes"} removed.`
-            : "Ordering completed. No duplicate classes found."
-          : "Recommended utility order applied.",
-      });
-      return;
-    }
-
-    if (pending.kind === "duplicates") {
-      showToast({
-        type: "success",
-        title: pending.enabled ? "Duplicate removal complete" : "Duplicate removal disabled",
-        description: pending.enabled
-          ? result.removedCount > 0
-            ? `${result.removedCount} duplicate ${result.removedCount === 1 ? "class" : "classes"} removed.`
-            : "No duplicate classes were found."
-          : "Duplicate classes are preserved in the output.",
-      });
-    }
-  }, [showToast]);
-
-  const notifyProcessingFailure = useCallback((currentMode, error) => {
-    const pending = pendingProcessingActionRef.current;
-    if (!pending || pending.mode !== currentMode) return;
-    pendingProcessingActionRef.current = null;
-    showToast({
-      type: "error",
-      title: currentMode === "component" ? "Component formatting failed" : "Tailwind ordering failed",
-      description: error?.message || "Please try again.",
-    });
-  }, [showToast]);
+    },
+    [showToast],
+  );
 
   const [sortedOutput, setSortedOutput] = useState("");
 
@@ -553,7 +577,9 @@ export default function Formatter() {
   useEffect(() => {
     return () => {
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
-      toastTimersRef.current.forEach((timer) => clearTimeout(timer));
+      for (const timer of toastTimersRef.current.values()) {
+        clearTimeout(timer);
+      }
       toastTimersRef.current.clear();
     };
   }, []);
