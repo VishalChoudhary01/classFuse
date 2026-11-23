@@ -47,7 +47,7 @@ test("sorts each template quasi independently and preserves interpolation bounda
   const source = [
     "const view = (",
     "  <div",
-    `    className={\`flex items-center ${interpolation}condition ? "bg-lime-500" : "bg-zinc-900"} rounded-xl gap-4\`}`,
+    `    className={\`text-white flex ${interpolation}condition ? "bg-lime-500" : "bg-zinc-900"} rounded-xl block\`}`,
     "  />",
     ");",
   ].join("\n");
@@ -60,12 +60,12 @@ test("sorts each template quasi independently and preserves interpolation bounda
     [
       "const view = (",
       "  <div",
-      `    className={\`items-center flex ${interpolation}condition ? "bg-lime-500" : "bg-zinc-900"} gap-4 rounded-xl\`}`,
+      `    className={\`flex text-white ${interpolation}condition ? "bg-lime-500" : "bg-zinc-900"} block rounded-xl\`}`,
       "  />",
       ");",
     ].join("\n"),
   );
-  assert.deepEqual(sorter.received, ["flex items-center", "rounded-xl gap-4"]);
+  assert.deepEqual(sorter.received, ["text-white flex", "rounded-xl block"]);
   assert.equal(result.changes.staticClassSegmentsSorted, 2);
 });
 
@@ -82,7 +82,7 @@ test("duplicate removal stays inside each static segment and never crosses inter
     result.output,
     `<div className={\`px-2 ${interpolation}spacing} px-2\`} />;`,
   );
-  assert.deepEqual(sorter.received, ["px-4 px-2", "px-4 px-2"]);
+  assert.deepEqual(sorter.received, ["px-2", "px-2"]);
   assert.equal(result.changes.duplicatesRemoved, 2);
   assert.equal(result.changes.staticClassSegmentsSorted, 2);
 });
