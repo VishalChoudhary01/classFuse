@@ -366,17 +366,17 @@ export default function Formatter() {
           formattedOutput: output,
           options:
             mode === "component"
-            ? {
+              ? {
                 mode: "component",
                 parser,
                 sortEnabled: componentSortEnabled,
                 removeDuplicates: componentSortEnabled && componentRemoveDuplicates,
               }
-            : {
-                mode: "tailwind",
-                sortEnabled,
-                removeDuplicates: sortEnabled && removeDuplicates,
-              },
+              : {
+                  mode: "tailwind",
+                  sortEnabled,
+                  removeDuplicates: sortEnabled && removeDuplicates,
+                },
           removedCount: activeRemovedDuplicatesCount,
         }),
       });
