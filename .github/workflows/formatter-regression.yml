@@ -42,7 +42,7 @@ jobs:
         run: npm test
 
       - name: Run Biome checks
-        run: npx biome check src/app/lib/formatTailwindClasses.js src/app/lib/formatTailwindClasses.test.mjs src/app/lib/formatter/tailwind-service.js src/app/lib/formatter/tailwind-service.test.mjs src/app/lib/formatter/component-parser.js src/app/lib/formatter/component-parser.test.mjs src/app/lib/formatter/component-class-normalizer.js src/app/lib/formatter/component-class-normalizer.test.mjs src/app/lib/formatter/component-source-formatter.js src/app/lib/formatter/component-source-formatter.test.mjs src/app/api/format-tailwind/route.js
+        run: npx biome check src/app/lib/formatTailwindClasses.js src/app/lib/formatTailwindClasses.test.mjs src/app/lib/formatter/tailwind-service.js src/app/lib/formatter/tailwind-service.test.mjs src/app/lib/formatter/component-parser.js src/app/lib/formatter/component-parser.test.mjs src/app/lib/formatter/component-class-normalizer.js src/app/lib/formatter/component-class-normalizer.test.mjs src/app/lib/formatter/component-source-formatter.js src/app/lib/formatter/component-source-formatter.test.mjs src/app/lib/formatter/component-tailwind-sorter.js src/app/lib/formatter/component-tailwind-sorter.test.mjs src/app/api/format-tailwind/route.js
 
       - name: Build production application
         run: npm run build
