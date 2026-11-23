@@ -116,14 +116,17 @@ export async function POST(request) {
     }
 
     if (error?.code === "INVALID_COMPONENT_SYNTAX") {
-      const line = Number.isInteger(error.loc?.line) ? error.loc.line : undefined;
+      const line = Number.isInteger(error.loc?.line)
+        ? error.loc.line
+        : undefined;
       const column = Number.isInteger(error.loc?.column)
         ? error.loc.column + 1
         : undefined;
 
       return createErrorResponse({
         code: "INVALID_COMPONENT_SYNTAX",
-        error: "The component source could not be parsed. Check the JSX/TSX syntax and try again.",
+        error:
+          "The component source could not be parsed. Check the JSX/TSX syntax and try again.",
         status: 422,
         line,
         column,
