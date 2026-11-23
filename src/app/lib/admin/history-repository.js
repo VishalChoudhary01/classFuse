@@ -76,15 +76,24 @@ async function findMatchingOwnerIds(search) {
 
   const db = await getDb();
   const pattern = new RegExp(escapeRegExp(search), "i");
-  const profiles = await db.collection(AUTH_COLLECTIONS.profiles)
+  const profiles = await db
+    .collection(AUTH_COLLECTIONS.profiles)
     .find(
-      { $or: [{ name: pattern }, { emailNormalized: pattern }, { authUserId: pattern }] },
+      {
+        $or: [
+          { name: pattern },
+          { emailNormalized: pattern },
+          { authUserId: pattern },
+        ],
+      },
       { projection: { authUserId: 1 } },
     )
     .limit(500)
     .toArray();
 
-  return profiles.map((profile) => toUserObjectId(profile.authUserId)).filter(Boolean);
+  return profiles
+    .map((profile) => toUserObjectId(profile.authUserId))
+    .filter(Boolean);
 }
 
 export async function listAdminHistoryRecords({
@@ -99,7 +108,8 @@ export async function listAdminHistoryRecords({
   const histories = db.collection(AUTH_COLLECTIONS.histories);
   const safePage = normalizePagination(page, 1, 1_000_000);
   const safeLimit = normalizePagination(limit, 20, 50);
-  const normalizedSearch = typeof search === "string" ? search.trim().slice(0, 100) : "";
+  const normalizedSearch =
+    typeof search === "string" ? search.trim().slice(0, 100) : "";
   const normalizedUserId = typeof userId === "string" ? userId.trim() : "";
 
   const filter = {};
@@ -135,8 +145,9 @@ export async function listAdminHistoryRecords({
   }
 
   const [records, total] = await Promise.all([
-    histories.find(filter, {
-      projection: {
+    histories
+      .find(filter, {
+        projection: {
         originalInput: 1,
         title: 1,
         slot: 1,
@@ -146,9 +157,9 @@ export async function listAdminHistoryRecords({
         outputClassCount: 1,
         createdAt: 1,
         updatedAt: 1,
-        userId: 1,
-      },
-    })
+          userId: 1,
+        },
+      })
       .sort({ createdAt: -1 })
       .skip((safePage - 1) * safeLimit)
       .limit(safeLimit)
@@ -156,14 +167,23 @@ export async function listAdminHistoryRecords({
     histories.countDocuments(filter),
   ]);
 
-  const ownerIds = [...new Set(records.map((record) => record.userId?.toString()).filter(Boolean))];
+  const ownerIds = [
+    ...new Set(
+      records.map((record) => record.userId?.toString()).filter(Boolean),
+    ),
+  ];
   const profiles = ownerIds.length
-    ? await db.collection(AUTH_COLLECTIONS.profiles).find(
-        { authUserId: { $in: ownerIds } },
-        { projection: { authUserId: 1, name: 1, emailNormalized: 1 } },
-      ).toArray()
+    ? await db
+        .collection(AUTH_COLLECTIONS.profiles)
+        .find(
+          { authUserId: { $in: ownerIds } },
+          { projection: { authUserId: 1, name: 1, emailNormalized: 1 } },
+        )
+        .toArray()
     : [];
-  const profileMap = new Map(profiles.map((profile) => [profile.authUserId, profile]));
+  const profileMap = new Map(
+    profiles.map((profile) => [profile.authUserId, profile]),
+  );
 
   return {
     items: records.map((record) => {
@@ -179,7 +199,10 @@ export async function listAdminHistoryRecords({
         outputClassCount: record.outputClassCount || 0,
         createdAt: record.createdAt || null,
         updatedAt: record.updatedAt || null,
-        preview: typeof record.originalInput === "string" ? record.originalInput.slice(0, 180) : "",
+        preview:
+          typeof record.originalInput === "string"
+            ? record.originalInput.slice(0, 180)
+            : "",
         owner: {
           id: record.userId?.toString() || null,
           name: owner?.name || "Deleted or unavailable user",
@@ -207,14 +230,18 @@ export async function getAdminHistoryRecord(historyId) {
   await ensureAdminHistoryIndexes();
 
   const db = await getDb();
-  const record = await db.collection(AUTH_COLLECTIONS.histories).findOne({ _id: recordId });
+  const record = await db
+    .collection(AUTH_COLLECTIONS.histories)
+    .findOne({ _id: recordId });
 
   if (!record) {
     return null;
   }
 
-  const profile = await db.collection(AUTH_COLLECTIONS.profiles).findOne(
-    { authUserId: record.userId?.toString() },
+  const profile = await db
+    .collection(AUTH_COLLECTIONS.profiles)
+    .findOne(
+      { authUserId: record.userId?.toString() },
     { projection: { authUserId: 1, name: 1, emailNormalized: 1 } },
   );
 
