@@ -777,9 +777,7 @@ html.dark::-webkit-scrollbar-thumb:hover {
   color: #dca49b;
 }
 
-:root.dark
-  .workspace-page
-  button.workspace-action-danger:hover:not(:disabled) {
+:root.dark .workspace-page button.workspace-action-danger:hover:not(:disabled) {
   border-color: #87584f;
   background-color: #321f1b;
   color: #e8b0a7;
