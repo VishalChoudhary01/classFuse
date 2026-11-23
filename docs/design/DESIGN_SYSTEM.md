@@ -164,6 +164,9 @@ Guidance:
 
 ### Animated breadcrumbs
 
+- The formatter workspace header uses the same shared breadcrumb treatment for its current Formatter location; keep the parser selector and formatter controls independent from breadcrumb interaction.
+
+
 - Roll out the shared breadcrumb component to the admin overview, user directory, testimonial moderation, account settings, and community testimonial pages. Keep the current page as the active final crumb and link ancestor crumbs to their existing destinations.
 
 

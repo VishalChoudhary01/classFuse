@@ -1,6 +1,8 @@
 "use client";
 
 import { motion } from "motion/react";
+import { SlidersHorizontalIcon } from "@animateicons/react/lucide";
+import AnimatedBreadcrumbs from "@/app/components/layout/AnimatedBreadcrumbs";
 
 const PARSERS = [
   { value: "jsx", label: "JSX" },
@@ -21,13 +23,12 @@ export default function FormatterHeader({ parser, setParser, setMode }) {
       className="mx-auto flex w-full max-w-[1900px] flex-col gap-3 px-3 pb-3 pt-5 sm:flex-row sm:items-end sm:justify-between sm:px-4 sm:pb-4 sm:pt-6"
     >
       <div className="min-w-0">
-        <p className="mb-1.5 flex items-center gap-2 font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-editor-text-muted dark:text-dark-editor-text-muted">
-          <span
-            aria-hidden="true"
-            className="h-1.5 w-1.5 rounded-full bg-brand-lime-green shadow-[0_0_7px_rgba(145,200,38,0.25)] dark:bg-brand-lime"
-          />
-          Workspace
-        </p>
+        <AnimatedBreadcrumbs
+          className="mb-1.5"
+          items={[
+            { label: "Formatter", Icon: SlidersHorizontalIcon, active: true },
+          ]}
+        />
 
         <h1 className="text-xl font-semibold tracking-[-0.035em] text-editor-text dark:text-dark-editor-text sm:text-[22px]">
           Formatter
