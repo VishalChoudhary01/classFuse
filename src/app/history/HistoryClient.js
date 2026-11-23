@@ -483,8 +483,8 @@ export default function HistoryClient() {
                             )}
                             <span className="rounded-md border border-editor-border bg-editor-surface px-2 py-1 font-mono text-[9px] uppercase tracking-[0.06em] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted">
                               {item.options?.mode === "component"
-                                  ? `Component · ${item.options?.parser === "tsx" ? "TSX" : "JSX"}`
-                                  : "Tailwind"}
+                                ? `Component · ${item.options?.parser === "tsx" ? "TSX" : "JSX"}`
+                                : "Tailwind"}
                             </span>
                             {item.options?.sortEnabled && (
                               <span className="rounded-md border border-editor-border bg-editor-surface px-2 py-1 font-mono text-[9px] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted">
