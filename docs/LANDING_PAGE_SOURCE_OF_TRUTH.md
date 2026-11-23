@@ -224,14 +224,14 @@ Use an editorial, asymmetrical composition rather than a centered SaaS hero.
 
 1. **Base environment:** the existing theme-aware ClassFuse background with restrained ambient light and no heavy grid.
 2. **Incoming filaments:** multiple fine, continuous, solid curves entering from the left. Vary curvature, spacing and thickness to create depth without resembling connector lines in a flowchart. The static line must remain clearly visible in both themes; use a dark graphite/forest stroke in light mode and a softer pale graphite stroke in dark mode.
-- Attach two or three class labels to each incoming path from that path’s own Bézier anchor. Render labels in a translated local group (text origin at 0,0), follow the curve tangent with a deterministic two-decimal tilt, and never combine absolute SVG x/y attributes with the same absolute Motion x/y values. Keep source order intentionally mixed; color only exact repeated tokens red and use theme-aware neutral text for the rest.
+- Desktop implementation: five incoming solid filaments each carry three Tailwind utility labels. Labels are positioned from their own cubic Bézier path anchors, move with their stream group, and use a deterministic two-decimal tangent rotation. Keep source order intentionally mixed; mark duplicate occurrences red and render other source labels with theme-aware neutral text. On compact mobile artwork, show three principal streams and two labels per incoming stream.
 3. **Parser core:** a restrained circular aperture that responds as each stream passes through. The outer housing gives a subtle pulse, the inner channel briefly tightens and opens, and the central light brightens before settling. Avoid brand badges, orbiting dots, stacked rotating ellipses and constant motion.
 4. **Transformation:** streams gently converge through the core, then separate into ordered, evenly spaced paths on the right.
 5. **Output filaments:** calm, continuous solid paths with one slim, rounded green liquid highlight traveling along each path. After the parser, reveal exactly one essential Tailwind utility label per outgoing thread, in a restrained ordered sequence with a subtle green text glow that remains legible in both themes. Blend a faint soft halo into a narrow brighter center stroke; avoid thick streaks, sharp points and separate traveling dots.
 6. **Atmosphere:** broad, low-opacity radial light around the core, with a soft fade behind the hero copy.
 7. **Content foreground:** all headline, description, CTA and trust content remains ordinary semantic HTML above the artwork.
 
-Do not display editor panels, terminal UI or full JSX snippets in the hero artwork. A small, purpose-built Tailwind token sequence is allowed as the visual transformation: attach multiple class labels directly to each incoming thread, mark exact repeated utilities in red, then reveal only one essential class label on each outgoing thread with a restrained theme-aware green glow. Labels must follow their own curve and never appear as a detached floating token panel. The sample must only imply duplicate removal and Tailwind ordering when those optional settings are enabled. All artwork is decorative, pointer-events-none and must never intercept scrolling, text selection or CTA clicks.
+Do not display editor panels, terminal UI or full JSX snippets in the hero artwork. A small, purpose-built Tailwind token sequence is allowed as the visual transformation: attach multiple class labels directly to each incoming thread, mark exact repeated utilities in red, then reveal only one essential class label on each outgoing thread with a restrained theme-aware green glow. Labels must follow their own curve and never appear as a detached floating token panel. The incoming labels intentionally demonstrate mixed ordering and repeated utilities; the outgoing labels show a simplified deduplicated, ordered result. This is a conceptual visual metaphor, not a live formatter execution, and it must not imply that optional duplicate removal or Tailwind ordering runs unless those options are enabled. All artwork is decorative, pointer-events-none and must never intercept scrolling, text selection or CTA clicks.
 
 ### Motion choreography
 
@@ -239,14 +239,24 @@ Run a calm, continuous processing loop only while the artwork is near the viewpo
 
 | Motion layer | Behavior |
 |---|---|
-| Incoming threads | Each solid filament carries multiple unordered Tailwind classes along its own curve; exact repeated classes are red |
+| Incoming threads | Five desktop filaments carry three unordered class labels each; compact mobile uses three filaments with two labels each. Labels stay attached to their own curve and exact duplicate occurrences are red |
 | Convergence | The incoming paths progressively narrow toward the parser aperture without abrupt snapping |
 | Parser pulse | Each incoming liquid highlight triggers a synchronized soft pressure wave; the inner channel contracts and reopens while the center brightens and settles |
 | Orbital detail | Omit rotating ornaments; motion is concentrated in the aperture response so the processing event remains clear |
-| Output threads | Each outgoing filament carries multiple ordered, deduplicated classes with a restrained green glow |
+| Output threads | Five outgoing filaments each carry exactly one essential class label (`flex`, `items-center`, `gap-4`, `px-6`, `text-sm`) with a restrained green glow |
 | Reset | The loop is seamless, with no hard flash, scene wipe or sudden repositioning |
 
 The scene may run continuously while visible, but it must pause off-screen and remain static when reduced motion is enabled. Keep the animation subtle enough that it supports rather than competes with the hero copy.
+
+### Implemented hero visual — current source behavior
+
+The current `HeroParserVisual` implementation uses five SVG Bézier filaments on desktop. Each incoming filament carries three class tokens. Duplicate examples are colored red; the labels are anchored to the corresponding input curve and tilted to follow its local tangent. The incoming token sequence is intentionally mixed and includes repeated utilities.
+
+The parser is represented by a circular aperture with a soft ambient halo, an outer housing response, an inner iris contraction/expansion, and a central light response. The five stream pulses and parser response share a 7.2-second choreography with per-stream delays. Each filament remains as a continuous base stroke while a slim, rounded green liquid highlight travels along it.
+
+The output side is deliberately quieter than the input: five output filaments each carry one class label only — `flex`, `items-center`, `gap-4`, `px-6`, and `text-sm`. These labels use a restrained theme-aware green glow. On compact mobile artwork, three principal streams are rendered with two incoming labels per stream and one output label per stream.
+
+The component uses `useInView` to pause the loop when it is away from the viewport, `useReducedMotion` to keep the artwork static when reduced motion is requested, and `useId` to keep SVG gradient identifiers unique per instance. The artwork is decorative and `aria-hidden`; hero copy and actions remain semantic HTML. The animation is SVG plus `motion/react`, not a Three.js/WebGL scene.
 
 ### Rendering boundary
 
@@ -268,7 +278,7 @@ The scene may run continuously while visible, but it must pause off-screen and r
 
 - Render the headline, description, links and static SVG threads independently from the animation.
 - Activate Motion-driven movement only while the artwork is near the viewport.
-- Keep the desktop composition expansive and simplify mobile to three principal streams, with at least two readable class labels attached to each path; reduce label size and detail without separating labels from their threads.
+- Keep the desktop composition expansive: five input and five output streams. Simplify mobile to three principal streams with two readable input labels per path and one output label per path; reduce label size and detail without separating labels from their threads.
 - Ensure solid paths and stationary node markers have sufficient contrast in light mode; reserve high-intensity lime for the moving pulse.
 - Keep the headline and body copy scaled to the viewport, with compact spacing between eyebrow, heading, paragraph, CTAs and supporting labels.
 - Use existing CSS variables for parser surfaces so dark and light themes stay synchronized.
