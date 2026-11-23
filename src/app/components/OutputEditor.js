@@ -94,7 +94,7 @@ export default function OutputEditor({
   return (
     <section
       aria-labelledby="one-line-editor-title"
-      className={`relative flex min-h-[400px] h-full shrink-0 flex-col overflow-hidden rounded-xl border bg-editor transition-colors duration-300 dark:bg-dark-editor lg:min-h-0 ${copied ? ` border-editor-border-success dark:border-dark-editor-border-success ` : ` border-editor-border dark:border-dark-editor-border `}`}
+      className={`relative flex min-h-[400px] h-full shrink-0 flex-col overflow-hidden rounded-[10px] border bg-editor transition-colors duration-300 dark:bg-dark-editor lg:min-h-0 ${copied ? ` border-editor-border-success dark:border-dark-editor-border-success ` : ` border-editor-border dark:border-dark-editor-border `}`}
     >
       {/* =====================================================
                 HEADER

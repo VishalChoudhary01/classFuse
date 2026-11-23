@@ -725,7 +725,7 @@ export default function Formatter() {
                         OUTPUT
                     ================================================= */}
 
-          <GeminiBorder active={hasInput} continuous={false}>
+          <GeminiBorder active={hasInput} continuous={false} radius="10px">
             <OutputEditor
               output={output}
               copied={copied}

@@ -209,6 +209,16 @@ Circular avatars, status dots, toggle knobs, parser apertures, orbits and intent
 - Do not alter scroll architecture, section composition, animation choreography, footer reveal behavior or product functionality as part of a radius-only refinement.
 - Before marking any page complete, inspect every visible card, panel, button, tab, chip, accordion trigger, menu surface and nested preview against this table.
 
+### Animated formatter output border containment
+
+The animated Gemini border around the formatter OutputEditor is a local decoration and must never escape its editor surface or overlap the site navbar/account menu.
+
+- The `.gemini-border-wrapper` is a positioned, isolated `z-index: 0` stacking context with `overflow: hidden`.
+- Keep the animated gradient overlay above the editor content **inside that wrapper only**. Its high local z-index must not become a page-level layer.
+- Match the wrapper radius and OutputEditor shell radius at **10px**. Pass the radius explicitly from the formatter composition so the CSS mask, animated edge and visible editor shell stay aligned.
+- Keep the rotating gradient, active/continuous behavior and existing pointer-events behavior intact.
+- The site navbar remains above the formatter grid; do not solve this by disabling the border animation or by raising the output panel above navigation.
+
 ### Landing-page implementation scope — first priority
 
 Apply the system in page order across:

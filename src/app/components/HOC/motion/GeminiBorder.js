@@ -5,7 +5,7 @@ export default function GeminiBorder({
   active = true,
   continuous = false,
   className = "",
-  radius = "20px",
+  radius = "10px",
   borderWidth = 2,
 }) {
   const shouldAnimate = active || continuous;
@@ -14,6 +14,9 @@ export default function GeminiBorder({
       className={`
                 gemini-border-wrapper
                 relative
+                z-0
+                isolate
+                overflow-hidden
                 min-h-0
                 min-w-0
                 w-full
