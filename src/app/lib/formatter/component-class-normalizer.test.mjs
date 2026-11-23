@@ -222,7 +222,7 @@ test("is idempotent for the same component source", () => {
     "export function Card({ active }) {",
     "  return (",
     "    <div",
-    '      className={`',
+    "      className={`",
     "        flex",
     `        ${interpolation}active && "bg-lime-500"}`,
     "        gap-4",
