@@ -1,96 +1,35 @@
 "use client";
 
-import {
-  motion,
-  useMotionValue,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "motion/react";
-import { useContext, useRef } from "react";
+import { motion } from "motion/react";
 import { FiArrowDown, FiArrowRight } from "react-icons/fi";
+import { useContext } from "react";
 import FeatureMicrocopy from "@/app/components/landing/sections/HeroSection/FeatureMicrocopy";
-import FuseField_Workplace from "@/app/components/landing/sections/HeroSection/FuseField_Workplace";
-import HeroBackground from "@/app/components/presentation/HeroBackground";
+import HeroParserVisual from "@/app/components/landing/sections/HeroSection/HeroParserVisual";
 import CTALinkButton from "@/app/components/UI/CTALinkButton";
 import { TransitionContext } from "@/app/Provider/TransitionProvider";
 
 const ease = [0.22, 1, 0.36, 1];
 
-/* =========================================================
-   HERO ANIMATION VARIANTS
-========================================================= */
-
-const eyebrowVariants = {
-  hidden: {
-    opacity: 0,
-    y: 8,
-    filter: "blur(5px)",
-  },
-
+const contentVariants = {
+  hidden: {},
   visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-
     transition: {
-      duration: 0.5,
-      ease,
+      staggerChildren: 0.09,
+      delayChildren: 0.08,
     },
   },
 };
 
-const headingVariants = {
+const itemVariants = {
   hidden: {
     opacity: 0,
-    y: 20,
-    filter: "blur(7px)",
+    y: 14,
   },
-
   visible: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
-
     transition: {
-      duration: 0.7,
-      delay: 0.08,
-      ease,
-    },
-  },
-};
-
-const underlineVariants = {
-  hidden: {
-    scaleX: 0,
-  },
-
-  visible: {
-    scaleX: 1,
-
-    transition: {
-      duration: 0.8,
-      delay: 0.5,
-      ease,
-    },
-  },
-};
-
-const descriptionVariants = {
-  hidden: {
-    opacity: 0,
-    y: 12,
-    filter: "blur(4px)",
-  },
-
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-
-    transition: {
-      duration: 0.55,
-      delay: 0.2,
+      duration: 0.58,
       ease,
     },
   },
@@ -98,400 +37,77 @@ const descriptionVariants = {
 
 const featureVariants = {
   hidden: {},
-
   visible: {
     transition: {
-      delayChildren: 0.3,
-      staggerChildren: 0.8,
+      delayChildren: 0.16,
+      staggerChildren: 0.12,
     },
   },
 };
-
-const actionsVariants = {
-  hidden: {
-    opacity: 0,
-    y: 12,
-  },
-
-  visible: {
-    opacity: 1,
-    y: 0,
-
-    transition: {
-      duration: 0.5,
-      delay: 0.34,
-      ease,
-    },
-  },
-};
-
-const microcopyVariants = {
-  hidden: {
-    opacity: 0,
-  },
-
-  visible: {
-    opacity: 1,
-
-    transition: {
-      duration: 0.5,
-      delay: 0.46,
-    },
-  },
-};
-
-/* =========================================================
-   HERO
-========================================================= */
 
 export default function Hero() {
   const { introComplete } = useContext(TransitionContext);
 
-  const heroRef = useRef(null);
-
-  const visualRef = useRef(null);
-
-  /* =======================================================
-       SCROLL
-    ======================================================= */
-
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-
-    offset: ["start start", "end start"],
-  });
-
-  const copyY = useTransform(scrollYProgress, [0, 0.55], [0, -35]);
-
-  const copyOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0.25]);
-
-  const visualY = useTransform(scrollYProgress, [0, 1], [0, -55]);
-
-  const scrollIndicatorOpacity = useTransform(
-    scrollYProgress,
-    [0, 0.18],
-    [1, 0],
-  );
-
-  /* =======================================================
-       SUBTLE 3D WORKPLACE TILT
-
-       Only the right-side editor reacts.
-       No layout movement.
-       No full card flip.
-    ======================================================= */
-
-  const pointerX = useMotionValue(0);
-
-  const pointerY = useMotionValue(0);
-
-  const rotateY = useSpring(useTransform(pointerX, [-1, 1], [-3.5, 3.5]), {
-    stiffness: 180,
-    damping: 24,
-    mass: 0.35,
-  });
-
-  const rotateX = useSpring(useTransform(pointerY, [-1, 1], [3.5, -3.5]), {
-    stiffness: 180,
-    damping: 24,
-    mass: 0.35,
-  });
-
-  const scale = useSpring(
-    useTransform(pointerX, [-1, 0, 1], [1.004, 1, 1.004]),
-    {
-      stiffness: 180,
-      damping: 24,
-      mass: 0.35,
-    },
-  );
-
-  const handleVisualPointerMove = (event) => {
-    const element = visualRef.current;
-
-    if (!element) {
-      return;
-    }
-
-    const rect = element.getBoundingClientRect();
-
-    const relativeX = (event.clientX - rect.left) / rect.width;
-
-    const relativeY = (event.clientY - rect.top) / rect.height;
-
-    pointerX.set(Math.max(-1, Math.min(1, relativeX * 2 - 1)));
-
-    pointerY.set(Math.max(-1, Math.min(1, relativeY * 2 - 1)));
-  };
-
-  const handleVisualPointerLeave = () => {
-    pointerX.set(0);
-    pointerY.set(0);
-  };
-
   return (
-    <section
-      ref={heroRef}
-      className="
-                relative
-                min-h-[calc(100svh-64px)]
-
-                select-none
-                overflow-hidden
-
-                bg-background
-                dark:bg-dark-background
-            "
-    >
-      <HeroBackground />
-
-      {/* =====================================================
-                CONTENT
-            ===================================================== */}
-
+    <section className="relative isolate overflow-hidden bg-background text-foreground dark:bg-dark-background dark:text-dark-foreground">
       <div
-        className="
-                    relative
-                    z-10
-
-                    mx-auto
-
-                    grid
-
-                    min-h-[calc(100svh-64px)]
-
-                    w-full
-                    max-w-[1600px]
-
-                    grid-cols-1
-                    items-center
-
-                    gap-12
-
-                    px-5
-                    py-16
-
-                    sm:px-8
-                    sm:py-20
-
-                    lg:grid-cols-[0.9fr_1.1fr]
-                    lg:gap-10
-                    lg:px-10
-                    lg:py-16
-
-                    xl:gap-16
-                    xl:px-14
-
-                    2xl:px-16
-                "
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        {/* =================================================
-                    LEFT COPY
-                ================================================= */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--foreground)_1px,transparent_1px),linear-gradient(to_bottom,var(--foreground)_1px,transparent_1px)] [background-size:56px_56px] opacity-[0.025] dark:opacity-[0.035]" />
+        <div className="absolute -left-[18%] top-[-24%] h-[460px] w-[460px] rounded-full bg-brand-yellow/[0.045] blur-[130px] dark:bg-brand-yellow/[0.025]" />
+        <div className="absolute -right-[12%] top-[4%] h-[620px] w-[620px] rounded-full bg-brand-lime/[0.055] blur-[150px] dark:bg-brand-lime/[0.035]" />
+        <div className="absolute inset-x-0 bottom-0 h-44 bg-linear-to-t from-background via-background/70 to-transparent dark:from-dark-background dark:via-dark-background/70" />
+      </div>
 
+      <div className="relative mx-auto flex w-full max-w-[1600px] flex-col px-5 pb-8 pt-11 sm:px-8 sm:pb-10 sm:pt-14 lg:px-10 lg:pb-9 lg:pt-16 xl:px-14 2xl:px-16">
         <motion.div
-          style={{
-            y: copyY,
-            opacity: copyOpacity,
-          }}
           initial="hidden"
           animate={introComplete ? "visible" : "hidden"}
-          className="
-                        relative
-                        z-20
-
-                        mx-auto
-                        w-full
-                        max-w-162.5
-
-                        lg:mx-0
-                    "
+          variants={contentVariants}
+          className="relative z-20 mx-auto flex w-full max-w-[1040px] flex-col items-center text-center"
         >
-          {/* EYEBROW */}
-
           <motion.div
-            variants={eyebrowVariants}
-            className="
-                            mb-5
-
-                            flex
-                            items-center
-                            gap-2.5
-
-                            font-mono
-                            text-[10px]
-                            font-semibold
-                            uppercase
-                            tracking-[0.16em]
-
-                            text-foreground-muted
-                            dark:text-dark-foreground-muted
-
-                            sm:text-[11px]
-                        "
+            variants={itemVariants}
+            className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-editor-border bg-editor-surface/80 px-3 py-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-editor-text-muted backdrop-blur-sm dark:border-dark-editor-border dark:bg-dark-editor/75 dark:text-dark-editor-text-muted sm:text-[10px]"
           >
-            <span
-              aria-hidden="true"
-              className="
-                                relative
-                                flex
-                                h-2
-                                w-2
-                                items-center
-                                justify-center
-                            "
-            >
-              <span
-                className="
-                                    absolute
-                                    h-full
-                                    w-full
-
-                                    rounded-full
-
-                                    bg-brand-lime/30
-
-                                    blur-[2px]
-                                "
-              />
-
-              <span
-                className="
-                                    relative
-                                    h-1.5
-                                    w-1.5
-
-                                    rounded-full
-
-                                    bg-brand-lime
-
-                                    animate-pulse
-                                "
-              />
+            <span className="relative flex h-2 w-2 items-center justify-center">
+              <span className="absolute h-full w-full rounded-full bg-brand-lime/35 blur-[2px]" />
+              <span className="relative h-1.5 w-1.5 rounded-full bg-brand-lime" />
             </span>
-            Tailwind workflow utility
+            Whole-component formatting · JSX / TSX
           </motion.div>
 
-          {/* HEADING */}
-
           <motion.h1
-            variants={headingVariants}
-            className="
-                            max-w-162.5
-
-                            font-sans
-                            text-[42px]
-                            font-semibold
-                            leading-[0.98]
-                            tracking-[-0.055em]
-
-                            text-foreground
-                            dark:text-dark-foreground
-
-                            sm:text-[52px]
-                            md:text-[60px]
-                            lg:text-[58px]
-                            xl:text-[68px]
-                            2xl:text-[72px]
-                        "
+            variants={itemVariants}
+            className="max-w-[1040px] text-balance font-sans text-[clamp(2.55rem,6.1vw,5.65rem)] font-semibold leading-[0.96] tracking-[-0.065em] text-foreground dark:text-dark-foreground"
           >
-            Turn scattered classes{" "}
-            <span
-              className="
-                                relative
-                                inline-block
-                            "
-            >
-              into clean Tailwind.
-              <motion.span
-                aria-hidden="true"
-                variants={underlineVariants}
-                className="
-                                    absolute
-
-                                    -bottom-2
-                                    left-0
-
-                                    h-[3px]
-                                    w-full
-
-                                    origin-left
-
-                                    rounded-full
-
-                                    bg-brand-gradient
-
-                                    opacity-80
-
-                                    sm:-bottom-2.5
-                                "
-              />
+            Format the whole component.
+            <span className="mt-2 block bg-linear-to-r from-[#617F32] via-[#8CAF36] to-[#477C36] bg-clip-text text-transparent dark:from-[#D7EBA2] dark:via-[#AED222] dark:to-[#70C94B]">
+              Keep the intent.
             </span>
           </motion.h1>
 
-          {/* DESCRIPTION */}
-
           <motion.p
-            variants={descriptionVariants}
-            className="
-                            mt-8
-
-                            max-w-[560px]
-
-                            text-[15px]
-                            leading-7
-
-                            text-foreground-muted
-                            dark:text-dark-foreground-muted
-
-                            sm:text-[16px]
-                        "
+            variants={itemVariants}
+            className="mt-6 max-w-[740px] text-pretty text-[14px] leading-7 text-foreground-muted dark:text-dark-foreground-muted sm:mt-7 sm:text-[16px] sm:leading-[1.85]"
           >
-            Paste multiline Tailwind classes. ClassFuse cleans whitespace,
-            removes duplicates, and optionally sorts utilities into
-            Tailwind&apos;s recommended order.
+            ClassFuse formats complete JSX and TSX source, cleans supported
+            Tailwind class values, and keeps your component logic, props and
+            dynamic expressions in place.
           </motion.p>
 
-          {/* FEATURES */}
-
           <motion.div
-            variants={featureVariants}
-            className="
-                            mt-5
-
-                            flex
-                            flex-wrap
-                            items-center
-
-                            gap-x-4
-                            gap-y-2
-                        "
+            variants={itemVariants}
+            className="mt-7 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center"
           >
-            <FeatureMicrocopy>Whitespace cleaned</FeatureMicrocopy>
-
-            <FeatureMicrocopy>Duplicates removed</FeatureMicrocopy>
-
-            <FeatureMicrocopy>Optional Tailwind order</FeatureMicrocopy>
-
-            <FeatureMicrocopy>Syntax preserved</FeatureMicrocopy>
-          </motion.div>
-
-          {/* ACTIONS */}
-
-          <motion.div
-            variants={actionsVariants}
-            className="
-                            mt-8
-
-                            flex
-                            items-start
-                            gap-3
-
-                            sm:items-center
-                        "
-          >
-            <CTALinkButton href="/tool" variant="primary" icon={FiArrowRight}>
-              Open ClassFuse
+            <CTALinkButton
+              href="/tool"
+              variant="primary"
+              icon={FiArrowRight}
+              className="h-12 px-6 text-[13px] sm:min-w-[190px]"
+            >
+              Format a component
             </CTALinkButton>
 
             <CTALinkButton
@@ -499,159 +115,43 @@ export default function Hero() {
               variant="outline"
               icon={FiArrowDown}
               iconHover="down"
+              className="h-12 px-6 text-[13px] sm:min-w-[180px]"
             >
-              See how it works
+              See the workflow
             </CTALinkButton>
           </motion.div>
 
-          {/* MICROCOPY */}
+          <motion.div
+            variants={featureVariants}
+            className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2"
+          >
+            <FeatureMicrocopy>Complete source</FeatureMicrocopy>
+            <FeatureMicrocopy>Tailwind-aware cleanup</FeatureMicrocopy>
+            <FeatureMicrocopy>Optional sort &amp; dedupe</FeatureMicrocopy>
+          </motion.div>
 
           <motion.p
-            variants={microcopyVariants}
-            className="
-                            mt-5
-
-                            font-mono
-                            text-[10px]
-                            tracking-[-0.01em]
-
-                            text-foreground-subtle
-                            dark:text-dark-foreground-subtle
-
-                            sm:text-[12px]
-                        "
+            variants={itemVariants}
+            className="mt-3 font-mono text-[9px] tracking-[0.01em] text-foreground-subtle dark:text-dark-foreground-subtle sm:text-[10px]"
           >
-            No signup. No setup. Clean, dedupe, order, copy.
+            No sign-in needed to format. Save when you want.
           </motion.p>
         </motion.div>
 
-        {/* =================================================
-                    RIGHT VISUAL
-                ================================================= */}
+        <div className="relative z-10 mt-8 w-full sm:mt-10 lg:mt-9">
+          <HeroParserVisual startAnimation={introComplete} />
+        </div>
 
-        <motion.div
-          style={{
-            y: visualY,
-          }}
-          className="
-                        relative
-
-                        mx-auto
-
-                        flex
-
-                        min-h-[420px]
-
-                        w-full
-                        max-w-[720px]
-
-                        items-center
-                        justify-center
-
-                        [perspective:1200px]
-
-                        lg:min-h-[600px]
-                        xl:min-h-[650px]
-                    "
-        >
-          <motion.div
-            ref={visualRef}
-            style={{
-              rotateX,
-              rotateY,
-              scale,
-            }}
-            onMouseMove={handleVisualPointerMove}
-            onMouseLeave={handleVisualPointerLeave}
-            className="
-                            relative
-                            w-full
-
-                            will-change-transform
-                        "
-          >
-            <FuseField_Workplace startAnimation={introComplete} />
-          </motion.div>
-        </motion.div>
+        <div className="relative z-10 mt-3 hidden items-center justify-center gap-2 font-mono text-[9px] uppercase tracking-[0.13em] text-foreground-subtle dark:text-dark-foreground-subtle sm:flex">
+          <span>Source in</span>
+          <span className="h-px w-8 bg-editor-border dark:bg-dark-editor-border" />
+          <span className="text-editor-success dark:text-dark-editor-success">
+            Parse &amp; transform
+          </span>
+          <span className="h-px w-8 bg-editor-border dark:bg-dark-editor-border" />
+          <span>Formatted source out</span>
+        </div>
       </div>
-
-      {/* =====================================================
-                SCROLL INDICATOR
-            ===================================================== */}
-
-      <motion.div
-        initial={{
-          opacity: 0,
-        }}
-        animate={{
-          opacity: introComplete ? 1 : 0,
-        }}
-        transition={{
-          duration: 0.5,
-          delay: introComplete ? 0.8 : 0,
-        }}
-        style={{
-          opacity: introComplete ? scrollIndicatorOpacity : 0,
-        }}
-        className="
-                    pointer-events-none
-
-                    absolute
-                    bottom-5
-                    left-1/2
-
-                    z-20
-
-                    hidden
-                    -translate-x-1/2
-
-                    flex-col
-                    items-center
-                    gap-2
-
-                    lg:flex
-                "
-      >
-        <span
-          className="
-                        font-mono
-                        text-[9px]
-                        uppercase
-                        tracking-[0.16em]
-
-                        text-foreground-subtle
-                        dark:text-dark-foreground-subtle
-                    "
-        >
-          Scroll to see the workflow
-        </span>
-
-        <motion.span
-          animate={
-            introComplete
-              ? {
-                  y: [0, 4, 0],
-                }
-              : {
-                  y: 0,
-                }
-          }
-          transition={{
-            duration: 1.8,
-            repeat: introComplete ? Infinity : 0,
-            ease: "easeInOut",
-          }}
-        >
-          <FiArrowDown
-            className="
-                            text-[13px]
-
-                            text-foreground-subtle
-                            dark:text-dark-foreground-subtle
-                        "
-          />
-        </motion.span>
-      </motion.div>
     </section>
   );
 }
