@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "motion/react";
+import Link from "next/link";
 import {
   FiAlertCircle,
   FiAlertTriangle,
@@ -24,8 +24,7 @@ const TOAST_VARIANTS = {
     Icon: FiAlertCircle,
     panel:
       "border-[#E7C7C3] bg-[#FCF5F4] text-[#9B4B43] dark:border-[#593630] dark:bg-[#211513] dark:text-[#E2A49B]",
-    icon:
-      "border-[#E7C7C3] bg-[#F7E8E5] text-[#A95349] dark:border-[#593630] dark:bg-[#321C18] dark:text-[#E2A49B]",
+    icon: "border-[#E7C7C3] bg-[#F7E8E5] text-[#A95349] dark:border-[#593630] dark:bg-[#321C18] dark:text-[#E2A49B]",
     accent: "bg-[#C96B60] dark:bg-[#D47A70]",
     progress: "bg-[#C96B60] dark:bg-[#D47A70]",
   },
@@ -33,8 +32,7 @@ const TOAST_VARIANTS = {
     Icon: FiAlertTriangle,
     panel:
       "border-[#E7D8BC] bg-[#FBF7EF] text-[#866632] dark:border-[#51432C] dark:bg-[#211B12] dark:text-[#D5B982]",
-    icon:
-      "border-[#E7D8BC] bg-[#F5ECD9] text-[#96733D] dark:border-[#51432C] dark:bg-[#302514] dark:text-[#D5B982]",
+    icon: "border-[#E7D8BC] bg-[#F5ECD9] text-[#96733D] dark:border-[#51432C] dark:bg-[#302514] dark:text-[#D5B982]",
     accent: "bg-[#BE944C] dark:bg-[#D1A75E]",
     progress: "bg-[#BE944C] dark:bg-[#D1A75E]",
   },
@@ -42,8 +40,7 @@ const TOAST_VARIANTS = {
     Icon: FiInfo,
     panel:
       "border-[#C8D7E0] bg-[#F4F8FB] text-[#45677D] dark:border-[#344A58] dark:bg-[#111A20] dark:text-[#A9C9DA]",
-    icon:
-      "border-[#C8D7E0] bg-[#E6F0F6] text-[#4E7892] dark:border-[#344A58] dark:bg-[#1A2A35] dark:text-[#A9C9DA]",
+    icon: "border-[#C8D7E0] bg-[#E6F0F6] text-[#4E7892] dark:border-[#344A58] dark:bg-[#1A2A35] dark:text-[#A9C9DA]",
     accent: "bg-[#6A9DBB] dark:bg-[#78AFCF]",
     progress: "bg-[#6A9DBB] dark:bg-[#78AFCF]",
   },
