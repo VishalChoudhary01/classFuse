@@ -1,6 +1,6 @@
 import * as prettier from "prettier";
-import { parseComponentSource } from "./component-parser.js";
 import { normalizeStaticClassWhitespace } from "./component-class-normalizer.js";
+import { parseComponentSource } from "./component-parser.js";
 
 export const COMPONENT_FORMAT_OPTIONS = Object.freeze({
   printWidth: 100,
@@ -79,7 +79,10 @@ function createImportReplacement(source, node, comments) {
   }
 
   const sourceLiteral = source.slice(node.source.start, node.source.end);
-  const hasSemicolon = source.slice(node.start, node.end).trimEnd().endsWith(";");
+  const hasSemicolon = source
+    .slice(node.start, node.end)
+    .trimEnd()
+    .endsWith(";");
   const importKind = node.importKind === "type" ? "type " : "";
   const replacement = `import ${importKind}${specifierGroups.join(", ")} from ${sourceLiteral}${hasSemicolon ? ";" : ""}`;
 
@@ -94,7 +97,12 @@ function createImportReplacement(source, node, comments) {
   };
 }
 
-function countImportsCompactedByPrettier(originalSource, originalAst, formattedSource, formattedAst) {
+function countImportsCompactedByPrettier(
+  originalSource,
+  originalAst,
+  formattedSource,
+  formattedAst,
+) {
   const originalImports = originalAst.program.body.filter(
     (node) => node.type === "ImportDeclaration",
   );
@@ -158,7 +166,8 @@ function compactImportDeclarations(source, ast) {
   let output = source;
 
   for (const edit of ordered) {
-    output = output.slice(0, edit.start) + edit.replacement + output.slice(edit.end);
+    output =
+      output.slice(0, edit.start) + edit.replacement + output.slice(edit.end);
   }
 
   return {
