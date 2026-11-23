@@ -515,7 +515,9 @@ export default function OutputEditor({
               onSaveHistory?.();
             }}
             whileHover={
-              canSaveHistory && !isHistorySaved ? { y: -1 } : undefined
+              canSaveHistory && !isSavingHistory && !isHistorySaved
+                ? { y: -1 }
+                : undefined
             }
             whileTap={
               canSaveHistory && !isHistorySaved ? { scale: 0.96 } : undefined
@@ -533,7 +535,7 @@ export default function OutputEditor({
                 ? "Saved to private history"
                 : `Save to history · ${historyQuotaUsed} of ${historyQuotaLimit} used`
             }
-            className={`group flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-md border px-2 text-[11px] font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/20 sm:px-2.5 ${!canSaveHistory || isSavingHistory ? ` cursor-not-allowed border-editor-border bg-editor-surface-subtle text-editor-text-muted opacity-60 dark:border-dark-editor-border dark:bg-dark-editor-surface-subtle dark:text-dark-editor-text-muted ` : isHistorySaved ? ` border-editor-border-success bg-editor-surface-success text-editor-success dark:border-dark-editor-border-success dark:bg-dark-editor-surface-success dark:text-dark-editor-success ` : ` border-editor-border-success bg-editor-surface-success text-editor-success shadow-[0_1px_3px_rgba(49,94,38,0.10)] hover:border-editor-border-success hover:bg-editor-surface-success dark:border-dark-editor-border-success dark:bg-dark-editor-surface-success dark:text-dark-editor-success `}`}
+            className={`group flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-md border px-2 text-[11px] font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/20 sm:px-2.5 ${!canSaveHistory || isSavingHistory ? ` cursor-not-allowed border-editor-border bg-editor-surface-subtle text-editor-text-muted opacity-60 dark:border-dark-editor-border dark:bg-dark-editor-surface-subtle dark:text-dark-editor-text-muted ` : isHistorySaved ? ` border-editor-border-success bg-editor-surface-success text-editor-success dark:border-dark-editor-border-success dark:bg-dark-editor-surface-success dark:text-dark-editor-success ` : ` border-editor-border-success bg-editor-surface-success text-editor-success shadow-[0_1px_3px_rgba(49,94,38,0.10)] hover:border-editor-border-success hover:bg-editor-surface-success hover:shadow-[0_3px_10px_rgba(52,118,41,0.12)] dark:border-dark-editor-border-success dark:bg-dark-editor-surface-success dark:text-dark-editor-success dark:hover:border-dark-editor-success dark:hover:bg-dark-editor-surface-success/90 dark:hover:text-dark-editor-success dark:hover:shadow-[0_3px_14px_rgba(97,197,59,0.16)] dark:hover:ring-1 dark:hover:ring-dark-editor-success/15 `}`}
           >
             {isSavingHistory
               ? <>

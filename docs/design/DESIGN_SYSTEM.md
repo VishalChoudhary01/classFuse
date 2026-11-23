@@ -133,6 +133,12 @@ Do not use marketing-heading sizes for editor panels. The primary work area is c
 
 Avoid oversized toolbar buttons and duplicated labels.
 
+### Output history Save button
+
+- In dark mode, the enabled Save action must have a clearly perceptible but restrained hover response: brighter success border/surface, a soft green shadow and a faint success ring.
+- Keep the saved and saving states visually stable and disabled; do not apply hover lift or hover styling while either state is active.
+- Preserve the existing save handler, quota gating, loading feedback and saved confirmation.
+
 ## 6. Motion language
 
 Motion is used through motion/react.
