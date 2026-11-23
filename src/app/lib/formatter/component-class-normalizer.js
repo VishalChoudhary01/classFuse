@@ -116,7 +116,8 @@ function applySourceEdits(source, edits) {
   let output = source;
 
   for (const edit of ordered) {
-    output = output.slice(0, edit.start) + edit.replacement + output.slice(edit.end);
+    output =
+      output.slice(0, edit.start) + edit.replacement + output.slice(edit.end);
   }
 
   return output;
