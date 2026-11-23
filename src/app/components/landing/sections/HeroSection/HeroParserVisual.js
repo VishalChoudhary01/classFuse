@@ -70,13 +70,7 @@ function getStreamPath(stream) {
   );
 }
 
-function FlowStream({
-  stream,
-  active,
-  index,
-  threadGradientId,
-  particleGradientId,
-}) {
+function FlowStream({ stream, active, index, threadGradientId, particleGradientId }) {
   const points = getParticlePoints(stream);
 
   return (
@@ -87,46 +81,44 @@ function FlowStream({
         stroke="var(--hero-thread-base)"
         strokeWidth={index === 2 ? "2.1" : "1.65"}
         strokeLinecap="round"
-        opacity={0.62}
+        opacity="0.8"
       />
 
       <motion.path
         d={getStreamPath(stream)}
+        pathLength="1"
         fill="none"
         stroke={"url(#" + threadGradientId + ")"}
-        strokeWidth={index === 2 ? "1.65" : "1.3"}
+        strokeWidth={index === 2 ? "5" : "4.2"}
         strokeLinecap="round"
-        initial={{ opacity: 0.48 }}
-        animate={active ? { opacity: [0.38, 0.76, 0.38] } : { opacity: 0.48 }}
+        strokeDasharray="0.055 0.945"
+        initial={{ strokeDashoffset: 0, opacity: 0 }}
+        animate={
+          active
+            ? { strokeDashoffset: [0, -1], opacity: [0.15, 1, 0.2] }
+            : { strokeDashoffset: 0, opacity: 0 }
+        }
         transition={{
-          duration: 5.8,
-          delay: stream.delay * 0.35,
+          duration: 6.8,
+          delay: stream.delay,
           repeat: active ? Infinity : 0,
-          ease: "easeInOut",
+          ease: "linear",
         }}
+        style={{ filter: "drop-shadow(0 0 5px var(--hero-pulse-halo))" }}
       />
 
       <motion.circle
-        r={index === 2 ? 4.8 : 4.1}
-        fill={"url(#" + particleGradientId + ")"}
-        stroke="var(--brand-lime)"
-        strokeWidth="1.2"
-        style={{ filter: "drop-shadow(0 0 5px var(--brand-lime))" }}
+        r={index === 2 ? 9 : 7.5}
+        fill="var(--hero-pulse-halo)"
         initial={{ cx: points[0][0], cy: points[0][1], opacity: 0 }}
         animate={
           active
             ? {
                 cx: points.map((point) => point[0]),
                 cy: points.map((point) => point[1]),
-                r: [3.4, 5.2, 3.8],
-                opacity: [0.15, 1, 1, 0.72],
+                opacity: [0.12, 0.5, 0.12],
               }
-            : {
-                cx: points[8][0],
-                cy: points[8][1],
-                r: 3.8,
-                opacity: 0.95,
-              }
+            : { cx: points[8][0], cy: points[8][1], opacity: 0.28 }
         }
         transition={{
           duration: 6.8,
@@ -135,176 +127,93 @@ function FlowStream({
           ease: "linear",
         }}
       />
+
+      <motion.circle
+        r={index === 2 ? 4.8 : 4.2}
+        fill="var(--hero-pulse-core)"
+        stroke="var(--hero-pulse-halo)"
+        strokeWidth="1.4"
+        initial={{ cx: points[0][0], cy: points[0][1], opacity: 0 }}
+        animate={
+          active
+            ? {
+                cx: points.map((point) => point[0]),
+                cy: points.map((point) => point[1]),
+                opacity: [0.2, 1, 0.86],
+              }
+            : { cx: points[8][0], cy: points[8][1], opacity: 0.95 }
+        }
+        transition={{
+          duration: 6.8,
+          delay: stream.delay,
+          repeat: active ? Infinity : 0,
+          ease: "linear",
+        }}
+        style={{ filter: "drop-shadow(0 0 5px var(--hero-pulse-halo))" }}
+      />
     </g>
   );
 }
 
-function ParserCore({
-  active,
-  coreHaloId,
-  coreSurfaceId,
-  coreMarkId,
-}) {
+function ParserCore({ active, coreHaloId, coreSurfaceId }) {
   return (
     <g>
       <motion.circle
-        cx="580"
-        cy="310"
-        r="114"
-        fill={"url(#" + coreHaloId + ")"}
+        cx="580" cy="310" r="114"
+        fill={`url(#${coreHaloId})`}
         initial={{ opacity: 0.2, scale: 0.94 }}
-        animate={
-          active
-            ? { opacity: [0.28, 0.55, 0.28], scale: [0.94, 1.06, 0.94] }
-            : { opacity: 0.24, scale: 1 }
-        }
-        transition={{
-          duration: 4.8,
-          repeat: active ? Infinity : 0,
-          ease: "easeInOut",
-        }}
+        animate={active ? { opacity: [0.28, 0.55, 0.28], scale: [0.94, 1.06, 0.94] } : { opacity: 0.24, scale: 1 }}
+        transition={{ duration: 4.8, repeat: active ? Infinity : 0, ease: "easeInOut" }}
         style={{ transformOrigin: "580px 310px" }}
       />
 
       <motion.g
         animate={active ? { rotate: 360 } : { rotate: 0 }}
-        transition={{
-          duration: 48,
-          repeat: active ? Infinity : 0,
-          ease: "linear",
-        }}
+        transition={{ duration: 48, repeat: active ? Infinity : 0, ease: "linear" }}
         style={{ transformOrigin: "580px 310px" }}
       >
-        <ellipse
-          cx="580"
-          cy="310"
-          rx="104"
-          ry="47"
-          fill="none"
-          stroke="var(--hero-thread-base)"
-          strokeWidth="1.25"
-          opacity="0.72"
-          transform="rotate(-18 580 310)"
-        />
-        <circle
-          cx="580"
-          cy="263"
-          r="3.2"
-          fill="var(--brand-lime)"
-          opacity="0.9"
-        />
+        <ellipse cx="580" cy="310" rx="104" ry="47" fill="none"
+          stroke="var(--hero-thread-base)" strokeWidth="1.25" opacity="0.72"
+          transform="rotate(-18 580 310)" />
+        <circle cx="580" cy="263" r="3.2" fill="var(--hero-pulse-core)" />
       </motion.g>
 
       <motion.g
         animate={active ? { rotate: -360 } : { rotate: 0 }}
-        transition={{
-          duration: 64,
-          repeat: active ? Infinity : 0,
-          ease: "linear",
-        }}
+        transition={{ duration: 64, repeat: active ? Infinity : 0, ease: "linear" }}
         style={{ transformOrigin: "580px 310px" }}
       >
-        <ellipse
-          cx="580"
-          cy="310"
-          rx="82"
-          ry="35"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1"
-          opacity="0.28"
-          transform="rotate(38 580 310)"
-        />
-        <circle
-          cx="580"
-          cy="275"
-          r="2"
-          fill="var(--brand-green)"
-          opacity="0.8"
-        />
+        <ellipse cx="580" cy="310" rx="82" ry="35" fill="none"
+          stroke="var(--hero-thread-base)" strokeWidth="1" opacity="0.55"
+          transform="rotate(38 580 310)" />
+        <circle cx="580" cy="275" r="2.5" fill="var(--hero-pulse-halo)" />
       </motion.g>
 
-      <circle
-        cx="580"
-        cy="310"
-        r="66"
-        fill={"url(#" + coreSurfaceId + ")"}
-        stroke="var(--brand-green)"
-        strokeOpacity="0.45"
-        strokeWidth="1.2"
-      />
-      <circle
-        cx="580"
-        cy="310"
-        r="57"
-        fill="none"
-        stroke="currentColor"
-        strokeOpacity="0.16"
-        strokeWidth="1"
-      />
-
-      <motion.path
-        d="M 580 258 L 625 284 L 625 336 L 580 362 L 535 336 L 535 284 Z"
-        fill={"url(#" + coreMarkId + ")"}
-        stroke="var(--brand-lime)"
-        strokeOpacity="0.34"
-        strokeWidth="1"
-        animate={
-          active
-            ? { opacity: [0.72, 1, 0.72], scale: [0.98, 1.025, 0.98] }
-            : { opacity: 0.8, scale: 1 }
-        }
-        transition={{
-          duration: 3.6,
-          repeat: active ? Infinity : 0,
-          ease: "easeInOut",
-        }}
-        style={{ transformOrigin: "580px 310px" }}
-      />
-
-      <text
-        x="580"
-        y="318"
-        textAnchor="middle"
-        fill="var(--brand-lime)"
-        fontSize="23"
-        fontWeight="700"
-        letterSpacing="-1.5"
-      >
-        CF
-      </text>
-      <text
-        x="580"
-        y="393"
-        textAnchor="middle"
-        fill="currentColor"
-        fontSize="9"
-        fontWeight="600"
-        letterSpacing="2.4"
-        opacity="0.64"
-      >
-        JSX / TSX CORE
-      </text>
+      <circle cx="580" cy="310" r="62" fill={`url(#${coreSurfaceId})`}
+        stroke="var(--hero-thread-base)" strokeOpacity="0.48" strokeWidth="1.5" />
+      <circle cx="580" cy="310" r="45" fill="none"
+        stroke="var(--hero-thread-base)" strokeWidth="1.2" strokeOpacity="0.7" />
+      <path d="M 580 248 V 267 M 580 353 V 372 M 518 310 H 537 M 623 310 H 642"
+        fill="none" stroke="var(--hero-thread-base)" strokeWidth="2"
+        strokeLinecap="round" opacity="0.7" />
 
       <motion.circle
-        cx="580"
-        cy="310"
-        r="76"
-        fill="none"
-        stroke="var(--brand-lime)"
-        strokeWidth="1"
+        cx="580" cy="310" r="22"
+        fill="var(--hero-pulse-core)" stroke="var(--hero-pulse-halo)" strokeWidth="2"
+        initial={{ opacity: 0.82, scale: 0.96 }}
+        animate={active ? { opacity: [0.8, 1, 0.8], scale: [0.94, 1.06, 0.94], r: [19, 23, 19] } : { opacity: 0.9, scale: 1, r: 20 }}
+        transition={{ duration: 3.2, repeat: active ? Infinity : 0, ease: "easeInOut" }}
+        style={{ transformOrigin: "580px 310px", filter: "drop-shadow(0 0 8px var(--hero-pulse-halo))" }}
+      />
+      <circle cx="580" cy="310" r="6" fill="var(--hero-pulse-halo)" />
+
+      <motion.circle
+        cx="580" cy="310" r="76" fill="none"
+        stroke="var(--hero-pulse-halo)" strokeWidth="1.4"
         initial={{ opacity: 0.12, scale: 0.92 }}
-        animate={
-          active
-            ? { opacity: [0.12, 0.48, 0.12], scale: [0.92, 1.12, 0.92] }
-            : { opacity: 0.16, scale: 1 }
-        }
-        transition={{
-          duration: 4.2,
-          repeat: active ? Infinity : 0,
-          ease: "easeInOut",
-        }}
-        style={{ transformOrigin: "580px 310px" }}
+        animate={active ? { opacity: [0.12, 0.48, 0.12], scale: [0.92, 1.12, 0.92] } : { opacity: 0.16, scale: 1 }}
+        transition={{ duration: 4.2, repeat: active ? Infinity : 0, ease: "easeInOut" }}
+        style={{ transformOrigin: "580px 310px", filter: "drop-shadow(0 0 4px var(--hero-pulse-halo))" }}
       />
     </g>
   );
@@ -327,13 +236,12 @@ export default function HeroParserVisual({
   const particleGradientId = "hero-particle-gradient-" + generatedId;
   const coreHaloId = "hero-core-halo-" + generatedId;
   const coreSurfaceId = "hero-core-surface-" + generatedId;
-  const coreMarkId = "hero-core-mark-" + generatedId;
 
   return (
     <div
       ref={visualRef}
       className={
-        "pointer-events-none relative h-full w-full overflow-visible text-foreground-subtle dark:text-dark-foreground-subtle [--hero-thread-base:#344238] dark:[--hero-thread-base:#a4ada2] [--hero-node-color:#28392e] dark:[--hero-node-color:#b0baa8] [--hero-core-surface:var(--editor-surface)] dark:[--hero-core-surface:var(--dark-editor-surface)] [--hero-core-background:var(--background)] dark:[--hero-core-background:var(--dark-background)] " +
+        "pointer-events-none relative h-full w-full overflow-visible text-foreground-subtle dark:text-dark-foreground-subtle [--hero-thread-base:#344238] dark:[--hero-thread-base:#a4ada2] [--hero-node-color:#28392e] dark:[--hero-node-color:#b0baa8] [--hero-pulse-core:#286B25] dark:[--hero-pulse-core:#D8F98A] [--hero-pulse-halo:#86B94E] dark:[--hero-pulse-halo:#B4D82E] [--hero-core-surface:var(--editor-surface)] dark:[--hero-core-surface:var(--dark-editor-surface)] [--hero-core-background:var(--background)] dark:[--hero-core-background:var(--dark-background)] " +
         className
       }
       aria-hidden="true"
@@ -354,16 +262,17 @@ export default function HeroParserVisual({
             y2="0"
             gradientUnits="objectBoundingBox"
           >
-            <stop offset="0" stopColor="var(--hero-thread-base)" stopOpacity="0.42" />
-            <stop offset="0.42" stopColor="var(--brand-green)" stopOpacity="0.78" />
-            <stop offset="0.58" stopColor="var(--brand-lime)" stopOpacity="1" />
-            <stop offset="1" stopColor="var(--hero-thread-base)" stopOpacity="0.72" />
+            <stop offset="0" stopColor="var(--hero-pulse-halo)" stopOpacity="0.12" />
+            <stop offset="0.38" stopColor="var(--hero-pulse-core)" stopOpacity="0.9" />
+            <stop offset="0.55" stopColor="var(--brand-lime)" stopOpacity="1" />
+            <stop offset="0.72" stopColor="var(--hero-pulse-core)" stopOpacity="0.92" />
+            <stop offset="1" stopColor="var(--hero-pulse-halo)" stopOpacity="0.1" />
           </linearGradient>
 
           <radialGradient id={particleGradientId}>
-            <stop offset="0" stopColor="#ffffff" stopOpacity="0.95" />
-            <stop offset="0.38" stopColor="var(--brand-lime)" stopOpacity="0.9" />
-            <stop offset="1" stopColor="var(--brand-green)" stopOpacity="0.08" />
+            <stop offset="0" stopColor="var(--hero-pulse-core)" stopOpacity="1" />
+            <stop offset="0.55" stopColor="var(--hero-pulse-halo)" stopOpacity="0.9" />
+            <stop offset="1" stopColor="var(--hero-pulse-halo)" stopOpacity="0" />
           </radialGradient>
 
           <radialGradient id={coreHaloId}>
@@ -377,10 +286,6 @@ export default function HeroParserVisual({
             <stop offset="1" stopColor="var(--hero-core-background)" stopOpacity="0.86" />
           </radialGradient>
 
-          <linearGradient id={coreMarkId} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="var(--brand-green)" stopOpacity="0.2" />
-            <stop offset="1" stopColor="var(--brand-lime)" stopOpacity="0.08" />
-          </linearGradient>
         </defs>
 
         {(compact ? streams.slice(1, 4) : streams).map((stream, index) => (
@@ -398,7 +303,6 @@ export default function HeroParserVisual({
           active={active}
           coreHaloId={coreHaloId}
           coreSurfaceId={coreSurfaceId}
-          coreMarkId={coreMarkId}
         />
 
         <g fill="var(--hero-node-color)" opacity="0.78">

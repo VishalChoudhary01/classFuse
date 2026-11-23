@@ -1,11 +1,19 @@
 "use client";
 
 import { motion } from "motion/react";
+import { useSession } from "next-auth/react";
 import { FiArrowDown, FiArrowRight } from "react-icons/fi";
 import { useContext } from "react";
 import FeatureMicrocopy from "@/app/components/landing/sections/HeroSection/FeatureMicrocopy";
 import HeroParserVisual from "@/app/components/landing/sections/HeroSection/HeroParserVisual";
 import CTALinkButton from "@/app/components/UI/CTALinkButton";
+import { useAuthModal } from "@/app/components/auth/AuthModalProvider";
+import {
+  CTA_BUTTON_BASE_CLASSES,
+  CTA_BUTTON_GLOW_CLASS,
+  CTA_BUTTON_PRIMARY_CLASSES,
+} from "@/app/components/UI/ctaButtonStyles.js";
+import usePageTransition from "@/app/hooks/usePageTransition";
 import { TransitionContext } from "@/app/Provider/TransitionProvider";
 
 const ease = [0.22, 1, 0.36, 1];
@@ -44,6 +52,47 @@ const featureVariants = {
     },
   },
 };
+
+function HeroFormatButton() {
+  const { status } = useSession();
+  const { openAuth } = useAuthModal();
+  const { navigate, transitionThen, phase } = usePageTransition();
+  const isBusy = status === "loading" || phase !== "idle";
+
+  const handleFormat = () => {
+    if (isBusy) return;
+    if (status === "authenticated") {
+      navigate("/tool");
+      return;
+    }
+    transitionThen(() => openAuth("login", "/tool"));
+  };
+
+  return (
+    <motion.button
+      type="button"
+      onClick={handleFormat}
+      disabled={isBusy}
+      aria-busy={isBusy}
+      whileHover={isBusy ? undefined : { y: -2 }}
+      whileTap={isBusy ? undefined : { scale: 0.98 }}
+      transition={{ duration: 0.2, ease: "easeOut" }}
+      className={`
+        ${CTA_BUTTON_BASE_CLASSES}
+        h-11 px-5 text-[12px] sm:min-w-[178px]
+        ${CTA_BUTTON_PRIMARY_CLASSES}
+        disabled:cursor-not-allowed disabled:opacity-70
+      `}
+    >
+      <span aria-hidden="true" className={CTA_BUTTON_GLOW_CLASS} />
+      <span className="relative z-10">Format a component</span>
+      <FiArrowRight
+        aria-hidden="true"
+        className="relative z-10 shrink-0 text-[15px] transition-transform duration-200 group-hover:translate-x-0.5"
+      />
+    </motion.button>
+  );
+}
 
 export default function Hero() {
   const { introComplete } = useContext(TransitionContext);
@@ -110,14 +159,7 @@ export default function Hero() {
               variants={itemVariants}
               className="mt-6 flex w-full flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center lg:justify-start"
             >
-              <CTALinkButton
-                href="/tool"
-                variant="primary"
-                icon={FiArrowRight}
-                className="h-11 px-5 text-[12px] sm:min-w-[178px]"
-              >
-                Format a component
-              </CTALinkButton>
+              <HeroFormatButton />
 
               <CTALinkButton
                 href="#how-it-works"
@@ -139,12 +181,7 @@ export default function Hero() {
               <FeatureMicrocopy>Optional sort &amp; dedupe</FeatureMicrocopy>
             </motion.div>
 
-            <motion.p
-              variants={itemVariants}
-              className="mt-2 font-mono text-[9px] tracking-[0.01em] text-foreground-subtle dark:text-dark-foreground-subtle sm:text-[10px]"
-            >
-              No sign-in needed to format. Save when you want.
-            </motion.p>
+
           </motion.div>
         </div>
 

@@ -59,7 +59,7 @@ The landing page may communicate these implemented capabilities:
 - Supports optional duplicate/conflict cleanup as part of the Tailwind-aware formatting options. Duplicate cleanup is effective only when Tailwind sorting is enabled.
 - Preserves imports and their order, component structure, hooks and hook order, props, event handlers, expressions, JSX children and Motion properties.
 - Provides source and output editors, copy actions and saved history.
-- Allows formatting without requiring a signed-in account. Saving and private history require authentication.
+- Protects the formatter workspace behind an active signed-in session. Signed-out visitors are shown the existing login modal and return to `/tool` after successful sign-in.
 
 ### 1.4 What ClassFuse does not claim to do
 
@@ -124,7 +124,7 @@ The page must repeatedly make the distinction visible:
 | 2 | Tailwind-aware cleanup happens inside the component | Hero visual and component demo |
 | 3 | Sort and remove duplicates when desired | Demo controls and feature section |
 | 4 | Keep component logic, props and Motion behavior intact | Preservation section |
-| 5 | Format first; sign in only when you want saved history | Workflow, FAQ and supporting copy |
+| 5 | Sign in to open the formatter workspace | Hero CTA and existing authentication modal |
 
 ---
 
@@ -163,7 +163,8 @@ Testimonials are conditional: render this section only when the public API retur
 Keep the existing global Navbar and theme toggle. The landing page should not create a competing second navigation system.
 
 - Primary CTA label: **Format a component**
-- Primary CTA destination: \`/tool\`
+- Primary CTA: signed-in visitors use the page transition to open `/tool`; signed-out visitors see the same cover/reveal transition followed by the existing login modal with `/tool` as the callback destination.
+- Do not add a static sign-in reassurance line beneath the hero CTAs.
 - Secondary CTA label: **See the transformation**
 - Secondary CTA destination: \`/#component-demo\`
 - Workflow links may point to existing anchors.
@@ -198,10 +199,6 @@ Supporting paragraph:
 Primary CTA: **Format a component**
 
 Secondary CTA: **See the transformation**
-
-Trust note:
-
-> Format without signing in. Sign in when you want to save your work.
 
 Optional compact capability labels:
 
@@ -438,7 +435,7 @@ Steps:
 1. **Paste the component** — Bring the complete JSX or TSX source into the input editor.
 2. **Choose the parser** — Select JSX or TSX to match the source.
 3. **Format your way** — Clean the source and enable Tailwind ordering or duplicate cleanup when needed.
-4. **Review and use** — Inspect the formatted component, copy it, or sign in to save it to your private history.
+4. **Review and use** — Open the authenticated formatter workspace, inspect the formatted component and copy it. Private history remains available in the signed-in workspace.
 
 ### Layout and layering
 
@@ -698,7 +695,7 @@ Supporting paragraph:
 
 **Do I need an account?**
 
-> No account is required to format a component. Sign in when you want to save work to your private history.
+> An active signed-in account is required to open the formatter workspace. Signed-out visitors who select the primary CTA see the login modal and return to `/tool` after successful sign-in.
 
 **Does ClassFuse execute or preview my component?**
 
@@ -737,7 +734,7 @@ Heading:
 
 Supporting paragraph:
 
-> Paste your JSX or TSX, choose how to handle Tailwind utilities, and review the formatted source. No sign-in is needed to start.
+> Sign in to open your workspace, paste your JSX or TSX, choose how to handle Tailwind utilities, and review the formatted source.
 
 Primary CTA: **Format a component**
 
@@ -1077,7 +1074,9 @@ Do not keyword-stuff the visible page. Metadata must match the actual supported 
 ### 9.4 Conversion principles
 
 - Keep one primary CTA label and destination consistent across hero, final CTA and relevant Navbar entry.
-- Explain that formatting can start without an account.
+- Explain that the formatter workspace requires an active signed-in session.
+- Describe how signed-out visitors are taken through the existing login modal and returned to `/tool` after authentication.
+- Keep login within the existing authentication flow.
 - Explain authentication only where saved history is introduced.
 - Do not place signup gates in front of basic formatting.
 - Do not introduce fake urgency, countdowns, fake usage counters or unsupported “free forever” promises.
