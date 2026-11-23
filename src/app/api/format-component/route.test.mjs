@@ -183,7 +183,7 @@ test("uses twMerge only when sorting and duplicate removal are enabled", async (
 
 test("preserves dynamic template expressions while sorting each static segment", async () => {
   const templateDelimiter = String.fromCharCode(96);
-  const interpolation = `${String.fromCharCode(36)}{"};
+  const interpolation = `${String.fromCharCode(36)}{`;
   const source =
     "const view = <div className={" +
     templateDelimiter +
