@@ -10,7 +10,9 @@ function isMongoConnectionError(error) {
   const errorCode = String(error?.code || error?.cause?.code || "");
 
   return (
-    /MongoServerSelectionError|MongoNetworkError|MongoTopologyClosedError|MongoNetworkTimeoutError|MongoTimeoutError/.test(errorName) ||
+    /MongoServerSelectionError|MongoNetworkError|MongoTopologyClosedError|MongoNetworkTimeoutError|MongoTimeoutError/.test(
+      errorName,
+    ) ||
     /ECONNREFUSED|ETIMEDOUT|ENOTFOUND|ECONNRESET/.test(errorCode)
   );
 }
@@ -34,14 +36,16 @@ export async function GET(request) {
   } catch (error) {
     if (error?.code === "UNAUTHENTICATED") {
       return NextResponse.json(
-        { code: "UNAUTHENTICATED", error: "Your administrator session is no longer valid. Sign in again." },
+        { code: "UNAUTHENTICATED", error:
+            "Your administrator session is no longer valid. Sign in again." },
         { status: 401 },
       );
     }
 
     if (error?.code === "FORBIDDEN") {
       return NextResponse.json(
-        { code: "FORBIDDEN", error: "Administrator access is required to view the user directory." },
+        { code: "FORBIDDEN", error:
+            "Administrator access is required to view the user directory." },
         { status: 403 },
       );
     }
@@ -59,7 +63,8 @@ export async function GET(request) {
 
     return NextResponse.json(
       {
-        code: databaseUnavailable ? "DATABASE_UNAVAILABLE" : "USER_DIRECTORY_QUERY_FAILED",
+        code:
+          databaseUnavailable ? "DATABASE_UNAVAILABLE" : "USER_DIRECTORY_QUERY_FAILED",
         error: message,
       },
       { status: 503 },
