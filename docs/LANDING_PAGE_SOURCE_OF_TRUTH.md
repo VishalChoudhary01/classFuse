@@ -172,17 +172,17 @@ Keep the existing global Navbar and theme toggle. The landing page should not cr
 
 ---
 
-## 3.3 Corner-radius consistency
+## 3.3 Corner-radius consistency — finalized
 
-Use a restrained **2–4px radius system** across landing-page cards and interactive surfaces. Do not leave every bordered surface perfectly square, but keep the geometry crisp and editorial.
+Use **3px as the default radius** for the landing page. The system should feel crisp, tactile and consistent rather than changing radius arbitrarily between sections.
 
-- Small utility chips, code labels and tiny icon tiles: `rounded-[2px]`.
-- Number markers, icon tiles and active selectable rows/tabs: `rounded-[3px]`.
-- Main cards, editor/example panels and comparison surfaces: `rounded-[4px]`.
-- Buttons and navigation controls: `rounded-[3px]` or `rounded-[4px]`, depending on their visual size.
-- Larger ambient artwork and avatars may retain intentional circular geometry.
-- Do not introduce large pill radii or generic 12–24px SaaS card rounding.
-- Keep borders, spacing and typography doing most of the visual work; the small radius should soften corners without changing the editorial design direction.
+- **3px standard:** cards, feature/proof surfaces, primary and secondary buttons, icon buttons, active tabs, selected rows, icon tiles and compact navigation controls. Use `rounded-[3px]`.
+- **2px micro:** tiny status chips, code labels, metadata tags and very small utility markers. Use `rounded-[2px]`.
+- **4px maximum:** large enclosing workspace shells or composite editor panels where clipping multiple inner surfaces benefits from a slightly softer outside edge. Use `rounded-[4px]` only for the outer shell, not as a competing default.
+- Circular avatars, dots, ambient glow shapes and deliberately circular artwork keep their intended geometry.
+- Do not use pill-shaped buttons, oversized 12–28px card corners or generic SaaS rounding.
+- Preserve a visible focus ring. Radius does not replace keyboard focus, hover or selected-state contrast.
+- When a section is refined, update its card, button and active-tab surfaces to this rule rather than inventing a new radius scale.
 
 ### Testimonial scale
 
@@ -328,28 +328,34 @@ Four proof points:
 
 ### Layout and visual layering
 
-- Use a compact editorial two-part composition: the main statement and explanation on the left, with four concise proof points on the right.
-- Give the headline a clear two-line measure and keep the supporting paragraph comfortably readable; do not let the heading dominate the full section height.
-- Arrange proof points in four equal columns on wide screens, two columns on tablets, and a clean vertical sequence on narrow screens.
-- Use restrained separators, numbered markers and a small icon surface rather than four heavy feature cards.
-- Keep the section visually quieter than the hero and reduce vertical padding so the next transformation section is visible sooner.
+- Use the compact editorial two-part composition: the main statement and explanation on the left, with four concise proof cards on the right.
+- Preserve the wide-screen four-column rail, tablet two-column grid and narrow-screen vertical sequence.
+- Each proof card uses the finalized 3px radius, a restrained hover surface tint and a fine separator. Keep the horizontal top/bottom rails and vertical dividers that give the group its editorial structure.
+- Use numbered markers and one compact lime-tinted icon tile per card. Add a faint internal highlight and soft icon halo only on hover; do not add heavy card shadows, thick borders or generic dashboard containers.
+- Keep descriptions aligned and comfortably readable. Preserve the varied natural text lengths; do not force awkward equal copy or hide content.
+
+### Layering
+
+- Section ambient glow remains behind the content and must not affect pointer events.
+- Each proof card has three restrained layers: a low-opacity hover wash, the content/icon layer and a fine lime underline that draws along the bottom edge on hover.
+- Keep separators as structural dividers, not floating card outlines. Maintain contrast in both light and dark themes.
 
 ### Motion
 
 - Reveal the statement and paragraph once with a low-distance opacity/y entrance.
-- Stagger the four proof points by roughly 75–90ms; use a short 10–14px rise and no blur-heavy entrance.
-- Use AnimateIcons (`@animateicons/react`) path-level icons: Code, Git Branch, Layers and Shield Check map to the four proof points.
-- Trigger icon motion from the proof-point hover region, not as a perpetual loop. Let each icon settle on pointer leave; the library's own reduced-motion handling remains active.
-- Add only a restrained hover lift, title/accent-color response and short underline draw. Keep the card body and overall layout still.
-- Do not animate individual words, add icon loops or make non-interactive proof points look like buttons.
+- Stagger the four proof cards by approximately 85ms with a short 14px rise. Avoid blur-heavy entrances.
+- Cards lift only 2px on hover. Use a subtle background wash, number/title accent response and a 2px underline draw; keep the layout still.
+- Trigger Animate Icons from the card hover region. The icon should animate once and settle on pointer leave.
+- No autoplay, perpetual card motion, scroll-jacking or fake button/active-tab behavior. These are informational proof cards, not navigation controls.
+- Respect reduced-motion preferences for section reveals and hover movement; retain static visual hierarchy when motion is reduced.
 
 ### Implemented status
 
-Implemented as `ProductProof.js`, rendered immediately after the hero with the stable anchor `#product-proof`. The current composition uses a compact asymmetrical grid: a restrained editorial headline and explanatory copy sit beside four aligned proof points. The proof points cover whole-source formatting, JSX/TSX parser choice, Tailwind-aware static class cleanup and preservation of component behavior.
+Implemented as `ProductProof.js`, immediately after the hero with the stable anchor `#product-proof`. The section keeps its asymmetrical editorial heading on the left and four aligned proof cards on the right. The cards cover whole-source formatting, JSX/TSX parser choice, Tailwind-aware static class cleanup and preservation of component behavior.
 
-The cards use a fine top rail, subtle vertical separators, compact number markers and a small lime-tinted icon surface. They form four columns on wide screens, two columns on tablets and a vertical sequence on mobile. Vertical section padding is intentionally shorter than the hero to keep the page's transition into the next section tight.
+The card rail uses a fine top rule, compact bottom separators, restrained vertical dividers, 3px card corners, numbered markers and a compact lime icon surface. Cards form four columns on wide screens, two columns on tablets and a vertical sequence on mobile.
 
-The four icons come from Animate Icons `@animateicons/react`: `CodeIcon`, `GitBranchIcon`, `LayersIcon` and `ShieldCheckIcon`. The `useIconHover` helper triggers their path-level motion when a proof point is hovered; the icons settle when the pointer leaves and do not loop continuously. The library and section both respect reduced-motion preferences. Motion on the section itself is limited to a short reveal and subtle card lift.
+The four icons use Animate Icons `CodeIcon`, `GitBranchIcon`, `LayersIcon` and `ShieldCheckIcon`. `useIconHover` triggers each icon from its card hover region. A subtle wash, 2px lift and bottom underline provide feedback without making informational cards appear to be buttons. No continuous animation loop is used. Section and card motion respect reduced-motion preferences.
 
 ---
 
@@ -713,7 +719,7 @@ Footnote:
 - Add a narrow control rail for navigation and a restrained progress indicator.
 - Avoid a uniform multi-card grid, fake five-star ratings, oversized decorative quotation marks, heavy shadows and autoplay.
 - On small screens, preserve readable quote measure and place navigation beneath the card.
-- Use the established ClassFuse surface, border and typography tokens in both themes. Give the testimonial surface and navigation controls a restrained 4px corner radius; keep the author avatar circular.
+- Use the established ClassFuse surface, border and typography tokens in both themes. Give the testimonial card and navigation controls the standard 3px radius; keep the author avatar circular.
 
 ### Interaction and motion
 
@@ -780,7 +786,7 @@ Implemented in `TestimonialsSection.js`. The component fetches the existing publ
 - Desktop: editorial introduction on the left and a quiet, full-width accordion list on the right.
 - Mobile: introduction first, followed by the complete accordion list.
 - Do not wrap all questions in a large rounded card or heavy shadow surface. Use fine dividers and a restrained active-row tint.
-- Use the global 2–4px radius system: 3px for question controls and 4px for the active row surface; no pill-shaped controls.
+- Use the finalized radius system: 3px for question controls and active row surfaces, with 2px only for micro labels; no pill-shaped controls.
 - Keep question rows comfortably touchable and keyboard accessible.
 
 ### Interaction and accessibility
@@ -830,7 +836,7 @@ Supporting detail:
 
 ### Layout and visual treatment
 
-- One contained conversion surface with a small 4px radius, not a large 28px rounded hero card.
+- One contained conversion surface with the 3px standard radius, not a large 28px rounded hero card.
 - Desktop: editorial CTA copy on the left, compact four-step flow on the right.
 - Mobile: stack copy and flow, keeping the CTA visible before the flow detail.
 - Use the existing theme-aware surface, border and text tokens. Accent green is reserved for the primary action and small step markers.
@@ -844,7 +850,7 @@ Supporting detail:
 - Use low-amplitude opacity/vertical or horizontal movement only.
 - Respect `prefers-reduced-motion`.
 - Keep the CTA as a normal accessible link to `/tool`; the existing authentication redirect handles signed-out visitors.
-- Keep a visible keyboard focus ring and the global 2–4px corner-radius system.
+- Keep a visible keyboard focus ring and the finalized 3px default corner-radius system.
 - The section follows the FAQ and hands off directly to the existing footer.
 
 # 10 — Footer: Scroll-revealed finish
