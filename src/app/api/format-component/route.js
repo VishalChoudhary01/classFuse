@@ -19,13 +19,7 @@ const EMPTY_CHANGES = Object.freeze({
   importsCompacted: 0,
 });
 
-function createErrorResponse({
-  code,
-  error,
-  status,
-  line,
-  column,
-}) {
+function createErrorResponse({ code, error, status, line, column }) {
   return Response.json(
     {
       code,
@@ -56,7 +50,8 @@ export async function POST(request) {
   if (Buffer.byteLength(rawBody, "utf8") > MAX_COMPONENT_BODY_BYTES) {
     return createErrorResponse({
       code: "SOURCE_TOO_LARGE",
-      error: "The component formatting request exceeds the 512 KB request limit.",
+      error:
+        "The component formatting request exceeds the 512 KB request limit.",
       status: 413,
     });
   }
