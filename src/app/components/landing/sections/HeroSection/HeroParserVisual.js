@@ -70,7 +70,7 @@ function getStreamPath(stream) {
   );
 }
 
-function FlowStream({ stream, active, index, threadGradientId, particleGradientId }) {
+function FlowStream({ stream, active, index, threadGradientId }) {
   const points = getParticlePoints(stream);
 
   return (
@@ -233,7 +233,6 @@ export default function HeroParserVisual({
   const shouldReduceMotion = useReducedMotion();
   const active = startAnimation && isInView && !shouldReduceMotion;
   const threadGradientId = "hero-thread-gradient-" + generatedId;
-  const particleGradientId = "hero-particle-gradient-" + generatedId;
   const coreHaloId = "hero-core-halo-" + generatedId;
   const coreSurfaceId = "hero-core-surface-" + generatedId;
 
@@ -269,12 +268,6 @@ export default function HeroParserVisual({
             <stop offset="1" stopColor="var(--hero-pulse-halo)" stopOpacity="0.1" />
           </linearGradient>
 
-          <radialGradient id={particleGradientId}>
-            <stop offset="0" stopColor="var(--hero-pulse-core)" stopOpacity="1" />
-            <stop offset="0.55" stopColor="var(--hero-pulse-halo)" stopOpacity="0.9" />
-            <stop offset="1" stopColor="var(--hero-pulse-halo)" stopOpacity="0" />
-          </radialGradient>
-
           <radialGradient id={coreHaloId}>
             <stop offset="0" stopColor="var(--brand-green)" stopOpacity="0.13" />
             <stop offset="0.64" stopColor="var(--brand-green)" stopOpacity="0.045" />
@@ -295,7 +288,6 @@ export default function HeroParserVisual({
             index={index}
             active={active}
             threadGradientId={threadGradientId}
-            particleGradientId={particleGradientId}
           />
         ))}
 
