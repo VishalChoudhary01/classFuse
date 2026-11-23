@@ -1115,8 +1115,8 @@ Start by synchronizing the existing branch:
 
 ```bash
 git fetch origin
-git switch develop
-git pull --ff-only origin develop
+git switch feature/admin-page
+git pull --ff-only origin feature/admin-page
 ```
 
 Before each implementation session, confirm the current branch and working tree:
