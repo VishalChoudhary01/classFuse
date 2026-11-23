@@ -44,10 +44,10 @@ function ActionButton({
 }) {
   const toneClass =
     tone === "danger"
-      ? "border-[#E7D1CD] bg-[#FCF5F3] text-[#9D5B51] hover:border-[#D9B8B2] hover:bg-[#F9ECE9] dark:border-[#553B37] dark:bg-[#251917] dark:text-[#DCA39A] dark:hover:border-[#72504A] dark:hover:bg-[#2E1D1A]"
+      ? "border-[#E7D1CD] bg-[#FCF5F3] text-[#9D5B51] hover:border-[#D9B8B2] hover:bg-[#F9ECE9] dark:border-[#553B37] dark:bg-[#251917] dark:text-[#DCA39A] dark:hover:border-[#72504A] dark:hover:bg-[#2E1D1A] workspace-action-danger"
       : tone === "primary"
-        ? "border-[#AFC48B] bg-[#F1F6E9] text-[#4D6534] hover:border-[#94AF68] hover:bg-[#EAF2DE] dark:border-[#526640] dark:bg-[#1C2819] dark:text-[#C0D69D] dark:hover:border-[#6B8652] dark:hover:bg-[#22311D]"
-        : "border-editor-border bg-editor-surface-subtle text-editor-text-muted hover:border-editor-border-success hover:bg-editor-surface dark:border-dark-editor-border dark:bg-dark-editor-surface-subtle dark:text-dark-editor-text-muted dark:hover:border-dark-editor-border-success dark:hover:bg-dark-editor-surface";
+        ? "border-[#AFC48B] bg-[#F1F6E9] text-[#4D6534] hover:border-[#94AF68] hover:bg-[#EAF2DE] dark:border-[#526640] dark:bg-[#1C2819] dark:text-[#C0D69D] dark:hover:border-[#6B8652] dark:hover:bg-[#22311D] workspace-action-primary"
+        : "border-editor-border bg-editor-surface-subtle text-editor-text-muted hover:border-editor-border-success hover:bg-editor-surface dark:border-dark-editor-border dark:bg-dark-editor-surface-subtle dark:text-dark-editor-text-muted dark:hover:border-dark-editor-border-success dark:hover:bg-dark-editor-surface workspace-action-neutral";
 
   return (
     <button
@@ -105,7 +105,7 @@ function DialogFrame({ children, onClose, labelledBy }) {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 8, scale: 0.99 }}
           transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="my-auto w-full max-w-[720px] overflow-hidden rounded-[16px] border border-[#DDE3D8] bg-[#FAFBF8] shadow-[0_24px_80px_rgba(8,15,7,0.24)] dark:border-[#293329] dark:bg-[#101510] dark:shadow-[0_30px_90px_rgba(0,0,0,0.5)]"
+          className="my-auto w-full max-w-[720px] overflow-hidden rounded-[16px] border border-editor-border bg-editor shadow-[0_24px_80px_rgba(8,15,7,0.24)] dark:border-[#293329] dark:bg-[#101510] dark:shadow-[0_30px_90px_rgba(0,0,0,0.5)]"
         >
           {children}
         </motion.section>
@@ -116,7 +116,7 @@ function DialogFrame({ children, onClose, labelledBy }) {
 
 function DialogHeader({ title, id, onClose }) {
   return (
-    <div className="flex items-center justify-between border-b border-[#E7EBE3] px-4 py-3.5 dark:border-[#252D25] sm:px-5">
+    <div className="flex items-center justify-between border-b border-editor-border bg-editor-surface px-4 py-3.5 dark:border-[#252D25] sm:px-5">
       <div>
         <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#879181] dark:text-[#7A8777]">
           CLASSFUSE / HISTORY
@@ -325,7 +325,7 @@ export default function HistoryClient() {
   };
 
   return (
-    <main className="min-h-[calc(100vh-64px)] bg-background px-3 pb-12 pt-8 transition-colors duration-300 dark:bg-dark-background sm:px-5 sm:pt-10">
+    <main className="workspace-page min-h-[calc(100vh-64px)] bg-background px-3 pb-12 pt-8 transition-colors duration-300 dark:bg-dark-background sm:px-5 sm:pt-10">
       <div className="mx-auto w-full max-w-[1180px]">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -362,7 +362,7 @@ export default function HistoryClient() {
 
             <Link
               href="/tool"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#B7CB90] bg-[#F3F8EA] px-3 text-[11px] font-semibold text-[#465F2D] transition-colors hover:border-[#9DBB68] hover:bg-[#EAF3DB] dark:border-[#40533A] dark:bg-[#172117] dark:text-[#C5DCA9] dark:hover:border-[#5A744E] dark:hover:bg-[#1D2A1C]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#B7CB90] bg-[#F3F8EA] px-3 text-[11px] font-semibold text-[#465F2D] transition-colors hover:border-[#9DBB68] hover:bg-[#EAF3DB] dark:border-[#40533A] dark:bg-[#172117] dark:text-[#C5DCA9] dark:hover:border-[#5A744E] dark:hover:bg-[#1D2A1C] workspace-action-primary"
             >
               <FiArrowLeft aria-hidden="true" />
               Formatter
@@ -518,7 +518,7 @@ export default function HistoryClient() {
                               type="button"
                               disabled={isPending}
                               onClick={() => setDeleteTarget(item)}
-                              className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-[10.5px] font-medium text-[#946058] transition-colors hover:bg-[#F8EEEB] hover:text-[#A14E43] disabled:opacity-50 dark:text-[#C58B82] dark:hover:bg-[#2A1D1A] dark:hover:text-[#E2A49B]"
+                              className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-[10.5px] font-medium text-[#946058] transition-colors hover:bg-[#F8EEEB] hover:text-[#A14E43] disabled:opacity-50 dark:text-[#C58B82] dark:hover:bg-[#2A1D1A] dark:hover:text-[#E2A49B] workspace-action-danger"
                             >
                               <FiTrash2 aria-hidden="true" />
                               Delete

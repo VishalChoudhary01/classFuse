@@ -32,12 +32,12 @@ function formatDate(value) {
 function Badge({ children, tone = "neutral" }) {
   const styles =
     tone === "success"
-      ? "border-[#BDD2A8] bg-[#F0F6E9] text-[#52723A] dark:border-[#405638] dark:bg-[#182516] dark:text-[#B9D69A]"
+      ? "border-[#BDD2A8] bg-[#F0F6E9] text-[#52723A] dark:border-[#405638] dark:bg-[#182516] dark:text-[#B9D69A] workspace-status-approved"
       : tone === "warning"
-        ? "border-[#D8C99A] bg-[#FAF6E9] text-[#88713A] dark:border-[#594D2E] dark:bg-[#282313] dark:text-[#D8C58C]"
+        ? "border-[#D8C99A] bg-[#FAF6E9] text-[#88713A] dark:border-[#594D2E] dark:bg-[#282313] dark:text-[#D8C58C] workspace-status-pending"
         : tone === "danger"
-          ? "border-[#E5C7C2] bg-[#FBF0EE] text-[#9E5D54] dark:border-[#573A35] dark:bg-[#271815] dark:text-[#DCA49B]"
-          : "border-editor-border bg-editor-surface text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted";
+          ? "border-[#E5C7C2] bg-[#FBF0EE] text-[#9E5D54] dark:border-[#573A35] dark:bg-[#271815] dark:text-[#DCA49B] workspace-status-rejected"
+          : "border-editor-border bg-editor-surface text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted workspace-action-neutral";
 
   return (
     <span
@@ -69,10 +69,10 @@ function ActionButton({
 }) {
   const toneClass =
     tone === "danger"
-      ? "border-[#E5C7C2] bg-[#FBF0EE] text-[#9E5D54] hover:bg-[#F6E5E2] dark:border-[#573A35] dark:bg-[#271815] dark:text-[#DCA49B]"
+      ? "border-[#E5C7C2] bg-[#FBF0EE] text-[#9E5D54] hover:bg-[#F6E5E2] dark:border-[#573A35] dark:bg-[#271815] dark:text-[#DCA49B] workspace-action-danger"
       : tone === "success"
-        ? "border-[#BDD2A8] bg-[#F0F6E9] text-[#52723A] hover:bg-[#E7F0DC] dark:border-[#405638] dark:bg-[#182516] dark:text-[#B9D69A]"
-        : "border-editor-border bg-editor-surface text-editor-text-muted hover:border-[#AFC48B] dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted";
+        ? "border-[#BDD2A8] bg-[#F0F6E9] text-[#52723A] hover:bg-[#E7F0DC] dark:border-[#405638] dark:bg-[#182516] dark:text-[#B9D69A] workspace-action-primary"
+        : "border-editor-border bg-editor-surface text-editor-text-muted hover:border-[#AFC48B] dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted workspace-action-neutral";
 
   return (
     <button
@@ -298,7 +298,7 @@ export default function UserDirectoryClient() {
   };
 
   return (
-    <main className="min-h-[calc(100vh-64px)] bg-background px-3 pb-16 pt-8 transition-colors duration-300 dark:bg-dark-background sm:px-5 sm:pt-10">
+    <main className="workspace-page min-h-[calc(100vh-64px)] bg-background px-3 pb-16 pt-8 transition-colors duration-300 dark:bg-dark-background sm:px-5 sm:pt-10">
       <div className="mx-auto w-full max-w-[1280px]">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div>

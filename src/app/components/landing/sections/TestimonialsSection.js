@@ -50,7 +50,7 @@ export default function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="relative isolate overflow-hidden border-t border-border bg-background py-24 dark:border-dark-border dark:bg-dark-background sm:py-28 lg:py-36"
+      className="workspace-page relative isolate overflow-hidden border-t border-border bg-background py-24 dark:border-dark-border dark:bg-dark-background sm:py-28 lg:py-36"
     >
       <div
         aria-hidden="true"
@@ -125,10 +125,10 @@ export default function TestimonialsSection() {
                   delay: Math.min(index * 0.08, 0.24),
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="relative flex min-h-[245px] flex-col overflow-hidden rounded-[18px] border border-[#D9E0D5] bg-[#F4F5F2]/80 p-5 shadow-[0_16px_50px_rgba(24,33,22,0.035),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-sm dark:border-dark-border dark:bg-dark-surface dark:shadow-none sm:p-6"
+                className="relative flex min-h-[245px] flex-col overflow-hidden rounded-[18px] border border-editor-border bg-editor p-5 shadow-[0_16px_50px_rgba(24,33,22,0.035),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-sm dark:border-dark-border dark:bg-dark-surface dark:shadow-none sm:p-6"
               >
                 <div className="flex items-center justify-between">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#DCE3D8] bg-white/60 text-[#557E13] dark:border-dark-border dark:bg-white/[0.025] dark:text-brand-lime">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-editor-border-success bg-editor-surface-success text-editor-success dark:border-dark-border dark:bg-white/[0.025] dark:text-brand-lime">
                     <FiMessageSquare
                       aria-hidden="true"
                       className="text-[15px]"
@@ -143,7 +143,7 @@ export default function TestimonialsSection() {
                 <div className="mt-5 flex-1">
                   <span
                     aria-hidden="true"
-                    className="font-serif text-[38px] leading-none text-[#8BAE50] dark:text-brand-lime"
+                    className="font-serif text-[38px] leading-none text-editor-success dark:text-brand-lime"
                   >
                     &ldquo;
                   </span>
@@ -153,8 +153,8 @@ export default function TestimonialsSection() {
                   </p>
                 </div>
 
-                <div className="mt-6 flex items-center gap-3 border-t border-[#DCE3D8] pt-4 dark:border-dark-border">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#C9D7BD] bg-[#EAF1E3] font-mono text-[10px] font-semibold text-[#557E13] dark:border-[#405638] dark:bg-[#182516] dark:text-brand-lime">
+                <div className="mt-6 flex items-center gap-3 border-t border-editor-border pt-4 dark:border-dark-border">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-editor-border-success bg-editor-surface-success font-mono text-[10px] font-semibold text-editor-success dark:border-[#405638] dark:bg-[#182516] dark:text-brand-lime">
                     {initials || "CF"}
                   </div>
 

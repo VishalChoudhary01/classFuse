@@ -34,14 +34,14 @@ function formatDate(value) {
 function Metric({ label, value, description }) {
   return (
     <div className="min-w-0 rounded-lg border border-editor-border bg-editor-surface px-3.5 py-3 dark:border-dark-editor-border dark:bg-dark-editor-surface">
-      <p className="text-[9px] font-medium uppercase tracking-[0.1em] text-editor-text-muted dark:text-dark-editor-text-muted">
+      <p className="text-[9px] font-medium uppercase tracking-[0.1em] text-editor-text-muted dark:text-dark-editor-text-muted workspace-action-neutral">
         {label}
       </p>
       <p className="mt-2 text-[23px] font-semibold leading-none tracking-[-0.04em] tabular-nums text-editor-text dark:text-dark-editor-text">
         {formatNumber(value)}
       </p>
       {description && (
-        <p className="mt-2 text-[9px] leading-4 text-editor-text-muted dark:text-dark-editor-text-muted">
+        <p className="mt-2 text-[9px] leading-4 text-editor-text-muted dark:text-dark-editor-text-muted workspace-action-neutral">
           {description}
         </p>
       )}
@@ -53,14 +53,14 @@ function DashboardSection({ title, description, icon: Icon, children }) {
   return (
     <section className="rounded-xl border border-editor-border bg-editor p-4 dark:border-dark-editor-border dark:bg-dark-editor sm:p-5">
       <div className="mb-4 flex items-center gap-2.5">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-editor-border bg-editor-surface text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted">
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-editor-border bg-editor-surface text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted workspace-action-neutral">
           <Icon aria-hidden="true" className="text-[14px]" />
         </div>
         <div>
           <h2 className="text-[12px] font-semibold text-editor-text dark:text-dark-editor-text">
             {title}
           </h2>
-          <p className="mt-0.5 text-[9px] text-editor-text-muted dark:text-dark-editor-text-muted">
+          <p className="mt-0.5 text-[9px] text-editor-text-muted dark:text-dark-editor-text-muted workspace-action-neutral">
             {description}
           </p>
         </div>
@@ -114,7 +114,7 @@ export default function AdminDashboardClient() {
   const testimonials = overview?.testimonials;
 
   return (
-    <main className="min-h-[calc(100vh-64px)] bg-background px-3 pb-16 pt-8 transition-colors duration-300 dark:bg-dark-background sm:px-5 sm:pt-10">
+    <main className="workspace-page min-h-[calc(100vh-64px)] bg-background px-3 pb-16 pt-8 transition-colors duration-300 dark:bg-dark-background sm:px-5 sm:pt-10">
       <div className="mx-auto w-full max-w-[1180px]">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -129,7 +129,7 @@ export default function AdminDashboardClient() {
               Admin workspace
             </h1>
 
-            <p className="mt-2 max-w-[520px] text-[12px] leading-5 text-editor-text-muted dark:text-dark-editor-text-muted">
+            <p className="mt-2 max-w-[520px] text-[12px] leading-5 text-editor-text-muted dark:text-dark-editor-text-muted workspace-action-neutral">
               Monitor account growth, saved formatting activity, and community
               feedback.
             </p>
@@ -170,10 +170,10 @@ export default function AdminDashboardClient() {
           : overview && (
               <>
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                  <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-editor-text-muted dark:text-dark-editor-text-muted">
+                  <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-editor-text-muted dark:text-dark-editor-text-muted workspace-action-neutral">
                     CURRENT PRODUCT METRICS
                   </p>
-                  <p className="text-[9px] text-editor-text-muted dark:text-dark-editor-text-muted">
+                  <p className="text-[9px] text-editor-text-muted dark:text-dark-editor-text-muted workspace-action-neutral">
                     Updated {formatDate(overview.generatedAt)}
                   </p>
                 </div>
@@ -280,7 +280,7 @@ export default function AdminDashboardClient() {
                         Administration
                       </h2>
                     </div>
-                    <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-editor-text-muted dark:text-dark-editor-text-muted">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-editor-text-muted dark:text-dark-editor-text-muted workspace-action-neutral">
                       QUICK ACCESS
                     </span>
                   </div>
@@ -291,7 +291,7 @@ export default function AdminDashboardClient() {
                         <p className="text-[11px] font-semibold text-editor-text dark:text-dark-editor-text">
                           User management
                         </p>
-                        <p className="mt-1 text-[10px] leading-5 text-editor-text-muted dark:text-dark-editor-text-muted">
+                        <p className="mt-1 text-[10px] leading-5 text-editor-text-muted dark:text-dark-editor-text-muted workspace-action-neutral">
                           Search accounts, inspect activity, and manage access.
                         </p>
                       </div>
@@ -309,7 +309,7 @@ export default function AdminDashboardClient() {
                         <p className="text-[11px] font-semibold text-editor-text dark:text-dark-editor-text">
                           Global history
                         </p>
-                        <p className="mt-1 text-[10px] leading-5 text-editor-text-muted dark:text-dark-editor-text-muted">
+                        <p className="mt-1 text-[10px] leading-5 text-editor-text-muted dark:text-dark-editor-text-muted workspace-action-neutral">
                           Inspect saved formatter records and manage retention.
                         </p>
                       </div>
@@ -322,18 +322,18 @@ export default function AdminDashboardClient() {
                       </Link>
                     </div>
 
-                    <div className="flex flex-col items-start justify-between gap-3 rounded-lg border border-[#D4E0C8] bg-[#F4F7F0] p-3.5 dark:border-[#354333] dark:bg-[#151D14]">
+                    <div className="flex flex-col items-start justify-between gap-3 rounded-lg border border-editor-border-success bg-editor-surface-success p-3.5 dark:border-[#354333] dark:bg-[#151D14]">
                       <div>
                         <p className="text-[11px] font-semibold text-editor-text dark:text-dark-editor-text">
                           Testimonial moderation
                         </p>
-                        <p className="mt-1 text-[10px] leading-5 text-editor-text-muted dark:text-dark-editor-text-muted">
+                        <p className="mt-1 text-[10px] leading-5 text-editor-text-muted dark:text-dark-editor-text-muted workspace-action-neutral">
                           Review submissions and manage public eligibility.
                         </p>
                       </div>
                       <Link
                         href="/admin/testimonials"
-                        className="inline-flex h-8 items-center gap-2 rounded-md border border-[#AFC48B] bg-[#F1F6E9] px-2.5 text-[10px] font-semibold text-[#4D6534] transition-colors hover:border-[#94AF68] hover:bg-[#EAF2DE] dark:border-[#526640] dark:bg-[#1C2819] dark:text-[#C0D69D] dark:hover:border-[#6B8652]"
+                        className="inline-flex h-8 items-center gap-2 rounded-md border border-[#AFC48B] bg-[#F1F6E9] px-2.5 text-[10px] font-semibold text-[#4D6534] transition-colors hover:border-[#94AF68] hover:bg-[#EAF2DE] dark:border-[#526640] dark:bg-[#1C2819] dark:text-[#C0D69D] dark:hover:border-[#6B8652] workspace-action-primary"
                       >
                         Open moderation
                         <FiArrowUpRight aria-hidden="true" />

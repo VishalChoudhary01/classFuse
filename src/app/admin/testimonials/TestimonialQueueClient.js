@@ -32,7 +32,7 @@ const STATUS_STYLES = {
   rejected:
     "border-[#E5C7C2] bg-[#FBF0EE] text-[#9E5D54] dark:border-[#573A35] dark:bg-[#271815] dark:text-[#DCA49B]",
   hidden:
-    "border-editor-border bg-editor-surface text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted",
+    "border-editor-border bg-editor-surface text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted workspace-action-neutral",
   withdrawn:
     "border-editor-border bg-editor-surface text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted",
 };
@@ -71,10 +71,10 @@ function QueueAction({
 }) {
   const toneClass =
     tone === "success"
-      ? "border-[#BDD2A8] bg-[#F0F6E9] text-[#52723A] hover:bg-[#E7F0DC] dark:border-[#405638] dark:bg-[#182516] dark:text-[#B9D69A] dark:hover:bg-[#20311C]"
+      ? "border-[#BDD2A8] bg-[#F0F6E9] text-[#52723A] hover:bg-[#E7F0DC] dark:border-[#405638] dark:bg-[#182516] dark:text-[#B9D69A] dark:hover:bg-[#20311C] workspace-action-primary"
       : tone === "danger"
-        ? "border-[#E5C7C2] bg-[#FBF0EE] text-[#9E5D54] hover:bg-[#F6E5E2] dark:border-[#573A35] dark:bg-[#271815] dark:text-[#DCA49B] dark:hover:bg-[#321F1B]"
-        : "border-editor-border bg-editor-surface text-editor-text-muted hover:border-[#AFC48B] dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted";
+        ? "border-[#E5C7C2] bg-[#FBF0EE] text-[#9E5D54] hover:bg-[#F6E5E2] dark:border-[#573A35] dark:bg-[#271815] dark:text-[#DCA49B] dark:hover:bg-[#321F1B] workspace-action-danger"
+        : "border-editor-border bg-editor-surface text-editor-text-muted hover:border-[#AFC48B] dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted workspace-action-neutral";
 
   return (
     <button
@@ -249,7 +249,7 @@ export default function TestimonialQueueClient() {
   };
 
   return (
-    <main className="min-h-[calc(100vh-64px)] bg-background px-3 pb-16 pt-8 transition-colors duration-300 dark:bg-dark-background sm:px-5 sm:pt-10">
+    <main className="workspace-page min-h-[calc(100vh-64px)] bg-background px-3 pb-16 pt-8 transition-colors duration-300 dark:bg-dark-background sm:px-5 sm:pt-10">
       <div className="mx-auto w-full max-w-[1180px]">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -307,7 +307,7 @@ export default function TestimonialQueueClient() {
         {notice && (
           <output
             aria-live="polite"
-            className="mb-4 block rounded-lg border border-[#CFE0C6] bg-[#F0F7EB] px-3.5 py-2.5 text-[11px] leading-5 text-[#49663C] dark:border-[#365336] dark:bg-[#162216] dark:text-[#B9D5A8]"
+            className="mb-4 block rounded-lg border border-[#CFE0C6] bg-[#F0F7EB] px-3.5 py-2.5 text-[11px] leading-5 text-[#49663C] dark:border-[#365336] dark:bg-[#162216] dark:text-[#B9D5A8] workspace-feedback-success"
           >
             {notice}
           </output>

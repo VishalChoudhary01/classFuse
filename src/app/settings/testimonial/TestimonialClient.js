@@ -36,11 +36,11 @@ function formatDate(value) {
 
 const statusStyles = {
   pending:
-    "border-[#D8C99A] bg-[#FAF6E9] text-[#88713A] dark:border-[#594D2E] dark:bg-[#282313] dark:text-[#D8C58C]",
+    "border-[#D8C99A] bg-[#FAF6E9] text-[#88713A] dark:border-[#594D2E] dark:bg-[#282313] dark:text-[#D8C58C] workspace-status-pending",
   approved:
-    "border-[#BDD2A8] bg-[#F0F6E9] text-[#52723A] dark:border-[#405638] dark:bg-[#182516] dark:text-[#B9D69A]",
+    "border-[#BDD2A8] bg-[#F0F6E9] text-[#52723A] dark:border-[#405638] dark:bg-[#182516] dark:text-[#B9D69A] workspace-status-approved",
   rejected:
-    "border-[#E5C7C2] bg-[#FBF0EE] text-[#9E5D54] dark:border-[#573A35] dark:bg-[#271815] dark:text-[#DCA49B]",
+    "border-[#E5C7C2] bg-[#FBF0EE] text-[#9E5D54] dark:border-[#573A35] dark:bg-[#271815] dark:text-[#DCA49B] workspace-status-rejected",
   withdrawn:
     "border-editor-border bg-editor-surface text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted",
 };
@@ -278,7 +278,7 @@ export default function TestimonialClient() {
   const canWithdraw = hasActiveTestimonial && !isPending;
 
   return (
-    <main className="min-h-[calc(100vh-64px)] bg-background px-3 pb-16 pt-8 transition-colors duration-300 dark:bg-dark-background sm:px-5 sm:pt-10">
+    <main className="workspace-page min-h-[calc(100vh-64px)] bg-background px-3 pb-16 pt-8 transition-colors duration-300 dark:bg-dark-background sm:px-5 sm:pt-10">
       <div className="mx-auto w-full max-w-[900px]">
         <div className="mb-7">
           <Link
@@ -315,7 +315,7 @@ export default function TestimonialClient() {
         {feedback && (
           <output
             aria-live="polite"
-            className="mb-4 flex items-center gap-2 rounded-lg border border-[#CFE0C6] bg-[#F0F7EB] px-3 py-2.5 text-[11px] leading-5 text-[#49663C] dark:border-[#365336] dark:bg-[#162216] dark:text-[#B9D5A8]"
+            className="mb-4 flex items-center gap-2 rounded-lg border border-[#CFE0C6] bg-[#F0F7EB] px-3 py-2.5 text-[11px] leading-5 text-[#49663C] dark:border-[#365336] dark:bg-[#162216] dark:text-[#B9D5A8] workspace-feedback-success"
           >
             <FiCheck aria-hidden="true" className="shrink-0" />
             {feedback}
@@ -479,7 +479,7 @@ export default function TestimonialClient() {
                         content.trim().length < 20 ||
                         content.trim().length > 1200
                       }
-                      className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[#AFC48B] bg-[#F1F6E9] px-3.5 text-[10.5px] font-semibold text-[#4D6534] transition-colors hover:border-[#94AF68] hover:bg-[#EAF2DE] disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#526640] dark:bg-[#1C2819] dark:text-[#C0D69D] dark:hover:border-[#6B8652] dark:hover:bg-[#22311D]"
+                      className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[#AFC48B] bg-[#F1F6E9] px-3.5 text-[10.5px] font-semibold text-[#4D6534] transition-colors hover:border-[#94AF68] hover:bg-[#EAF2DE] disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#526640] dark:bg-[#1C2819] dark:text-[#C0D69D] dark:hover:border-[#6B8652] dark:hover:bg-[#22311D] workspace-action-primary"
                     >
                       <FiSend aria-hidden="true" />
                       {isPending
@@ -493,7 +493,7 @@ export default function TestimonialClient() {
                       <button
                         type="button"
                         onClick={handleWithdraw}
-                        className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[#E7D1CD] bg-[#FCF5F3] px-3 text-[10.5px] font-medium text-[#9D5B51] transition-colors hover:border-[#D9B8B2] hover:bg-[#F9ECE9] dark:border-[#553B37] dark:bg-[#251917] dark:text-[#DCA39A] dark:hover:border-[#72504A]"
+                        className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[#E7D1CD] bg-[#FCF5F3] px-3 text-[10.5px] font-medium text-[#9D5B51] transition-colors hover:border-[#D9B8B2] hover:bg-[#F9ECE9] dark:border-[#553B37] dark:bg-[#251917] dark:text-[#DCA39A] dark:hover:border-[#72504A] workspace-action-danger"
                       >
                         <FiTrash2 aria-hidden="true" />
                         Withdraw

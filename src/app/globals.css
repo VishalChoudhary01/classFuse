@@ -586,3 +586,142 @@ html.dark::-webkit-scrollbar-thumb:hover {
     rgb(52 168 82 / 0) 360deg
   );
 }
+
+
+/* ============================================================
+   WORKSPACE LIGHT THEME
+
+   Scoped to personal history, testimonial workflows and admin
+   pages. The rest of the product and all dark-theme tokens stay
+   unchanged.
+============================================================ */
+
+:root:not(.dark) .workspace-page {
+  --background: #edf0ea;
+  --surface: #e5eae2;
+  --surface-subtle: #dce3d8;
+  --surface-hover: #d2dbcc;
+  --surface-elevated: #f0f3ee;
+
+  --foreground: #202a1e;
+  --foreground-secondary: #455241;
+  --foreground-muted: #53614d;
+  --foreground-subtle: #687662;
+
+  --border: #c3cebd;
+  --border-strong: #aab9a2;
+
+  --editor: #e2e8df;
+  --editor-surface: #d6dfd2;
+  --editor-surface-subtle: #cad6c5;
+  --editor-surface-success: #dcead2;
+  --editor-border: #b8c7b0;
+  --editor-border-success: #86a56b;
+  --editor-text: #273323;
+  --editor-text-muted: #4b5a45;
+  --editor-success: #2e5d26;
+
+  --success: #286c43;
+  --success-soft: #dcead2;
+  --success-border: #91ad79;
+
+  --workspace-action-primary-bg: #d5e5c8;
+  --workspace-action-primary-hover: #c9ddbb;
+  --workspace-action-primary-border: #86a56b;
+  --workspace-action-primary-text: #2d5625;
+
+  --workspace-action-neutral-bg: #d7e0d2;
+  --workspace-action-neutral-hover: #ccd8c7;
+  --workspace-action-neutral-border: #b2c0a9;
+  --workspace-action-neutral-text: #43513e;
+
+  --workspace-action-danger-bg: #f1dfdc;
+  --workspace-action-danger-hover: #ebd1cc;
+  --workspace-action-danger-border: #d7a79d;
+  --workspace-action-danger-text: #883b32;
+}
+
+:root:not(.dark) .workspace-page .workspace-action-primary {
+  border-color: var(--workspace-action-primary-border);
+  background-color: var(--workspace-action-primary-bg);
+  color: var(--workspace-action-primary-text);
+  box-shadow: 0 1px 2px rgb(45 86 37 / 10%);
+}
+
+:root:not(.dark) .workspace-page .workspace-action-primary:hover:not(:disabled) {
+  border-color: #6f9256;
+  background-color: var(--workspace-action-primary-hover);
+}
+
+:root:not(.dark) .workspace-page .workspace-action-neutral {
+  border-color: var(--workspace-action-neutral-border);
+  background-color: var(--workspace-action-neutral-bg);
+  color: var(--workspace-action-neutral-text);
+}
+
+:root:not(.dark) .workspace-page .workspace-action-neutral:hover:not(:disabled) {
+  border-color: #91a386;
+  background-color: var(--workspace-action-neutral-hover);
+  color: #2d3b29;
+}
+
+:root:not(.dark) .workspace-page .workspace-action-danger {
+  border-color: var(--workspace-action-danger-border);
+  background-color: var(--workspace-action-danger-bg);
+  color: var(--workspace-action-danger-text);
+}
+
+:root:not(.dark) .workspace-page .workspace-action-danger:hover:not(:disabled) {
+  border-color: #c68e83;
+  background-color: var(--workspace-action-danger-hover);
+  color: #762f28;
+}
+
+:root:not(.dark) .workspace-page button[aria-pressed="true"] {
+  border-color: #829f68;
+  background-color: #cfe0c0;
+  color: #2f5726;
+  box-shadow: inset 0 0 0 1px rgb(74 112 51 / 10%);
+}
+
+:root:not(.dark) .workspace-page button[aria-pressed="false"] {
+  color: #53614d;
+}
+
+:root:not(.dark) .workspace-page button[aria-pressed="false"]:hover:not(:disabled) {
+  border-color: #b2c0a9;
+  background-color: #d7e0d2;
+  color: #2d3b29;
+}
+
+:root:not(.dark) .workspace-page .workspace-status-pending {
+  border-color: #cbb36f;
+  background-color: #f1e9d1;
+  color: #745d21;
+}
+
+:root:not(.dark) .workspace-page .workspace-status-approved {
+  border-color: #8fac73;
+  background-color: #d4e5c8;
+  color: #2e5925;
+}
+
+:root:not(.dark) .workspace-page .workspace-status-rejected {
+  border-color: #d3a19a;
+  background-color: #efdAD6;
+  color: #883a31;
+}
+
+:root:not(.dark) .workspace-page .workspace-feedback-success {
+  border-color: #91ad79;
+  background-color: #dcead2;
+  color: #315e26;
+}
+
+:root:not(.dark) .workspace-page button:focus-visible,
+:root:not(.dark) .workspace-page a:focus-visible,
+:root:not(.dark) .workspace-page input:focus-visible,
+:root:not(.dark) .workspace-page textarea:focus-visible {
+  outline: 2px solid rgb(91 132 62 / 55%);
+  outline-offset: 2px;
+}
