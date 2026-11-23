@@ -626,10 +626,12 @@ The previous BentoFeatures introduction claimed that duplicate utilities disappe
 
 - Cards reveal once with a gentle stagger as the grid enters the viewport.
 - Use low-distance y translation and opacity.
-- Hover may raise a card by 1–2px and clarify its border; no full-card tilt or large shadow jump.
-- Each capability uses its matching Animate Icon (File Code, Layers, List Ordered, Copy Check, Code or History). Trigger its hand-crafted motion on card hover, then let it settle on pointer leave.
+- Match the hover language used by Product Proof and the Workflow cards: a restrained lime gradient wash from the upper-left, a clearer lime border, and a short 2px underline that draws in from the left.
+- Raise a hovered card by only 2px. Animate the heading/eyebrow accent and a soft icon halo; the icon itself uses its matching Animate Icon motion and settles on pointer leave.
+- Keep the gradient and halo subtle in both themes. Do not add heavy shadows, full-card tilt, layout shifts, or simultaneous always-on highlights across the grid.
+- Hover effects must be isolated to the card under the pointer and must not change the bento grid dimensions or the artwork layout.
 - Internal visual artifacts remain static, concise and readable; they support the claim rather than simulating a complete app.
-- Avoid infinite particle or icon loops inside every card.
+- Respect reduced-motion preferences by removing the lift and keeping visual state changes immediate/subtle; avoid infinite particle or icon loops inside every card.
 
 ---
 

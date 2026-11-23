@@ -172,32 +172,57 @@ function CapabilityCard({ capability, index, reduceMotion }) {
       {...triggerProps}
       initial={reduceMotion ? false : { opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      whileHover={reduceMotion ? undefined : { y: -2 }}
+      whileHover={
+        reduceMotion
+          ? undefined
+          : {
+              y: -2,
+              transition: { duration: 0.2, ease: EASE },
+            }
+      }
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: reduceMotion ? 0 : 0.48, delay: reduceMotion ? 0 : index * 0.055, ease: EASE }}
       className={
-        "group relative flex min-w-0 flex-col overflow-hidden rounded-[12px] border border-border bg-surface/55 p-4 transition-colors duration-300 hover:border-brand-lime/35 hover:bg-surface dark:border-dark-border dark:bg-dark-surface/45 dark:hover:border-brand-lime/25 dark:hover:bg-dark-surface sm:p-5 " +
+        "group relative isolate flex min-w-0 flex-col overflow-hidden rounded-[12px] border border-border bg-surface/55 p-4 transition-[background-color,border-color] duration-300 motion-reduce:transition-none hover:border-brand-lime/45 hover:bg-surface dark:border-dark-border dark:bg-dark-surface/45 dark:hover:border-brand-lime/35 dark:hover:bg-dark-surface sm:p-5 " +
         capability.className
       }
     >
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <span className="font-mono text-[9px] font-semibold tracking-[0.13em] text-foreground-subtle dark:text-dark-foreground-subtle">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-br from-brand-lime/[0.075] via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:transition-none dark:from-brand-lime/[0.055]"
+      />
+
+      <div className="relative z-10 mb-4 flex items-center justify-between gap-3">
+        <span className="font-mono text-[9px] font-semibold tracking-[0.13em] text-foreground-subtle transition-colors duration-300 motion-reduce:transition-none group-hover:text-brand-text-green dark:text-dark-foreground-subtle dark:group-hover:text-brand-lime">
           {capability.number} <span className="mx-1 text-border dark:text-dark-border">/</span> {capability.label}
         </span>
-        <span className="flex size-8 shrink-0 items-center justify-center text-brand-text-green transition-colors duration-300 group-hover:text-brand-green dark:text-brand-lime dark:group-hover:text-[#d7ee91]">
-          <Icon ref={ref} size={19} duration={0.8} aria-hidden="true" />
+        <span className="relative flex size-8 shrink-0 items-center justify-center rounded-[8px] text-brand-text-green transition-colors duration-300 motion-reduce:transition-none group-hover:text-brand-green dark:text-brand-lime dark:group-hover:text-[#d7ee91]">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-2 rounded-full bg-brand-lime/20 opacity-0 blur-lg transition-opacity duration-300 group-hover:opacity-100 motion-reduce:transition-none"
+          />
+          <Icon
+            ref={ref}
+            size={19}
+            duration={0.8}
+            aria-hidden="true"
+            className="relative z-10 transition-transform duration-300 group-hover:scale-[1.06] motion-reduce:transition-none"
+          />
         </span>
       </div>
-      <h3 className="max-w-[420px] text-[14px] font-semibold tracking-[-0.025em] text-foreground dark:text-dark-foreground sm:text-[15px]">
+      <h3 className="relative z-10 max-w-[420px] text-[14px] font-semibold tracking-[-0.025em] text-foreground transition-colors duration-300 motion-reduce:transition-none group-hover:text-brand-text-green dark:text-dark-foreground dark:group-hover:text-brand-lime sm:text-[15px]">
         {capability.title}
       </h3>
-      <p className="mt-2 max-w-[500px] text-[11px] leading-[1.75] text-foreground-muted dark:text-dark-foreground-muted sm:text-[12px]">
+      <p className="relative z-10 mt-2 max-w-[500px] text-[11px] leading-[1.75] text-foreground-muted dark:text-dark-foreground-muted sm:text-[12px]">
         {capability.description}
       </p>
-      <div className={isLarge ? "mt-auto pt-5" : "mt-auto pt-4"}>
+      <div className={isLarge ? "relative z-10 mt-auto pt-5" : "relative z-10 mt-auto pt-4"}>
         <CapabilityArtwork kind={capability.kind} />
       </div>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-brand-lime/65 transition-transform duration-500 ease-out group-hover:scale-x-100" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-5 right-5 z-10 h-[2px] origin-left scale-x-0 bg-brand-lime/80 transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transition-none"
+      />
     </motion.article>
   );
 }
