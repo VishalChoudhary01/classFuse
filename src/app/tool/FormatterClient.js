@@ -663,12 +663,10 @@ export default function Formatter() {
             />
           </GeminiBorder>
         </div>
-
-}
       </main>
 
       {/* =====================================================
-                COPY TOAST
+                TOAST NOTIFICATIONS
             ===================================================== */}
 
       <ToastViewport toasts={toasts} onDismiss={dismissToast} />
