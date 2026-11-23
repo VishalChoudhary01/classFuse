@@ -1,5 +1,5 @@
-import { formatTailwindValue } from "./tailwind-service.js";
 import { inspectComponentSource } from "./component-parser.js";
+import { formatTailwindValue } from "./tailwind-service.js";
 
 function applySourceEdits(source, edits) {
   if (edits.length === 0) {
@@ -8,8 +8,11 @@ function applySourceEdits(source, edits) {
 
   let output = source;
 
-  for (const edit of [...edits].sort((left, right) => right.start - left.start)) {
-    output = output.slice(0, edit.start) + edit.replacement + output.slice(edit.end);
+  for (const edit of [...edits].sort(
+    (left, right) => right.start - left.start,
+  )) {
+    output =
+      output.slice(0, edit.start) + edit.replacement + output.slice(edit.end);
   }
 
   return output;
@@ -27,7 +30,9 @@ export async function sortStaticClassSegments(
   { parser = "jsx", sorter, removeDuplicates = false } = {},
 ) {
   if (!sorter || typeof sorter.sortClassAttributes !== "function") {
-    throw new TypeError("A Tailwind sorter is required when component sorting is enabled.");
+    throw new TypeError(
+      "A Tailwind sorter is required when component sorting is enabled.",
+    );
   }
 
   const inspection = inspectComponentSource(source, { parser });
