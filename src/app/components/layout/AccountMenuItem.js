@@ -24,8 +24,8 @@ export default function AccountMenuItem({
     if (!icon) return;
 
     if (hovered || focused) icon.startAnimation();
-    else icon.stopAnimation();
-  }, [hovered, focused]);
+    else if (!active) icon.stopAnimation();
+  }, [hovered, focused, active]);
 
   const toneClass =
     tone === "danger"
