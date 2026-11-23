@@ -224,7 +224,7 @@ Use an editorial, asymmetrical composition rather than a centered SaaS hero.
 
 1. **Base environment:** the existing theme-aware ClassFuse background with restrained ambient light and no heavy grid.
 2. **Incoming filaments:** multiple fine, continuous, solid curves entering from the left. Vary curvature, spacing and thickness to create depth without resembling connector lines in a flowchart. The static line must remain clearly visible in both themes; use a dark graphite/forest stroke in light mode and a softer pale graphite stroke in dark mode.
-3. **Parser core:** a restrained circular aperture with a quiet central core. Avoid brand badges, orbiting dots, stacked rotating ellipses and multiple competing pulse rings.
+3. **Parser core:** a restrained circular aperture that responds as each stream passes through. The outer housing gives a subtle pulse, the inner channel briefly tightens and opens, and the central light brightens before settling. Avoid brand badges, orbiting dots, stacked rotating ellipses and constant motion.
 4. **Transformation:** streams gently converge through the core, then separate into ordered, evenly spaced paths on the right.
 5. **Output filaments:** calm, continuous solid paths with one slim, rounded green liquid highlight traveling along each path. Blend a faint soft halo into a narrow brighter center stroke; avoid thick streaks, sharp points and separate traveling dots.
 6. **Atmosphere:** broad, low-opacity radial light around the core, with a soft fade behind the hero copy.
@@ -240,8 +240,8 @@ Run a calm, continuous processing loop only while the artwork is near the viewpo
 |---|---|
 | Incoming threads | Continuous solid filaments remain visible; one narrow, soft-edged liquid highlight moves along each path |
 | Convergence | The incoming paths progressively narrow toward the parser aperture without abrupt snapping |
-| Parser pulse | A restrained central light remains steady; avoid extra animated particles and competing rings |
-| Orbital detail | Omit decorative orbiting particles and excessive rotation; keep the parser aperture minimal |
+| Parser pulse | Each incoming liquid highlight triggers a synchronized soft pressure wave; the inner channel contracts and reopens while the center brightens and settles |
+| Orbital detail | Omit rotating ornaments; motion is concentrated in the aperture response so the processing event remains clear |
 | Output threads | Solid output paths carry a subtle, rounded green liquid pulse that blends into the thread |
 | Reset | The loop is seamless, with no hard flash, scene wipe or sudden repositioning |
 

@@ -11,6 +11,20 @@ const streams = [
   { id: "south", startY: 536, coreY: 362, outputY: 508, delay: 0.9 },
 ];
 
+const CORE_RESPONSE_TIMES = [0,0.14752777777777776,0.16152777777777777,0.17552777777777778,0.18919444444444444,0.20319444444444446,0.21719444444444447,0.22391666666666665,0.23791666666666667,0.2519166666666667,0.25863888888888886,0.2726388888888889,0.2866388888888889,0.30030555555555555,0.31430555555555556,0.3283055555555556,1];
+
+const CORE_WAVE_SCALE = [0.78,0.9,1.18,1.58,0.9,1.18,1.58,0.9,1.18,1.58,0.9,1.18,1.58,0.9,1.18,1.58,0.78];
+
+const CORE_WAVE_OPACITY = [0,0.04,0.38,0,0.04,0.38,0,0.04,0.38,0,0.04,0.38,0,0.04,0.38,0,0];
+
+const CORE_IRIS_SCALE_X = [1,0.96,0.88,1.04,0.96,0.88,1.04,0.96,0.88,1.04,0.96,0.88,1.04,0.96,0.88,1.04,1];
+
+const CORE_LIGHT_OPACITY = [0.58,0.68,1,0.58,0.68,1,0.58,0.68,1,0.58,0.68,1,0.58,0.68,1,0.58,0.58];
+
+const CORE_CORE_SCALE = [1,1.08,1.34,0.96,1.08,1.34,0.96,1.08,1.34,0.96,1.08,1.34,0.96,1.08,1.34,0.96,1];
+
+const CORE_HOUSING_SCALE = [1,1,1.025,1,1,1.025,1,1,1.025,1,1,1.025,1,1,1.025,1,1];
+
 function getStreamPath(stream) {
   return (
     "M -90 " +
@@ -102,9 +116,16 @@ function FlowStream({ stream, active, index }) {
 }
 
 function ParserCore({ active, coreHaloId, coreSurfaceId }) {
+  const responseTransition = {
+    duration: 7.2,
+    times: CORE_RESPONSE_TIMES,
+    repeat: active ? Infinity : 0,
+    ease: "easeOut",
+  };
+
   return (
     <g>
-      {/* A single quiet field of light anchors the point of transformation. */}
+      {/* Quiet ambient field around the point where the streams are processed. */}
       <circle
         cx="580"
         cy="310"
@@ -113,61 +134,102 @@ function ParserCore({ active, coreHaloId, coreSurfaceId }) {
         opacity="0.82"
       />
 
-      {/* Minimal aperture: one outer housing, one inner channel and a calm core. */}
-      <circle
+      {/* Outer housing expands subtly each time a stream reaches the parser. */}
+      <motion.circle
         cx="580"
         cy="310"
         r="58"
         fill={"url(#" + coreSurfaceId + ")"}
         stroke="var(--hero-thread-base)"
         strokeWidth="1.4"
-        strokeOpacity="0.58"
+        initial={{ opacity: 0.58, scale: 1 }}
+        animate={
+          active
+            ? {
+                opacity: CORE_LIGHT_OPACITY,
+                scale: CORE_HOUSING_SCALE,
+              }
+            : { opacity: 0.58, scale: 1 }
+        }
+        transition={responseTransition}
+        style={{ transformOrigin: "580px 310px" }}
       />
-      <circle
+
+      {/* A pressure wave travels through the aperture on every pulse arrival. */}
+      <motion.circle
+        cx="580"
+        cy="310"
+        r="27"
+        fill="none"
+        stroke="var(--hero-pulse-halo)"
+        strokeWidth="1.25"
+        initial={{ opacity: 0, scale: 0.78 }}
+        animate={
+          active
+            ? {
+                opacity: CORE_WAVE_OPACITY,
+                scale: CORE_WAVE_SCALE,
+              }
+            : { opacity: 0, scale: 0.78 }
+        }
+        transition={responseTransition}
+        style={{
+          transformOrigin: "580px 310px",
+          filter: "drop-shadow(0 0 3px var(--hero-pulse-halo))",
+        }}
+      />
+
+      {/* The inner channel briefly tightens, then opens as the pulse passes. */}
+      <motion.circle
         cx="580"
         cy="310"
         r="43"
         fill="none"
         stroke="var(--hero-thread-base)"
         strokeWidth="1.15"
-        strokeOpacity="0.76"
+        initial={{ opacity: 0.76, scaleX: 1 }}
+        animate={
+          active
+            ? {
+                opacity: CORE_LIGHT_OPACITY,
+                scaleX: CORE_IRIS_SCALE_X,
+              }
+            : { opacity: 0.76, scaleX: 1 }
+        }
+        transition={responseTransition}
+        style={{ transformOrigin: "580px 310px" }}
       />
 
-      <path
-        d="M 580 244 V 267 M 580 353 V 376 M 514 310 H 537 M 623 310 H 646"
-        fill="none"
-        stroke="var(--hero-thread-base)"
-        strokeWidth="1.65"
-        strokeLinecap="round"
-        opacity="0.72"
-      />
-
+      {/* The core brightens and expands on impact, then returns to rest. */}
       <motion.circle
         cx="580"
         cy="310"
-        r="10"
+        r="9"
         fill="var(--hero-pulse-core)"
-        initial={{ opacity: 0.86, scale: 1 }}
+        stroke="var(--hero-pulse-highlight)"
+        strokeWidth="1.4"
+        initial={{ opacity: 0.78, scale: 1 }}
         animate={
           active
-            ? { opacity: [0.82, 1, 0.82], scale: [0.96, 1.04, 0.96] }
-            : { opacity: 0.9, scale: 1 }
+            ? {
+                opacity: CORE_LIGHT_OPACITY,
+                scale: CORE_CORE_SCALE,
+              }
+            : { opacity: 0.82, scale: 1 }
         }
-        transition={{
-          duration: 4.8,
-          repeat: active ? Infinity : 0,
-          ease: "easeInOut",
-        }}
+        transition={responseTransition}
         style={{
           transformOrigin: "580px 310px",
           filter: "drop-shadow(0 0 5px var(--hero-pulse-halo))",
         }}
       />
+
       <circle
         cx="580"
         cy="310"
-        r="3.2"
+        r="3"
         fill="var(--hero-pulse-highlight)"
+        opacity="0.9"
       />
     </g>
   );
