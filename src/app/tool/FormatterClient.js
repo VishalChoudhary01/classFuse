@@ -493,7 +493,7 @@ export default function Formatter() {
                         lg:grid-cols-2
                     "
         >
-          <div className="col-span-1 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-editor-border bg-editor-surface px-3 py-2.5 dark:border-dark-editor-border dark:bg-dark-editor-surface">
+          <div className="col-span-1 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-editor-border bg-editor-surface px-3 py-2.5 dark:border-dark-editor-border dark:bg-dark-editor-surface lg:col-span-2">
             <div className="min-w-0">
               <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-editor-text-muted dark:text-dark-editor-text-muted">Formatter mode</p>
               <p className="mt-0.5 text-[10px] text-editor-text-muted dark:text-dark-editor-text-muted">Format Tailwind utilities or complete component source</p>
