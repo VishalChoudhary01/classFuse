@@ -60,7 +60,7 @@ function TestimonialCard({
 }) {
   const name = item.name || "ClassFuse user";
   const message = String(item.content || "");
-  const messageParts = message.match(/^(\\s*)(\\S)([\\s\\S]*)$/);
+  const messageParts = message.match(/^(\s*)(\S)([\s\S]*)$/);
   const attribution = [item.role, item.company].filter(Boolean).join(" · ");
 
   const pointerX = useMotionValue(0);
@@ -271,7 +271,7 @@ function TestimonialCard({
                     delay: reduceMotion ? 0 : 0.08,
                     ease: EASE,
                   }}
-                  className="mr-[0.075em] inline-block origin-bottom font-serif text-[1.72em] font-medium leading-[0.78] tracking-[-0.075em] text-brand-green dark:text-brand-lime"
+                  className="float-left mr-[0.12em] mt-[0.035em] inline-block origin-bottom font-serif text-[2.8em] font-semibold leading-[0.76] tracking-[-0.085em] text-brand-green dark:text-brand-lime"
                 >
                   {messageParts[2]}
                 </motion.span>
