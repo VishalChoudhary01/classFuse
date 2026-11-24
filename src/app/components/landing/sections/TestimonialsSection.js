@@ -159,7 +159,7 @@ function TestimonialCard({
         transformPerspective: 1200,
       }}
       className={
-        "relative isolate flex h-full min-h-[310px] flex-col overflow-hidden touch-pan-y select-none rounded-[12px] border bg-surface-subtle/65 p-4 transition-[border-color,background-color] duration-300 sm:min-h-[326px] sm:p-5 xl:min-h-[340px] xl:p-6 " +
+        "relative isolate flex h-full min-h-[258px] flex-col overflow-hidden touch-pan-y select-none rounded-[10px] border bg-surface-subtle/65 p-4 transition-[border-color,background-color] duration-300 sm:min-h-[272px] sm:p-4 xl:min-h-[280px] xl:p-5 " +
         "[--testimonial-spot:rgba(48,108,39,0.20)] [--testimonial-spot-soft:rgba(48,108,39,0.07)] " +
         "dark:bg-[#101310]/90 dark:backdrop-blur-2xl dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.035),0_18px_55px_rgba(0,0,0,0.3)] " +
         "dark:[--testimonial-spot:rgba(174,210,34,0.22)] dark:[--testimonial-spot-soft:rgba(174,210,34,0.075)] " +
@@ -182,14 +182,14 @@ function TestimonialCard({
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 z-0 h-px bg-linear-to-r from-transparent via-brand-green/55 to-transparent dark:via-white/10"
       />
-      <div className="relative z-10 flex h-full min-h-[278px] flex-col sm:min-h-[292px]">
+      <div className="relative z-10 flex h-full min-h-[230px] flex-col sm:min-h-[244px]">
         <div className="flex items-center justify-between gap-4">
           <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground-subtle dark:text-dark-foreground-subtle">
             APPROVED COMMUNITY NOTE
           </span>
         </div>
 
-        <div className="mt-8 flex flex-1 items-start gap-3 sm:mt-9 sm:gap-5">
+        <div className="mt-6 flex flex-1 items-start gap-3 sm:mt-7 sm:gap-4">
           <motion.span
             aria-hidden="true"
             initial={reduceMotion ? false : { opacity: 0, scale: 0.82, y: 5 }}
@@ -214,8 +214,8 @@ function TestimonialCard({
             className={
               "max-w-[900px] text-pretty font-medium leading-[1.42] tracking-[-0.035em] text-foreground dark:text-dark-foreground sm:leading-[1.38] " +
               (isActive
-                ? "text-[clamp(1.12rem,1.35vw,1.55rem)]"
-                : "text-[clamp(1rem,1.05vw,1.22rem)]")
+                ? "text-[clamp(0.98rem,1.05vw,1.18rem)]"
+                : "text-[clamp(0.9rem,0.92vw,1.04rem)]")
             }
           >
             {messageParts ? (
@@ -249,7 +249,7 @@ function TestimonialCard({
             delay: reduceMotion ? 0 : 0.12,
             ease: EASE,
           }}
-          className="mt-8 flex items-center justify-between gap-4 border-t border-border/90 pt-5 dark:border-dark-border/90 sm:mt-9"
+          className="mt-6 flex items-center justify-between gap-4 border-t border-border/90 pt-4 dark:border-dark-border/90 sm:mt-7"
         >
           <div className="flex min-w-0 items-center gap-3">
             {item.avatarUrl ? (
@@ -258,10 +258,10 @@ function TestimonialCard({
                 alt=""
                 loading="lazy"
                 referrerPolicy="no-referrer"
-                className="size-11 shrink-0 rounded-full border border-border object-cover dark:border-dark-border"
+                className="size-9 shrink-0 rounded-full border border-border object-cover dark:border-dark-border"
               />
             ) : (
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-full border border-brand-green/25 bg-brand-green/[0.08] font-mono text-[11px] font-semibold text-brand-text-green dark:border-brand-lime/25 dark:bg-brand-lime/[0.07] dark:text-brand-lime">
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-full border border-brand-green/25 bg-brand-green/[0.08] font-mono text-[10px] font-semibold text-brand-text-green dark:border-brand-lime/25 dark:bg-brand-lime/[0.07] dark:text-brand-lime">
                 {getInitials(name)}
               </div>
             )}
@@ -458,8 +458,8 @@ export default function TestimonialsSection() {
 
   const gridColumnsClass =
     count >= 3
-      ? "min-[1200px]:grid-cols-3"
-      : "min-[1200px]:grid-cols-2";
+      ? "xl:grid-cols-3"
+      : "xl:grid-cols-2";
 
   const handleHeadingPointerMove = (event) => {
     if (!isFinePointer || reduceMotion || event.pointerType === "touch") return;
@@ -550,11 +550,11 @@ export default function TestimonialsSection() {
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerCancel}
           onClickCapture={handleClickCapture}
-          className="mx-auto mt-9 max-w-[1380px] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-green/50 dark:focus-visible:ring-brand-lime/50 lg:mt-11"
+          className="mx-auto mt-8 max-w-[1200px] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-green/50 dark:focus-visible:ring-brand-lime/50 lg:mt-9"
         >
           <div
             className={
-              "grid grid-cols-1 items-stretch gap-3 sm:gap-4 md:grid-cols-2 min-[1200px]:gap-5 " +
+              "grid grid-cols-1 items-stretch gap-3 sm:grid-cols-2 sm:gap-3 xl:gap-4 " +
               gridColumnsClass
             }
           >
@@ -591,9 +591,9 @@ export default function TestimonialsSection() {
                   className={
                     "min-w-0 h-full " +
                     (placement === "previous"
-                      ? "hidden min-[1200px]:block"
+                      ? "hidden xl:block"
                       : placement === "next"
-                        ? "hidden md:block"
+                        ? "hidden sm:block"
                         : "block")
                   }
                 >
