@@ -126,7 +126,7 @@ export default function Formatter() {
           title:
             currentMode === "component"
               ? "Original component class order preserved"
-              : "Original class order restored",
+              : "Original component class order restored",
           description: "Your source order has been preserved.",
         });
         return;
@@ -138,7 +138,7 @@ export default function Formatter() {
           title:
             currentMode === "component"
               ? "Component source formatted"
-              : "Tailwind classes ordered",
+              : "Component Tailwind classes ordered",
           description: pending.removeDuplicates
             ? result.removedCount > 0
               ? `${result.removedCount} duplicate ${result.removedCount === 1 ? "class" : "classes"} removed.`
@@ -179,7 +179,7 @@ export default function Formatter() {
         title:
           currentMode === "component"
             ? "Component formatting failed"
-            : "Tailwind ordering failed",
+            : "Component formatting failed",
         description: error?.message || "Please try again.",
       });
     },

@@ -246,7 +246,7 @@ export default function OutputEditor({
                     }}
                     className="hidden truncate text-[11px] font-medium text-editor-success sm:block dark:text-dark-editor-success"
                   >
-                    "Formatting component..."
+                    Formatting component...
                   </motion.span>
                 : sortEnabled
                   ? <motion.span
@@ -273,7 +273,7 @@ export default function OutputEditor({
                                 : "duplicates"
                             } removed`
                           : "Ordered · no duplicates found"
-                        : "Tailwind order enabled"}
+                        : "Tailwind order applied"}
                     </motion.span>
                   : <motion.span
                       key="hint"
@@ -378,7 +378,7 @@ export default function OutputEditor({
                 }}
                 className="hidden sm:inline"
               >
-                {isSorting ? "Sorting..." : "Tailwind order"}
+                {isSorting ? "Formatting..." : "Tailwind order"}
               </motion.span>
             </AnimatePresence>
 
