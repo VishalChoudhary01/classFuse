@@ -74,31 +74,6 @@ Error codes:
 
 No partial output is returned after a formatting failure.
 
-### POST /api/format-tailwind
-
-**Access:** Public  
-**Status:** Legacy compatibility endpoint; not the target primary workspace pipeline.
-
-Request:
-
-~~~json
-{
-  "classes": "multiline classes or supported markup",
-  "removeDuplicates": false
-}
-~~~
-
-Success:
-
-~~~json
-{
-  "output": "formatted result",
-  "removedCount": 0
-}
-~~~
-
-The route uses the shared Tailwind service, optional Tailwind ordering, and optional twMerge duplicate/conflict removal. Keep its contract compatible until a separate deprecation decision is made.
-
 ## 3. Authentication
 
 ### GET /api/auth/config
@@ -181,7 +156,7 @@ Accepts:
 }
 ~~~
 
-Compatibility: records without options.mode are treated as legacy Tailwind records. The server validates mode/parser and computes component class counts using the AST parser. The five-record limit is enforced by a unique user/slot index and insert retry, not count-then-insert.
+New workspace saves use options.mode = component and record the selected parser (jsx or tsx) plus Tailwind options. Older records without options.mode remain interpreted as legacy Tailwind records. When restoring those records, the client wraps class-only values in a JSX className example or restores saved markup as source; the original history record is unchanged. The server validates metadata and computes component class counts using the AST parser. The five-record limit is enforced by a unique user/slot index and insert retry, not count-then-insert.
 
 ### GET /api/history/:id
 
@@ -290,7 +265,6 @@ Deletes a testimonial and records an audit event.
 | Route | Methods |
 |---|---|
 | /api/format-component | POST |
-| /api/format-tailwind | POST (legacy) |
 | /api/auth/config | GET |
 | /api/auth/register | POST |
 | /api/auth/forgot-password | POST |
