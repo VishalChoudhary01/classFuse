@@ -60,19 +60,6 @@ export default function InputEditor({
     }, 180);
   };
 
-  const handleSourceDoubleClick = (event) => {
-    if (
-      event.target.closest(
-        "button, [role='button'], .suggest-widget, .monaco-hover, .parameter-hints-widget, .monaco-menu",
-      )
-    ) {
-      return;
-    }
-
-    event.preventDefault();
-    handleClear();
-  };
-
   /* =========================================================
        CLEANUP
     ========================================================= */
@@ -406,17 +393,6 @@ export default function InputEditor({
 
                     lg:min-h-0
                 "
-        role="button"
-        tabIndex={0}
-        aria-label="Source editor. Double-click or press Enter to clear the source."
-        onDoubleClick={handleSourceDoubleClick}
-        onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            handleClear();
-          }
-        }}
-        title="Double-click the source code area to clear it"
       >
         <motion.div
           animate={{
