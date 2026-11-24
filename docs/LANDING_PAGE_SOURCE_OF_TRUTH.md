@@ -760,7 +760,7 @@ Footnote:
 
 ---
 
-# 07 — Testimonials: Developer feedback
+# 07 — Testimonials: Community notes
 
 **Section ID:** `testimonials`  
 **Objective:** Present genuine developer feedback with a premium editorial experience, without manufacturing social proof.
@@ -768,36 +768,40 @@ Footnote:
 ### Content and data contract
 
 - The public `/api/testimonials` endpoint is the only source of displayed testimonial content.
-- Render only records returned by the endpoint (the repository already limits this to approved, consented, non-withdrawn submissions).
+- Render only records returned by the endpoint (approved, consented, non-withdrawn submissions).
 - Never fabricate quotes, names, roles, companies, avatars, ratings, logos, counts or customer claims.
 - Keep the section hidden until the request resolves and when no approved items are returned.
 - Use only attribution fields supplied by the API. If no avatar is supplied, generate initials from the approved display name.
 - Keep attribution consent and moderation rules in the existing API/repository; the landing component must not bypass them.
+- Describe records as published or approved, not "verified", unless identity verification is actually performed.
 
 ### Layout and visual direction
 
-- Use a premium editorial header with a compact section eyebrow and large two-line headline.
-- Feature one testimonial at a time in a wide, quiet quote surface. Let the testimonial copy own the visual hierarchy.
-- Keep the author identity anchored to the bottom edge with avatar/initials, name and optional role/company.
-- Add a narrow control rail for navigation and a restrained progress indicator.
-- Avoid a uniform multi-card grid, fake five-star ratings, oversized decorative quotation marks, heavy shadows and autoplay.
-- On small screens, preserve readable quote measure and place navigation beneath the card.
-- Use the established ClassFuse surface, border and typography tokens in both themes. Give the testimonial card the 12px radius and navigation buttons the 8px radius; keep the author avatar circular.
+- Use a premium editorial header with the compact "Community notes" eyebrow and the two-line headline "A clearer flow, / in developers’ words."
+- Supporting copy explains that these are first-hand notes from developers who have shared how ClassFuse fits into their component workflow.
+- Feature one testimonial at a time in a wide, quiet quote surface. The quote owns the visual hierarchy; keep the author identity anchored to the bottom edge.
+- Use a compact top metadata row ("COMMUNITY NOTE" and "PUBLISHED") and a quiet green top hairline. Avoid oversized decorative quotation marks, heavy shadows, rating stars and dashboard-style framing.
+- Use the established ClassFuse surface, border and typography tokens in both themes. Testimonial surface radius is 12px; navigation controls use 8px; author avatar remains circular.
+- Light theme cursor spotlight uses a more visible, deeper olive/green tint so it does not disappear against the pale surface. Dark theme uses a restrained lime tint with a darker falloff. Both must preserve quote contrast.
+- On small screens, preserve readable quote measure and put navigation beneath the card. Never require hover to discover or operate the carousel.
 
 ### Interaction and motion
 
-- Use a user-controlled, finite carousel with previous/next buttons and direct progress selectors.
-- Support horizontal drag/swipe with a deliberate threshold; do not change slides on small accidental movement.
-- Animate slide changes with a short directional x/opacity transition and a restrained blur resolve. Avoid 3D flips and spring overshoot.
-- Animate the progress rail when the active item changes.
-- Keep navigation controls keyboard accessible with visible focus states and descriptive labels.
-- No autoplay, ticker, scroll-jacking or forced focus.
-- Respect `prefers-reduced-motion`: remove directional movement and blur, retaining a quick opacity/state change.
-- If only one testimonial exists, omit navigation and progress controls while keeping the same editorial composition.
+- Use a user-controlled, finite carousel with previous/next controls and direct progress selectors. There is no autoplay.
+- Previous/next navigation wraps around. Direct selectors jump to the requested record; choose the shortest direction for the card transition.
+- Support horizontal drag/swipe with a deliberate threshold and no momentum overshoot. A small incidental movement must not change slides.
+- Support Left/Right arrow keys when the active slide has keyboard focus. Keep visible focus rings on all navigation controls.
+- Animate slide changes with a short directional x/opacity transition and a restrained blur resolve. Respect reduced motion by removing directional movement and blur, retaining a brief opacity/state change.
+- The active progress segment expands with a restrained spring and uses the green/lime theme accent. The current index is announced politely to assistive technology.
+- On fine-pointer devices only, the active card has a subtle cursor-following radial spotlight, a maximum 1–2 degree spring tilt and a 1–2px hover lift. Pointer exit resets the tilt and fades the spotlight. Do not use per-frame React state updates.
+- The light-theme spotlight must be visibly deeper than the dark-theme tint; do not rely on a low-opacity lime glow over a light surface.
+- The headline has a restrained pointer-following spot and a 2–3px spring movement on its second line. Pointer exit returns it smoothly to rest. This effect is decorative and must not change reading order or text layout.
+- Disable pointer tilt/spotlight when `prefers-reduced-motion` is enabled or when the device does not have a fine pointer. Never animate continuously, auto-advance, force focus or hijack page scrolling.
+- The card remains readable and the carousel fully usable without cursor movement. If only one testimonial exists, omit navigation and progress controls while keeping the same editorial composition.
 
 ### Implementation status
 
-Implemented in `TestimonialsSection.js`. The component fetches the existing public endpoint, hides itself when no approved testimonials exist, supports optional avatar/initials attribution, directional transitions, touch/drag navigation, previous/next controls, direct progress selectors, theme-aware surfaces and reduced-motion behavior. No API, moderation, consent or testimonial records were changed.
+Implemented in `TestimonialsSection.js`. It retains the public approved/consented data endpoint and empty-state omission, optional avatar/initials attribution, one-at-a-time editorial card, direct navigation, directional transitions, drag/swipe, keyboard navigation, theme-aware card/title spotlights, reduced-motion handling and no autoplay. No API, moderation, consent or testimonial records were changed.
 
 ---
 

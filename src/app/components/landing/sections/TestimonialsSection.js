@@ -1,16 +1,24 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "motion/react";
+import { useCallback, useEffect, useState } from "react";
 import SectionTitle from "../../presentation/SectionTitle";
 
 const EASE = [0.22, 1, 0.36, 1];
+const SPRING = { stiffness: 220, damping: 26, mass: 0.55 };
 
 function getInitials(name) {
   return (
     name
       ?.trim()
-      .split(/\s+/)
+      .split(/\\s+/)
       .filter(Boolean)
       .slice(0, 2)
       .map((part) => part[0]?.toUpperCase())
@@ -22,117 +30,240 @@ function ArrowIcon({ direction = "next" }) {
   const isNext = direction === "next";
 
   return (
-    <svg
+    <motion.svg
       viewBox="0 0 20 20"
       fill="none"
       aria-hidden="true"
       className="size-[18px]"
+      whileHover={{ x: isNext ? 2 : -2 }}
+      transition={{ duration: 0.18, ease: EASE }}
     >
-      <motion.path
+      <path
         d={isNext ? "M3.5 10h12m-5-5 5 5-5 5" : "M16.5 10h-12m5-5-5 5 5 5"}
         stroke="currentColor"
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
-        initial={false}
-        whileHover={{ x: isNext ? 2 : -2 }}
-        transition={{ duration: 0.2, ease: EASE }}
       />
-    </svg>
+    </motion.svg>
   );
 }
 
-function TestimonialCard({ item, index, total, reduceMotion, direction }) {
+function TestimonialCard({
+  item,
+  index,
+  total,
+  reduceMotion,
+  direction,
+  isFinePointer,
+  onNavigate,
+}) {
   const name = item.name || "ClassFuse user";
   const attribution = [item.role, item.company].filter(Boolean).join(" · ");
 
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const rotateX = useSpring(
+    useTransform(pointerY, [-0.5, 0.5], [1.35, -1.35]),
+    SPRING,
+  );
+  const rotateY = useSpring(
+    useTransform(pointerX, [-0.5, 0.5], [-1.6, 1.6]),
+    SPRING,
+  );
+  const spotlightBackground = useMotionValue(
+    "radial-gradient(360px circle at 50% 50%, var(--testimonial-spot), transparent 74%)",
+  );
+  const [spotlightVisible, setSpotlightVisible] = useState(false);
+
+  const handlePointerMove = (event) => {
+    if (!isFinePointer || reduceMotion || event.pointerType === "touch") return;
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const x = Math.min(Math.max(event.clientX - rect.left, 0), rect.width);
+    const y = Math.min(Math.max(event.clientY - rect.top, 0), rect.height);
+
+    pointerX.set(x / rect.width - 0.5);
+    pointerY.set(y / rect.height - 0.5);
+    spotlightBackground.set(
+      "radial-gradient(360px circle at " +
+        x +
+        "px " +
+        y +
+        "px, var(--testimonial-spot), transparent 74%)",
+    );
+  };
+
+  const handlePointerEnter = (event) => {
+    if (!isFinePointer || reduceMotion || event.pointerType === "touch") return;
+    setSpotlightVisible(true);
+  };
+
+  const resetPointer = () => {
+    setSpotlightVisible(false);
+    pointerX.set(0);
+    pointerY.set(0);
+  };
+
+  const handleDragEnd = (_, info) => {
+    const movedBy = Math.abs(info.offset.x);
+    const velocity = Math.abs(info.velocity.x);
+    if (movedBy > 68 || velocity > 520) {
+      const movement = movedBy > 68 ? info.offset.x : info.velocity.x;
+      onNavigate(movement < 0 ? 1 : -1);
+    }
+  };
+
+  const handleKeyDown = (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      onNavigate(-1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      onNavigate(1);
+    }
+  };
+
   return (
     <motion.article
-      key={item.id}
+      role="group"
+      aria-roledescription="slide"
+      aria-label={"Testimonial " + (index + 1) + " of " + total}
+      tabIndex={total > 1 ? 0 : undefined}
+      onKeyDown={total > 1 ? handleKeyDown : undefined}
       initial={
         reduceMotion
           ? false
-          : { opacity: 0, x: direction * 34, y: 8, filter: "blur(5px)" }
+          : { opacity: 0, x: direction * 30, y: 8, filter: "blur(4px)" }
       }
       animate={{ opacity: 1, x: 0, y: 0, filter: "blur(0px)" }}
       exit={
         reduceMotion
           ? { opacity: 0 }
-          : { opacity: 0, x: direction * -28, y: -5, filter: "blur(4px)" }
+          : { opacity: 0, x: direction * -24, y: -3, filter: "blur(3px)" }
       }
       transition={{
-        duration: reduceMotion ? 0.12 : 0.48,
+        duration: reduceMotion ? 0.14 : 0.42,
         ease: EASE,
       }}
       drag={total > 1 && !reduceMotion ? "x" : false}
       dragDirectionLock
-      dragElastic={0.12}
-      onDragEnd={(_, info) => {
-        if (Math.abs(info.offset.x) > 65 || Math.abs(info.velocity.x) > 450) {
-          window.dispatchEvent(
-            new CustomEvent("classfuse-testimonial-swipe", {
-              detail: { direction: info.offset.x < 0 ? 1 : -1 },
-            }),
-          );
-        }
+      dragElastic={0.08}
+      dragMomentum={false}
+      onDragEnd={handleDragEnd}
+      onPointerEnter={handlePointerEnter}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetPointer}
+      onPointerCancel={resetPointer}
+      whileHover={isFinePointer && !reduceMotion ? { y: -2 } : undefined}
+      style={{
+        rotateX: reduceMotion ? 0 : rotateX,
+        rotateY: reduceMotion ? 0 : rotateY,
+        transformPerspective: 1200,
       }}
-      className="relative min-h-[290px] cursor-grab touch-pan-y select-none rounded-[12px] border border-border bg-surface-subtle/55 p-5 active:cursor-grabbing dark:border-dark-border dark:bg-dark-surface-subtle/35 sm:min-h-[315px] sm:p-7 lg:p-8"
-      aria-label={`Testimonial ${index + 1} of ${total}`}
+      className={
+        "relative isolate min-h-[330px] overflow-hidden rounded-[12px] border bg-surface-subtle/65 p-5 transition-[border-color,background-color] duration-300 sm:min-h-[360px] sm:p-7 lg:p-9 " +
+        "[--testimonial-spot:rgba(48,108,39,0.22)] dark:[--testimonial-spot:rgba(174,210,34,0.19)] " +
+        (spotlightVisible
+          ? "border-brand-green/45 dark:border-brand-lime/40"
+          : "border-border dark:border-dark-border")
+      }
     >
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-brand-lime/70 to-transparent" />
-      <div className="flex items-center justify-between gap-4">
-        <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground-subtle dark:text-dark-foreground-subtle">
-          DEVELOPER NOTE
-        </span>
-        <span className="font-mono text-[10px] tabular-nums text-foreground-subtle dark:text-dark-foreground-subtle">
-          {String(index + 1).padStart(2, "0")} <span className="px-1 opacity-40">/</span> {String(total).padStart(2, "0")}
-        </span>
-      </div>
-
-      <div className="mt-5 flex min-h-[125px] items-start gap-4 sm:mt-6 sm:min-h-[140px] sm:gap-5">
-        <motion.span
-          aria-hidden="true"
-          initial={reduceMotion ? false : { opacity: 0, scale: 0.7, rotate: -12 }}
-          animate={{ opacity: 1, scale: 1, rotate: 0 }}
-          transition={{ duration: reduceMotion ? 0 : 0.5, delay: reduceMotion ? 0 : 0.08, ease: EASE }}
-          className="hidden shrink-0 font-serif text-[76px] leading-[0.8] text-brand-green/65 dark:text-brand-lime/65 sm:block"
-        >
-          “
-        </motion.span>
-        <p className="max-w-[780px] text-pretty text-[clamp(1.15rem,2vw,1.75rem)] font-medium leading-[1.42] tracking-[-0.035em] text-foreground dark:text-dark-foreground sm:leading-[1.38]">
-          {item.content}
-        </p>
-      </div>
-
-      <div className="mt-6 flex items-center justify-between gap-4 border-t border-border pt-4 dark:border-dark-border sm:mt-7 sm:pt-5">
-        <div className="flex min-w-0 items-center gap-3">
-          {item.avatarUrl ? (
-            <img
-              src={item.avatarUrl}
-              alt=""
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              className="size-11 shrink-0 rounded-full border border-border object-cover dark:border-dark-border"
-            />
-          ) : (
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-full border border-brand-green/20 bg-brand-green/[0.07] font-mono text-[11px] font-semibold text-brand-text-green dark:border-brand-lime/20 dark:bg-brand-lime/[0.06] dark:text-brand-lime">
-              {getInitials(name)}
-            </div>
-          )}
-          <div className="min-w-0">
-            <p className="truncate text-[12px] font-semibold text-foreground dark:text-dark-foreground sm:text-[13px]">
-              {name}
-            </p>
-            {attribution && (
-              <p className="mt-1 truncate text-[10px] text-foreground-muted dark:text-dark-foreground-muted sm:text-[11px]">
-                {attribution}
-              </p>
-            )}
-          </div>
+      <motion.div
+        aria-hidden="true"
+        style={{ background: spotlightBackground }}
+        animate={{ opacity: spotlightVisible ? 1 : 0 }}
+        transition={{ duration: 0.22, ease: EASE }}
+        className="pointer-events-none absolute inset-0 z-0"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-px bg-linear-to-r from-transparent via-brand-green/65 to-transparent dark:via-brand-lime/60"
+      />
+      <div className="relative z-10 flex min-h-[288px] flex-col sm:min-h-[314px]">
+        <div className="flex items-center justify-between gap-4">
+          <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground-subtle dark:text-dark-foreground-subtle">
+            COMMUNITY NOTE
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[9px] font-medium uppercase tracking-[0.13em] text-brand-text-green dark:text-brand-lime">
+            <span className="size-1.5 rounded-full bg-brand-green dark:bg-brand-lime" />
+            PUBLISHED
+          </span>
         </div>
-        <span className="hidden shrink-0 font-mono text-[9px] uppercase tracking-[0.14em] text-foreground-subtle dark:text-dark-foreground-subtle sm:block">
-          VERIFIED SUBMISSION
-        </span>
+
+        <div className="mt-8 flex flex-1 items-start gap-3 sm:mt-9 sm:gap-5">
+          <motion.span
+            aria-hidden="true"
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.82, y: 5 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.36,
+              delay: reduceMotion ? 0 : 0.06,
+              ease: EASE,
+            }}
+            className="hidden shrink-0 font-serif text-[44px] leading-[0.8] text-brand-green/75 dark:text-brand-lime/70 sm:block"
+          >
+            “
+          </motion.span>
+          <motion.p
+            initial={reduceMotion ? false : { opacity: 0, y: 7 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.38,
+              delay: reduceMotion ? 0 : 0.04,
+              ease: EASE,
+            }}
+            className="max-w-[900px] text-pretty text-[clamp(1.2rem,2.2vw,1.9rem)] font-medium leading-[1.42] tracking-[-0.035em] text-foreground dark:text-dark-foreground sm:leading-[1.38]"
+          >
+            {item.content}
+          </motion.p>
+        </div>
+
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: reduceMotion ? 0 : 0.32,
+            delay: reduceMotion ? 0 : 0.12,
+            ease: EASE,
+          }}
+          className="mt-8 flex items-center justify-between gap-4 border-t border-border/90 pt-5 dark:border-dark-border/90 sm:mt-9"
+        >
+          <div className="flex min-w-0 items-center gap-3">
+            {item.avatarUrl ? (
+              <img
+                src={item.avatarUrl}
+                alt=""
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className="size-11 shrink-0 rounded-full border border-border object-cover dark:border-dark-border"
+              />
+            ) : (
+              <div className="flex size-11 shrink-0 items-center justify-center rounded-full border border-brand-green/25 bg-brand-green/[0.08] font-mono text-[11px] font-semibold text-brand-text-green dark:border-brand-lime/25 dark:bg-brand-lime/[0.07] dark:text-brand-lime">
+                {getInitials(name)}
+              </div>
+            )}
+            <div className="min-w-0">
+              <p className="truncate text-[12px] font-semibold text-foreground dark:text-dark-foreground sm:text-[13px]">
+                {name}
+              </p>
+              {attribution && (
+                <p className="mt-1 truncate text-[10px] text-foreground-muted dark:text-dark-foreground-muted sm:text-[11px]">
+                  {attribution}
+                </p>
+              )}
+            </div>
+          </div>
+          <span className="hidden shrink-0 text-right font-mono text-[8px] uppercase leading-4 tracking-[0.13em] text-foreground-subtle dark:text-dark-foreground-subtle sm:block">
+            PUBLISHED WITH
+            <br />
+            PERMISSION
+          </span>
+        </motion.div>
       </div>
     </motion.article>
   );
@@ -143,7 +274,33 @@ export default function TestimonialsSection() {
   const [isLoaded, setIsLoaded] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
-  const reduceMotion = useReducedMotion();
+  const [isFinePointer, setIsFinePointer] = useState(false);
+  const [headingSpotVisible, setHeadingSpotVisible] = useState(false);
+  const reduceMotion = Boolean(useReducedMotion());
+
+  const headingPointerX = useMotionValue(0);
+  const headingPointerY = useMotionValue(0);
+  const headingSpotlight = useMotionValue(
+    "radial-gradient(220px circle at 50% 50%, var(--testimonial-heading-spot), transparent 74%)",
+  );
+  const headingOffsetX = useSpring(
+    useTransform(headingPointerX, [-0.5, 0.5], [-2.2, 2.2]),
+    SPRING,
+  );
+  const headingOffsetY = useSpring(
+    useTransform(headingPointerY, [-0.5, 0.5], [-1.5, 1.5]),
+    SPRING,
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const updatePointerCapability = () => setIsFinePointer(mediaQuery.matches);
+
+    updatePointerCapability();
+    mediaQuery.addEventListener("change", updatePointerCapability);
+
+    return () => mediaQuery.removeEventListener("change", updatePointerCapability);
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -173,25 +330,61 @@ export default function TestimonialsSection() {
   const canNavigate = count > 1;
 
   const goTo = useCallback(
-    (nextIndex) => {
+    (nextIndex, directionHint) => {
       if (!count) return;
-      const normalized = (nextIndex + count) % count;
-      setDirection(normalized >= activeIndex ? 1 : -1);
+
+      const normalized = ((nextIndex % count) + count) % count;
+      if (normalized === activeIndex) return;
+
+      const clockwiseDistance = (normalized - activeIndex + count) % count;
+      const nextDirection =
+        directionHint === 1 || directionHint === -1
+          ? directionHint
+          : clockwiseDistance <= count / 2
+            ? 1
+            : -1;
+
+      setDirection(nextDirection);
       setActiveIndex(normalized);
     },
     [activeIndex, count],
   );
 
-  useEffect(() => {
-    const handleSwipe = (event) => goTo(activeIndex + event.detail.direction);
-    window.addEventListener("classfuse-testimonial-swipe", handleSwipe);
-    return () => window.removeEventListener("classfuse-testimonial-swipe", handleSwipe);
-  }, [activeIndex, goTo]);
-
-  const progress = useMemo(
-    () => (count ? ((activeIndex + 1) / count) * 100 : 0),
-    [activeIndex, count],
+  const handleCardNavigation = useCallback(
+    (step) => goTo(activeIndex + step, step),
+    [activeIndex, goTo],
   );
+
+  const handleHeadingPointerMove = (event) => {
+    if (!isFinePointer || reduceMotion || event.pointerType === "touch") return;
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const x = Math.min(Math.max(event.clientX - rect.left, 0), rect.width);
+    const y = Math.min(Math.max(event.clientY - rect.top, 0), rect.height);
+
+    headingPointerX.set(x / rect.width - 0.5);
+    headingPointerY.set(y / rect.height - 0.5);
+    headingSpotlight.set(
+      "radial-gradient(220px circle at " +
+        x +
+        "px " +
+        y +
+        "px, var(--testimonial-heading-spot), transparent 74%)",
+    );
+  };
+
+  const handleHeadingPointerEnter = (event) => {
+    if (!isFinePointer || reduceMotion || event.pointerType === "touch") return;
+    setHeadingSpotVisible(true);
+  };
+
+  const resetHeadingPointer = () => {
+    setHeadingSpotVisible(false);
+    headingPointerX.set(0);
+    headingPointerY.set(0);
+  };
 
   if (!isLoaded || count === 0) return null;
 
@@ -203,133 +396,180 @@ export default function TestimonialsSection() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-56 top-0 size-[560px] rounded-full bg-brand-lime/[0.035] blur-[150px] dark:bg-brand-lime/[0.025]"
+        className="pointer-events-none absolute -right-56 top-0 size-[560px] rounded-full bg-brand-lime/[0.04] blur-[150px] dark:bg-brand-lime/[0.025]"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-64 bottom-[-28%] size-[460px] rounded-full bg-brand-green/[0.025] blur-[150px] dark:bg-brand-green/[0.025]"
+      />
+
       <div className="relative mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-10 xl:px-14 2xl:px-16">
-        <div className="grid grid-cols-1 gap-7 lg:grid-cols-[0.78fr_1.22fr] lg:items-end lg:gap-16">
+        <div className="grid grid-cols-1 gap-7 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-16">
           <div>
-            <SectionTitle title="Developer feedback" titleNum="07" />
-            <motion.h2
-              id="testimonials-heading"
-              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{ duration: reduceMotion ? 0 : 0.58, ease: EASE }}
-              className="mt-6 max-w-[620px] text-[clamp(2.35rem,4.2vw,4.2rem)] font-semibold leading-[0.99] tracking-[-0.06em] text-foreground dark:text-dark-foreground"
+            <SectionTitle title="Community notes" titleNum="07" />
+            <div
+              onPointerEnter={handleHeadingPointerEnter}
+              onPointerMove={handleHeadingPointerMove}
+              onPointerLeave={resetHeadingPointer}
+              onPointerCancel={resetHeadingPointer}
+              className="relative isolate mt-6 max-w-[660px] [--testimonial-heading-spot:rgba(48,108,39,0.16)] dark:[--testimonial-heading-spot:rgba(174,210,34,0.17)]"
             >
-              A better flow,
-              <span className="block text-foreground-muted dark:text-dark-foreground-muted">
-                told in their words.
-              </span>
-            </motion.h2>
+              <motion.div
+                aria-hidden="true"
+                style={{ background: headingSpotlight }}
+                animate={{ opacity: headingSpotVisible ? 1 : 0 }}
+                transition={{ duration: 0.2, ease: EASE }}
+                className="pointer-events-none absolute -inset-x-5 -inset-y-4 z-0 rounded-[18px]"
+              />
+              <motion.h2
+                id="testimonials-heading"
+                initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ duration: reduceMotion ? 0 : 0.55, ease: EASE }}
+                className="relative z-10 text-[clamp(2.35rem,4.2vw,4.2rem)] font-semibold leading-[0.99] tracking-[-0.06em] text-foreground dark:text-dark-foreground"
+              >
+                A clearer flow,
+                <motion.span
+                  style={{
+                    x: reduceMotion ? 0 : headingOffsetX,
+                    y: reduceMotion ? 0 : headingOffsetY,
+                  }}
+                  className="block text-foreground-muted dark:text-dark-foreground-muted"
+                >
+                  in developers’ words.
+                </motion.span>
+              </motion.h2>
+            </div>
           </div>
 
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: reduceMotion ? 0 : 0.5, delay: reduceMotion ? 0 : 0.08, ease: EASE }}
-            className="flex items-end justify-between gap-5 lg:pb-1"
+            transition={{
+              duration: reduceMotion ? 0 : 0.48,
+              delay: reduceMotion ? 0 : 0.07,
+              ease: EASE,
+            }}
+            className="flex flex-col items-start justify-between gap-4 lg:items-end lg:pb-1"
           >
-            <p className="max-w-[490px] text-[13px] leading-[1.9] text-foreground-muted dark:text-dark-foreground-muted sm:text-[14px]">
-              Notes from developers who have shared their experience using ClassFuse in their component workflow.
+            <p className="max-w-[470px] text-[13px] leading-[1.9] text-foreground-muted dark:text-dark-foreground-muted sm:text-[14px] lg:text-right">
+              First-hand notes from developers who have shared how ClassFuse fits into their component workflow.
             </p>
-            <span className="hidden shrink-0 font-mono text-[9px] uppercase tracking-[0.16em] text-foreground-subtle dark:text-dark-foreground-subtle sm:block">
-              REAL FEEDBACK <span className="text-brand-green dark:text-brand-lime">/</span> NO SCRIPT
+            <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-foreground-subtle dark:text-dark-foreground-subtle">
+              PUBLISHED <span className="px-1 text-brand-green dark:text-brand-lime">/</span> WITH PERMISSION
             </span>
           </motion.div>
         </div>
 
-        <div className="mx-auto mt-8 grid max-w-[1280px] grid-cols-1 gap-6 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_180px] lg:items-stretch lg:gap-8">
-          <div className="min-w-0">
-            <div className="relative overflow-hidden">
-              <AnimatePresence mode="wait" initial={false} custom={direction}>
-                <TestimonialCard
-                  key={activeItem.id}
-                  item={activeItem}
-                  index={activeIndex}
-                  total={count}
-                  reduceMotion={reduceMotion}
-                  direction={direction}
-                />
-              </AnimatePresence>
-            </div>
-
-            {canNavigate && (
-              <div className="mt-5 flex items-center gap-4">
-                <div className="h-[2px] flex-1 overflow-hidden bg-border dark:bg-dark-border">
-                  <motion.div
-                    className="h-full origin-left bg-brand-green dark:bg-brand-lime"
-                    animate={{ scaleX: progress / 100 }}
-                    transition={{ duration: reduceMotion ? 0 : 0.35, ease: EASE }}
-                  />
-                </div>
-                <span className="min-w-[48px] text-right font-mono text-[10px] tabular-nums text-foreground-muted dark:text-dark-foreground-muted">
-                  {String(activeIndex + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
-                </span>
-              </div>
-            )}
+        <div className="mx-auto mt-9 max-w-[1240px] lg:mt-11">
+          <div className="relative">
+            <AnimatePresence mode="wait" initial={false} custom={direction}>
+              <TestimonialCard
+                key={activeItem.id}
+                item={activeItem}
+                index={activeIndex}
+                total={count}
+                reduceMotion={reduceMotion}
+                direction={direction}
+                isFinePointer={isFinePointer}
+                onNavigate={handleCardNavigation}
+              />
+            </AnimatePresence>
           </div>
 
-          <div className="flex flex-row items-center justify-between gap-5 border-t border-border pt-5 dark:border-dark-border lg:flex-col lg:items-stretch lg:justify-between lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0 dark:lg:border-dark-border">
-            <div className="min-w-0">
-              <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-foreground-subtle dark:text-dark-foreground-subtle">
-                THE COMMUNITY
-              </p>
-              <p className="mt-2 text-[13px] font-medium text-foreground dark:text-dark-foreground">
-                {count === 1 ? "One shared perspective" : `${count} shared perspectives`}
-              </p>
-              <p className="mt-1 text-[11px] leading-5 text-foreground-muted dark:text-dark-foreground-muted">
-                Every note is published with approval.
-              </p>
-            </div>
+          {canNavigate && (
+            <div className="mt-5 flex items-center justify-between gap-3 sm:mt-6 sm:gap-5">
+              <motion.button
+                type="button"
+                onClick={() => goTo(activeIndex - 1, -1)}
+                whileHover={reduceMotion ? undefined : { y: -1 }}
+                whileTap={reduceMotion ? undefined : { scale: 0.96 }}
+                transition={{ duration: 0.16, ease: EASE }}
+                aria-label="Previous testimonial"
+                className="group flex size-10 shrink-0 items-center justify-center rounded-[8px] border border-border bg-surface-subtle/55 text-foreground transition-[border-color,background-color,color] duration-200 hover:border-brand-green/45 hover:bg-brand-green/[0.06] dark:border-dark-border dark:bg-dark-surface-subtle/35 dark:text-dark-foreground dark:hover:border-brand-lime/40 dark:hover:bg-brand-lime/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/70 dark:focus-visible:ring-brand-lime/70 sm:size-11"
+              >
+                <ArrowIcon direction="previous" />
+              </motion.button>
 
-            {canNavigate && (
-              <div className="flex shrink-0 items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => goTo(activeIndex - 1)}
-                  aria-label="Previous testimonial"
-                  className="group flex size-11 items-center justify-center rounded-[8px] border border-border text-foreground transition-colors hover:border-brand-green/50 hover:bg-brand-green/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green dark:border-dark-border dark:text-dark-foreground dark:hover:border-brand-lime/50 dark:hover:bg-brand-lime/[0.06] dark:focus-visible:ring-brand-lime"
+              <div className="flex min-w-0 flex-1 items-center justify-center gap-3 sm:gap-5">
+                <span
+                  aria-live="polite"
+                  className="shrink-0 font-mono text-[10px] tabular-nums text-foreground-muted dark:text-dark-foreground-muted"
                 >
-                  <ArrowIcon direction="previous" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => goTo(activeIndex + 1)}
-                  aria-label="Next testimonial"
-                  className="group flex size-11 items-center justify-center rounded-[8px] border border-foreground bg-foreground text-background transition-colors hover:bg-brand-green hover:text-white hover:border-brand-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green dark:border-dark-foreground dark:bg-dark-foreground dark:text-dark-background dark:hover:border-brand-lime dark:hover:bg-brand-lime dark:hover:text-dark-background dark:focus-visible:ring-brand-lime"
+                  <span className="font-semibold text-foreground dark:text-dark-foreground">
+                    {String(activeIndex + 1).padStart(2, "0")}
+                  </span>
+                  <span className="px-1.5 opacity-40">/</span>
+                  {String(count).padStart(2, "0")}
+                </span>
+
+                <div
+                  role="group"
+                  aria-label="Choose testimonial"
+                  className="flex min-w-0 max-w-full items-center gap-1 overflow-x-auto py-1"
                 >
-                  <ArrowIcon />
-                </button>
+                  {items.map((item, index) => {
+                    const isActive = index === activeIndex;
+
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => goTo(index)}
+                        aria-label={"Show testimonial " + (index + 1) + " of " + count}
+                        aria-pressed={isActive}
+                        className="group flex h-7 shrink-0 items-center justify-center rounded-[6px] px-1 outline-none focus-visible:ring-2 focus-visible:ring-brand-green/70 dark:focus-visible:ring-brand-lime/70"
+                      >
+                        <motion.span
+                          initial={false}
+                          animate={{
+                            width: isActive ? 30 : 10,
+                            backgroundColor: isActive
+                              ? "var(--brand-green)"
+                              : "var(--border)",
+                            opacity: isActive ? 1 : 0.85,
+                          }}
+                          transition={{
+                            width: { type: "spring", stiffness: 420, damping: 32 },
+                            backgroundColor: { duration: 0.2 },
+                            opacity: { duration: 0.2 },
+                          }}
+                          className="block h-[3px] rounded-full group-hover:opacity-100"
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
+
+              <motion.button
+                type="button"
+                onClick={() => goTo(activeIndex + 1, 1)}
+                whileHover={reduceMotion ? undefined : { y: -1 }}
+                whileTap={reduceMotion ? undefined : { scale: 0.96 }}
+                transition={{ duration: 0.16, ease: EASE }}
+                aria-label="Next testimonial"
+                className="group flex size-10 shrink-0 items-center justify-center rounded-[8px] border border-foreground bg-foreground text-background transition-[border-color,background-color,color] duration-200 hover:border-brand-green hover:bg-brand-green hover:text-white dark:border-dark-foreground dark:bg-dark-foreground dark:text-dark-background dark:hover:border-brand-lime dark:hover:bg-brand-lime dark:hover:text-dark-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/70 dark:focus-visible:ring-brand-lime/70 sm:size-11"
+              >
+                <ArrowIcon />
+              </motion.button>
+            </div>
+          )}
+
+          <div className="mt-4 flex items-center justify-center gap-2 text-center font-mono text-[8px] uppercase tracking-[0.15em] text-foreground-subtle dark:text-dark-foreground-subtle sm:mt-5">
+            {count > 1 ? (
+              <>
+                <span className="hidden sm:inline">Use arrow keys</span>
+                <span className="hidden opacity-40 sm:inline">·</span>
+                <span>Swipe or drag to explore</span>
+              </>
+            ) : (
+              <span>Shared by the ClassFuse community</span>
             )}
           </div>
         </div>
-
-        {canNavigate && (
-          <div className="mt-8 flex flex-wrap items-center gap-2" aria-label="Choose testimonial">
-            {items.map((item, index) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => goTo(index)}
-                aria-label={`Show testimonial ${index + 1}`}
-                aria-current={index === activeIndex ? "true" : undefined}
-                className="group flex h-8 items-center rounded-[8px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green dark:focus-visible:ring-brand-lime"
-              >
-                <span
-                  className={
-                    "h-[3px] transition-[width,background-color] duration-300 " +
-                    (index === activeIndex
-                      ? "w-9 bg-brand-green dark:bg-brand-lime"
-                      : "w-4 bg-border group-hover:bg-foreground-subtle dark:bg-dark-border dark:group-hover:bg-dark-foreground-subtle")
-                  }
-                />
-              </button>
-            ))}
-          </div>
-        )}
       </div>
     </section>
   );
