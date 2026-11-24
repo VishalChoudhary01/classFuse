@@ -272,9 +272,9 @@ function TestimonialCard({
       }}
       className={
         "relative isolate flex h-full min-h-[258px] flex-col overflow-hidden touch-pan-y select-none rounded-[10px] border bg-surface-subtle/65 p-4 transition-[border-color,background-color] duration-300 sm:min-h-[272px] sm:p-4 xl:min-h-[280px] xl:p-5 " +
-        "[--testimonial-spot:rgba(48,108,39,0.20)] [--testimonial-spot-soft:rgba(48,108,39,0.07)] " +
+        "[--testimonial-spot:rgba(48,108,39,0.11)] [--testimonial-spot-soft:rgba(48,108,39,0.035)] " +
         "dark:bg-[#101310]/90 dark:backdrop-blur-2xl dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.035),0_18px_55px_rgba(0,0,0,0.3)] " +
-        "dark:[--testimonial-spot:rgba(174,210,34,0.22)] dark:[--testimonial-spot-soft:rgba(174,210,34,0.075)] " +
+        "dark:[--testimonial-spot:rgba(174,210,34,0.12)] dark:[--testimonial-spot-soft:rgba(174,210,34,0.04)] " +
         (isActive ? "cursor-default " : "cursor-pointer ") +
         (spotlightVisible
           ? "border-brand-green/40 dark:border-white/15"
