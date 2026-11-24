@@ -88,11 +88,7 @@ function TestimonialCard({
     pointerX.set(x / rect.width - 0.5);
     pointerY.set(y / rect.height - 0.5);
     spotlightBackground.set(
-      "radial-gradient(circle 620px at "
-        x +
-        "px " +
-        y +
-        "px, var(--testimonial-spot) 0%, var(--testimonial-spot-soft) 46%, transparent 88%)",
+      `radial-gradient(circle 620px at ${x}px ${y}px, var(--testimonial-spot) 0%, var(--testimonial-spot-soft) 46%, transparent 88%)`,
     );
   };
 
@@ -180,7 +176,7 @@ function TestimonialCard({
       onPointerMove={handlePointerMove}
       onPointerLeave={resetPointer}
       onPointerCancel={resetPointer}
-      whileHover={isFinePointer && !reduceMotion ? { y: -2 } : undefined>
+      whileHover={isFinePointer && !reduceMotion ? { y: -2 } : undefined}
       style={{
         rotateX: reduceMotion ? 0 : rotateX,
         rotateY: reduceMotion ? 0 : rotateY,
