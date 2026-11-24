@@ -2,7 +2,7 @@
 
 **Repository:** VishalChoudhary01/classFuse  
 **Current focused implementation branch:** feature/landing-page (public landing page)  
-**Last documentation review:** 23 November 2026  
+**Last documentation review:** 25 November 2026  
 **Product:** ClassFuse
 
 ## 1. Product definition
@@ -49,7 +49,7 @@ ClassFuse is one component formatter. JSX and TSX are parser choices, not separa
 | Formatter behavior and safety | [Component formatter specification](./formatter/COMPONENT_FORMATTER_SPEC.md) |
 | HTTP endpoints and contracts | [API reference](./api/API_REFERENCE.md) |
 | Auth.js, MongoDB, collections, and backend security | [Backend architecture](./backend/BACKEND_ARCHITECTURE.md) |
-| Upcoming single-workspace implementation | [Formatter implementation plan](./plans/FORMATTER_SINGLE_WORKSPACE_IMPLEMENTATION_PLAN.md) |
+| Delivered single-workspace implementation record | [Formatter implementation record](./plans/FORMATTER_SINGLE_WORKSPACE_IMPLEMENTATION_PLAN.md) |
 | User history, testimonials, and admin feature plan | [Authentication/history/admin plan](./AUTHENTICATION-HISTORY-ADMIN-IMPLEMENTATION-PLAN.md) |
 
 These documents are separated by responsibility. This file owns cross-product decisions and document hierarchy, not every low-level API or CSS detail.
@@ -152,16 +152,16 @@ There is no active Supabase/PostgreSQL architecture in the current implementatio
 - Preserve existing tests and build gates. Add tests for each new behavior rather than weakening existing checks.
 - Make changes in small phases and verify Node tests, Biome, and the production build before considering a phase complete.
 
-## 10. Next agreed work
+## 10. Formatter implementation status
 
-The next formatter change is to simplify the current dual-mode UI into the single component formatter described in the formatter specification:
+The single component-source workspace is implemented on the formatter integration branch and documented in the [Component formatter specification](./formatter/COMPONENT_FORMATTER_SPEC.md).
 
-1. Remove the Tailwind/Component mode selector and separate Tailwind-only client pipeline.
-2. Keep JSX/TSX as the only parser options in the source editor header.
-3. Keep Tailwind-aware sorting and duplicate removal inside component formatting.
-4. Remove the excessive full-width header and fix the grid's implicit row sizing.
-5. Keep the input and output panels side-by-side on desktop and stacked on smaller screens.
-6. Preserve history, including a clear compatibility strategy for existing Tailwind-only records.
-7. Update brand labels/tagline to describe complete component formatting after the workspace is implemented.
+- The source accepts complete React component/file source; JSX is the default parser and TSX is selected from the compact workspace rail.
+- A TSX source pasted in JSX mode receives an explicit parser-mismatch message without losing its source. Selecting TSX retries the retained source.
+- Tailwind whitespace normalization, optional ordering, and optional conflict removal run inside the complete-source AST pipeline.
+- Parser-specific full-component placeholders demonstrate nested Tailwind classes and Motion props. Mobile uses one native textarea placeholder; desktop uses one Monaco overlay.
+- The source Clear button and double-click shortcut cancel pending formatting and reset output/error/metrics before the source is emptied.
+- New history entries save complete source/output and parser/options. Older Tailwind-only entries remain restorable through a JSX wrapper without mutating the stored record.
+- The standalone /api/format-tailwind route is retired. The component endpoint is the only formatter API used by the workspace.
 
-This is a target for the next implementation phase, not a claim that the UI refactor has already landed.
+Implementation record: [Formatter single-workspace implementation](./plans/FORMATTER_SINGLE_WORKSPACE_IMPLEMENTATION_PLAN.md). The current formatter integration is tracked by [PR #16](https://github.com/VishalChoudhary01/classFuse/pull/16), targeting develop. Main and production are not part of that PR.

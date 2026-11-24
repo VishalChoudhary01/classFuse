@@ -1,271 +1,134 @@
-# Formatter single-workspace implementation plan
+# Formatter single-workspace implementation record
 
-**Status:** Approved plan; implementation not yet complete.  
-**Branch:** feature/admin-page  
-**Scope:** Remove the temporary two-mode formatter UI and make complete JSX/TSX component formatting the single primary workflow.
+**Status:** Implemented on the formatter integration branch; PR #16 targets develop.  
+**Branch:** fix/tsx-parser-output-clear  
+**Last reviewed:** 25 November 2026
 
-## 1. Objective
+This document records the delivered implementation. It supersedes the earlier phase plan that described a dual-mode formatter as the current state.
 
-The component engine is already present in the repository. The next change is a focused product/UI simplification, not a rewrite of the parser or formatter engine.
+## 1. Delivered product behavior
 
-Target:
+ClassFuse has one complete-source formatter. Users paste a complete React component or source file, choose JSX or TSX, and receive the entire formatted source. JSX and TSX are parser selections, not separate formatter modes.
 
-- One complete-source formatter.
-- JSX and TSX parser choice.
-- Tailwind-aware class normalization/order/conflict removal inside JSX.
-- One source editor and one source-preserving output editor.
-- Existing copy, save, history, theme, Motion, responsive, and error behavior preserved.
+The workspace includes:
 
-Do not rebuild the engine or reintroduce a standalone Tailwind mode.
+- A compact top rail with the animated formatter icon and a JSX/TSX segmented selector.
+- A source editor with parser-specific JSX and TSX example placeholders.
+- A complete-source formatted output editor.
+- Optional Tailwind ordering and duplicate/conflict removal within the component formatting pipeline.
+- Copy and authenticated history save actions.
+- Responsive desktop two-column and mobile stacked editor layouts.
 
-## 2. Current code baseline
+The standalone Tailwind-only formatter route and its separate workspace flow are retired.
 
-The current branch still contains a transitional dual-mode client:
+## 2. Parser selection and retry behavior
 
-- FormatterDraftProvider.js stores mode, parser, separate Tailwind and component sort flags.
-- FormatterClient.js branches between normalizeClasses() plus /api/format-tailwind and /api/format-component.
-- The workspace renders a full-width Formatter Mode selector above the editors.
-- InputEditor receives a mode prop and changes label/placeholder by mode.
-- OutputEditor receives a mode prop and has two output renderers.
-- History records can include options.mode and component parser metadata.
-- Older records may have no mode or may be explicit tailwind.
+| Detail | JSX | TSX |
+|---|---|---|
+| Default | Yes | No |
+| Babel plugins | jsx | jsx, typescript |
+| Prettier parser | babel | babel-ts |
+| Monaco language | JavaScript | TypeScript |
+| Monaco model extension | .jsx | .tsx |
 
-The component engine is implemented in:
+The selected parser is controlled in FormatterHeader.js and persisted in FormatterDraftProvider.js.
 
-- src/app/lib/formatter/component-request.js
-- src/app/lib/formatter/component-parser.js
-- src/app/lib/formatter/component-class-normalizer.js
-- src/app/lib/formatter/component-tailwind-sorter.js
-- src/app/lib/formatter/component-source-formatter.js
-- src/app/lib/formatter/tailwind-service.js
-- src/app/api/format-component/route.js
+When TypeScript syntax is pasted while JSX is selected:
 
-## 3. Target user experience
+1. The JSX parser rejects the syntax.
+2. The API tries TSX parsing only to identify the likely parser mismatch.
+3. If valid TSX, the UI shows a specific instruction to select TSX, including source location where available.
+4. The original source remains untouched; no parser is silently switched.
+5. Selecting TSX aborts/invalidate the previous request, clears stale result/error/metrics, keeps the same source, and triggers a fresh formatting request.
 
-### Source editor header
+The format client uses a 300 ms debounce and AbortController cancellation. Request IDs ensure an older response cannot replace a newer result.
 
-Left side:
+## 3. Whole-component formatting pipeline
 
-- Status dot.
-- Label: Source code.
+POST /api/format-component receives:
 
-Right side:
+- code: complete JSX/TSX source.
+- parser: jsx or tsx (defaults to JSX).
+- sortEnabled: optional Tailwind ordering flag.
+- removeDuplicates: optional conflict cleanup flag, effective only when ordering is enabled.
 
-- Segmented parser selector: JSX and TSX.
-- Clear action.
+The API validates input types and parser choice, enforces a 160,000-character source limit and a 512 KiB JSON-body limit, parses with Babel, and returns the whole formatted component. Empty source yields empty output/zero metrics. Parse/format failures return no partial output and do not replace the source.
 
-Do not show a separate card/header that says Formatter mode, Tailwind mode, or Component mode.
+Formatting stages:
 
-### Output editor header
+1. Parse the complete source with the selected Babel parser.
+2. Inspect JSX class and className attributes.
+3. Compact safe static class strings and static portions of template literals.
+4. Optionally order static Tailwind class segments.
+5. Optionally use tailwind-merge to remove conflicting utilities. Conflict precedence is resolved in original source order.
+6. Run Prettier over the complete source (babel for JSX, babel-ts for TSX).
+7. Recompact safe static class values after Prettier, safely compact eligible imports, and parse the final output again.
 
-- Status dot.
-- Label: Formatted output.
-- Processing/success/error feedback.
-- Optional Tailwind ordering control.
-- Optional conflict-removal control when ordering is enabled.
-- Save and Copy actions.
+Dynamic interpolation, conditional values, variables, helper calls, events, hooks, Motion props, spread props, nested JSX, and non-class strings remain source expressions; pasted code is never executed.
 
-The output body must preserve all newlines and indentation. Use a whitespace-preserving pre/code presentation, not the Tailwind word-by-word renderer.
+## 4. Source placeholders
 
-### Layout
+The source editor selects one of two full-component examples based on the selected parser.
 
-Desktop:
+Both examples intentionally show:
 
-- Editor shell fills the available viewport below Navbar.
-- Two columns: source and output.
-- Compact editor headers.
-- No full-width mode toolbar.
-- No unexplained empty row consuming editor height.
+- motion/react imports.
+- Nested JSX and nested motion elements.
+- Multiline Tailwind className attributes to demonstrate the formatter's whitespace normalization.
+- Responsive and dark-mode utilities.
+- Dynamic JSX content and array mapping.
+- Motion properties including initial, animate, whileHover, whileTap, whileInView, viewport, and transition.
 
-Tablet/mobile:
+The JSX placeholder uses JavaScript. The TSX placeholder adds Metric and FeatureCardProps type declarations and typed component props.
 
-- Stack source first, output second.
-- Each editor can grow to a comfortable minimum height.
-- Header controls wrap without overflow.
-- Page scroll works; editor inner scroll must not trap or break Lenis.
+These are placeholders only. The source value remains empty until the user types or pastes code. On mobile, the native textarea placeholder is the sole placeholder. On desktop, the Monaco overlay is the sole placeholder. The overlay is only rendered when the desktop Monaco editor is active, preventing duplicate/overlapping placeholder text on mobile.
 
-## 4. Phase 0 — Re-audit and freeze current component engine
+Implementation: src/app/components/InputEditor.js and src/app/components/CodeEditor/index.js.
 
-- Confirm branch and head.
-- Inspect the current component parser, source formatter, sorter, API, and tests.
-- Do not modify formatter engine code in this phase.
-- Capture current test/build status on the branch.
+## 5. Source cleanup behavior
 
-**Exit gate:** Existing component formatting behavior and API are understood and covered by current tests.
+The source panel exposes a Clear button and a double-click shortcut inside the editable source surface.
 
-## 5. Phase 1 — Simplify draft provider
+Both use the same approximately 180 ms fade/blur transition. Before the source value is emptied, FormatterClient.js invalidates the request ID, aborts the active request, cancels the debounce timer, clears output/class metrics/parse errors/processing state, and resets copy and saved feedback. The input is then set to an empty string after the animation.
 
-Update FormatterDraftProvider.js.
+Double-clicks originating in buttons or Monaco suggestion/hover/parameter-hint/menu surfaces are ignored. The “Double-click source to clear” cue is visible only while source exists and has pointer events disabled. The parser selection and Tailwind preferences are retained when source is cleared.
 
-Remove primary product state that exists only for the old mode split:
+## 6. Saving and legacy history
 
-- mode
-- setMode
-- separate old Tailwind-only sort preferences
+New saves contain the original source, complete formatted output, component mode metadata, parser, Tailwind sorting options, and removed-duplicate count. History remains owner-scoped, requires an authenticated active user, and retains the five-record quota.
 
-Keep:
+Legacy items remain available:
 
-- input
-- parser (JSX default, TSX selectable)
-- sortEnabled (single component-pipeline setting)
-- removeDuplicates (enabled only when sortEnabled)
-- clearDraft
-- stable provider value memoization
+- Existing component history restores source, parser, and options.
+- Class-only Tailwind history restores inside a generated JSX className wrapper.
+- Older markup history restores as source without double-wrapping.
+- A notice describes the conversion; the stored record itself is unchanged.
+- Preview, copy, restore, and delete remain available.
 
-History restore should populate unified options. Legacy Tailwind history is handled in Phase 6, not silently treated as JSX.
+## 7. Relevant implementation files
 
-**Exit gate:** No mode state is needed by the new formatter client; parser and options persist across navigation.
-
-## 6. Phase 2 — Simplify FormatterClient
-
-- Use /api/format-component as the only formatter API called by the primary workspace.
-- Remove normalizeClasses() and sortTailwindClasses() from this client.
-- Remove the old separate Tailwind sorting effect and the mode-dependent output state.
-- Use one formatted output state, one pending state, one error state.
-- Keep the 300ms component request debounce and AbortController cancellation.
-- Clear stale output/metrics when a new input/options request begins.
-- Keep original input on errors.
-- Keep current classCount/removedCount from the component API.
-- Keep history quota fetch, explicit Save, Copy, toast, and cleanup behavior.
-- Formatter remains usable without sign-in; history Save continues to require authentication.
-
-**Exit gate:** Every source input is sent only to the component route, and no plain-input path remains in the primary workspace.
-
-## 7. Phase 3 — Source editor header
-
-Update InputEditor.js:
-
-- Remove mode prop and all Tailwind/Component conditional labels/placeholders.
-- Label the editor Source code.
-- Place JSX/TSX selector inside the existing compact editor header.
-- Keep clear animation and clear button.
-- Keep accessible textarea label.
-- Keep a code-oriented sample placeholder showing imports, a component function, a multiline template-literal className, a dynamic interpolation, and a Motion prop.
-- Keep the header compact on mobile; parser selector and clear action may wrap without creating a separate toolbar row.
-
-**Exit gate:** Parser selection is visible and usable at desktop, tablet, and mobile widths.
-
-## 8. Phase 4 — Output editor
-
-Update OutputEditor.js:
-
-- Remove mode prop and mode-dependent title/description.
-- Use Formatted output as the heading.
-- Keep Tailwind order and duplicate-removal controls as optional component pipeline settings.
-- Show duplicate-removal explanation only while ordering is enabled.
-- Keep processing, success, and error feedback.
-- Keep Save and Copy buttons and saved quota information.
-- Keep code output in whitespace-preserving pre/code presentation.
-- Remove old word-by-word Tailwind output path once no caller needs it.
-- Keep click-to-copy, keyboard copy, selection, and accessible labels.
-
-**Exit gate:** Long JSX/TSX output retains line breaks and can be copied/saved correctly.
-
-## 9. Phase 5 — Fix editor grid and viewport sizing
-
-Update the formatter grid shell in FormatterClient.js and relevant panel sizing in InputEditor/OutputEditor.
-
-- Remove full-width Formatter Mode panel entirely.
-- Remove the layout row that existed only for the mode selector.
-- Define desktop rows explicitly (for example: one minmax(0,1fr) editor row after the page shell, or equivalent based on actual Navbar height).
-- Use min-h-0 on the grid and both editor panels.
-- Use min-w-0 on both columns.
-- Keep two columns only when width can support readable editors.
-- Avoid a fixed large toolbar gap.
-- Source and output panels should fill available space below Navbar, not create an oversized header row.
-- On smaller screens use one column and natural document height with comfortable editor min-heights.
-
-**Exit gate:** At desktop resolution, both editor panels start directly under Navbar and fill the remaining available height without a large empty header. At mobile/tablet, content is readable with no horizontal overflow or nested-scroll trap.
-
-## 10. Phase 6 — History compatibility
-
-Current history data contains:
-
-- options.mode: component plus parser for new component records.
-- options.mode: tailwind for explicit legacy/new Tailwind records.
-- Some older records may have no mode.
-
-The unified workspace cannot silently parse raw Tailwind class text as JSX.
-
-Required compatibility behavior:
-
-1. Continue displaying, previewing, copying, and deleting every historical record exactly as before.
-2. When restoring a component record, restore its source and JSX/TSX parser plus sort/duplicate options.
-3. When restoring a Tailwind-only record, convert the saved class string into a safe JSX sample wrapper, such as a div with an escaped className string. Keep the original saved record unchanged.
-4. Clearly label the action as restoring a Tailwind string into a JSX className example, rather than pretending it was a complete source file.
-5. If the saved record already contains markup with static class/className attributes, avoid double-wrapping; use a safe parser-aware conversion or show the legacy record in history detail with an explicit Copy original action.
-6. Do not change the five-record quota or owner authorization.
-
-Server-side history class metrics must remain AST-derived for component source, and legacy calculation must remain compatible with old records.
-
-**Exit gate:** All old records remain accessible and can be restored/copied/deleted without losing original data.
-
-## 11. Phase 7 — Brand metadata
-
-Update BrandInfo and relevant metadata copy only after the one-workspace UI works:
-
-- Replace badge Tailwind with a concise React/JSX descriptor only if it fits the current compact wordmark line.
-- Replace the old typo-containing tagline with a short component-formatting promise.
-- Avoid claiming TypeScript support beyond TSX parser behavior.
-- Keep logo geometry, wordmark typography, and badge sizing unchanged.
-
-Potential tagline: Messy components in. Clean code out.
-
-Do not redesign the brand or landing page as part of this workspace change.
-
-## 12. Phase 8 — Tests and regression
-
-Required tests:
-
-- JSX and TSX formatting.
-- Template interpolation preservation.
-- Import declaration one-line behavior where safe.
-- Hooks, functions, Motion props, event handlers, spread props, JSX children, comments.
-- Tailwind ordering enabled/disabled.
-- Duplicate/conflict removal enabled/disabled.
-- Error and source-preservation behavior.
-- Debounce cancellation and stale-request prevention.
-- Save/restore in unified state.
-- Legacy Tailwind history restore conversion.
-- Responsive visual checks.
-- Navbar/account menu, theme, Lenis, GeminiBorder, CopyToast, and history unaffected.
-
-Run:
-
-~~~bash
-npm test
-npx biome check src
-npm run build
-~~~
-
-Do not weaken CI scope to make a check pass.
-
-## 13. Phase status
-
-| Phase | Status |
+| Area | File |
 |---|---|
-| Phase 0 — Re-audit current component engine | Complete |
-| Phase 1 — Simplify draft provider | Complete |
-| Phase 2 — Single component API pipeline | In progress |
-| Phase 3 — JSX/TSX source header | Complete |
-| Phase 4 — Unified formatted output | In progress |
-| Phase 5 — Existing layout retained; responsive verification pending | In progress |
-| Phase 6 — Legacy history compatibility | Implemented; regression verification pending | In progress |
-| Phase 7 — Not required for this scope | Deferred |
-| Phase 8 — Tests and regression | Pending |
+| Provider draft state | src/app/Provider/FormatterDraftProvider.js |
+| Formatting request lifecycle and state | src/app/tool/FormatterClient.js |
+| Parser selector | src/app/components/layout/FormatterHeader.js |
+| Source editor, placeholders, clear behavior | src/app/components/InputEditor.js |
+| Formatted output/actions | src/app/components/OutputEditor.js |
+| Mobile textarea / desktop Monaco | src/app/components/CodeEditor/index.js |
+| Parser validation and limits | src/app/lib/formatter/component-request.js |
+| AST parser | src/app/lib/formatter/component-parser.js |
+| Static class normalization | src/app/lib/formatter/component-class-normalizer.js |
+| Tailwind ordering/conflict removal | src/app/lib/formatter/component-tailwind-sorter.js |
+| Complete-source formatting | src/app/lib/formatter/component-source-formatter.js |
+| Tailwind service | src/app/lib/formatter/tailwind-service.js |
+| Public formatter endpoint | src/app/api/format-component/route.js |
+| Legacy history conversion | src/app/history/HistoryClient.js |
+| History API and quota | src/app/api/history/route.js |
 
-The current branch has a working transitional dual-mode implementation and a component formatting backend. Do not mark the single-workspace refactor complete until the phases and exit gates above have been verified.
+## 8. Verification and integration
 
+The JSX/TSX placeholder syntax correction is included in commit ce8113e06348b19320286cd2e0effd8d168d77ee. The associated Vercel preview build reached READY; the build log reported successful compilation, TypeScript step, and static page generation.
 
-## 14. Implementation progress — component-first workspace
+This deployment confirms the Next.js production build for that commit. It does not by itself claim that every automated test or authenticated browser interaction was run. Keep npm test, npx biome check src, and manual source/restore checks as regression gates.
 
-Implemented on `fix/testimonial`:
-- JSX/TSX is the only parser selector; no user-facing formatter mode switch.
-- The draft provider stores one source, parser, component Tailwind-order options, and a legacy-restore notice.
-- Every workspace request formats complete source through `/api/format-component`.
-- Source and formatted output history saves use component metadata.
-- Legacy Tailwind-only history restores into a JSX className sample without changing the saved record.
-- The standalone Tailwind API route is retired.
-- The source placeholder is one shared message; mobile relies on the textarea placeholder and desktop uses Monaco's overlay.
-
-Still required before calling this complete: automated tests, production build, review the API/formatter AST behavior against JSX and TSX examples, verify the history conversion and save/restore flows, and check responsive rendering.
+The implementation branch is integrated through PR #16 into develop; main and production are separate and are not changed by this implementation record.
