@@ -103,6 +103,7 @@ export default function MonacoEditor({
   ariaLabel,
   showLineNumbers,
   path,
+  topInset = 0,
   onMount,
 }) {
   const handleBeforeMount = useCallback((monaco) => {
@@ -183,7 +184,7 @@ export default function MonacoEditor({
     contextmenu: true,
     quickSuggestions: !readOnly,
     suggestOnTriggerCharacters: !readOnly,
-    padding: { top: 12, bottom: 12 },
+    padding: { top: 12 + topInset, bottom: 12 },
     scrollbar: {
       vertical: "auto",
       horizontal: "auto",

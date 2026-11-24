@@ -23,6 +23,7 @@ export default function CodeEditor({
   ariaLabel = "Code editor",
   autoFocus = false,
   onClickCopy,
+  topInset = 0,
   className = "",
 }) {
   const { resolvedTheme } = useTheme();
@@ -267,6 +268,7 @@ export default function CodeEditor({
             autoCorrect="off"
             aria-label={ariaLabel}
             placeholder={placeholder}
+            style={topInset > 0 ? { paddingTop: 12 + topInset } : undefined}
             className="classfuse-scrollbar h-full min-h-[350px] w-full resize-none bg-transparent px-5 py-3 font-mono text-[13.5px] leading-7 tracking-[-0.01em] text-editor-text outline-none selection:bg-brand-lime/20 placeholder:text-editor-text-muted dark:text-dark-editor-text dark:selection:bg-brand-lime/15 dark:placeholder:text-dark-editor-text-muted"
           />
         : isMobile === false
@@ -280,6 +282,7 @@ export default function CodeEditor({
               autoFocus={autoFocus}
               ariaLabel={ariaLabel}
               showLineNumbers={mode === "component"}
+              topInset={topInset}
               onMount={(editor) => {
                 editorRef.current = editor;
               }}

@@ -341,3 +341,11 @@ Current component formatter tests are colocated under src/app/lib/formatter and 
 - The source panel retains its visible Clear button. In component mode, show a small “Double-click to clear” hint immediately to the left of that button when source exists.
 - Double-clicking the Component source header clears the current source using the same short fade/blur transition as the explicit Clear action. Double-clicks originating from buttons must not trigger the header shortcut; Monaco text selection and editing must never be intercepted.
 - Keep the animated formatter icon, parser control, editor panel headers, output processing/actions and existing footer behavior. Do not change formatting requests, parser selection, ordering, duplicate removal, save/copy, history, or toast behavior while refining the workspace layout.
+
+
+### 13.1 Code-surface clear hint
+
+- The “Double-click header to clear” instruction sits as an absolute, top-layer cue inside the upper-left of the component source code surface, not beside the header Clear button.
+- Reserve the same small vertical inset in Monaco and mobile textarea while the cue is visible, so it never obscures the first source line.
+- Keep the cue pointer-events disabled: it is instructional only. Clearing remains bound to the source panel header double-click and the existing Clear button.
+- The output editor and Tailwind text mode do not receive this inset or cue.

@@ -114,7 +114,7 @@ Do not use marketing-heading sizes for editor panels. The primary work area is c
 - Mobile/tablet: stacked panels, source before output.
 - Use explicit grid rows and min-height constraints to prevent implicit rows from consuming the viewport with empty space.
 - Keep each editor header compact; controls should wrap naturally on narrow screens.
-- In the component source header, show a restrained “Double-click to clear” hint to the left of the existing Clear button. Double-clicking the source header triggers the same animated clear action; never capture double-clicks from buttons or Monaco content.
+- Show a small “Double-click header to clear” cue as an absolute top-layer overlay at the upper-left of the component source code surface. Reserve matching editor top inset while visible so the cue does not cover code. Keep the cue pointer-events disabled; clearing remains bound to a double-click on the source panel header or the visible Clear button. Never capture double-clicks from buttons or Monaco content.
 - Internal editor scrolling must not break page scrolling or Lenis behavior.
 
 ### Panel surfaces

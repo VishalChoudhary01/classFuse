@@ -307,21 +307,6 @@ export default function InputEditor({
           </AnimatePresence>
 
           {/* =============================================
-                        DOUBLE-CLICK CLEAR HINT
-                    ============================================= */}
-
-          {mode === "component" && input && (
-            <span
-              role="note"
-              title="Double-click the Component source header to clear the code"
-              className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-[6px] border border-editor-border/80 bg-editor-surface-subtle/80 px-2 text-[9px] font-medium text-editor-text-muted dark:border-dark-editor-border/80 dark:bg-dark-editor-surface-subtle/80 dark:text-dark-editor-text-muted"
-            >
-              <FiMousePointer aria-hidden="true" className="text-[11px]" />
-              <span className="hidden sm:inline">Double-click to clear</span>
-            </span>
-          )}
-
-          {/* =============================================
                         CLEAR
                     ============================================= */}
 
@@ -447,11 +432,25 @@ export default function InputEditor({
           transition={{ duration: 0.16, ease: "easeOut" }}
           className="relative min-h-[350px] w-full flex-1 lg:min-h-0"
         >
+          {mode === "component" && input.trim() && (
+            <motion.div
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.16, ease: "easeOut" }}
+              role="note"
+              className="pointer-events-none absolute left-3 top-2 z-20 inline-flex h-6 items-center gap-1.5 rounded-[6px] border border-editor-border/90 bg-editor-surface/95 px-2 text-[9px] font-medium tracking-[0.01em] text-editor-text-muted shadow-[0_2px_8px_rgba(0,0,0,0.06)] backdrop-blur-sm dark:border-dark-editor-border/90 dark:bg-dark-editor-surface/95 dark:text-dark-editor-text-muted dark:shadow-[0_2px_10px_rgba(0,0,0,0.2)]"
+            >
+              <FiMousePointer aria-hidden="true" className="text-[11px] text-brand-lime-green dark:text-brand-lime" />
+              <span>Double-click header to clear</span>
+            </motion.div>
+          )}
           <CodeEditor
             value={input}
             onChange={setInput}
             mode={mode}
             parser={parser}
+            topInset={mode === "component" && input.trim() ? 30 : 0}
             autoFocus
             ariaLabel={
               mode === "component"
