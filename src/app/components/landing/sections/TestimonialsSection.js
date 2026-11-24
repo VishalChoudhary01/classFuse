@@ -728,7 +728,7 @@ export default function TestimonialsSection() {
           </div>
 
           {canNavigate && (
-            <div className="relative z-30 mt-5 flex items-center justify-between gap-4 px-0.5">
+            <div className="relative z-30 mt-20 flex items-center justify-between gap-4 px-0.5">
               <motion.button
                 type="button"
                 onClick={() => goTo(activeIndex - 1, -1)}
