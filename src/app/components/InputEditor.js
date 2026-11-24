@@ -7,7 +7,7 @@ import { FiMousePointer, FiX } from "react-icons/fi";
 
 import CodeEditor from "./CodeEditor";
 
-const JSX_PLACEHOLDER = \`import { motion } from "motion/react";
+const JSX_PLACEHOLDER = `import { motion } from "motion/react";
 
 const metrics = [
   { label: "Projects shipped", value: "24", detail: "+12% this month" },
@@ -112,9 +112,9 @@ export default function FeatureCard() {
       </div>
     </motion.section>
   );
-}\`;
+}`;
 
-const TSX_PLACEHOLDER = \`import { motion } from "motion/react";
+const TSX_PLACEHOLDER = `import { motion } from "motion/react";
 
 type Metric = {
   label: string;
@@ -229,7 +229,7 @@ export default function FeatureCard({
       </div>
     </motion.section>
   );
-}\`;
+}`;
 
 export default function InputEditor({
   input,
