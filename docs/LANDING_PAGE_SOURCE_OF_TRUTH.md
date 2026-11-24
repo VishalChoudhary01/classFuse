@@ -901,41 +901,50 @@ Do not replace the live data source with fixtures or alter moderation, consent, 
 
 ### Approved FAQ content
 
+The FAQ should follow the questions a developer is likely to ask while evaluating the actual formatter. Keep the sequence deliberate: scope → Tailwind behavior → dynamic values → Motion and preservation → account/history → execution boundary.
+
 **What does ClassFuse format?**
 
-> ClassFuse formats complete JavaScript/JSX and TypeScript/TSX component source. It also applies Tailwind-aware cleanup to supported static class and className values inside the component.
+> ClassFuse formats complete React component source written in JavaScript with JSX or TypeScript with JSX (TSX). It formats the whole source and applies Tailwind-aware processing to supported static class and className values inside the component.
 
-**Is ClassFuse only for HTML class strings?**
+**Is ClassFuse just a Tailwind class sorter?**
 
-> No. The main workflow accepts a complete component or source file. The JSX/TSX parser formats the component source, while Tailwind-aware processing works inside supported static class and className values.
+> No. You paste a complete component or source module, not a detached class string. ClassFuse formats the component source; Tailwind cleanup happens inside supported class and className values.
 
-**Does it support both JSX and TSX?**
+**Are Tailwind sorting and duplicate cleanup automatic?**
 
-> Yes. Choose JSX for JavaScript with JSX or TSX for TypeScript with JSX in the source editor header.
-
-**Will it change my component logic?**
-
-> No. ClassFuse formats source; it does not run or refactor your component. It preserves functions, hooks, props, event handlers, expressions, JSX children and Motion properties.
+> Supported static class values have their whitespace normalized by default, but their utility order is kept. You can turn on Tailwind ordering when you want classes sorted. Duplicate or conflicting utility cleanup is a separate option that works only while ordering is enabled.
 
 **What happens to dynamic class values?**
 
-> Runtime expressions and template interpolations remain intact and in their original order. Safe static portions of a template literal can be normalized independently. Helper calls such as cn() and clsx() are preserved in the current version.
+> Dynamic expressions and template interpolations stay in their original order. Safe static parts of a class template can be normalized independently. Conditional expressions, variables, and helper calls such as cn() or clsx() are preserved rather than evaluated or rewritten.
 
-**Can I sort Tailwind classes?**
+**Does ClassFuse support Motion components?**
 
-> Yes. Tailwind ordering is optional. When it is off, supported class values have their whitespace normalized while their original utility sequence is kept.
+> Yes. Motion elements are formatted as part of the component source, and props such as initial, animate, whileHover, whileTap, whileInView, variants, and transition are preserved. ClassFuse does not run the animations or render a live preview.
 
-**Can it remove duplicate or conflicting utilities?**
+**Will it change my component logic?**
 
-> Yes, when duplicate/conflict cleanup is enabled with Tailwind ordering. This cleanup is not silently applied when sorting is off.
+> No. ClassFuse formats source; it is not a refactoring tool. It preserves functions, hook calls and order, dependency arrays, props, spread attributes, event handlers, expressions, control flow, and JSX children.
 
-**Do I need an account?**
+**Do I need an account, and can I save my formatted source?**
 
-> An active signed-in account is required to open the formatter workspace. Signed-out visitors use the existing sign-in flow and return to /tool after authentication.
+> An active signed-in account is required to open the formatter workspace. After signing in, use Save to keep the original source, formatted output, parser, and formatting options in your private history. Each account can keep up to five saved entries; you can preview, restore, or delete them.
 
 **Does ClassFuse execute or preview my component?**
 
-> No. ClassFuse parses and formats source code only. It does not execute pasted code, mount the component or render a live preview.
+> No. ClassFuse parses and formats source code only. It does not execute pasted code, mount your component, or render a live preview.
+
+### FAQ content rules
+
+- Describe the formatter as a complete JSX/TSX component-source formatter, not a detached HTML/class-string tool.
+- State that class whitespace normalization is automatic for supported static values; Tailwind ordering is optional; conflict cleanup only works when ordering is enabled.
+- Be precise about dynamic values: normalize safe static template segments but do not claim to evaluate or rewrite runtime expressions, conditionals, cn(), or clsx().
+- Name Motion support as source preservation, not animation execution or preview.
+- Explain the workspace sign-in gate and the five-entry private history limit without claiming unlimited storage.
+- Do not promise arbitrary JavaScript/TypeScript project formatting, semantic refactoring, import usage analysis, code generation, or runtime validation.
+- Keep answers concise enough to scan; place technical nuance in the answer rather than adding badges, diagrams, or another feature list.
+- Keep one accordion answer open at a time, retain the first item as the default open item, and preserve the existing keyboard, aria, reduced-motion, theme, and responsive behavior.
 
 ### Layout and visual treatment
 
@@ -1448,10 +1457,10 @@ Do not delete existing section source until the new implementation is integrated
 ### Phase 4 — Testimonials, FAQ, final CTA and footer
 
 - Preserve live approved testimonial fetching and empty-state omission.
-- Refresh FAQ based on actual behavior.
+- Implement the approved ten-question FAQ in FAQ.js without changing the accordion interaction model. Cross-check every answer against the component formatter specification, tool page auth guard, and history quota.
 - Update final conversion section and footer.
 
-**Gate:** Navigation destinations work and no fabricated proof/content is present.
+**Gate:** Navigation destinations work, no fabricated proof/content is present, and the FAQ's ten questions and answers match the live JSX/TSX parser, Tailwind options, preservation behavior, sign-in gate, five-entry history limit, and no-execution boundary.
 
 ### Phase 5 — Responsive, theme and performance refinement
 
