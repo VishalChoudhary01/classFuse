@@ -72,7 +72,7 @@ function TestimonialCard({
     SPRING,
   );
   const spotlightBackground = useMotionValue(
-    "radial-gradient(circle 520px at 50% 50%, var(--testimonial-spot) 0%, var(--testimonial-spot-soft) 42%, transparent 84%)",
+    "radial-gradient(circle 620px at 50% 50%, var(--testimonial-spot) 0%, var(--testimonial-spot-soft) 46%, transparent 88%)",
   );
   const [spotlightVisible, setSpotlightVisible] = useState(false);
 
@@ -88,11 +88,11 @@ function TestimonialCard({
     pointerX.set(x / rect.width - 0.5);
     pointerY.set(y / rect.height - 0.5);
     spotlightBackground.set(
-      "radial-gradient(circle 520px at " +
+      "radial-gradient(circle 620px at "
         x +
         "px " +
         y +
-        "px, var(--testimonial-spot) 0%, var(--testimonial-spot-soft) 42%, transparent 84%)",
+        "px, var(--testimonial-spot) 0%, var(--testimonial-spot-soft) 46%, transparent 88%)",
     );
   };
 
@@ -176,7 +176,11 @@ function TestimonialCard({
       dragElastic={0.08}
       dragMomentum={false}
       onDragEnd={handleDragEnd}
-      whileHover={isFinePointer && !reduceMotion ? { y: -2 } : undefined}
+      onPointerEnter={handlePointerEnter}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetPointer}
+      onPointerCancel={resetPointer}
+      whileHover={isFinePointer && !reduceMotion ? { y: -2 } : undefined>
       style={{
         rotateX: reduceMotion ? 0 : rotateX,
         rotateY: reduceMotion ? 0 : rotateY,
@@ -184,9 +188,9 @@ function TestimonialCard({
       }}
       className={
         "relative isolate min-h-[330px] overflow-hidden touch-pan-y cursor-grab select-none rounded-[12px] border bg-surface-subtle/65 p-5 transition-[border-color,background-color] duration-300 active:cursor-grabbing sm:min-h-[360px] sm:p-7 lg:p-9 " +
-        "[--testimonial-spot:rgba(48,108,39,0.24)] [--testimonial-spot-soft:rgba(48,108,39,0.09)] " +
+        "[--testimonial-spot:rgba(48,108,39,0.32)] [--testimonial-spot-soft:rgba(48,108,39,0.13)] " +
         "dark:bg-black/80 dark:backdrop-blur-2xl dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.025),0_18px_55px_rgba(0,0,0,0.34)] " +
-        "dark:[--testimonial-spot:rgba(174,210,34,0.13)] dark:[--testimonial-spot-soft:rgba(174,210,34,0.045)] " +
+        "dark:[--testimonial-spot:rgba(174,210,34,0.22)] dark:[--testimonial-spot-soft:rgba(174,210,34,0.075)] " +
         (spotlightVisible
           ? "border-brand-green/40 dark:border-white/15"
           : "border-border dark:border-white/10")
@@ -196,7 +200,7 @@ function TestimonialCard({
         aria-hidden="true"
         style={{
           background: spotlightBackground,
-          mixBlendMode: "screen",
+          mixBlendMode: "normal",
         }}
         animate={{ opacity: spotlightVisible ? 1 : 0 }}
         transition={{ duration: 0.2, ease: EASE }}
@@ -289,6 +293,16 @@ export default function TestimonialsSection() {
   const [direction, setDirection] = useState(1);
   const [isFinePointer, setIsFinePointer] = useState(false);
   const reduceMotion = Boolean(useReducedMotion());
+  const headingPointerX = useMotionValue(0);
+  const headingPointerY = useMotionValue(0);
+  const headingOffsetX = useSpring(
+    useTransform(headingPointerX, [-0.5, 0.5], [-2.5, 2.5]),
+    SPRING,
+  );
+  const headingOffsetY = useSpring(
+    useTransform(headingPointerY, [-0.5, 0.5], [-1.8, 1.8]),
+    SPRING,
+  );
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -353,7 +367,20 @@ export default function TestimonialsSection() {
     [activeIndex, goTo],
   );
 
-if (!isLoaded || count === 0) return null;
+  const handleHeadingPointerMove = (event) => {
+    if (!isFinePointer || reduceMotion || event.pointerType === "touch") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    headingPointerX.set((event.clientX - rect.left) / rect.width - 0.5);
+    headingPointerY.set((event.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const resetHeadingPointer = () => {
+    headingPointerX.set(0);
+    headingPointerY.set(0);
+  };
+
+  if (!isLoaded || count === 0) return null;
 
   return (
     <section
@@ -374,7 +401,12 @@ if (!isLoaded || count === 0) return null;
         <div className="grid grid-cols-1 gap-7 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-16">
           <div>
             <SectionTitle title="Community notes" titleNum="07" />
-            <div className="mt-6 max-w-[660px]">
+            <div
+              className="mt-6 max-w-[660px]"
+              onPointerMove={handleHeadingPointerMove}
+              onPointerLeave={resetHeadingPointer}
+              onPointerCancel={resetHeadingPointer}
+            >
               <motion.h2
                 id="testimonials-heading"
                 initial={reduceMotion ? false : { opacity: 0, y: 14 }}
@@ -384,9 +416,15 @@ if (!isLoaded || count === 0) return null;
                 className="relative z-10 text-[clamp(2.35rem,4.2vw,4.2rem)] font-semibold leading-[0.99] tracking-[-0.06em] text-foreground dark:text-dark-foreground"
               >
                 A clearer flow,
-                <span className="block text-foreground-muted dark:text-dark-foreground-muted">
+                <motion.span
+                  style={{
+                    x: reduceMotion ? 0 : headingOffsetX,
+                    y: reduceMotion ? 0 : headingOffsetY,
+                  }}
+                  className="block text-foreground-muted dark:text-dark-foreground-muted"
+                >
                   in developers’ words.
-                </span>
+                </motion.span>
               </motion.h2>
             </div>
           </div>
