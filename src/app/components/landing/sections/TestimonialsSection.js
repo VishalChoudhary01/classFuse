@@ -171,8 +171,8 @@ function TestimonialCard({
       window.clearTimeout(startTimer);
       window.cancelAnimationFrame(animationFrame);
       if (engine) {
-        Composite.clear(engine.world, false);
-        Engine.clear(engine);
+        Matter.Composite.clear(engine.world, false);
+        Matter.Engine.clear(engine);
       }
       physicsRotate.set(0);
     };
@@ -297,9 +297,7 @@ function TestimonialCard({
       <div className="relative z-10 flex h-full min-h-[230px] flex-col sm:min-h-[244px]">
         <div className="flex items-center justify-between gap-4">
           <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground-subtle dark:text-dark-foreground-subtle">
-            {String(item.id || "").startsWith("preview-testimonial-")
-              ? "PREVIEW SAMPLE"
-              : "APPROVED COMMUNITY NOTE"}
+            APPROVED COMMUNITY NOTE
           </span>
         </div>
 
@@ -396,10 +394,9 @@ function TestimonialCard({
   );
 }
 
-export default function TestimonialsSection({ initialItems = [] }) {
-  const hasInitialItems = Array.isArray(initialItems) && initialItems.length > 0;
-  const [items, setItems] = useState(hasInitialItems ? initialItems : []);
-  const [isLoaded, setIsLoaded] = useState(hasInitialItems);
+export default function TestimonialsSection() {
+  const [items, setItems] = useState([]);
+  const [isLoaded, setIsLoaded] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [fallItemId, setFallItemId] = useState(null);
@@ -707,12 +704,12 @@ export default function TestimonialsSection({ initialItems = [] }) {
                     },
                   }}
                   className={
-                    "min-w-0 h-full " +
+                    "relative min-w-0 h-full " +
                     (placement === "previous"
-                      ? "hidden xl:block"
+                      ? "z-0 hidden xl:block"
                       : placement === "next"
-                        ? "hidden sm:block"
-                        : "block")
+                        ? "z-0 hidden sm:block"
+                        : "z-10 block")
                   }
                 >
                   <TestimonialCard
@@ -731,7 +728,7 @@ export default function TestimonialsSection({ initialItems = [] }) {
           </div>
 
           {canNavigate && (
-            <div className="mt-5 flex items-center justify-between gap-4 px-0.5">
+            <div className="relative z-30 mt-5 flex items-center justify-between gap-4 px-0.5">
               <motion.button
                 type="button"
                 onClick={() => goTo(activeIndex - 1, -1)}

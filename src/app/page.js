@@ -12,12 +12,8 @@ import {
   PreservationSection,
 } from "./components/landing/sections";
 import RevealFooter from "./components/layout/RevealFooter";
-import { PREVIEW_TESTIMONIAL_FIXTURES } from "./lib/testimonials/testimonial-preview-fixtures";
 
 export default function Home() {
-  const initialTestimonials =
-    process.env.VERCEL_ENV === "preview" ? PREVIEW_TESTIMONIAL_FIXTURES : [];
-
   return (
     <>
       <main className="relative z-10 bg-background dark:bg-dark-background ">
@@ -35,7 +31,7 @@ export default function Home() {
 
         <TailwindSyntax />
         <PreservationSection />
-        <TestimonialsSection initialItems={initialTestimonials} />
+        <TestimonialsSection />
 
         <FAQ />
 
