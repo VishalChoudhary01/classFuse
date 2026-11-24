@@ -282,9 +282,10 @@ function TestimonialCard({
   );
 }
 
-export default function TestimonialsSection() {
-  const [items, setItems] = useState([]);
-  const [isLoaded, setIsLoaded] = useState(false);
+export default function TestimonialsSection({ initialItems = [] }) {
+  const hasInitialItems = Array.isArray(initialItems) && initialItems.length > 0;
+  const [items, setItems] = useState(hasInitialItems ? initialItems : []);
+  const [isLoaded, setIsLoaded] = useState(hasInitialItems);
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [isFinePointer, setIsFinePointer] = useState(false);
