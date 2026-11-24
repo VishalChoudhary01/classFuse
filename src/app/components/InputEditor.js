@@ -7,51 +7,12 @@ import { FiMousePointer, FiX } from "react-icons/fi";
 
 import CodeEditor from "./CodeEditor";
 
-const COMPONENT_PLACEHOLDER = [
-  "Paste a React component or source file...",
-  "",
-  'import { motion } from "motion/react";',
-  "",
-  "export function Card({ active }) {",
-  "  return (",
-  "    <motion.div",
-  "      className={`",
-  "        relative",
-  "        flex",
-  "        items-center",
-  "        gap-4",
-  "        bg-lime-500",
-  "        rounded-xl",
-  "      `}",
-  "      initial={{ opacity: 0, y: 12 }}",
-  "      animate={{ opacity: 1, y: 0 }}",
-  "    >",
-  "      Component content",
-  "    </motion.div>",
-  "  );",
-  "}",
-].join("\n");
-
-const TAILWIND_PLACEHOLDER = [
-  "Paste Tailwind classes here...",
-  "",
-  "-right-[20%]",
-  "absolute",
-  "top-[8%]",
-  "h-[65vw]",
-  "w-[65vw]",
-  "rounded-full",
-  "bg-red-500",
-  "blur-[80px]",
-  "max-md:-right-[55%]",
-  "[&>span]:text-white",
-].join("\n");
+const SOURCE_PLACEHOLDER = "Paste a complete React component or source file...";
 
 export default function InputEditor({
   input,
   setInput,
   classCount,
-  mode = "tailwind",
   parser = "jsx",
 }) {
   const [isClearing, setIsClearing] = useState(false);
@@ -81,7 +42,6 @@ export default function InputEditor({
 
   const handleSourceDoubleClick = (event) => {
     if (
-      mode !== "component" ||
       event.target.closest(
         "button, [role='button'], .suggest-widget, .monaco-hover, .parameter-hints-widget, .monaco-menu",
       )
@@ -238,7 +198,7 @@ export default function InputEditor({
                             dark:text-dark-editor-text
                         "
           >
-            {mode === "component" ? "Component source" : "Multi-line"}
+            Source code
           </h2>
         </div>
 
@@ -335,7 +295,7 @@ export default function InputEditor({
             transition={{
               duration: 0.15,
             }}
-            aria-label={mode === "component" ? "Clear component source" : "Clear multi-line editor"}
+            aria-label="Clear source code"
             title="Clear editor"
             className="
                             flex
@@ -426,8 +386,8 @@ export default function InputEditor({
 
                     lg:min-h-0
                 "
-        onDoubleClick={mode === "component" ? handleSourceDoubleClick : undefined}
-        title={mode === "component" ? "Double-click the source code area to clear it" : undefined}
+        onDoubleClick={handleSourceDoubleClick}
+        title="Double-click the source code area to clear it"
       >
         <motion.div
           animate={{
@@ -438,7 +398,7 @@ export default function InputEditor({
           transition={{ duration: 0.16, ease: "easeOut" }}
           className="relative min-h-[350px] w-full flex-1 lg:min-h-0"
         >
-          {mode === "component" && input.trim() && (
+          {input.trim() && (
             <motion.div
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
@@ -454,20 +414,11 @@ export default function InputEditor({
           <CodeEditor
             value={input}
             onChange={setInput}
-            mode={mode}
             parser={parser}
-            topInset={mode === "component" && input.trim() ? 30 : 0}
+            topInset={input.trim() ? 30 : 0}
             autoFocus
-            ariaLabel={
-              mode === "component"
-                ? "Component source code"
-                : "Multi-line Tailwind classes"
-            }
-            placeholder={
-              mode === "component"
-                ? COMPONENT_PLACEHOLDER
-                : TAILWIND_PLACEHOLDER
-            }
+            ariaLabel="Complete JSX or TSX component source"
+            placeholder={SOURCE_PLACEHOLDER}
           />
         </motion.div>
       </div>

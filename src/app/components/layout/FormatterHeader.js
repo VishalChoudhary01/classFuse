@@ -9,7 +9,7 @@ const PARSERS = [
   { value: "tsx", label: "TSX" },
 ];
 
-export default function FormatterHeader({ parser, setParser, setMode }) {
+export default function FormatterHeader({ parser, setParser }) {
   const iconRef = useRef(null);
   const [isInteracting, setIsInteracting] = useState(false);
 
@@ -26,7 +26,6 @@ export default function FormatterHeader({ parser, setParser, setMode }) {
 
   const handleParserChange = (value) => {
     setParser(value);
-    setMode("component");
   };
 
   return (

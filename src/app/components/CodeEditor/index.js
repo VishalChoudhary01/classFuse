@@ -16,7 +16,6 @@ const MonacoEditor = dynamic(() => import("./MonacoEditor"), {
 export default function CodeEditor({
   value = "",
   onChange,
-  mode = "component",
   parser = "jsx",
   readOnly = false,
   placeholder = "",
@@ -232,14 +231,8 @@ export default function CodeEditor({
     [onClickCopy, readOnly],
   );
 
-  const language =
-    mode !== "component"
-      ? "plaintext"
-      : parser === "tsx"
-        ? "typescript"
-        : "javascript";
-  const modelExtension =
-    mode !== "component" ? "txt" : parser === "tsx" ? "tsx" : "jsx";
+  const language = parser === "tsx" ? "typescript" : "javascript";
+  const modelExtension = parser === "tsx" ? "tsx" : "jsx";
   const modelPath = `file:///classfuse/${editorId}/source.${modelExtension}`;
   const editorTheme =
     resolvedTheme === "dark" ? "classfuse-dark" : "classfuse-light";
@@ -281,7 +274,7 @@ export default function CodeEditor({
               readOnly={readOnly}
               autoFocus={autoFocus}
               ariaLabel={ariaLabel}
-              showLineNumbers={mode === "component"}
+              showLineNumbers
               topInset={topInset}
               onMount={(editor) => {
                 editorRef.current = editor;
@@ -292,7 +285,7 @@ export default function CodeEditor({
               className="h-full min-h-[350px] w-full animate-pulse bg-editor dark:bg-dark-editor"
             />}
 
-      {!value && placeholder && (
+      {isMobile === false && !value && placeholder && (
         <pre
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-10 m-0 overflow-hidden whitespace-pre-wrap break-words p-5 font-mono text-[13.5px] leading-7 tracking-[-0.01em] text-editor-text-muted/80 select-none dark:text-dark-editor-text-muted/80"

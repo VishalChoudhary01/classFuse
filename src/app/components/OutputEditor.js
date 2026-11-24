@@ -34,7 +34,6 @@ export default function OutputEditor({
   isHistorySaved = false,
   historyQuotaUsed = 0,
   historyQuotaLimit = 5,
-  mode = "tailwind",
   parser = "jsx",
 }) {
   const hasOutput = Boolean(output?.trim());
@@ -98,7 +97,7 @@ export default function OutputEditor({
       kind: "order",
       enabled: nextValue,
       removeDuplicates: nextValue && removeDuplicates,
-      mode,
+      mode: "component",
     });
 
     /*
@@ -133,13 +132,13 @@ export default function OutputEditor({
     onProcessingAction?.({
       kind: "duplicates",
       enabled: nextValue,
-      mode,
+      mode: "component",
     });
   };
 
   return (
     <section
-      aria-labelledby="one-line-editor-title"
+      aria-labelledby="formatted-output-title"
       className={`relative flex h-full min-h-[400px] shrink-0 flex-col overflow-hidden rounded-[10px] border bg-editor transition-colors duration-300 dark:bg-dark-editor lg:min-h-0 ${copied ? ` border-editor-border-success dark:border-dark-editor-border-success ` : ` border-editor-border dark:border-dark-editor-border `}`}
     >
       {/* =====================================================
@@ -192,10 +191,10 @@ export default function OutputEditor({
             {/* TITLE */}
 
             <h2
-              id="one-line-editor-title"
+              id="formatted-output-title"
               className="text-[13px] font-semibold tracking-[-0.01em] text-editor-text dark:text-dark-editor-text"
             >
-              {mode === "component" ? "Formatted component" : "One-line"}
+              Formatted component
             </h2>
           </div>
 
@@ -246,11 +245,7 @@ export default function OutputEditor({
                     }}
                     className="hidden truncate text-[11px] font-medium text-editor-success sm:block dark:text-dark-editor-success"
                   >
-                    {mode === "component"
-                      ? "Formatting component..."
-                      : removeDuplicates
-                        ? "Ordering & removing duplicates..."
-                        : "Applying Tailwind order..."}
+                    "Formatting component..."
                   </motion.span>
                 : sortEnabled
                   ? <motion.span
@@ -586,7 +581,7 @@ export default function OutputEditor({
               duration: 0.15,
             }}
             aria-label={
-              copied ? "Copied to clipboard" : "Copy one-line Tailwind classes"
+              copied ? "Copied to clipboard" : "Copy component source"
             }
             className={`group flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-md border px-2 text-[11px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/20 sm:w-[84px] sm:min-w-[84px] sm:px-3 ${!hasOutput ? ` cursor-not-allowed border-editor-border bg-editor-surface-subtle text-editor-text-muted opacity-60 dark:border-dark-editor-border dark:bg-dark-editor-surface-subtle dark:text-dark-editor-text-muted ` : copied ? ` border-editor-border-success/80 bg-editor-surface-success text-editor-success shadow-[0_1px_3px_rgba(52,118,41,0.08)] dark:border-dark-editor-border-success/80 dark:bg-dark-editor-surface-success dark:text-dark-editor-success ` : ` border-editor-border bg-editor-surface-subtle text-editor-text-muted hover:border-editor-border-success/70 hover:bg-editor-surface hover:text-editor-text hover:shadow-[0_2px_8px_rgba(15,23,42,0.06)] dark:border-dark-editor-border dark:bg-dark-editor-surface-subtle dark:text-dark-editor-text-muted dark:hover:border-dark-editor-border-success/70 dark:hover:bg-dark-editor-surface dark:hover:text-dark-editor-text dark:hover:shadow-[0_2px_10px_rgba(0,0,0,0.22)] `}`}
           >
@@ -757,20 +752,10 @@ export default function OutputEditor({
 
         <CodeEditor
           value={output}
-          mode={mode}
           parser={parser}
           readOnly
           onClickCopy={handleCopy}
-          ariaLabel={
-            mode === "component"
-              ? "Formatted component output. Click to copy all, or drag to select code."
-              : "Formatted Tailwind output. Click to copy all, or drag to select classes."
-          }
-          placeholder={
-            mode === "component"
-              ? "Your formatted component will appear here..."
-              : "Your one-line Tailwind classes will appear here..."
-          }
+          ariaLabel="Formatted component output. Click to copy all, or drag to select code."
         />
       </div>
     </section>
