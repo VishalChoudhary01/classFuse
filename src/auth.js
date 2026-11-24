@@ -11,7 +11,11 @@ import {
 } from "@/app/lib/auth/auth-data";
 import { verifyPassword } from "@/app/lib/auth/passwords";
 import { checkAuthRateLimit } from "@/app/lib/auth/rate-limit";
-import { DATABASE_NAME, getMongoClient } from "@/app/lib/mongodb";
+import {
+  DATABASE_NAME,
+  getConnectedMongoClient,
+  getMongoClient,
+} from "@/app/lib/mongodb";
 
 // ------------------------------------------------------------
 // AUTH PROVIDERS
