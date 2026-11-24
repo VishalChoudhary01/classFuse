@@ -317,7 +317,7 @@ No eval, Function, dynamic import, source execution, or runtime rendering of pas
 - Duplicate removal disabled/enabled and source-order conflict precedence.
 - Final output parses.
 - Idempotency: format(format(source)) === format(source).
-- Existing Tailwind legacy endpoint contract remains unchanged until deprecation.
+- Component formatting is handled only by the whole-source formatter endpoint; the standalone Tailwind-only endpoint is retired.
 
 Current component formatter tests are colocated under src/app/lib/formatter and src/app/api/format-component. Full regression commands are npm test, npx biome check src, and npm run build.
 
@@ -348,4 +348,16 @@ Current component formatter tests are colocated under src/app/lib/formatter and 
 - The “Double-click source to clear” instruction sits as an absolute, top-layer cue inside the upper-left of the component source code surface, not beside the header Clear button.
 - Reserve the same small vertical inset in Monaco and mobile textarea while the cue is visible, so it never obscures the first source line.
 - Keep the cue pointer-events disabled: it is instructional only. Clearing is bound to a double-click anywhere in the editable source code area and to the existing Clear button; the panel header is not a shortcut target.
-- The output editor and Tailwind text mode do not receive this inset or cue.
+- The output editor does not receive this inset or cue; the workspace no longer has a standalone Tailwind text mode.
+
+
+## 14. Component-first workspace implementation
+
+The formatter workspace has one source contract: complete React component/file source. The JSX/TSX selector controls the parser, not a separate editor mode.
+
+- Every format request posts the complete source to `/api/format-component`.
+- Tailwind ordering and duplicate/conflict resolution are options within the component AST pass.
+- The standalone `/api/format-tailwind` route and its workspace pipeline are retired.
+- Source and formatted output are saved as complete source strings with parser and component formatting options.
+- Legacy history entries remain viewable and are not rewritten. Restoring an older class-only Tailwind entry wraps its class string in a JSX component; older markup entries are restored as source and produce a notice.
+- The source editor uses one generic component-source placeholder. Mobile uses the textarea's native placeholder; desktop uses the Monaco overlay only, preventing a duplicate placeholder.
