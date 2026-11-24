@@ -57,7 +57,7 @@ function TestimonialCard({
   reduceMotion,
   isFinePointer,
   isActive,
-  fallToken,
+  fallOnSwipe,
   onActivate,
 }) {
   const name = item.name || "ClassFuse user";
@@ -86,7 +86,7 @@ function TestimonialCard({
   useEffect(() => {
     // The active card only falls after a real swipe. It stays still on first
     // render and when navigation is triggered with arrows or the keyboard.
-    if (!isActive || !fallToken || reduceMotion) {
+    if (!isActive || !fallOnSwipe || reduceMotion) {
       physicsRotate.set(0);
       return undefined;
     }
@@ -391,7 +391,7 @@ export default function TestimonialsSection({ initialItems = [] }) {
   const [isLoaded, setIsLoaded] = useState(hasInitialItems);
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
-  const [fallToken, setFallToken] = useState(0);
+  const [fallItemId, setFallItemId] = useState(null);
   const [isFinePointer, setIsFinePointer] = useState(false);
   const swipeStartRef = useRef(null);
   const suppressClickRef = useRef(false);
@@ -460,6 +460,7 @@ export default function TestimonialsSection({ initialItems = [] }) {
             : -1;
 
       setDirection(nextDirection);
+      setFallItemId(null);
       setActiveIndex(normalized);
     },
     [activeIndex, count],
@@ -498,8 +499,10 @@ export default function TestimonialsSection({ initialItems = [] }) {
     window.setTimeout(() => {
       suppressClickRef.current = false;
     }, 0);
-    setFallToken((token) => token + 1);
-    handleCardNavigation(deltaX < 0 ? 1 : -1);
+    const swipeStep = deltaX < 0 ? 1 : -1;
+    const nextIndex = (activeIndex + swipeStep + count) % count;
+    setFallItemId(items[nextIndex]?.id || null);
+    handleCardNavigation(swipeStep);
   };
 
   const handlePointerCancel = () => {
@@ -710,7 +713,7 @@ export default function TestimonialsSection({ initialItems = [] }) {
                     reduceMotion={reduceMotion}
                     isFinePointer={isFinePointer}
                     isActive={placement === "active"}
-                    fallToken={fallToken}
+                    fallOnSwipe={fallItemId === item.id}
                     onActivate={() => goTo(index)}
                   />
                 </motion.div>
