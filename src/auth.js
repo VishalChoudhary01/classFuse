@@ -169,7 +169,7 @@ providers.push(
 // ------------------------------------------------------------
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  adapter: MongoDBAdapter(getMongoClient, {
+  adapter: MongoDBAdapter(getConnectedMongoClient, {
     databaseName: DATABASE_NAME,
     // The client is cached and shared across warm serverless invocations.
     // Never let an adapter operation close that shared connection.

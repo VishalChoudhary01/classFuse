@@ -14,16 +14,17 @@ function getMongoUri() {
 }
 
 /*
- * Keep one connected client per warm serverless instance.
- *
- * A failed initial MongoDB connection closes the driver's topology. Do not
- * leave that failed client in globalThis: doing so makes every later request
- * reuse a permanently closed topology and fail with MongoTopologyClosedError.
- *
- * Share the connection promise so concurrent requests cannot race multiple
- * connection attempts against the same client.
+ * Keep one client per warm serverless instance. The synchronous getter is
+ * retained for existing API routes that use getMongoClient().db(...).
  */
-function createMongoClient(uri) {
+function getMongoEntry() {
+  const uri = getMongoUri();
+  const cached = globalForMongo[MONGO_CACHE_KEY];
+
+  if (cached?.uri === uri && cached?.client) {
+    return cached;
+  }
+
   const client = new MongoClient(uri, {
     maxPoolSize: 10,
     minPoolSize: 0,
@@ -33,56 +34,56 @@ function createMongoClient(uri) {
     appName: "ClassFuse",
   });
 
-  const entry = {
-    uri,
-    client,
-    promise: null,
-  };
+  const entry = { uri, client, promise: null };
 
-  // If the driver closes this topology after a later network failure, remove
-  // only this exact cache entry. The next request will create a fresh client.
+  // If MongoDB closes this topology after a network failure, discard this
+  // exact cache entry so the next request can create a fresh client.
   client.on("topologyClosed", () => {
     if (globalForMongo[MONGO_CACHE_KEY] === entry) {
       delete globalForMongo[MONGO_CACHE_KEY];
     }
   });
 
-  entry.promise = Promise.resolve()
-    .then(() => client.connect())
-    .then(() => client)
-    .catch(async (error) => {
-      if (globalForMongo[MONGO_CACHE_KEY] === entry) {
-        delete globalForMongo[MONGO_CACHE_KEY];
-      }
-
-      // A failed connect closes the topology. Dispose this failed client so
-      // it cannot be reused, while preserving the original connection error.
-      await client.close().catch(() => {});
-      throw error;
-    });
-
   globalForMongo[MONGO_CACHE_KEY] = entry;
-  return entry.promise;
+  return entry;
 }
 
 /**
- * Returns a shared, connected MongoDB client. When a connection attempt fails,
- * its cache entry is discarded so a later request can retry with a fresh client.
+ * Synchronous client access for existing database routes.
+ * The MongoDB driver connects lazily when an operation is first executed.
  */
 export function getMongoClient() {
-  const uri = getMongoUri();
-  const cached = globalForMongo[MONGO_CACHE_KEY];
+  return getMongoEntry().client;
+}
 
-  if (cached?.uri === uri && cached?.promise) {
-    return cached.promise;
+/**
+ * Auth.js adapter uses a shared connection promise so concurrent sign-in
+ * requests do not race multiple connect() calls. A failed connection is
+ * removed from the global cache, allowing a later request to retry cleanly.
+ */
+export function getConnectedMongoClient() {
+  const entry = getMongoEntry();
+
+  if (!entry.promise) {
+    entry.promise = entry.client
+      .connect()
+      .then(() => entry.client)
+      .catch(async (error) => {
+        if (globalForMongo[MONGO_CACHE_KEY] === entry) {
+          delete globalForMongo[MONGO_CACHE_KEY];
+        }
+
+        await entry.client.close().catch(() => {});
+        throw error;
+      });
   }
 
-  return createMongoClient(uri);
+  return entry.promise;
 }
 
 export const DATABASE_NAME = process.env.MONGODB_DB?.trim() || "classfuse";
 
 export async function getDb() {
-  const client = await getMongoClient();
+  const client = await getConnectedMongoClient();
   return client.db(DATABASE_NAME);
 }
