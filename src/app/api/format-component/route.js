@@ -3,6 +3,7 @@ import {
   validateComponentFormatPayload,
 } from "../../lib/formatter/component-request.js";
 import { formatComponentSource } from "../../lib/formatter/component-source-formatter.js";
+import { parseComponentSource } from "../../lib/formatter/component-parser.js";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -124,11 +125,24 @@ export async function POST(request) {
       const column = Number.isInteger(error.loc?.column)
         ? error.loc.column + 1
         : undefined;
+      let message =
+        "The component source could not be parsed. Check the JSX/TSX syntax and try again.";
+
+      // Do not silently change parser modes. Instead, recognize valid TSX
+      // pasted while JSX is selected and tell the user how to proceed.
+      if (parser === "jsx") {
+        try {
+          parseComponentSource(code, "tsx");
+          message =
+            "This source contains TypeScript syntax. Select the TSX parser and try again.";
+        } catch {
+          // Keep the normal JSX syntax error when the source is not valid TSX.
+        }
+      }
 
       return createErrorResponse({
         code: "INVALID_COMPONENT_SYNTAX",
-        error:
-          "The component source could not be parsed. Check the JSX/TSX syntax and try again.",
+        error: message,
         status: 422,
         line,
         column,

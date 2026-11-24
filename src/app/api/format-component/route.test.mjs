@@ -81,6 +81,28 @@ test("formats TSX when the TSX parser is explicitly selected", async () => {
   assert.ok(result.output.includes("children: ReactNode"));
 });
 
+test("explains when TypeScript source is submitted with the JSX parser", async () => {
+  const response = await POST(
+    createRequest({
+      parser: "jsx",
+      code: [
+        'import React, { useState } from "react";',
+        "type Props = { label: string };",
+        "export default function Card({ label }: Props): React.JSX.Element {",
+        "  const [value, setValue] = useState<string>(label);",
+        "  return <button onClick={() => setValue(label)}>{value}</button>;",
+        "}",
+      ].join("\n"),
+    }),
+  );
+  const result = await response.json();
+
+  assert.equal(response.status, 422);
+  assert.equal(result.code, "INVALID_COMPONENT_SYNTAX");
+  assert.match(result.error, /Select the TSX parser/);
+  assert.equal(Object.hasOwn(result, "output"), false);
+});
+
 test("returns a useful parser error and location for invalid source", async () => {
   const response = await POST(
     createRequest({

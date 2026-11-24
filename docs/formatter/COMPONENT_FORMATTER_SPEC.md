@@ -21,6 +21,15 @@ It is not a standalone JavaScript optimizer, refactoring tool, unused-import rem
 - The formatter accepts the full source string and parser choice.
 - The current endpoint limits request bytes to 512 KiB and source length to 160,000 characters.
 
+### 2.1 Monaco editor language models
+
+- Component JSX source uses a dedicated Monaco `.jsx` model and the JavaScript language service.
+- Component TSX source uses a dedicated Monaco `.tsx` model and the TypeScript language service. The model extension is required so TypeScript parses JSX syntax as TSX.
+- Configure the JavaScript and TypeScript language services with the React JSX emit mode.
+- Pasted source is not a full project workspace. Keep Monaco syntax diagnostics enabled, but disable semantic project diagnostics that produce false missing-module or missing-React-type errors without the user's dependency declarations and `tsconfig`.
+- The server-side Babel parser remains authoritative. JSX selection accepts JavaScript + JSX; TSX selection accepts TypeScript + JSX. Never silently switch parser modes.
+- When source parses as TSX but JSX is selected, explain that the user should select TSX rather than showing only a generic parse failure.
+
 ## 3. Core pipeline
 
 ~~~text

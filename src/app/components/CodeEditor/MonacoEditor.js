@@ -102,11 +102,39 @@ export default function MonacoEditor({
   autoFocus,
   ariaLabel,
   showLineNumbers,
+  path,
   onMount,
 }) {
   const handleBeforeMount = useCallback((monaco) => {
     monaco.editor.defineTheme("classfuse-light", LIGHT_THEME);
     monaco.editor.defineTheme("classfuse-dark", DARK_THEME);
+
+    // These editors contain isolated pasted source, not a full project with
+    // React's installed declaration files or the user's tsconfig. Keep
+    // parser/syntax diagnostics, but suppress misleading project-type errors
+    // such as "Cannot find module 'react'" and missing React.JSX declarations.
+    const typescript = monaco.languages.typescript;
+    const compilerOptions = {
+      allowNonTsExtensions: true,
+      allowJs: true,
+      checkJs: false,
+      jsx: typescript.JsxEmit.ReactJSX,
+      target: typescript.ScriptTarget.ESNext,
+      module: typescript.ModuleKind.ESNext,
+      noEmit: true,
+      esModuleInterop: true,
+      allowSyntheticDefaultImports: true,
+    };
+    const diagnosticsOptions = {
+      noSemanticValidation: true,
+      noSyntaxValidation: false,
+      noSuggestionDiagnostics: true,
+    };
+
+    typescript.javascriptDefaults.setCompilerOptions(compilerOptions);
+    typescript.javascriptDefaults.setDiagnosticsOptions(diagnosticsOptions);
+    typescript.typescriptDefaults.setCompilerOptions(compilerOptions);
+    typescript.typescriptDefaults.setDiagnosticsOptions(diagnosticsOptions);
   }, []);
 
   const handleMount = useCallback(
@@ -170,6 +198,7 @@ export default function MonacoEditor({
       width="100%"
       height="100%"
       language={language}
+      path={path}
       theme={theme}
       value={value}
       onChange={(nextValue) => onChange?.(nextValue ?? "")}

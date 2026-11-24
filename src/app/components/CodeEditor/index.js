@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useTheme } from "next-themes";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 
 const MonacoEditor = dynamic(() => import("./MonacoEditor"), {
   ssr: false,
@@ -26,6 +26,7 @@ export default function CodeEditor({
   className = "",
 }) {
   const { resolvedTheme } = useTheme();
+  const editorId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const [isMobile, setIsMobile] = useState(null);
   const editorRef = useRef(null);
   const textareaRef = useRef(null);
@@ -236,6 +237,9 @@ export default function CodeEditor({
       : parser === "tsx"
         ? "typescript"
         : "javascript";
+  const modelExtension =
+    mode !== "component" ? "txt" : parser === "tsx" ? "tsx" : "jsx";
+  const modelPath = `file:///classfuse/${editorId}/source.${modelExtension}`;
   const editorTheme =
     resolvedTheme === "dark" ? "classfuse-dark" : "classfuse-light";
 
@@ -270,6 +274,7 @@ export default function CodeEditor({
               value={value}
               onChange={onChange}
               language={language}
+              path={modelPath}
               theme={editorTheme}
               readOnly={readOnly}
               autoFocus={autoFocus}
