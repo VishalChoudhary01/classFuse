@@ -36,6 +36,7 @@ export default function OutputEditor({
   historyQuotaLimit = 5,
   parser = "jsx",
 }) {
+  const mode = "component";
   const hasOutput = Boolean(output?.trim());
   const sortIconRef = useRef(null);
   const [sortButtonHovered, setSortButtonHovered] = useState(false);
