@@ -32,7 +32,8 @@
     "tailwind-merge": "^3.6.0",
     "@babel/parser": "7.29.8",
     "@monaco-editor/react": "4.7.0",
-    "monaco-editor": "0.57.0"
+    "monaco-editor": "0.57.0",
+    "matter-js": "^0.20.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.2.0",

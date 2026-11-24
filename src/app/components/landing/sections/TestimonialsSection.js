@@ -1,5 +1,6 @@
 "use client";
 
+import Matter from "matter-js";
 import {
   AnimatePresence,
   motion,
@@ -63,16 +64,100 @@ function TestimonialCard({
   const messageParts = message.match(/^(\s*)(\S)([\s\S]*)$/);
   const attribution = [item.role, item.company].filter(Boolean).join(" · ");
 
+  const cardRef = useRef(null);
+  const physicsRotate = useMotionValue(0);
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const rotateX = useSpring(
-    useTransform(pointerY, [-0.5, 0.5], [1.35, -1.35]),
-    SPRING,
+    useTransform(pointerY, [-0.5, 0.5], isActive ? [5.2, -5.2] : [0, 0]),
+    { stiffness: 190, damping: 24, mass: 0.62 },
   );
   const rotateY = useSpring(
-    useTransform(pointerX, [-0.5, 0.5], [-1.6, 1.6]),
-    SPRING,
+    useTransform(pointerX, [-0.5, 0.5], isActive ? [-7.5, 7.5] : [0, 0]),
+    { stiffness: 190, damping: 24, mass: 0.62 },
   );
+
+  useEffect(() => {
+    if (!isActive || reduceMotion) {
+      physicsRotate.set(0);
+      return undefined;
+    }
+
+    const element = cardRef.current;
+    if (!element) return undefined;
+
+    const { width, height } = element.getBoundingClientRect();
+    if (!width || !height) return undefined;
+
+    const { Bodies, Body, Composite, Constraint, Engine } = Matter;
+    const engine = Engine.create({ enableSleeping: true });
+    engine.gravity.x = 0;
+    engine.gravity.y = 1;
+    engine.gravity.scale = 0.012;
+    engine.positionIterations = 8;
+    engine.velocityIterations = 6;
+
+    const body = Bodies.rectangle(
+      width / 2,
+      -height / 2,
+      width,
+      height,
+      {
+        density: 0.0012,
+        friction: 0.85,
+        frictionAir: 0.14,
+        restitution: 0,
+        slop: 0.01,
+      },
+    );
+
+    // Pin the lower-left corner so gravity makes the active card topple
+    // clockwise, while the card itself remains in its carousel slot.
+    const pivot = Constraint.create({
+      pointA: { x: 0, y: 0 },
+      bodyB: body,
+      pointB: { x: -width / 2, y: height / 2 },
+      length: 0,
+      stiffness: 1,
+      damping: 0.16,
+    });
+
+    Composite.add(engine.world, [body, pivot]);
+    Body.setAngularVelocity(body, 0.018);
+
+    let animationFrame = 0;
+    let frameCount = 0;
+    const landingAngle = 0.105;
+    const maxFrames = 42;
+
+    const stepPhysics = () => {
+      Engine.update(engine, 1000 / 60);
+      frameCount += 1;
+
+      const angle = Math.max(0, body.angle);
+
+      if (angle >= landingAngle || frameCount >= maxFrames) {
+        Body.setAngle(body, landingAngle);
+        Body.setAngularVelocity(body, 0);
+        Body.setVelocity(body, { x: 0, y: 0 });
+        Body.setStatic(body, true);
+        physicsRotate.set((landingAngle * 180) / Math.PI);
+        return;
+      }
+
+      physicsRotate.set((angle * 180) / Math.PI);
+      animationFrame = window.requestAnimationFrame(stepPhysics);
+    };
+
+    animationFrame = window.requestAnimationFrame(stepPhysics);
+
+    return () => {
+      window.cancelAnimationFrame(animationFrame);
+      Composite.clear(engine.world, false);
+      Engine.clear(engine);
+      physicsRotate.set(0);
+    };
+  }, [isActive, reduceMotion, physicsRotate]);
 
   // The spotlight follows the pointer through springs instead of snapping
   // between mouse events, while its opacity eases in and out independently.
@@ -94,7 +179,7 @@ function TestimonialCard({
   const spotlightBackground = useTransform(
     [spotlightX, spotlightY],
     ([x, y]) =>
-      `radial-gradient(circle 620px at ${x}px ${y}px, var(--testimonial-spot) 0%, var(--testimonial-spot-soft) 46%, transparent 88%)`,
+      `radial-gradient(circle 245px at ${x}px ${y}px, var(--testimonial-spot) 0%, var(--testimonial-spot-soft) 46%, transparent 88%)`,
   );
   const [spotlightVisible, setSpotlightVisible] = useState(false);
 
@@ -107,8 +192,13 @@ function TestimonialCard({
     const x = Math.min(Math.max(event.clientX - rect.left, 0), rect.width);
     const y = Math.min(Math.max(event.clientY - rect.top, 0), rect.height);
 
-    pointerX.set(x / rect.width - 0.5);
-    pointerY.set(y / rect.height - 0.5);
+    if (isActive) {
+      pointerX.set(x / rect.width - 0.5);
+      pointerY.set(y / rect.height - 0.5);
+    } else {
+      pointerX.set(0);
+      pointerY.set(0);
+    }
     spotlightX.set(x);
     spotlightY.set(y);
   };
@@ -137,6 +227,7 @@ function TestimonialCard({
 
   return (
     <motion.article
+      ref={cardRef}
       role={isActive ? "group" : "button"}
       aria-roledescription={isActive ? "slide" : undefined}
       aria-label={
@@ -154,8 +245,10 @@ function TestimonialCard({
       onPointerCancel={resetPointer}
       whileHover={isFinePointer && !reduceMotion ? { y: -2 } : undefined}
       style={{
-        rotateX: reduceMotion ? 0 : rotateX,
-        rotateY: reduceMotion ? 0 : rotateY,
+        rotate: isActive && !reduceMotion ? physicsRotate : 0,
+        rotateX: isActive && !reduceMotion ? rotateX : 0,
+        rotateY: isActive && !reduceMotion ? rotateY : 0,
+        transformOrigin: "0% 100%",
         transformPerspective: 1200,
       }}
       className={
@@ -185,7 +278,9 @@ function TestimonialCard({
       <div className="relative z-10 flex h-full min-h-[230px] flex-col sm:min-h-[244px]">
         <div className="flex items-center justify-between gap-4">
           <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground-subtle dark:text-dark-foreground-subtle">
-            APPROVED COMMUNITY NOTE
+            {String(item.id || "").startsWith("preview-testimonial-")
+              ? "PREVIEW SAMPLE"
+              : "APPROVED COMMUNITY NOTE"}
           </span>
         </div>
 
@@ -555,7 +650,7 @@ export default function TestimonialsSection({ initialItems = [] }) {
         >
           <div
             className={
-              "grid grid-cols-1 items-stretch gap-3 sm:grid-cols-2 sm:gap-3 xl:gap-4 " +
+              "grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 sm:gap-6 xl:gap-7 " +
               gridColumnsClass
             }
           >
@@ -613,15 +708,15 @@ export default function TestimonialsSection({ initialItems = [] }) {
           </div>
 
           {canNavigate && (
-            <div className="mt-3 flex items-center justify-between gap-3 rounded-[10px] border border-border/80 bg-surface-subtle/40 px-3 py-2.5 dark:border-white/10 dark:bg-[#101310]/60 sm:px-4">
+            <div className="mt-5 flex items-center justify-between gap-4 px-0.5">
               <motion.button
                 type="button"
                 onClick={() => goTo(activeIndex - 1, -1)}
-                whileHover={reduceMotion ? undefined : { y: -1 }}
-                whileTap={reduceMotion ? undefined : { scale: 0.96 }}
+                whileHover={reduceMotion ? undefined : { x: -2 }}
+                whileTap={reduceMotion ? undefined : { scale: 0.92 }}
                 transition={{ duration: 0.16, ease: EASE }}
                 aria-label="Previous testimonial"
-                className="group flex size-9 shrink-0 items-center justify-center rounded-[7px] border border-border bg-surface-subtle/55 text-foreground transition-[border-color,background-color,color] duration-200 hover:border-brand-green/45 hover:bg-brand-green/[0.06] dark:border-white/10 dark:bg-white/[0.035] dark:text-dark-foreground dark:hover:border-brand-lime/40 dark:hover:bg-brand-lime/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/70 dark:focus-visible:ring-brand-lime/70 sm:size-10"
+                className="flex size-9 shrink-0 items-center justify-center rounded-full text-foreground-muted transition-colors duration-200 hover:bg-brand-green/[0.07] hover:text-foreground dark:text-dark-foreground-muted dark:hover:bg-brand-lime/[0.08] dark:hover:text-dark-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/70 dark:focus-visible:ring-brand-lime/70"
               >
                 <ArrowIcon direction="previous" />
               </motion.button>
@@ -644,7 +739,7 @@ export default function TestimonialsSection({ initialItems = [] }) {
                   aria-valuemin={1}
                   aria-valuemax={count}
                   aria-valuenow={activeIndex + 1}
-                  className="h-[3px] w-16 overflow-hidden rounded-full bg-border dark:bg-white/10 sm:w-24 lg:w-28"
+                  className="h-px w-20 overflow-hidden bg-border dark:bg-white/10 sm:w-28 lg:w-36"
                 >
                   <motion.span
                     initial={false}
@@ -655,7 +750,7 @@ export default function TestimonialsSection({ initialItems = [] }) {
                       damping: 30,
                       duration: reduceMotion ? 0.12 : 0.38,
                     }}
-                    className="block h-full rounded-full bg-brand-green dark:bg-brand-lime"
+                    className="block h-full bg-brand-green dark:bg-brand-lime"
                   />
                 </div>
               </div>
@@ -663,11 +758,11 @@ export default function TestimonialsSection({ initialItems = [] }) {
               <motion.button
                 type="button"
                 onClick={() => goTo(activeIndex + 1, 1)}
-                whileHover={reduceMotion ? undefined : { y: -1 }}
-                whileTap={reduceMotion ? undefined : { scale: 0.96 }}
+                whileHover={reduceMotion ? undefined : { x: 2 }}
+                whileTap={reduceMotion ? undefined : { scale: 0.92 }}
                 transition={{ duration: 0.16, ease: EASE }}
                 aria-label="Next testimonial"
-                className="group flex size-9 shrink-0 items-center justify-center rounded-[7px] border border-foreground bg-foreground text-background transition-[border-color,background-color,color] duration-200 hover:border-brand-green hover:bg-brand-green hover:text-white dark:border-dark-foreground dark:bg-dark-foreground dark:text-dark-background dark:hover:border-brand-lime dark:hover:bg-brand-lime dark:hover:text-dark-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/70 dark:focus-visible:ring-brand-lime/70 sm:size-10"
+                className="flex size-9 shrink-0 items-center justify-center rounded-full bg-foreground text-background transition-colors duration-200 hover:bg-brand-green dark:bg-dark-foreground dark:text-dark-background dark:hover:bg-brand-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/70 dark:focus-visible:ring-brand-lime/70"
               >
                 <ArrowIcon />
               </motion.button>
