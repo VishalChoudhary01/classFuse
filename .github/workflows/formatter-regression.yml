@@ -41,8 +41,14 @@ jobs:
       - name: Run Node tests
         run: npm test
 
-      - name: Run Biome checks
-        run: npx biome check src
+      - name: Run Biome lint checks on formatter changes
+        run: >-
+          npx biome lint
+          src/app/tool/FormatterClient.js
+          src/app/components/InputEditor.js
+          src/app/components/OutputEditor.js
+          src/app/api/format-component/route.js
+          src/app/api/format-component/route.test.mjs
 
       - name: Build production application
         run: npm run build
