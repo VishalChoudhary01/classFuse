@@ -59,6 +59,8 @@ function TestimonialCard({
   onNavigate,
 }) {
   const name = item.name || "ClassFuse user";
+  const message = String(item.content || "");
+  const messageParts = message.match(/^(\\s*)(\\S)([\\s\\S]*)$/);
   const attribution = [item.role, item.company].filter(Boolean).join(" · ");
 
   const pointerX = useMotionValue(0);
@@ -258,7 +260,26 @@ function TestimonialCard({
             }}
             className="max-w-[900px] text-pretty text-[clamp(1.2rem,2.2vw,1.9rem)] font-medium leading-[1.42] tracking-[-0.035em] text-foreground dark:text-dark-foreground sm:leading-[1.38]"
           >
-            {item.content}
+            {messageParts ? (
+              <>
+                {messageParts[1]}
+                <motion.span
+                  initial={reduceMotion ? false : { opacity: 0, y: 10, scale: 0.86, rotate: -4 }}
+                  animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
+                  transition={{
+                    duration: reduceMotion ? 0 : 0.48,
+                    delay: reduceMotion ? 0 : 0.08,
+                    ease: EASE,
+                  }}
+                  className="mr-[0.075em] inline-block origin-bottom font-serif text-[1.72em] font-medium leading-[0.78] tracking-[-0.075em] text-brand-green dark:text-brand-lime"
+                >
+                  {messageParts[2]}
+                </motion.span>
+                {messageParts[3]}
+              </>
+            ) : (
+              message
+            )}
           </motion.p>
         </div>
 
