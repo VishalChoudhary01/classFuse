@@ -18,7 +18,7 @@ function getInitials(name) {
   return (
     name
       ?.trim()
-      .split(/\\s+/)
+      .split(/\s+/)
       .filter(Boolean)
       .slice(0, 2)
       .map((part) => part[0]?.toUpperCase())
@@ -128,6 +128,33 @@ function TestimonialCard({
     }
   };
 
+  const cardVariants = {
+    enter: (moveDirection) =>
+      reduceMotion
+        ? { opacity: 0 }
+        : {
+            opacity: 0,
+            x: moveDirection * 30,
+            y: 8,
+            filter: "blur(4px)",
+          },
+    center: {
+      opacity: 1,
+      x: 0,
+      y: 0,
+      filter: "blur(0px)",
+    },
+    exit: (moveDirection) =>
+      reduceMotion
+        ? { opacity: 0 }
+        : {
+            opacity: 0,
+            x: moveDirection * -24,
+            y: -3,
+            filter: "blur(3px)",
+          },
+  };
+
   return (
     <motion.article
       role="group"
@@ -135,17 +162,11 @@ function TestimonialCard({
       aria-label={"Testimonial " + (index + 1) + " of " + total}
       tabIndex={total > 1 ? 0 : undefined}
       onKeyDown={total > 1 ? handleKeyDown : undefined}
-      initial={
-        reduceMotion
-          ? false
-          : { opacity: 0, x: direction * 30, y: 8, filter: "blur(4px)" }
-      }
-      animate={{ opacity: 1, x: 0, y: 0, filter: "blur(0px)" }}
-      exit={
-        reduceMotion
-          ? { opacity: 0 }
-          : { opacity: 0, x: direction * -24, y: -3, filter: "blur(3px)" }
-      }
+      custom={direction}
+      variants={cardVariants}
+      initial="enter"
+      animate="center"
+      exit="exit"
       transition={{
         duration: reduceMotion ? 0.14 : 0.42,
         ease: EASE,
@@ -166,7 +187,7 @@ function TestimonialCard({
         transformPerspective: 1200,
       }}
       className={
-        "relative isolate min-h-[330px] overflow-hidden rounded-[12px] border bg-surface-subtle/65 p-5 transition-[border-color,background-color] duration-300 sm:min-h-[360px] sm:p-7 lg:p-9 " +
+        "relative isolate min-h-[330px] overflow-hidden touch-pan-y cursor-grab select-none rounded-[12px] border bg-surface-subtle/65 p-5 transition-[border-color,background-color] duration-300 active:cursor-grabbing sm:min-h-[360px] sm:p-7 lg:p-9 " +
         "[--testimonial-spot:rgba(48,108,39,0.22)] dark:[--testimonial-spot:rgba(174,210,34,0.19)] " +
         (spotlightVisible
           ? "border-brand-green/45 dark:border-brand-lime/40"
@@ -463,7 +484,12 @@ export default function TestimonialsSection() {
           </motion.div>
         </div>
 
-        <div className="mx-auto mt-9 max-w-[1240px] lg:mt-11">
+        <div
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Community testimonials"
+          className="mx-auto mt-9 max-w-[1240px] lg:mt-11"
+        >
           <div className="relative">
             <AnimatePresence mode="wait" initial={false} custom={direction}>
               <TestimonialCard
@@ -519,24 +545,25 @@ export default function TestimonialsSection() {
                         type="button"
                         onClick={() => goTo(index)}
                         aria-label={"Show testimonial " + (index + 1) + " of " + count}
-                        aria-pressed={isActive}
+                        aria-current={isActive ? "step" : undefined}
                         className="group flex h-7 shrink-0 items-center justify-center rounded-[6px] px-1 outline-none focus-visible:ring-2 focus-visible:ring-brand-green/70 dark:focus-visible:ring-brand-lime/70"
                       >
                         <motion.span
                           initial={false}
                           animate={{
                             width: isActive ? 30 : 10,
-                            backgroundColor: isActive
-                              ? "var(--brand-green)"
-                              : "var(--border)",
-                            opacity: isActive ? 1 : 0.85,
+                            opacity: isActive ? 1 : 0.78,
                           }}
                           transition={{
                             width: { type: "spring", stiffness: 420, damping: 32 },
-                            backgroundColor: { duration: 0.2 },
                             opacity: { duration: 0.2 },
                           }}
-                          className="block h-[3px] rounded-full group-hover:opacity-100"
+                          className={
+                            "block h-[3px] rounded-full transition-colors duration-200 " +
+                            (isActive
+                              ? "bg-brand-green dark:bg-brand-lime"
+                              : "bg-border group-hover:bg-foreground-subtle dark:bg-dark-border dark:group-hover:bg-dark-foreground-subtle")
+                          }
                         />
                       </button>
                     );
