@@ -7,7 +7,25 @@ import { FiMousePointer, FiX } from "react-icons/fi";
 
 import CodeEditor from "./CodeEditor";
 
-const SOURCE_PLACEHOLDER = "Paste a complete React component or source file...";
+const JSX_PLACEHOLDER = String.raw`export default function Card() {
+  return (
+    <section className="flex items-center gap-4 p-4">
+      <h2 className="text-lg font-semibold">Welcome</h2>
+    </section>
+  );
+}`;
+
+const TSX_PLACEHOLDER = String.raw`type CardProps = {
+  title: string;
+};
+
+export default function Card({ title }: CardProps) {
+  return (
+    <section className="flex items-center gap-4 p-4">
+      <h2 className="text-lg font-semibold">{title}</h2>
+    </section>
+  );
+}`;
 
 export default function InputEditor({
   input,
@@ -418,7 +436,7 @@ export default function InputEditor({
             topInset={input.trim() ? 30 : 0}
             autoFocus
             ariaLabel="Complete JSX or TSX component source"
-            placeholder={SOURCE_PLACEHOLDER}
+            placeholder={parser === "tsx" ? TSX_PLACEHOLDER : JSX_PLACEHOLDER}
           />
         </motion.div>
       </div>
