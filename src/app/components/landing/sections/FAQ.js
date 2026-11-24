@@ -9,55 +9,61 @@ const faqs = [
     id: "what-formats",
     question: "What does ClassFuse format?",
     answer:
-      "ClassFuse formats complete JavaScript/JSX and TypeScript/TSX component source. It also applies Tailwind-aware cleanup to supported static class and className values inside the component.",
+      "ClassFuse formats complete React component source written in JavaScript with JSX or TypeScript with JSX (TSX). It formats the whole source and applies Tailwind-aware processing to supported static class and className values inside the component.",
   },
   {
     id: "not-only-classes",
-    question: "Is ClassFuse only for HTML class strings?",
+    question: "Is ClassFuse just a Tailwind class sorter?",
     answer:
-      "No. The main workflow accepts a complete component or source file. The JSX/TSX parser formats the component source, while Tailwind-aware processing works inside supported static class and className values.",
+      "No. You paste a complete component or source module, not a detached class string. ClassFuse formats the component source; Tailwind cleanup happens inside supported class and className values.",
   },
   {
     id: "parsers",
-    question: "Does it support both JSX and TSX?",
+    question: "Which parser should I choose: JSX or TSX?",
     answer:
-      "Yes. Choose JSX for JavaScript with JSX or TSX for TypeScript with JSX in the source editor header.",
+      "Choose JSX for JavaScript that contains JSX. Choose TSX for TypeScript that contains JSX. The selector is in the formatter header, and JSX is selected by default.",
   },
   {
-    id: "preservation",
-    question: "Will it change my component logic?",
+    id: "tsx-retry",
+    question: "What if I paste TSX while the JSX parser is selected?",
     answer:
-      "No. ClassFuse formats source; it does not run or refactor your component. Functions, hooks, props, event handlers, expressions, JSX children and Motion properties are preserved.",
+      "ClassFuse detects when the source is valid TSX and shows a message asking you to switch parsers. Your source stays in the editor. Select TSX and the same source is automatically formatted again; you do not need to paste it a second time.",
+  },
+  {
+    id: "tailwind-controls",
+    question: "Are Tailwind sorting and duplicate cleanup automatic?",
+    answer:
+      "Supported static class values have their whitespace normalized by default, but their utility order is kept. You can turn on Tailwind ordering when you want classes sorted. Duplicate or conflicting utility cleanup is a separate option that works only while ordering is enabled.",
   },
   {
     id: "dynamic-values",
     question: "What happens to dynamic class values?",
     answer:
-      "Runtime expressions and template interpolations remain intact and in their original order. Safe static portions of a template literal can be normalized independently. Helper calls such as cn() and clsx() are preserved in the current version.",
+      "Dynamic expressions and template interpolations stay in their original order. Safe static parts of a class template can be normalized independently. Conditional expressions, variables, and helper calls such as cn() or clsx() are preserved rather than evaluated or rewritten.",
   },
   {
-    id: "sorting",
-    question: "Can I sort Tailwind classes?",
+    id: "motion",
+    question: "Does ClassFuse support Motion components?",
     answer:
-      "Yes. Tailwind ordering is optional. When sorting is off, supported class values have their whitespace normalized while their original utility sequence is kept.",
+      "Yes. Motion elements are formatted as part of the component source, and props such as initial, animate, whileHover, whileTap, whileInView, variants, and transition are preserved. ClassFuse does not run the animations or render a live preview.",
   },
   {
-    id: "duplicates",
-    question: "Can it remove duplicate or conflicting utilities?",
+    id: "preservation",
+    question: "Will it change my component logic?",
     answer:
-      "Yes, when you enable duplicate/conflict cleanup with Tailwind ordering. This cleanup is not silently applied when sorting is off.",
+      "No. ClassFuse formats source; it is not a refactoring tool. It preserves functions, hook calls and order, dependency arrays, props, spread attributes, event handlers, expressions, control flow, and JSX children.",
   },
   {
-    id: "account",
-    question: "Do I need an account?",
+    id: "account-history",
+    question: "Do I need an account, and can I save my formatted source?",
     answer:
-      "Yes. Sign in to open your formatter workspace. Once you’re signed in, we’ll take you straight to the tool.",
+      "An active signed-in account is required to open the formatter workspace. After signing in, use Save to keep the original source, formatted output, parser, and formatting options in your private history. Each account can keep up to five saved entries; you can preview, restore, or delete them.",
   },
   {
     id: "execution",
     question: "Does ClassFuse execute or preview my component?",
     answer:
-      "No. ClassFuse parses and formats source code only. It does not execute pasted code, mount the component or render a live preview.",
+      "No. ClassFuse parses and formats source code only. It does not execute pasted code, mount your component, or render a live preview.",
   },
 ];
 
@@ -228,8 +234,7 @@ export default function FAQ() {
             }}
             className="mt-5 max-w-[430px] text-[13px] leading-[1.85] text-foreground-muted dark:text-dark-foreground-muted sm:text-[14px]"
           >
-            What ClassFuse formats, what it leaves untouched, and how the
-            formatter workspace works.
+            Parser choices, Tailwind controls, and what happens to your source.
           </motion.p>
 
           <div className="mt-7 max-w-[390px] border-l border-brand-lime/45 pl-4">
@@ -237,9 +242,7 @@ export default function FAQ() {
               The short version
             </p>
             <p className="mt-2 text-[12px] leading-[1.8] text-foreground-muted dark:text-dark-foreground-muted">
-              Whole-component formatting. Optional Tailwind ordering, with
-              duplicate cleanup available alongside sorting. Your source is
-              formatted, never executed.
+              Complete JSX/TSX source formatting. Tailwind order and conflict cleanup are optional. Your source is formatted, never executed.
             </p>
           </div>
         </div>
