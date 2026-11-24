@@ -60,6 +60,24 @@ export default function InputEditor({
     }, 180);
   };
 
+  const handleSourceDoubleClick = (event) => {
+    const target = event.target;
+
+    if (
+      target instanceof Element &&
+      target.closest(
+        "button, [role='button'], .suggest-widget, .monaco-hover, .parameter-hints-widget, .monaco-menu",
+      )
+    ) {
+      return;
+    }
+
+    if (!input.trim()) return;
+
+    event.preventDefault();
+    handleClear();
+  };
+
   /* =========================================================
        CLEANUP
     ========================================================= */
@@ -395,6 +413,7 @@ export default function InputEditor({
                 "
       >
         <motion.div
+          onDoubleClick={handleSourceDoubleClick}
           animate={{
             opacity: isClearing ? 0 : 1,
             filter: isClearing ? "blur(2px)" : "blur(0px)",
