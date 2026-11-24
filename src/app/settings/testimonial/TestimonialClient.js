@@ -63,7 +63,7 @@ function getStatusDescription(status, attributionConsent) {
   }
 
   if (status === "approved") {
-    return "Your testimonial has been approved, but public display requires explicit attribution consent.";
+    return "Your testimonial has been approved and is displayed anonymously. Your name and profile photo remain private unless you opt into attribution.";
   }
 
   if (status === "rejected") {
@@ -524,17 +524,17 @@ export default function TestimonialClient() {
 
                 <div className="mt-3 space-y-3 text-[10.5px] leading-5 text-editor-text-muted dark:text-dark-editor-text-muted">
                   <p>
-                    Your submission is private until an administrator approves
-                    it.
+                    Your testimonial stays private until an administrator
+                    approves it. Approved feedback can appear on the public
+                    homepage.
                   </p>
                   <p>
                     Editing an approved testimonial sends it back into pending
                     review. The previous approval does not carry over.
                   </p>
                   <p>
-                    Your account name and avatar are not public by default.
-                    Attribution details are stored only when you check the
-                    consent box.
+                    Your account name and avatar remain private unless you
+                    explicitly check the attribution consent box.
                   </p>
                   <p>
                     You can withdraw your testimonial at any time. Withdrawn

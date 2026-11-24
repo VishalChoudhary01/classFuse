@@ -43,6 +43,12 @@ const STATUS_STYLES = {
     "border-editor-border bg-editor-surface text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted",
 };
 
+const AUTH_PROVIDER_LABELS = {
+  google: "Google",
+  github: "GitHub",
+  credentials: "Email + password",
+};
+
 function formatDate(value) {
   if (!value) return "Not available";
 
@@ -464,6 +470,23 @@ export default function TestimonialQueueClient() {
                               {item.owner?.email || "Email unavailable"}
                             </p>
 
+                            <div className="mt-2 flex flex-wrap gap-1.5">
+                              {(item.owner?.authProviders || []).length > 0 ? (
+                                item.owner.authProviders.map((provider) => (
+                                  <span
+                                    key={provider}
+                                    className="rounded-md border border-editor-border bg-editor-surface px-1.5 py-1 text-[8px] font-medium text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted"
+                                  >
+                                    {AUTH_PROVIDER_LABELS[provider] || provider}
+                                  </span>
+                                ))
+                              ) : (
+                                <span className="text-[8px] text-editor-text-muted dark:text-dark-editor-text-muted">
+                                  Sign-in method unavailable
+                                </span>
+                              )}
+                            </div>
+
                             <div className="mt-3 border-t border-editor-border pt-3 dark:border-dark-editor-border">
                               <label
                                 htmlFor={`moderation-note-${item.id}`}
@@ -496,10 +519,10 @@ export default function TestimonialQueueClient() {
                         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-editor-border bg-editor px-3.5 py-3 dark:border-dark-editor-border dark:bg-[#101012] sm:px-4">
                           <p className="max-w-[380px] text-[9px] leading-4 text-editor-text-muted dark:text-dark-editor-text-muted">
                             {!item.attributionConsent
-                              ? "Approval alone will not publish this item because attribution consent is missing."
+                              ? "Approval publishes the feedback anonymously; the author's name and avatar stay private."
                               : item.status === "approved"
-                                ? "This testimonial is approved and eligible for public display."
-                                : "Only approved and consented testimonials can appear publicly."}
+                                ? "This approved testimonial is public with the author's chosen attribution."
+                                : "Approval publishes the feedback; attribution appears only with consent."}
                           </p>
 
                           <div className="flex flex-wrap items-center gap-1.5">

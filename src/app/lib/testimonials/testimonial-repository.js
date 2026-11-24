@@ -82,13 +82,16 @@ function serializeOwnerTestimonial(record) {
 }
 
 function serializePublicTestimonial(record) {
+  const attribution =
+    record.attributionConsent === true ? record.attribution : null;
+
   return {
     id: record._id.toString(),
     content: record.content,
-    name: record.attribution?.name || "ClassFuse user",
-    avatarUrl: record.attribution?.avatarUrl || null,
-    role: record.attribution?.role || null,
-    company: record.attribution?.company || null,
+    name: attribution?.name || "ClassFuse user",
+    avatarUrl: attribution?.avatarUrl || null,
+    role: attribution?.role || null,
+    company: attribution?.company || null,
   };
 }
 
@@ -267,13 +270,13 @@ export async function listPublicTestimonialRecords(limit = 12) {
     .find(
       {
         status: "approved",
-        attributionConsent: true,
         withdrawnAt: null,
       },
       {
         projection: {
           content: 1,
           attribution: 1,
+          attributionConsent: 1,
         },
       },
     )
