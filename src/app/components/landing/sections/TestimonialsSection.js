@@ -71,8 +71,28 @@ function TestimonialCard({
     useTransform(pointerX, [-0.5, 0.5], [-1.6, 1.6]),
     SPRING,
   );
-  const spotlightBackground = useMotionValue(
-    "radial-gradient(circle 620px at 50% 50%, var(--testimonial-spot) 0%, var(--testimonial-spot-soft) 46%, transparent 88%)",
+
+  // The spotlight follows the pointer through springs instead of snapping
+  // between mouse events, while its opacity eases in and out independently.
+  const spotlightX = useSpring(0, {
+    stiffness: 260,
+    damping: 34,
+    mass: 0.45,
+  });
+  const spotlightY = useSpring(0, {
+    stiffness: 260,
+    damping: 34,
+    mass: 0.45,
+  });
+  const spotlightOpacity = useSpring(0, {
+    stiffness: 190,
+    damping: 28,
+    mass: 0.65,
+  });
+  const spotlightBackground = useTransform(
+    [spotlightX, spotlightY],
+    ([x, y]) =>
+      `radial-gradient(circle 620px at ${x}px ${y}px, var(--testimonial-spot) 0%, var(--testimonial-spot-soft) 46%, transparent 88%)`,
   );
   const [spotlightVisible, setSpotlightVisible] = useState(false);
 
@@ -87,18 +107,20 @@ function TestimonialCard({
 
     pointerX.set(x / rect.width - 0.5);
     pointerY.set(y / rect.height - 0.5);
-    spotlightBackground.set(
-      `radial-gradient(circle 620px at ${x}px ${y}px, var(--testimonial-spot) 0%, var(--testimonial-spot-soft) 46%, transparent 88%)`,
-    );
+    spotlightX.set(x);
+    spotlightY.set(y);
   };
 
   const handlePointerEnter = (event) => {
     if (!isFinePointer || reduceMotion || event.pointerType === "touch") return;
     setSpotlightVisible(true);
+    handlePointerMove(event);
+    spotlightOpacity.set(1);
   };
 
   const resetPointer = () => {
     setSpotlightVisible(false);
+    spotlightOpacity.set(0);
     pointerX.set(0);
     pointerY.set(0);
   };
@@ -185,7 +207,7 @@ function TestimonialCard({
       className={
         "relative isolate min-h-[330px] overflow-hidden touch-pan-y cursor-grab select-none rounded-[12px] border bg-surface-subtle/65 p-5 transition-[border-color,background-color] duration-300 active:cursor-grabbing sm:min-h-[360px] sm:p-7 lg:p-9 " +
         "[--testimonial-spot:rgba(48,108,39,0.32)] [--testimonial-spot-soft:rgba(48,108,39,0.13)] " +
-        "dark:bg-black/80 dark:backdrop-blur-2xl dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.025),0_18px_55px_rgba(0,0,0,0.34)] " +
+        "dark:bg-[#191c19]/82 dark:backdrop-blur-2xl dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.035),0_18px_55px_rgba(0,0,0,0.3)] " +
         "dark:[--testimonial-spot:rgba(174,210,34,0.22)] dark:[--testimonial-spot-soft:rgba(174,210,34,0.075)] " +
         (spotlightVisible
           ? "border-brand-green/40 dark:border-white/15"
@@ -196,10 +218,9 @@ function TestimonialCard({
         aria-hidden="true"
         style={{
           background: spotlightBackground,
+          opacity: spotlightOpacity,
           mixBlendMode: "normal",
         }}
-        animate={{ opacity: spotlightVisible ? 1 : 0 }}
-        transition={{ duration: 0.2, ease: EASE }}
         className="pointer-events-none absolute inset-0 z-0"
       />
       <div
