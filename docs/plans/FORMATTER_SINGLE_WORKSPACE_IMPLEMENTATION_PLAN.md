@@ -244,14 +244,28 @@ Do not weaken CI scope to make a check pass.
 
 | Phase | Status |
 |---|---|
-| Phase 0 — Re-audit current component engine | Not started |
-| Phase 1 — Simplify draft provider | Not started |
-| Phase 2 — Single component API pipeline | Not started |
-| Phase 3 — JSX/TSX source header | Not started |
-| Phase 4 — Unified formatted output | Not started |
-| Phase 5 — Grid/viewport correction | Not started |
-| Phase 6 — Legacy history compatibility | Not started |
-| Phase 7 — Brand metadata | Not started |
-| Phase 8 — Tests and regression | Not started |
+| Phase 0 — Re-audit current component engine | Complete |
+| Phase 1 — Simplify draft provider | Complete |
+| Phase 2 — Single component API pipeline | In progress |
+| Phase 3 — JSX/TSX source header | Complete |
+| Phase 4 — Unified formatted output | In progress |
+| Phase 5 — Existing layout retained; responsive verification pending | In progress |
+| Phase 6 — Legacy history compatibility | Implemented; regression verification pending | In progress |
+| Phase 7 — Not required for this scope | Deferred |
+| Phase 8 — Tests and regression | Pending |
 
 The current branch has a working transitional dual-mode implementation and a component formatting backend. Do not mark the single-workspace refactor complete until the phases and exit gates above have been verified.
+
+
+## 14. Implementation progress — component-first workspace
+
+Implemented on `fix/testimonial`:
+- JSX/TSX is the only parser selector; no user-facing formatter mode switch.
+- The draft provider stores one source, parser, component Tailwind-order options, and a legacy-restore notice.
+- Every workspace request formats complete source through `/api/format-component`.
+- Source and formatted output history saves use component metadata.
+- Legacy Tailwind-only history restores into a JSX className sample without changing the saved record.
+- The standalone Tailwind API route is retired.
+- The source placeholder is one shared message; mobile relies on the textarea placeholder and desktop uses Monaco's overlay.
+
+Still required before calling this complete: automated tests, production build, review the API/formatter AST behavior against JSX and TSX examples, verify the history conversion and save/restore flows, and check responsive rendering.
