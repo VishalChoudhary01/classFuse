@@ -7,6 +7,7 @@ import {
   MAX_TESTIMONIAL_LENGTH,
   MIN_TESTIMONIAL_LENGTH,
 } from "@/app/lib/testimonials/testimonial-repository";
+import { PREVIEW_TESTIMONIAL_FIXTURES } from "@/app/lib/testimonials/testimonial-preview-fixtures";
 
 export const runtime = "nodejs";
 
@@ -53,10 +54,15 @@ function parseTestimonialBody(body) {
 
 export async function GET() {
   try {
-    const items = await listPublicTestimonialRecords();
+    // Temporary visual fixtures: Vercel Preview only. Production always uses
+    // real, admin-approved records from the database.
+    const isPreviewDeployment = process.env.VERCEL_ENV === "preview";
+    const items = isPreviewDeployment
+      ? PREVIEW_TESTIMONIAL_FIXTURES
+      : await listPublicTestimonialRecords();
 
     return NextResponse.json(
-      { items },
+      { items, previewFixtures: isPreviewDeployment },
       {
         headers: {
           "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
