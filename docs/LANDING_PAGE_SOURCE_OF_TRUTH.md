@@ -782,7 +782,7 @@ Footnote:
 - Feature one testimonial at a time in a wide, quiet quote surface. The quote owns the visual hierarchy; keep the author identity anchored to the bottom edge.
 - Use a compact top metadata row ("COMMUNITY NOTE" and "PUBLISHED") and a quiet green top hairline. Avoid oversized decorative quotation marks, heavy shadows, rating stars and dashboard-style framing.
 - Use the established ClassFuse surface, border and typography tokens in both themes. Testimonial surface radius is 12px; navigation controls use 8px; author avatar remains circular.
-- Light theme cursor spotlight uses a more visible, deeper olive/green tint so it does not disappear against the pale surface. Dark theme uses a restrained lime tint with a darker falloff. Both must preserve quote contrast.
+- Light theme cursor spotlight uses a visible, deeper olive/green tint against the pale surface. In dark theme, the testimonial surface must be a near-black translucent glass layer (not the light `surface-subtle` token): use a very dark green-black tint with backdrop blur and a quiet inset highlight. The cursor spotlight uses a clearly visible lime center with a softer green/lime falloff, layered in screen blend mode above the glass but beneath all text. Keep the quote fully legible and do not wash the surface white.
 - On small screens, preserve readable quote measure and put navigation beneath the card. Never require hover to discover or operate the carousel.
 
 ### Interaction and motion
@@ -794,7 +794,7 @@ Footnote:
 - Animate slide changes with a short directional x/opacity transition and a restrained blur resolve. Respect reduced motion by removing directional movement and blur, retaining a brief opacity/state change.
 - The active progress segment expands with a restrained spring and uses the green/lime theme accent. The current index is announced politely to assistive technology.
 - On fine-pointer devices only, the active card has a subtle cursor-following radial spotlight, a maximum 1–2 degree spring tilt and a 1–2px hover lift. Pointer exit resets the tilt and fades the spotlight. Do not use per-frame React state updates.
-- The light-theme spotlight must be visibly deeper than the dark-theme tint; do not rely on a low-opacity lime glow over a light surface.
+- Keep the light spotlight deeper olive for contrast; make the dark spotlight visibly lime and clearly distinguishable from the near-black glass surface without washing out the card.
 - The headline has a restrained pointer-following spot and a 2–3px spring movement on its second line. Pointer exit returns it smoothly to rest. This effect is decorative and must not change reading order or text layout.
 - Disable pointer tilt/spotlight when `prefers-reduced-motion` is enabled or when the device does not have a fine pointer. Never animate continuously, auto-advance, force focus or hijack page scrolling.
 - The card remains readable and the carousel fully usable without cursor movement. If only one testimonial exists, omit navigation and progress controls while keeping the same editorial composition.

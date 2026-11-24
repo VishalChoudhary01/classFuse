@@ -72,7 +72,7 @@ function TestimonialCard({
     SPRING,
   );
   const spotlightBackground = useMotionValue(
-    "radial-gradient(360px circle at 50% 50%, var(--testimonial-spot), transparent 74%)",
+    "radial-gradient(circle 340px at 50% 50%, var(--testimonial-spot) 0%, var(--testimonial-spot-soft) 30%, transparent 74%)",
   );
   const [spotlightVisible, setSpotlightVisible] = useState(false);
 
@@ -88,11 +88,11 @@ function TestimonialCard({
     pointerX.set(x / rect.width - 0.5);
     pointerY.set(y / rect.height - 0.5);
     spotlightBackground.set(
-      "radial-gradient(360px circle at " +
+      "radial-gradient(circle 340px at " +
         x +
         "px " +
         y +
-        "px, var(--testimonial-spot), transparent 74%)",
+        "px, var(--testimonial-spot) 0%, var(--testimonial-spot-soft) 30%, transparent 74%)",
     );
   };
 
@@ -188,7 +188,9 @@ function TestimonialCard({
       }}
       className={
         "relative isolate min-h-[330px] overflow-hidden touch-pan-y cursor-grab select-none rounded-[12px] border bg-surface-subtle/65 p-5 transition-[border-color,background-color] duration-300 active:cursor-grabbing sm:min-h-[360px] sm:p-7 lg:p-9 " +
-        "[--testimonial-spot:rgba(48,108,39,0.22)] dark:[--testimonial-spot:rgba(174,210,34,0.19)] " +
+        "[--testimonial-spot:rgba(48,108,39,0.27)] [--testimonial-spot-soft:rgba(48,108,39,0.11)] " +
+        "dark:bg-[#080a08]/85 dark:backdrop-blur-xl dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.035),0_18px_55px_rgba(0,0,0,0.22)] " +
+        "dark:[--testimonial-spot:rgba(174,210,34,0.40)] dark:[--testimonial-spot-soft:rgba(174,210,34,0.16)] " +
         (spotlightVisible
           ? "border-brand-green/45 dark:border-brand-lime/40"
           : "border-border dark:border-dark-border")
@@ -196,9 +198,12 @@ function TestimonialCard({
     >
       <motion.div
         aria-hidden="true"
-        style={{ background: spotlightBackground }}
+        style={{
+          background: spotlightBackground,
+          mixBlendMode: "screen",
+        }}
         animate={{ opacity: spotlightVisible ? 1 : 0 }}
-        transition={{ duration: 0.22, ease: EASE }}
+        transition={{ duration: 0.2, ease: EASE }}
         className="pointer-events-none absolute inset-0 z-0"
       />
       <div
