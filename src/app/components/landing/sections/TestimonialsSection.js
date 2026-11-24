@@ -264,14 +264,14 @@ function TestimonialCard({
               <>
                 {messageParts[1]}
                 <motion.span
-                  initial={reduceMotion ? false : { opacity: 0, y: 10, scale: 0.86, rotate: -4 }}
+                  initial={reduceMotion ? false : { opacity: 0, y: 6, scale: 0.94, rotate: -2 }}
                   animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
                   transition={{
                     duration: reduceMotion ? 0 : 0.48,
                     delay: reduceMotion ? 0 : 0.08,
                     ease: EASE,
                   }}
-                  className="float-left mr-[0.12em] mt-[0.035em] inline-block origin-bottom font-serif text-[2.8em] font-semibold leading-[0.76] tracking-[-0.085em] text-brand-green dark:text-brand-lime"
+                  className="float-left mr-[0.1em] mt-[0.045em] inline-block origin-bottom font-serif text-[1.65em] font-medium leading-[0.9] tracking-[-0.055em] text-brand-green/85 dark:text-brand-lime/85"
                 >
                   {messageParts[2]}
                 </motion.span>
