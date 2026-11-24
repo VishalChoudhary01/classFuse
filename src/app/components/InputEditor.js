@@ -314,10 +314,10 @@ export default function InputEditor({
             <span
               role="note"
               title="Double-click the Component source header to clear the code"
-              className="hidden h-7 shrink-0 items-center gap-1.5 rounded-[6px] border border-editor-border/80 bg-editor-surface-subtle/80 px-2 text-[9px] font-medium text-editor-text-muted md:inline-flex dark:border-dark-editor-border/80 dark:bg-dark-editor-surface-subtle/80 dark:text-dark-editor-text-muted"
+              className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-[6px] border border-editor-border/80 bg-editor-surface-subtle/80 px-2 text-[9px] font-medium text-editor-text-muted dark:border-dark-editor-border/80 dark:bg-dark-editor-surface-subtle/80 dark:text-dark-editor-text-muted"
             >
               <FiMousePointer aria-hidden="true" className="text-[11px]" />
-              <span>Double-click to clear</span>
+              <span className="hidden sm:inline">Double-click to clear</span>
             </span>
           )}
 
