@@ -401,6 +401,10 @@ export default function TestimonialsSection() {
   const [direction, setDirection] = useState(1);
   const [fallItemId, setFallItemId] = useState(null);
   const [isFinePointer, setIsFinePointer] = useState(false);
+  const [isSectionVisible, setIsSectionVisible] = useState(false);
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
+  const [isPageVisible, setIsPageVisible] = useState(true);
+  const sectionRef = useRef(null);
   const swipeStartRef = useRef(null);
   const suppressClickRef = useRef(false);
   const reduceMotion = Boolean(useReducedMotion());
@@ -423,6 +427,27 @@ export default function TestimonialsSection() {
     mediaQuery.addEventListener("change", updatePointerCapability);
 
     return () => mediaQuery.removeEventListener("change", updatePointerCapability);
+  }, []);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || typeof IntersectionObserver === "undefined") return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsSectionVisible(entry.isIntersecting),
+      { threshold: 0.12 },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const updatePageVisibility = () => setIsPageVisible(!document.hidden);
+    updatePageVisibility();
+    document.addEventListener("visibilitychange", updatePageVisibility);
+
+    return () => document.removeEventListener("visibilitychange", updatePageVisibility);
   }, []);
 
   useEffect(() => {
@@ -479,8 +504,37 @@ export default function TestimonialsSection() {
     [activeIndex, goTo],
   );
 
+  // Begin a relaxed rotation only while the section is on screen. The timer
+  // resets after each slide and pauses for hover, keyboard focus, or hidden tabs.
+  useEffect(() => {
+    if (
+      !canNavigate ||
+      !isSectionVisible ||
+      isCarouselPaused ||
+      !isPageVisible ||
+      reduceMotion
+    ) {
+      return undefined;
+    }
+
+    const timer = window.setTimeout(() => {
+      goTo(activeIndex + 1, 1);
+    }, 8000);
+
+    return () => window.clearTimeout(timer);
+  }, [
+    activeIndex,
+    canNavigate,
+    goTo,
+    isCarouselPaused,
+    isPageVisible,
+    isSectionVisible,
+    reduceMotion,
+  ]);
+
   const handlePointerDown = (event) => {
     if (event.pointerType === "mouse") return;
+    setIsCarouselPaused(true);
 
     swipeStartRef.current = {
       x: event.clientX,
@@ -491,6 +545,7 @@ export default function TestimonialsSection() {
   };
 
   const handlePointerUp = (event) => {
+    setIsCarouselPaused(false);
     const start = swipeStartRef.current;
     swipeStartRef.current = null;
 
@@ -513,6 +568,7 @@ export default function TestimonialsSection() {
 
   const handlePointerCancel = () => {
     swipeStartRef.current = null;
+    setIsCarouselPaused(false);
   };
 
   const handleClickCapture = (event) => {
@@ -593,6 +649,7 @@ export default function TestimonialsSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="testimonials"
       aria-labelledby="testimonials-heading"
       className="relative isolate overflow-hidden border-t border-border bg-background py-16 dark:border-dark-border dark:bg-dark-background sm:py-20 lg:py-24"
@@ -664,6 +721,18 @@ export default function TestimonialsSection() {
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerCancel}
+          onPointerEnter={(event) => {
+            if (event.pointerType === "mouse") setIsCarouselPaused(true);
+          }}
+          onPointerLeave={(event) => {
+            if (event.pointerType === "mouse") setIsCarouselPaused(false);
+          }}
+          onFocusCapture={() => setIsCarouselPaused(true)}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) {
+              setIsCarouselPaused(false);
+            }
+          }}
           onClickCapture={handleClickCapture}
           className="mx-auto mt-8 max-w-[1200px] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-green/50 dark:focus-visible:ring-brand-lime/50 lg:mt-9"
         >
@@ -789,17 +858,6 @@ export default function TestimonialsSection() {
             </div>
           )}
 
-          <div className="mt-3 flex items-center justify-center gap-2 text-center font-mono text-[8px] uppercase tracking-[0.15em] text-foreground-subtle dark:text-dark-foreground-subtle">
-            {count > 1 ? (
-              <>
-                <span>Arrow keys</span>
-                <span className="opacity-40">·</span>
-                <span>Swipe to explore</span>
-              </>
-            ) : (
-              <span>Shared by the ClassFuse community</span>
-            )}
-          </div>
         </div>
       </div>
     </section>
