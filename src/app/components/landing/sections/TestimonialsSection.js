@@ -57,6 +57,7 @@ function TestimonialCard({
   reduceMotion,
   isFinePointer,
   isActive,
+  fallToken,
   onActivate,
 }) {
   const name = item.name || "ClassFuse user";
@@ -66,6 +67,11 @@ function TestimonialCard({
 
   const cardRef = useRef(null);
   const physicsRotate = useMotionValue(0);
+  const weightedRotate = useSpring(physicsRotate, {
+    stiffness: 118,
+    damping: 18,
+    mass: 0.9,
+  });
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const rotateX = useSpring(
@@ -78,7 +84,9 @@ function TestimonialCard({
   );
 
   useEffect(() => {
-    if (!isActive || reduceMotion) {
+    // The active card only falls after a real swipe. It stays still on first
+    // render and when navigation is triggered with arrows or the keyboard.
+    if (!isActive || !fallToken || reduceMotion) {
       physicsRotate.set(0);
       return undefined;
     }
@@ -105,7 +113,7 @@ function TestimonialCard({
       {
         density: 0.0012,
         friction: 0.85,
-        frictionAir: 0.14,
+        frictionAir: 0.09,
         restitution: 0,
         slop: 0.01,
       },
@@ -123,12 +131,12 @@ function TestimonialCard({
     });
 
     Composite.add(engine.world, [body, pivot]);
-    Body.setAngularVelocity(body, 0.018);
+    Body.setAngularVelocity(body, 0.027);
 
     let animationFrame = 0;
     let frameCount = 0;
-    const landingAngle = 0.105;
-    const maxFrames = 42;
+    const landingAngle = 0.17;
+    const maxFrames = 48;
 
     const stepPhysics = () => {
       Engine.update(engine, 1000 / 60);
@@ -157,7 +165,7 @@ function TestimonialCard({
       Engine.clear(engine);
       physicsRotate.set(0);
     };
-  }, [isActive, reduceMotion, physicsRotate]);
+  }, [isActive, fallToken, reduceMotion, physicsRotate]);
 
   // The spotlight follows the pointer through springs instead of snapping
   // between mouse events, while its opacity eases in and out independently.
@@ -245,7 +253,7 @@ function TestimonialCard({
       onPointerCancel={resetPointer}
       whileHover={isFinePointer && !reduceMotion ? { y: -2 } : undefined}
       style={{
-        rotate: isActive && !reduceMotion ? physicsRotate : 0,
+        rotate: isActive && !reduceMotion ? weightedRotate : 0,
         rotateX: isActive && !reduceMotion ? rotateX : 0,
         rotateY: isActive && !reduceMotion ? rotateY : 0,
         transformOrigin: "0% 100%",
@@ -383,6 +391,7 @@ export default function TestimonialsSection({ initialItems = [] }) {
   const [isLoaded, setIsLoaded] = useState(hasInitialItems);
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
+  const [fallToken, setFallToken] = useState(0);
   const [isFinePointer, setIsFinePointer] = useState(false);
   const swipeStartRef = useRef(null);
   const suppressClickRef = useRef(false);
@@ -489,6 +498,7 @@ export default function TestimonialsSection({ initialItems = [] }) {
     window.setTimeout(() => {
       suppressClickRef.current = false;
     }, 0);
+    setFallToken((token) => token + 1);
     handleCardNavigation(deltaX < 0 ? 1 : -1);
   };
 
@@ -700,6 +710,7 @@ export default function TestimonialsSection({ initialItems = [] }) {
                     reduceMotion={reduceMotion}
                     isFinePointer={isFinePointer}
                     isActive={placement === "active"}
+                    fallToken={fallToken}
                     onActivate={() => goTo(index)}
                   />
                 </motion.div>
