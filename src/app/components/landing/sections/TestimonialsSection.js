@@ -8,7 +8,7 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import SectionTitle from "../../presentation/SectionTitle";
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -54,9 +54,9 @@ function TestimonialCard({
   index,
   total,
   reduceMotion,
-  direction,
   isFinePointer,
-  onNavigate,
+  isActive,
+  onActivate,
 }) {
   const name = item.name || "ClassFuse user";
   const message = String(item.content || "");
@@ -127,75 +127,27 @@ function TestimonialCard({
     pointerY.set(0);
   };
 
-  const handleDragEnd = (_, info) => {
-    const movedBy = Math.abs(info.offset.x);
-    const velocity = Math.abs(info.velocity.x);
-    if (movedBy > 68 || velocity > 520) {
-      const movement = movedBy > 68 ? info.offset.x : info.velocity.x;
-      onNavigate(movement < 0 ? 1 : -1);
-    }
-  };
 
-  const handleKeyDown = (event) => {
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
 
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      onNavigate(-1);
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      onNavigate(1);
-    }
-  };
-
-  const cardVariants = {
-    enter: (moveDirection) =>
-      reduceMotion
-        ? { opacity: 0 }
-        : {
-            opacity: 0,
-            x: moveDirection * 30,
-            y: 8,
-            filter: "blur(4px)",
-          },
-    center: {
-      opacity: 1,
-      x: 0,
-      y: 0,
-      filter: "blur(0px)",
-    },
-    exit: (moveDirection) =>
-      reduceMotion
-        ? { opacity: 0 }
-        : {
-            opacity: 0,
-            x: moveDirection * -24,
-            y: -3,
-            filter: "blur(3px)",
-          },
+  const activateWithKeyboard = (event) => {
+    if (isActive || (event.key !== "Enter" && event.key !== " ")) return;
+    event.preventDefault();
+    onActivate?.();
   };
 
   return (
     <motion.article
-      role="group"
-      aria-roledescription="slide"
-      aria-label={"Testimonial " + (index + 1) + " of " + total}
-      tabIndex={total > 1 ? 0 : undefined}
-      onKeyDown={total > 1 ? handleKeyDown : undefined}
-      custom={direction}
-      variants={cardVariants}
-      initial="enter"
-      animate="center"
-      exit="exit"
-      transition={{
-        duration: reduceMotion ? 0.14 : 0.42,
-        ease: EASE,
-      }}
-      drag={total > 1 && !reduceMotion ? "x" : false}
-      dragDirectionLock
-      dragElastic={0.08}
-      dragMomentum={false}
-      onDragEnd={handleDragEnd}
+      role={isActive ? "group" : "button"}
+      aria-roledescription={isActive ? "slide" : undefined}
+      aria-label={
+        isActive
+          ? "Testimonial " + (index + 1) + " of " + total
+          : "Show testimonial " + (index + 1) + " of " + total
+      }
+      aria-pressed={isActive ? undefined : false}
+      tabIndex={isActive ? undefined : 0}
+      onClick={isActive ? undefined : onActivate}
+      onKeyDown={isActive ? undefined : activateWithKeyboard}
       onPointerEnter={handlePointerEnter}
       onPointerMove={handlePointerMove}
       onPointerLeave={resetPointer}
@@ -207,10 +159,11 @@ function TestimonialCard({
         transformPerspective: 1200,
       }}
       className={
-        "relative isolate min-h-[330px] overflow-hidden touch-pan-y cursor-grab select-none rounded-[12px] border bg-surface-subtle/65 p-5 transition-[border-color,background-color] duration-300 active:cursor-grabbing sm:min-h-[360px] sm:p-7 lg:p-9 " +
+        "relative isolate flex h-full min-h-[310px] flex-col overflow-hidden touch-pan-y select-none rounded-[12px] border bg-surface-subtle/65 p-4 transition-[border-color,background-color] duration-300 sm:min-h-[326px] sm:p-5 xl:min-h-[340px] xl:p-6 " +
         "[--testimonial-spot:rgba(48,108,39,0.20)] [--testimonial-spot-soft:rgba(48,108,39,0.07)] " +
         "dark:bg-[#101310]/90 dark:backdrop-blur-2xl dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.035),0_18px_55px_rgba(0,0,0,0.3)] " +
         "dark:[--testimonial-spot:rgba(174,210,34,0.22)] dark:[--testimonial-spot-soft:rgba(174,210,34,0.075)] " +
+        (isActive ? "cursor-default " : "cursor-pointer ") +
         (spotlightVisible
           ? "border-brand-green/40 dark:border-white/15"
           : "border-border dark:border-white/10")
@@ -229,7 +182,7 @@ function TestimonialCard({
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 z-0 h-px bg-linear-to-r from-transparent via-brand-green/55 to-transparent dark:via-white/10"
       />
-      <div className="relative z-10 flex min-h-[288px] flex-col sm:min-h-[314px]">
+      <div className="relative z-10 flex h-full min-h-[278px] flex-col sm:min-h-[292px]">
         <div className="flex items-center justify-between gap-4">
           <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground-subtle dark:text-dark-foreground-subtle">
             APPROVED COMMUNITY NOTE
@@ -258,7 +211,12 @@ function TestimonialCard({
               delay: reduceMotion ? 0 : 0.04,
               ease: EASE,
             }}
-            className="max-w-[900px] text-pretty text-[clamp(1.2rem,2.2vw,1.9rem)] font-medium leading-[1.42] tracking-[-0.035em] text-foreground dark:text-dark-foreground sm:leading-[1.38]"
+            className={
+              "max-w-[900px] text-pretty font-medium leading-[1.42] tracking-[-0.035em] text-foreground dark:text-dark-foreground sm:leading-[1.38] " +
+              (isActive
+                ? "text-[clamp(1.12rem,1.35vw,1.55rem)]"
+                : "text-[clamp(1rem,1.05vw,1.22rem)]")
+            }
           >
             {messageParts ? (
               <>
@@ -330,6 +288,8 @@ export default function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [isFinePointer, setIsFinePointer] = useState(false);
+  const swipeStartRef = useRef(null);
+  const suppressClickRef = useRef(false);
   const reduceMotion = Boolean(useReducedMotion());
   const headingPointerX = useMotionValue(0);
   const headingPointerY = useMotionValue(0);
@@ -404,6 +364,104 @@ export default function TestimonialsSection() {
     (step) => goTo(activeIndex + step, step),
     [activeIndex, goTo],
   );
+
+  const handlePointerDown = (event) => {
+    if (event.pointerType === "mouse") return;
+
+    swipeStartRef.current = {
+      x: event.clientX,
+      y: event.clientY,
+      pointerId: event.pointerId,
+    };
+
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch {
+      // Pointer capture is an enhancement; the carousel still works without it.
+    }
+  };
+
+  const handlePointerUp = (event) => {
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
+
+    if (!start || start.pointerId !== event.pointerId) return;
+
+    const deltaX = event.clientX - start.x;
+    const deltaY = event.clientY - start.y;
+
+    if (Math.abs(deltaX) < 52 || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) {
+      return;
+    }
+
+    suppressClickRef.current = true;
+    handleCardNavigation(deltaX < 0 ? 1 : -1);
+  };
+
+  const handlePointerCancel = () => {
+    swipeStartRef.current = null;
+  };
+
+  const handleClickCapture = (event) => {
+    if (!suppressClickRef.current) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    suppressClickRef.current = false;
+  };
+
+  const handleCarouselKeyDown = (event) => {
+    if (
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.target?.isContentEditable ||
+      event.target?.matches?.("input, textarea, select")
+    ) {
+      return;
+    }
+
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      handleCardNavigation(-1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      handleCardNavigation(1);
+    }
+  };
+
+  const visibleItems = [];
+
+  if (count >= 3) {
+    const previousIndex = (activeIndex - 1 + count) % count;
+    visibleItems.push({
+      item: items[previousIndex],
+      index: previousIndex,
+      placement: "previous",
+    });
+  }
+
+  if (activeItem) {
+    visibleItems.push({
+      item: activeItem,
+      index: activeIndex,
+      placement: "active",
+    });
+  }
+
+  if (count >= 2) {
+    const nextIndex = (activeIndex + 1) % count;
+    visibleItems.push({
+      item: items[nextIndex],
+      index: nextIndex,
+      placement: "next",
+    });
+  }
+
+  const gridColumnsClass =
+    count >= 3
+      ? "min-[1200px]:grid-cols-3"
+      : "min-[1200px]:grid-cols-2";
 
   const handleHeadingPointerMove = (event) => {
     if (!isFinePointer || reduceMotion || event.pointerType === "touch") return;
@@ -488,25 +546,75 @@ export default function TestimonialsSection() {
           role="region"
           aria-roledescription="carousel"
           aria-label="Community testimonials"
-          className="mx-auto mt-9 max-w-[1240px] lg:mt-11"
+          tabIndex={0}
+          onKeyDown={handleCarouselKeyDown}
+          onPointerDown={handlePointerDown}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerCancel}
+          onClickCapture={handleClickCapture}
+          className="mx-auto mt-9 max-w-[1380px] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-green/50 dark:focus-visible:ring-brand-lime/50 lg:mt-11"
         >
-          <div className="relative">
-            <AnimatePresence mode="wait" initial={false} custom={direction}>
-              <TestimonialCard
-                key={activeItem.id}
-                item={activeItem}
-                index={activeIndex}
-                total={count}
-                reduceMotion={reduceMotion}
-                direction={direction}
-                isFinePointer={isFinePointer}
-                onNavigate={handleCardNavigation}
-              />
+          <div
+            className={
+              "grid grid-cols-1 items-stretch gap-3 sm:gap-4 md:grid-cols-2 min-[1200px]:gap-5 " +
+              gridColumnsClass
+            }
+          >
+            <AnimatePresence initial={false} mode="popLayout" custom={direction}>
+              {visibleItems.map(({ item, index, placement }) => (
+                <motion.div
+                  key={item.id}
+                  layout
+                  initial={
+                    reduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: direction * 22, y: 7, scale: 0.985 }
+                  }
+                  animate={{
+                    opacity: placement === "active" ? 1 : 0.76,
+                    x: 0,
+                    y: placement === "active" ? 0 : 8,
+                    scale: placement === "active" ? 1 : 0.965,
+                    filter: "blur(0px)",
+                  }}
+                  exit={
+                    reduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: direction * -20, y: -4, scale: 0.98 }
+                  }
+                  transition={{
+                    duration: reduceMotion ? 0.14 : 0.38,
+                    ease: EASE,
+                    layout: {
+                      duration: reduceMotion ? 0.14 : 0.42,
+                      ease: EASE,
+                    },
+                  }}
+                  className={
+                    "min-w-0 h-full " +
+                    (placement === "previous"
+                      ? "hidden min-[1200px]:block"
+                      : placement === "next"
+                        ? "hidden md:block"
+                        : "block")
+                  }
+                >
+                  <TestimonialCard
+                    item={item}
+                    index={index}
+                    total={count}
+                    reduceMotion={reduceMotion}
+                    isFinePointer={isFinePointer}
+                    isActive={placement === "active"}
+                    onActivate={() => goTo(index)}
+                  />
+                </motion.div>
+              ))}
             </AnimatePresence>
           </div>
 
           {canNavigate && (
-            <div className="mt-5 flex items-center justify-between gap-3 sm:mt-6 sm:gap-5">
+            <div className="mt-3 flex items-center justify-between gap-3 rounded-[10px] border border-border/80 bg-surface-subtle/40 px-3 py-2.5 dark:border-white/10 dark:bg-[#101310]/60 sm:px-4">
               <motion.button
                 type="button"
                 onClick={() => goTo(activeIndex - 1, -1)}
@@ -514,12 +622,12 @@ export default function TestimonialsSection() {
                 whileTap={reduceMotion ? undefined : { scale: 0.96 }}
                 transition={{ duration: 0.16, ease: EASE }}
                 aria-label="Previous testimonial"
-                className="group flex size-10 shrink-0 items-center justify-center rounded-[8px] border border-border bg-surface-subtle/55 text-foreground transition-[border-color,background-color,color] duration-200 hover:border-brand-green/45 hover:bg-brand-green/[0.06] dark:border-dark-border dark:bg-dark-surface-subtle/35 dark:text-dark-foreground dark:hover:border-brand-lime/40 dark:hover:bg-brand-lime/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/70 dark:focus-visible:ring-brand-lime/70 sm:size-11"
+                className="group flex size-9 shrink-0 items-center justify-center rounded-[7px] border border-border bg-surface-subtle/55 text-foreground transition-[border-color,background-color,color] duration-200 hover:border-brand-green/45 hover:bg-brand-green/[0.06] dark:border-white/10 dark:bg-white/[0.035] dark:text-dark-foreground dark:hover:border-brand-lime/40 dark:hover:bg-brand-lime/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/70 dark:focus-visible:ring-brand-lime/70 sm:size-10"
               >
                 <ArrowIcon direction="previous" />
               </motion.button>
 
-              <div className="flex min-w-0 flex-1 items-center justify-center gap-3 sm:gap-5">
+              <div className="flex min-w-0 flex-1 items-center justify-center gap-3 sm:gap-4">
                 <span
                   aria-live="polite"
                   className="shrink-0 font-mono text-[10px] tabular-nums text-foreground-muted dark:text-dark-foreground-muted"
@@ -532,42 +640,24 @@ export default function TestimonialsSection() {
                 </span>
 
                 <div
-                  role="group"
-                  aria-label="Choose testimonial"
-                  className="flex min-w-0 max-w-full items-center gap-1 overflow-x-auto py-1"
+                  role="progressbar"
+                  aria-label="Testimonial position"
+                  aria-valuemin={1}
+                  aria-valuemax={count}
+                  aria-valuenow={activeIndex + 1}
+                  className="h-[3px] w-16 overflow-hidden rounded-full bg-border dark:bg-white/10 sm:w-24 lg:w-28"
                 >
-                  {items.map((item, index) => {
-                    const isActive = index === activeIndex;
-
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => goTo(index)}
-                        aria-label={"Show testimonial " + (index + 1) + " of " + count}
-                        aria-current={isActive ? "step" : undefined}
-                        className="group flex h-7 shrink-0 items-center justify-center rounded-[6px] px-1 outline-none focus-visible:ring-2 focus-visible:ring-brand-green/70 dark:focus-visible:ring-brand-lime/70"
-                      >
-                        <motion.span
-                          initial={false}
-                          animate={{
-                            width: isActive ? 30 : 10,
-                            opacity: isActive ? 1 : 0.78,
-                          }}
-                          transition={{
-                            width: { type: "spring", stiffness: 420, damping: 32 },
-                            opacity: { duration: 0.2 },
-                          }}
-                          className={
-                            "block h-[3px] rounded-full transition-colors duration-200 " +
-                            (isActive
-                              ? "bg-brand-green dark:bg-brand-lime"
-                              : "bg-border group-hover:bg-foreground-subtle dark:bg-dark-border dark:group-hover:bg-dark-foreground-subtle")
-                          }
-                        />
-                      </button>
-                    );
-                  })}
+                  <motion.span
+                    initial={false}
+                    animate={{ width: (((activeIndex + 1) / count) * 100) + "%" }}
+                    transition={{
+                      type: reduceMotion ? "tween" : "spring",
+                      stiffness: 260,
+                      damping: 30,
+                      duration: reduceMotion ? 0.12 : 0.38,
+                    }}
+                    className="block h-full rounded-full bg-brand-green dark:bg-brand-lime"
+                  />
                 </div>
               </div>
 
@@ -578,19 +668,19 @@ export default function TestimonialsSection() {
                 whileTap={reduceMotion ? undefined : { scale: 0.96 }}
                 transition={{ duration: 0.16, ease: EASE }}
                 aria-label="Next testimonial"
-                className="group flex size-10 shrink-0 items-center justify-center rounded-[8px] border border-foreground bg-foreground text-background transition-[border-color,background-color,color] duration-200 hover:border-brand-green hover:bg-brand-green hover:text-white dark:border-dark-foreground dark:bg-dark-foreground dark:text-dark-background dark:hover:border-brand-lime dark:hover:bg-brand-lime dark:hover:text-dark-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/70 dark:focus-visible:ring-brand-lime/70 sm:size-11"
+                className="group flex size-9 shrink-0 items-center justify-center rounded-[7px] border border-foreground bg-foreground text-background transition-[border-color,background-color,color] duration-200 hover:border-brand-green hover:bg-brand-green hover:text-white dark:border-dark-foreground dark:bg-dark-foreground dark:text-dark-background dark:hover:border-brand-lime dark:hover:bg-brand-lime dark:hover:text-dark-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/70 dark:focus-visible:ring-brand-lime/70 sm:size-10"
               >
                 <ArrowIcon />
               </motion.button>
             </div>
           )}
 
-          <div className="mt-4 flex items-center justify-center gap-2 text-center font-mono text-[8px] uppercase tracking-[0.15em] text-foreground-subtle dark:text-dark-foreground-subtle sm:mt-5">
+          <div className="mt-3 flex items-center justify-center gap-2 text-center font-mono text-[8px] uppercase tracking-[0.15em] text-foreground-subtle dark:text-dark-foreground-subtle">
             {count > 1 ? (
               <>
-                <span className="hidden sm:inline">Use arrow keys</span>
-                <span className="hidden opacity-40 sm:inline">·</span>
-                <span>Swipe or drag to explore</span>
+                <span>Arrow keys</span>
+                <span className="opacity-40">·</span>
+                <span>Swipe to explore</span>
               </>
             ) : (
               <span>Shared by the ClassFuse community</span>
