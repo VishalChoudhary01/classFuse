@@ -32,6 +32,7 @@ export default function InputEditor({
   setInput,
   classCount,
   parser = "jsx",
+  onClearStart,
 }) {
   const [isClearing, setIsClearing] = useState(false);
 
@@ -47,6 +48,7 @@ export default function InputEditor({
     }
 
     setIsClearing(true);
+    onClearStart?.();
 
     if (clearTimeoutRef.current) {
       clearTimeout(clearTimeoutRef.current);
@@ -430,6 +432,7 @@ export default function InputEditor({
             </motion.div>
           )}
           <CodeEditor
+            key={parser}
             value={input}
             onChange={setInput}
             parser={parser}
