@@ -445,7 +445,7 @@ export default function TestimonialsSection({ initialItems = [] }) {
   const canNavigate = count > 1;
 
   const goTo = useCallback(
-    (nextIndex, directionHint) => {
+    (nextIndex, directionHint, triggerFall = false) => {
       if (!count) return;
 
       const normalized = ((nextIndex % count) + count) % count;
@@ -460,10 +460,10 @@ export default function TestimonialsSection({ initialItems = [] }) {
             : -1;
 
       setDirection(nextDirection);
-      setFallItemId(null);
+      setFallItemId(triggerFall ? items[normalized]?.id || null : null);
       setActiveIndex(normalized);
     },
-    [activeIndex, count],
+    [activeIndex, count, items],
   );
 
   const handleCardNavigation = useCallback(
@@ -500,9 +500,7 @@ export default function TestimonialsSection({ initialItems = [] }) {
       suppressClickRef.current = false;
     }, 0);
     const swipeStep = deltaX < 0 ? 1 : -1;
-    const nextIndex = (activeIndex + swipeStep + count) % count;
-    setFallItemId(items[nextIndex]?.id || null);
-    handleCardNavigation(swipeStep);
+    goTo(activeIndex + swipeStep, swipeStep, true);
   };
 
   const handlePointerCancel = () => {
