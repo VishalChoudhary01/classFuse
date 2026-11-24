@@ -232,7 +232,7 @@ function TestimonialCard({
       <div className="relative z-10 flex min-h-[288px] flex-col sm:min-h-[314px]">
         <div className="flex items-center justify-between gap-4">
           <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground-subtle dark:text-dark-foreground-subtle">
-            COMMUNITY NOTE
+            APPROVED COMMUNITY NOTE
           </span>
         </div>
 

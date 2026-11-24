@@ -136,27 +136,69 @@ export async function listAdminTestimonials({
       records.map((record) => record.userId?.toString()).filter(Boolean),
     ),
   ];
+  const userObjectIds = userIds
+    .filter((userId) => ObjectId.isValid(userId))
+    .map((userId) => new ObjectId(userId));
 
-  const profiles = userIds.length
-    ? await db
-        .collection(AUTH_COLLECTIONS.profiles)
-        .find(
-          { authUserId: { $in: userIds } },
-          {
-            projection: {
-              authUserId: 1,
-              name: 1,
-              emailNormalized: 1,
-              avatar: 1,
+  const [profiles, linkedAccounts, passwordCredentials] = await Promise.all([
+    userIds.length
+      ? db
+          .collection(AUTH_COLLECTIONS.profiles)
+          .find(
+            { authUserId: { $in: userIds } },
+            {
+              projection: {
+                authUserId: 1,
+                name: 1,
+                emailNormalized: 1,
+                avatar: 1,
+              },
             },
-          },
-        )
-        .toArray()
-    : [];
+          )
+          .toArray()
+      : [],
+    userObjectIds.length
+      ? db
+          .collection(AUTH_COLLECTIONS.accounts)
+          .find(
+            { userId: { $in: userObjectIds } },
+            { projection: { userId: 1, provider: 1 } },
+          )
+          .toArray()
+      : [],
+    userIds.length
+      ? db
+          .collection(AUTH_COLLECTIONS.passwords)
+          .find(
+            { authUserId: { $in: userIds } },
+            { projection: { authUserId: 1 } },
+          )
+          .toArray()
+      : [],
+  ]);
 
   const profileMap = new Map(
     profiles.map((profile) => [profile.authUserId, profile]),
   );
+  const authProvidersMap = new Map();
+
+  for (const account of linkedAccounts) {
+    const ownerId = account.userId?.toString();
+    if (!ownerId || typeof account.provider !== "string") continue;
+
+    const providers = authProvidersMap.get(ownerId) || [];
+    if (!providers.includes(account.provider)) providers.push(account.provider);
+    authProvidersMap.set(ownerId, providers);
+  }
+
+  for (const credential of passwordCredentials) {
+    const ownerId = credential.authUserId;
+    if (!ownerId) continue;
+
+    const providers = authProvidersMap.get(ownerId) || [];
+    if (!providers.includes("credentials")) providers.push("credentials");
+    authProvidersMap.set(ownerId, providers);
+  }
 
   const items = records.map((record) => {
     const ownerId = record.userId?.toString();
@@ -179,6 +221,7 @@ export async function listAdminTestimonials({
         name: profile?.name || "ClassFuse user",
         email: profile?.emailNormalized || null,
         avatar: profile?.avatar || null,
+        authProviders: authProvidersMap.get(ownerId) || [],
       },
     };
   });
