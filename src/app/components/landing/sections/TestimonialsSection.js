@@ -72,7 +72,7 @@ function TestimonialCard({
     SPRING,
   );
   const spotlightBackground = useMotionValue(
-    "radial-gradient(circle 340px at 50% 50%, var(--testimonial-spot) 0%, var(--testimonial-spot-soft) 30%, transparent 74%)",
+    "radial-gradient(circle 520px at 50% 50%, var(--testimonial-spot) 0%, var(--testimonial-spot-soft) 42%, transparent 84%)",
   );
   const [spotlightVisible, setSpotlightVisible] = useState(false);
 
@@ -88,11 +88,11 @@ function TestimonialCard({
     pointerX.set(x / rect.width - 0.5);
     pointerY.set(y / rect.height - 0.5);
     spotlightBackground.set(
-      "radial-gradient(circle 340px at " +
+      "radial-gradient(circle 520px at " +
         x +
         "px " +
         y +
-        "px, var(--testimonial-spot) 0%, var(--testimonial-spot-soft) 30%, transparent 74%)",
+        "px, var(--testimonial-spot) 0%, var(--testimonial-spot-soft) 42%, transparent 84%)",
     );
   };
 
@@ -176,10 +176,6 @@ function TestimonialCard({
       dragElastic={0.08}
       dragMomentum={false}
       onDragEnd={handleDragEnd}
-      onPointerEnter={handlePointerEnter}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={resetPointer}
-      onPointerCancel={resetPointer}
       whileHover={isFinePointer && !reduceMotion ? { y: -2 } : undefined}
       style={{
         rotateX: reduceMotion ? 0 : rotateX,
@@ -188,12 +184,12 @@ function TestimonialCard({
       }}
       className={
         "relative isolate min-h-[330px] overflow-hidden touch-pan-y cursor-grab select-none rounded-[12px] border bg-surface-subtle/65 p-5 transition-[border-color,background-color] duration-300 active:cursor-grabbing sm:min-h-[360px] sm:p-7 lg:p-9 " +
-        "[--testimonial-spot:rgba(48,108,39,0.27)] [--testimonial-spot-soft:rgba(48,108,39,0.11)] " +
-        "dark:bg-[#080a08]/85 dark:backdrop-blur-xl dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.035),0_18px_55px_rgba(0,0,0,0.22)] " +
-        "dark:[--testimonial-spot:rgba(174,210,34,0.40)] dark:[--testimonial-spot-soft:rgba(174,210,34,0.16)] " +
+        "[--testimonial-spot:rgba(48,108,39,0.24)] [--testimonial-spot-soft:rgba(48,108,39,0.09)] " +
+        "dark:bg-black/80 dark:backdrop-blur-2xl dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.025),0_18px_55px_rgba(0,0,0,0.34)] " +
+        "dark:[--testimonial-spot:rgba(174,210,34,0.13)] dark:[--testimonial-spot-soft:rgba(174,210,34,0.045)] " +
         (spotlightVisible
-          ? "border-brand-green/45 dark:border-brand-lime/40"
-          : "border-border dark:border-dark-border")
+          ? "border-brand-green/40 dark:border-white/15"
+          : "border-border dark:border-white/10")
       }
     >
       <motion.div
@@ -208,16 +204,12 @@ function TestimonialCard({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-px bg-linear-to-r from-transparent via-brand-green/65 to-transparent dark:via-brand-lime/60"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-px bg-linear-to-r from-transparent via-brand-green/55 to-transparent dark:via-white/10"
       />
       <div className="relative z-10 flex min-h-[288px] flex-col sm:min-h-[314px]">
         <div className="flex items-center justify-between gap-4">
           <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-foreground-subtle dark:text-dark-foreground-subtle">
             COMMUNITY NOTE
-          </span>
-          <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[9px] font-medium uppercase tracking-[0.13em] text-brand-text-green dark:text-brand-lime">
-            <span className="size-1.5 rounded-full bg-brand-green dark:bg-brand-lime" />
-            PUBLISHED
           </span>
         </div>
 
@@ -284,11 +276,6 @@ function TestimonialCard({
               )}
             </div>
           </div>
-          <span className="hidden shrink-0 text-right font-mono text-[8px] uppercase leading-4 tracking-[0.13em] text-foreground-subtle dark:text-dark-foreground-subtle sm:block">
-            PUBLISHED WITH
-            <br />
-            PERMISSION
-          </span>
         </motion.div>
       </div>
     </motion.article>
@@ -301,22 +288,7 @@ export default function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [isFinePointer, setIsFinePointer] = useState(false);
-  const [headingSpotVisible, setHeadingSpotVisible] = useState(false);
   const reduceMotion = Boolean(useReducedMotion());
-
-  const headingPointerX = useMotionValue(0);
-  const headingPointerY = useMotionValue(0);
-  const headingSpotlight = useMotionValue(
-    "radial-gradient(220px circle at 50% 50%, var(--testimonial-heading-spot), transparent 74%)",
-  );
-  const headingOffsetX = useSpring(
-    useTransform(headingPointerX, [-0.5, 0.5], [-2.2, 2.2]),
-    SPRING,
-  );
-  const headingOffsetY = useSpring(
-    useTransform(headingPointerY, [-0.5, 0.5], [-1.5, 1.5]),
-    SPRING,
-  );
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -381,38 +353,7 @@ export default function TestimonialsSection() {
     [activeIndex, goTo],
   );
 
-  const handleHeadingPointerMove = (event) => {
-    if (!isFinePointer || reduceMotion || event.pointerType === "touch") return;
-
-    const rect = event.currentTarget.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-
-    const x = Math.min(Math.max(event.clientX - rect.left, 0), rect.width);
-    const y = Math.min(Math.max(event.clientY - rect.top, 0), rect.height);
-
-    headingPointerX.set(x / rect.width - 0.5);
-    headingPointerY.set(y / rect.height - 0.5);
-    headingSpotlight.set(
-      "radial-gradient(220px circle at " +
-        x +
-        "px " +
-        y +
-        "px, var(--testimonial-heading-spot), transparent 74%)",
-    );
-  };
-
-  const handleHeadingPointerEnter = (event) => {
-    if (!isFinePointer || reduceMotion || event.pointerType === "touch") return;
-    setHeadingSpotVisible(true);
-  };
-
-  const resetHeadingPointer = () => {
-    setHeadingSpotVisible(false);
-    headingPointerX.set(0);
-    headingPointerY.set(0);
-  };
-
-  if (!isLoaded || count === 0) return null;
+heading pointer handlers  if (!isLoaded || count === 0) return null;
 
   return (
     <section
@@ -433,20 +374,7 @@ export default function TestimonialsSection() {
         <div className="grid grid-cols-1 gap-7 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-16">
           <div>
             <SectionTitle title="Community notes" titleNum="07" />
-            <div
-              onPointerEnter={handleHeadingPointerEnter}
-              onPointerMove={handleHeadingPointerMove}
-              onPointerLeave={resetHeadingPointer}
-              onPointerCancel={resetHeadingPointer}
-              className="relative isolate mt-6 max-w-[660px] [--testimonial-heading-spot:rgba(48,108,39,0.16)] dark:[--testimonial-heading-spot:rgba(174,210,34,0.17)]"
-            >
-              <motion.div
-                aria-hidden="true"
-                style={{ background: headingSpotlight }}
-                animate={{ opacity: headingSpotVisible ? 1 : 0 }}
-                transition={{ duration: 0.2, ease: EASE }}
-                className="pointer-events-none absolute -inset-x-5 -inset-y-4 z-0 rounded-[18px]"
-              />
+            <div className="mt-6 max-w-[660px]">
               <motion.h2
                 id="testimonials-heading"
                 initial={reduceMotion ? false : { opacity: 0, y: 14 }}
@@ -456,15 +384,9 @@ export default function TestimonialsSection() {
                 className="relative z-10 text-[clamp(2.35rem,4.2vw,4.2rem)] font-semibold leading-[0.99] tracking-[-0.06em] text-foreground dark:text-dark-foreground"
               >
                 A clearer flow,
-                <motion.span
-                  style={{
-                    x: reduceMotion ? 0 : headingOffsetX,
-                    y: reduceMotion ? 0 : headingOffsetY,
-                  }}
-                  className="block text-foreground-muted dark:text-dark-foreground-muted"
-                >
+                <span className="block text-foreground-muted dark:text-dark-foreground-muted">
                   in developers’ words.
-                </motion.span>
+                </span>
               </motion.h2>
             </div>
           </div>
@@ -483,9 +405,6 @@ export default function TestimonialsSection() {
             <p className="max-w-[470px] text-[13px] leading-[1.9] text-foreground-muted dark:text-dark-foreground-muted sm:text-[14px] lg:text-right">
               First-hand notes from developers who have shared how ClassFuse fits into their component workflow.
             </p>
-            <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-foreground-subtle dark:text-dark-foreground-subtle">
-              PUBLISHED <span className="px-1 text-brand-green dark:text-brand-lime">/</span> WITH PERMISSION
-            </span>
           </motion.div>
         </div>
 
