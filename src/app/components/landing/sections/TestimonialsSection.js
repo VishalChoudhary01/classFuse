@@ -408,17 +408,6 @@ export default function TestimonialsSection() {
   const swipeStartRef = useRef(null);
   const suppressClickRef = useRef(false);
   const reduceMotion = Boolean(useReducedMotion());
-  const headingPointerX = useMotionValue(0);
-  const headingPointerY = useMotionValue(0);
-  const headingOffsetX = useSpring(
-    useTransform(headingPointerX, [-0.5, 0.5], [-2.5, 2.5]),
-    SPRING,
-  );
-  const headingOffsetY = useSpring(
-    useTransform(headingPointerY, [-0.5, 0.5], [-1.8, 1.8]),
-    SPRING,
-  );
-
   useEffect(() => {
     const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
     const updatePointerCapability = () => setIsFinePointer(mediaQuery.matches);
@@ -430,8 +419,17 @@ export default function TestimonialsSection() {
   }, []);
 
   useEffect(() => {
+    // The section is rendered only after the testimonial request completes.
+    // Re-run this effect after loading so the observer attaches to a real node.
+    if (!isLoaded || items.length === 0) return undefined;
+
     const section = sectionRef.current;
-    if (!section || typeof IntersectionObserver === "undefined") return undefined;
+    if (!section) return undefined;
+
+    if (typeof IntersectionObserver === "undefined") {
+      setIsSectionVisible(true);
+      return undefined;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => setIsSectionVisible(entry.isIntersecting),
@@ -440,7 +438,7 @@ export default function TestimonialsSection() {
 
     observer.observe(section);
     return () => observer.disconnect();
-  }, []);
+  }, [isLoaded, items.length]);
 
   useEffect(() => {
     const updatePageVisibility = () => setIsPageVisible(!document.hidden);
@@ -505,7 +503,7 @@ export default function TestimonialsSection() {
   );
 
   // Begin a relaxed rotation only while the section is on screen. The timer
-  // resets after each slide and pauses for hover, keyboard focus, or hidden tabs.
+  // resets after each slide and pauses for keyboard focus or hidden tabs.
   useEffect(() => {
     if (
       !canNavigate ||
@@ -632,19 +630,6 @@ export default function TestimonialsSection() {
       ? "xl:grid-cols-3"
       : "xl:grid-cols-2";
 
-  const handleHeadingPointerMove = (event) => {
-    if (!isFinePointer || reduceMotion || event.pointerType === "touch") return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    headingPointerX.set((event.clientX - rect.left) / rect.width - 0.5);
-    headingPointerY.set((event.clientY - rect.top) / rect.height - 0.5);
-  };
-
-  const resetHeadingPointer = () => {
-    headingPointerX.set(0);
-    headingPointerY.set(0);
-  };
-
   if (!isLoaded || count === 0) return null;
 
   return (
@@ -667,12 +652,7 @@ export default function TestimonialsSection() {
         <div className="grid grid-cols-1 gap-7 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-16">
           <div>
             <SectionTitle title="Community notes" titleNum="07" />
-            <div
-              className="mt-6 max-w-[660px]"
-              onPointerMove={handleHeadingPointerMove}
-              onPointerLeave={resetHeadingPointer}
-              onPointerCancel={resetHeadingPointer}
-            >
+            <div className="mt-6 max-w-[660px]">
               <motion.h2
                 id="testimonials-heading"
                 initial={reduceMotion ? false : { opacity: 0, y: 14 }}
@@ -682,15 +662,9 @@ export default function TestimonialsSection() {
                 className="relative z-10 text-[clamp(2.35rem,4.2vw,4.2rem)] font-semibold leading-[0.99] tracking-[-0.06em] text-foreground dark:text-dark-foreground"
               >
                 A clearer flow,
-                <motion.span
-                  style={{
-                    x: reduceMotion ? 0 : headingOffsetX,
-                    y: reduceMotion ? 0 : headingOffsetY,
-                  }}
-                  className="block text-foreground-muted dark:text-dark-foreground-muted"
-                >
+                <span className="block text-foreground-muted dark:text-dark-foreground-muted">
                   in developers’ words.
-                </motion.span>
+                </span>
               </motion.h2>
             </div>
           </div>
@@ -721,12 +695,6 @@ export default function TestimonialsSection() {
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerCancel}
-          onPointerEnter={(event) => {
-            if (event.pointerType === "mouse") setIsCarouselPaused(true);
-          }}
-          onPointerLeave={(event) => {
-            if (event.pointerType === "mouse") setIsCarouselPaused(false);
-          }}
           onFocusCapture={() => setIsCarouselPaused(true)}
           onBlurCapture={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) {
