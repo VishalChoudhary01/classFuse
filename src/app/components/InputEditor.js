@@ -79,11 +79,17 @@ export default function InputEditor({
     }, 180);
   };
 
-  const handleHeaderDoubleClick = (event) => {
-    if (mode !== "component" || event.target.closest("button")) {
+  const handleSourceDoubleClick = (event) => {
+    if (
+      mode !== "component" ||
+      event.target.closest(
+        "button, [role='button'], .suggest-widget, .monaco-hover, .parameter-hints-widget, .monaco-menu",
+      )
+    ) {
       return;
     }
 
+    event.preventDefault();
     handleClear();
   };
 
@@ -153,8 +159,6 @@ export default function InputEditor({
                     dark:border-dark-editor-border
                     dark:bg-dark-editor-surface
                 "
-        onDoubleClick={mode === "component" ? handleHeaderDoubleClick : undefined}
-        title={mode === "component" ? "Double-click this header to clear the component" : undefined}
       >
         {/* =================================================
                     TITLE
@@ -422,6 +426,8 @@ export default function InputEditor({
 
                     lg:min-h-0
                 "
+        onDoubleClick={mode === "component" ? handleSourceDoubleClick : undefined}
+        title={mode === "component" ? "Double-click the source code area to clear it" : undefined}
       >
         <motion.div
           animate={{
@@ -442,7 +448,7 @@ export default function InputEditor({
               className="pointer-events-none absolute left-3 top-2 z-20 inline-flex h-6 items-center gap-1.5 rounded-[6px] border border-editor-border/90 bg-editor-surface/95 px-2 text-[9px] font-medium tracking-[0.01em] text-editor-text-muted shadow-[0_2px_8px_rgba(0,0,0,0.06)] backdrop-blur-sm dark:border-dark-editor-border/90 dark:bg-dark-editor-surface/95 dark:text-dark-editor-text-muted dark:shadow-[0_2px_10px_rgba(0,0,0,0.2)]"
             >
               <FiMousePointer aria-hidden="true" className="text-[11px] text-brand-lime-green dark:text-brand-lime" />
-              <span>Double-click header to clear</span>
+              <span>Double-click source to clear</span>
             </motion.div>
           )}
           <CodeEditor

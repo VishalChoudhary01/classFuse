@@ -345,7 +345,7 @@ Current component formatter tests are colocated under src/app/lib/formatter and 
 
 ### 13.1 Code-surface clear hint
 
-- The “Double-click header to clear” instruction sits as an absolute, top-layer cue inside the upper-left of the component source code surface, not beside the header Clear button.
+- The “Double-click source to clear” instruction sits as an absolute, top-layer cue inside the upper-left of the component source code surface, not beside the header Clear button.
 - Reserve the same small vertical inset in Monaco and mobile textarea while the cue is visible, so it never obscures the first source line.
-- Keep the cue pointer-events disabled: it is instructional only. Clearing remains bound to the source panel header double-click and the existing Clear button.
+- Keep the cue pointer-events disabled: it is instructional only. Clearing is bound to a double-click anywhere in the editable source code area and to the existing Clear button; the panel header is not a shortcut target.
 - The output editor and Tailwind text mode do not receive this inset or cue.
