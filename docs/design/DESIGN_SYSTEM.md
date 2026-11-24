@@ -108,10 +108,13 @@ Do not use marketing-heading sizes for editor panels. The primary work area is c
 - Do not show a separate full-width Formatter Mode card.
 - Show the JSX/TSX parser choice in the source editor header.
 - The source and output panels share the remaining available desktop height.
-- Desktop: two columns, input first and output second.
+- Keep the top formatter rail compact: animated formatter icon at the left, JSX/TSX parser control at the right; do not show a large Formatter title or explanatory subtitle.
+- Desktop: two columns, input first and output second. Use a single constrained grid row with `min-height: 0` so Monaco fills available height rather than pushing the page taller.
+- Keep outer vertical spacing minimal while retaining a small gap between source and output panels.
 - Mobile/tablet: stacked panels, source before output.
 - Use explicit grid rows and min-height constraints to prevent implicit rows from consuming the viewport with empty space.
 - Keep each editor header compact; controls should wrap naturally on narrow screens.
+- In the component source header, show a restrained “Double-click to clear” hint to the left of the existing Clear button. Double-clicking the source header triggers the same animated clear action; never capture double-clicks from buttons or Monaco content.
 - Internal editor scrolling must not break page scrolling or Lenis behavior.
 
 ### Panel surfaces

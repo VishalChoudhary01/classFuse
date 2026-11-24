@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
-import { FiX } from "react-icons/fi";
+import { FiMousePointer, FiX } from "react-icons/fi";
 
 import CodeEditor from "./CodeEditor";
 
@@ -76,7 +76,15 @@ export default function InputEditor({
     clearTimeoutRef.current = setTimeout(() => {
       setInput("");
       setIsClearing(false);
-    }, 160);
+    }, 180);
+  };
+
+  const handleHeaderDoubleClick = (event) => {
+    if (mode !== "component" || event.target.closest("button")) {
+      return;
+    }
+
+    handleClear();
   };
 
   /* =========================================================
@@ -97,6 +105,7 @@ export default function InputEditor({
       aria-labelledby="multiline-editor-title"
       className="
                 flex
+                h-full
                 min-h-[400px]
                 flex-col
                 overflow-hidden
@@ -124,7 +133,7 @@ export default function InputEditor({
       <div
         className="
                     flex
-                    h-12
+                    h-10
                     shrink-0
                     items-center
                     justify-between
@@ -144,6 +153,8 @@ export default function InputEditor({
                     dark:border-dark-editor-border
                     dark:bg-dark-editor-surface
                 "
+        onDoubleClick={mode === "component" ? handleHeaderDoubleClick : undefined}
+        title={mode === "component" ? "Double-click this header to clear the component" : undefined}
       >
         {/* =================================================
                     TITLE
@@ -296,6 +307,21 @@ export default function InputEditor({
           </AnimatePresence>
 
           {/* =============================================
+                        DOUBLE-CLICK CLEAR HINT
+                    ============================================= */}
+
+          {mode === "component" && input && (
+            <span
+              role="note"
+              title="Double-click the Component source header to clear the code"
+              className="hidden h-7 shrink-0 items-center gap-1.5 rounded-[6px] border border-editor-border/80 bg-editor-surface-subtle/80 px-2 text-[9px] font-medium text-editor-text-muted md:inline-flex dark:border-dark-editor-border/80 dark:bg-dark-editor-surface-subtle/80 dark:text-dark-editor-text-muted"
+            >
+              <FiMousePointer aria-hidden="true" className="text-[11px]" />
+              <span>Double-click to clear</span>
+            </span>
+          )}
+
+          {/* =============================================
                         CLEAR
                     ============================================= */}
 
@@ -320,7 +346,7 @@ export default function InputEditor({
             transition={{
               duration: 0.15,
             }}
-            aria-label="Clear multi-line editor"
+            aria-label={mode === "component" ? "Clear component source" : "Clear multi-line editor"}
             title="Clear editor"
             className="
                             flex

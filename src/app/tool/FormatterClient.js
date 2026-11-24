@@ -666,48 +666,26 @@ export default function Formatter() {
   return (
     <>
       <main
-        className="
-                    flex
-                    min-h-[calc(100vh-64px)]
-                    flex-col
-
-                    bg-background
-
-                    transition-colors
-                    duration-300
-
-                    dark:bg-dark-background
-                "
+        className="flex min-h-[calc(100vh-64px)] flex-col overflow-hidden bg-background transition-colors duration-300 dark:bg-dark-background lg:h-[calc(100dvh-64px)] lg:min-h-0"
       >
         <FormatterHeader
           parser={parser}
           setParser={setParser}
           setMode={setMode}
         />
-        <div
-          className="
-                        mx-auto
-                        grid
-                        min-h-[400px]
-                        w-full
-                        max-w-[1900px]
-                        flex-1
-                        grid-cols-1
-                        gap-3
-                        p-3
-                        sm:p-4
-                        lg:min-h-0
-                        lg:grid-cols-2
-                    "
-        >
-          {mode === "component" && componentError && (
-            <output
-              aria-live="polite"
-              className="col-span-1 block rounded-lg border border-[#E8CFCB] bg-[#FBF1EF] px-3.5 py-2.5 text-[11px] leading-5 text-[#A04D42] dark:border-[#57342F] dark:bg-[#261714] dark:text-[#E2A49B] lg:col-span-2"
-            >
+        {mode === "component" && componentError && (
+          <output
+            aria-live="polite"
+            className="mx-auto mb-2 block w-full max-w-[1900px] shrink-0 px-3 text-[11px] leading-5 text-[#A04D42] sm:px-4 dark:text-[#E2A49B]"
+          >
+            <span className="block rounded-[7px] border border-[#E8CFCB] bg-[#FBF1EF] px-3 py-2 dark:border-[#57342F] dark:bg-[#261714]">
               {componentError}
-            </output>
-          )}
+            </span>
+          </output>
+        )}
+        <div
+          className="mx-auto grid min-h-[400px] w-full max-w-[1900px] flex-1 grid-cols-1 gap-2.5 px-3 pb-3 sm:gap-3 sm:px-4 sm:pb-4 lg:min-h-0 lg:grid-cols-2 lg:grid-rows-1"
+        >
 
           {/* =================================================
                         INPUT
@@ -725,7 +703,12 @@ export default function Formatter() {
                         OUTPUT
                     ================================================= */}
 
-          <GeminiBorder active={hasInput} continuous={false} radius="10px">
+          <GeminiBorder
+            active={hasInput}
+            continuous={false}
+            radius="10px"
+            className="h-full min-h-0"
+          >
             <OutputEditor
               output={output}
               copied={copied}

@@ -331,3 +331,13 @@ Current component formatter tests are colocated under src/app/lib/formatter and 
 - Grid rows must be explicit so the parser/editor header does not expand into an empty viewport-height area.
 - Output preserves source line breaks and indentation.
 - Keep Tailwind-aware sort, duplicate removal, copy, save, clear, loading, and error interactions.
+
+
+## 13. Compact formatter workspace and clear interaction
+
+- The formatter workspace must not repeat a large page title or explanatory subtitle above the editing surface. Keep only the compact animated formatter icon at the left and the JSX/TSX parser selector aligned to the top-right.
+- Keep the top control rail compact (about 40px) and let source/output editors consume the remaining desktop viewport height. Remove redundant outer vertical padding; retain a comfortable small gap between editor panels.
+- On desktop, the main editor grid uses one constrained row with `min-height: 0` so Monaco can fill the available height without creating page-level overflow. On smaller screens, preserve the stacked source-first layout and its usable minimum panel height.
+- The source panel retains its visible Clear button. In component mode, show a small “Double-click to clear” hint immediately to the left of that button when source exists.
+- Double-clicking the Component source header clears the current source using the same short fade/blur transition as the explicit Clear action. Double-clicks originating from buttons must not trigger the header shortcut; Monaco text selection and editing must never be intercepted.
+- Keep the animated formatter icon, parser control, editor panel headers, output processing/actions and existing footer behavior. Do not change formatting requests, parser selection, ordering, duplicate removal, save/copy, history, or toast behavior while refining the workspace layout.
