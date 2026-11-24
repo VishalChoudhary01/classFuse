@@ -491,7 +491,7 @@ export default function Formatter() {
               setSortEnabled={setComponentSortEnabled}
               removeDuplicates={componentRemoveDuplicates}
               setRemoveDuplicates={setComponentRemoveDuplicates}
-              isSorting={isProcessing}
+              isFormatting={isProcessing}
               removedDuplicatesCount={removedDuplicatesCount}
               parser={parser}
               onSaveHistory={handleSaveHistory}

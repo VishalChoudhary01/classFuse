@@ -310,3 +310,10 @@ Deletes a testimonial and records an audit event.
 | /api/admin/history/:id | GET, DELETE |
 | /api/admin/testimonials | GET |
 | /api/admin/testimonials/:id | PATCH, DELETE |
+
+
+## Formatter endpoint
+
+- `POST /api/format-component` accepts a complete JSX or TSX source string, parser selection, and optional Tailwind ordering/duplicate-resolution flags.
+- The response contains the formatted complete source, class utility count, removed duplicate count, and AST-safe change metrics.
+- The standalone `POST /api/format-tailwind` endpoint has been retired. Tailwind ordering is available only as part of whole-component formatting.

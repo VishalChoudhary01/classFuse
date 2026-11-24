@@ -25,7 +25,7 @@ export default function OutputEditor({
   removeDuplicates,
   setRemoveDuplicates,
 
-  isSorting,
+  isFormatting,
 
   removedDuplicatesCount = 0,
   onSaveHistory,
@@ -36,12 +36,11 @@ export default function OutputEditor({
   historyQuotaLimit = 5,
   parser = "jsx",
 }) {
-  const mode = "component";
   const hasOutput = Boolean(output?.trim());
   const sortIconRef = useRef(null);
   const [sortButtonHovered, setSortButtonHovered] = useState(false);
   const [sortButtonFocused, setSortButtonFocused] = useState(false);
-  const isOrderingRequest = Boolean(isSorting);
+  const isOrderingRequest = Boolean(isFormatting);
 
   useEffect(() => {
     const icon = sortIconRef.current;
@@ -226,7 +225,7 @@ export default function OutputEditor({
                 >
                   Copied to clipboard
                 </motion.span>
-              : isSorting
+              : isFormatting
                 ? <motion.span
                     key="sorting"
                     initial={{
@@ -360,7 +359,7 @@ export default function OutputEditor({
 
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
-                key={isSorting ? "sorting" : "order"}
+                key={isFormatting ? "sorting" : "order"}
                 initial={{
                   opacity: 0,
                   y: 2,
@@ -378,14 +377,14 @@ export default function OutputEditor({
                 }}
                 className="hidden sm:inline"
               >
-                {isSorting ? "Formatting..." : "Tailwind order"}
+                {isFormatting ? "Formatting..." : "Tailwind order"}
               </motion.span>
             </AnimatePresence>
 
             {/* ACTIVE DOT */}
 
             <AnimatePresence>
-              {sortEnabled && !isSorting && (
+              {sortEnabled && !isFormatting && (
                 <motion.span
                   initial={{
                     opacity: 0,
@@ -419,7 +418,7 @@ export default function OutputEditor({
               <motion.button
                 key="remove-duplicates"
                 type="button"
-                disabled={!hasOutput || isSorting}
+                disabled={!hasOutput || isFormatting}
                 onClick={handleDuplicateToggle}
                 initial={{
                   opacity: 0,
@@ -437,14 +436,14 @@ export default function OutputEditor({
                   x: -5,
                 }}
                 whileHover={
-                  hasOutput && !isSorting
+                  hasOutput && !isFormatting
                     ? {
                         y: -1,
                       }
                     : undefined
                 }
                 whileTap={
-                  hasOutput && !isSorting
+                  hasOutput && !isFormatting
                     ? {
                         scale: 0.96,
                       }
@@ -729,7 +728,7 @@ export default function OutputEditor({
                 ================================================= */}
 
         <AnimatePresence>
-          {isSorting && (
+          {isFormatting && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
