@@ -901,7 +901,7 @@ Do not replace the live data source with fixtures or alter moderation, consent, 
 
 ### Approved FAQ content
 
-The FAQ should follow the questions a developer is likely to ask while evaluating the actual formatter. Keep the sequence deliberate: scope → parser choice → parser recovery → Tailwind behavior → dynamic values → Motion and preservation → account/history → execution boundary.
+The FAQ should follow the questions a developer is likely to ask while evaluating the actual formatter. Keep the sequence deliberate: scope → Tailwind behavior → dynamic values → Motion and preservation → account/history → execution boundary.
 
 **What does ClassFuse format?**
 
@@ -910,14 +910,6 @@ The FAQ should follow the questions a developer is likely to ask while evaluatin
 **Is ClassFuse just a Tailwind class sorter?**
 
 > No. You paste a complete component or source module, not a detached class string. ClassFuse formats the component source; Tailwind cleanup happens inside supported class and className values.
-
-**Which parser should I choose: JSX or TSX?**
-
-> Choose JSX for JavaScript that contains JSX. Choose TSX for TypeScript that contains JSX. The selector is in the formatter header, and JSX is selected by default.
-
-**What if I paste TSX while the JSX parser is selected?**
-
-> ClassFuse detects when the source is valid TSX and shows a message asking you to switch parsers. Your source stays in the editor. Select TSX and the same source is automatically formatted again; you do not need to paste it a second time.
 
 **Are Tailwind sorting and duplicate cleanup automatic?**
 
@@ -946,8 +938,6 @@ The FAQ should follow the questions a developer is likely to ask while evaluatin
 ### FAQ content rules
 
 - Describe the formatter as a complete JSX/TSX component-source formatter, not a detached HTML/class-string tool.
-- Explain that JSX and TSX are parser choices in one workspace, not two formatter modes.
-- Include the TSX-in-JSX recovery path because it prevents a common source-loss concern: show the mismatch message, preserve the input, and retry the same source after the user selects TSX.
 - State that class whitespace normalization is automatic for supported static values; Tailwind ordering is optional; conflict cleanup only works when ordering is enabled.
 - Be precise about dynamic values: normalize safe static template segments but do not claim to evaluate or rewrite runtime expressions, conditionals, cn(), or clsx().
 - Name Motion support as source preservation, not animation execution or preview.

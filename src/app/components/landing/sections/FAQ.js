@@ -18,18 +18,6 @@ const faqs = [
       "No. You paste a complete component or source module, not a detached class string. ClassFuse formats the component source; Tailwind cleanup happens inside supported class and className values.",
   },
   {
-    id: "parsers",
-    question: "Which parser should I choose: JSX or TSX?",
-    answer:
-      "Choose JSX for JavaScript that contains JSX. Choose TSX for TypeScript that contains JSX. The selector is in the formatter header, and JSX is selected by default.",
-  },
-  {
-    id: "tsx-retry",
-    question: "What if I paste TSX while the JSX parser is selected?",
-    answer:
-      "ClassFuse detects when the source is valid TSX and shows a message asking you to switch parsers. Your source stays in the editor. Select TSX and the same source is automatically formatted again; you do not need to paste it a second time.",
-  },
-  {
     id: "tailwind-controls",
     question: "Are Tailwind sorting and duplicate cleanup automatic?",
     answer:
@@ -234,7 +222,7 @@ export default function FAQ() {
             }}
             className="mt-5 max-w-[430px] text-[13px] leading-[1.85] text-foreground-muted dark:text-dark-foreground-muted sm:text-[14px]"
           >
-            Parser choices, Tailwind controls, and what happens to your source.
+            Tailwind controls, source preservation, and saving your work.
           </motion.p>
 
           <div className="mt-7 max-w-[390px] border-l border-brand-lime/45 pl-4">
