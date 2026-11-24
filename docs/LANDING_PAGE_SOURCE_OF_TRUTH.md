@@ -763,45 +763,79 @@ Footnote:
 # 07 — Testimonials: Community notes
 
 **Section ID:** `testimonials`  
-**Objective:** Present genuine developer feedback with a premium editorial experience, without manufacturing social proof.
+**Implementation:** `src/app/components/landing/sections/TestimonialsSection.js`  
+**Objective:** Let approved developer feedback build trust through an editorial, human presentation—not through fabricated proof, dashboard metrics or promotional decoration.
 
 ### Content and data contract
 
-- The public `/api/testimonials` endpoint is the only source of displayed testimonial content.
-- Render only records returned by the endpoint (approved, consented, non-withdrawn submissions).
-- Never fabricate quotes, names, roles, companies, avatars, ratings, logos, counts or customer claims.
-- Keep the section hidden until the request resolves and when no approved items are returned.
-- Use only attribution fields supplied by the API. If no avatar is supplied, generate initials from the approved display name.
-- Keep attribution consent and moderation rules in the existing API/repository; the landing component must not bypass them.
-- Describe records as published or approved, not "verified", unless identity verification is actually performed.
+- The public `GET /api/testimonials` endpoint is the only source of displayed testimonial content. The route delegates public filtering to `listPublicTestimonialRecords`; the landing section must not bypass the repository, moderation or attribution-consent rules.
+- Render only records returned by that public endpoint. Do not invent or locally seed quotes, names, roles, companies, avatars, ratings, logos, totals or customer claims.
+- Keep the section absent while the request is loading and when the resolved result contains no items. Do not render an empty card, placeholder quote or fabricated skeleton testimonial.
+- The client fetch uses `cache: "no-store"` and an `AbortController`; a failed request resolves to the same safe empty presentation rather than exposing stale or invented content.
+- Use the supplied `content`, `name`, `role`, `company` and optional `avatarUrl` fields. Join role and company with a middle dot only when supplied. If no avatar is present, derive initials from the supplied display name; use the neutral `ClassFuse user` fallback only when the name is absent.
+- Attribution consent and moderation remain backend concerns. Describe items as approved or published only where the product workflow supports that wording; never imply identity verification unless it is actually performed.
 
-### Layout and visual direction
+### Content hierarchy and editorial direction
 
-- Use a premium editorial header with the compact "Community notes" eyebrow and the two-line headline "A clearer flow, / in developers’ words."
-- Supporting copy explains that these are first-hand notes from developers who have shared how ClassFuse fits into their component workflow.
-- Feature one testimonial at a time in a wide, quiet quote surface. The quote owns the visual hierarchy; keep the author identity anchored to the bottom edge.
-- Use a compact top metadata row ("COMMUNITY NOTE" and "PUBLISHED") and a quiet green top hairline. Avoid oversized decorative quotation marks, heavy shadows, rating stars and dashboard-style framing.
-- Use the established ClassFuse surface, border and typography tokens in both themes. Testimonial surface radius is 12px; navigation controls use 8px; author avatar remains circular.
-- Light theme cursor spotlight uses a visible, deeper olive/green tint against the pale surface. In dark theme, the testimonial surface must be a near-black translucent glass layer (not the light `surface-subtle` token): use a very dark green-black tint with backdrop blur and a quiet inset highlight. The cursor spotlight uses a clearly visible lime center with a softer green/lime falloff, layered in screen blend mode above the glass but beneath all text. Keep the quote fully legible and do not wash the surface white.
-- On small screens, preserve readable quote measure and put navigation beneath the card. Never require hover to discover or operate the carousel.
+The section should feel like a considered pause in the product story: real voices, generous reading space and restrained interface detail. The quote—not the card decoration or the carousel controls—must remain the dominant element.
 
-### Interaction and motion
+- Section marker: reuse `SectionTitle` with number `07` and label `Community notes`. Its monospaced label, short animated rule and traveling lime accent dot establish continuity with the numbered landing-page sections.
+- Headline: **“A clearer flow, / in developers’ words.”** Keep the deliberate two-line break. The first line states the idea; the muted second line adds a quieter human close.
+- Supporting copy: **“First-hand notes from developers who have shared how ClassFuse fits into their component workflow.”** It explains why the feedback is relevant without claiming adoption scale or measured outcomes.
+- Desktop header: use an editorial two-column composition. The title occupies the left column; the supporting paragraph sits aligned toward the lower/right edge of the second column. At smaller widths, stack the copy naturally and keep the heading left-aligned.
+- Card content order: a restrained `COMMUNITY NOTE` metadata label; the testimonial quote; then the author's avatar or initials, name and optional role/company attribution anchored in the footer.
+- The opening quote glyph is decorative and appears only at the wider breakpoint. It should frame the quote lightly, not become a giant graphic or compete with the words.
+- Do not add a `PUBLISHED` chip, rating stars, customer logos, counters, fabricated badges or dashboard-style metadata. The current card uses only the `COMMUNITY NOTE` label.
 
-- Use a user-controlled, finite carousel with previous/next controls and direct progress selectors. There is no autoplay.
-- Previous/next navigation wraps around. Direct selectors jump to the requested record; choose the shortest direction for the card transition.
-- Support horizontal drag/swipe with a deliberate threshold and no momentum overshoot. A small incidental movement must not change slides.
-- Support Left/Right arrow keys when the active slide has keyboard focus. Keep visible focus rings on all navigation controls.
-- Animate slide changes with a short directional x/opacity transition and a restrained blur resolve. Respect reduced motion by removing directional movement and blur, retaining a brief opacity/state change.
-- The active progress segment expands with a restrained spring and uses the green/lime theme accent. The current index is announced politely to assistive technology.
-- On fine-pointer devices only, the active card has a subtle cursor-following radial spotlight, a maximum 1–2 degree spring tilt and a 1–2px hover lift. Pointer exit resets the tilt and fades the spotlight. Do not use per-frame React state updates.
-- Keep the light spotlight deeper olive for contrast; make the dark spotlight visibly lime and clearly distinguishable from the near-black glass surface without washing out the card.
-- The headline has a restrained pointer-following spot and a 2–3px spring movement on its second line. Pointer exit returns it smoothly to rest. This effect is decorative and must not change reading order or text layout.
-- Disable pointer tilt/spotlight when `prefers-reduced-motion` is enabled or when the device does not have a fine pointer. Never animate continuously, auto-advance, force focus or hijack page scrolling.
-- The card remains readable and the carousel fully usable without cursor movement. If only one testimonial exists, omit navigation and progress controls while keeping the same editorial composition.
+### Composition and visual layer stack
+
+Build the visual from a few deliberate planes. Keep the text plane crisp and dominant while lighting and atmosphere remain behind it.
+
+1. **Section environment:** use the existing theme-aware page background and thin top divider. Two oversized, very low-opacity blurred green/lime ambient forms sit at opposing corners (upper-right and lower-left). They create depth across the section without becoming visible cards, borders or a bright spotlight behind the heading.
+2. **Content frame:** center the section inside the shared wide landing-page container. The header uses a single-column layout on mobile and the asymmetrical two-column grid on desktop. Place the carousel below the header with a clear gap; constrain the card/carousel to a readable wide measure rather than stretching it edge-to-edge.
+3. **Card shell:** use one active quote surface with `rounded-[12px]`, a quiet one-pixel border and clipped overflow. In light mode use the subtle surface treatment. In dark mode use the deeper charcoal glass surface `dark:bg-[#101310]/90`, `dark:backdrop-blur-2xl`, and a restrained inset highlight with a soft, low-contrast outer shadow. The dark surface should read as deep charcoal/green-black—not as a white-washed overlay and not as an opaque flat black slab.
+4. **Cursor-light plane:** place the radial spotlight as an absolute, full-card, `pointer-events-none` layer at the card's `z-0` level. It must remain inside the card's isolated stacking context and clipped border radius. Use normal blending so the color remains legible against the glass; do not use screen blending or place the glow above the text.
+5. **Top edge detail:** add the one-pixel green hairline across the top edge (subdued white in dark mode). Treat it as a surface highlight, not a second border or glowing frame.
+6. **Reading plane:** keep the metadata, quote glyph, quote text and author footer in the foreground at `z-10`. The quote receives the largest type scale and most generous line-height. Use the author divider to anchor the footer without turning it into a separate inset card.
+7. **Interaction plane:** place navigation outside and below the quote surface. Keep previous/next controls at the outer edges and the current index plus direct progress selectors centered between them. The controls should feel like editorial pagination, not a dashboard toolbar.
+
+### Theme and surface values
+
+- Card radius: `12px`; navigation buttons: `8px`; progress selectors: `6px`; avatar: circular. These values follow the global radius system above and must remain identical across themes and breakpoints.
+- Idle card border: theme border token in light mode and a subtle white/10 edge in dark mode. While the spotlight is active, raise the edge only slightly (brand green in light mode, white/15 in dark mode).
+- **Light spotlight:** use `rgba(48,108,39,0.20)` at the center and `rgba(48,108,39,0.07)` for the softer field. This is intentionally quieter than the original pass: the cursor should be discoverable without creating a saturated green wash over the pale surface.
+- **Dark spotlight:** use `rgba(174,210,34,0.22)` at the center and `rgba(174,210,34,0.075)` for the softer field. Keep the dark card at `#101310` with 90% opacity and a strong backdrop blur; do not brighten the whole card to make the cursor effect visible.
+- Spotlight geometry: `circle 620px`, strongest at the pointer, soft transition through 46%, transparent by 88%. Keep `mix-blend-mode: normal` and preserve quote contrast.
+- The spotlight is a cursor affordance, not a decorative centerpiece. It must remain subordinate to the testimonial copy in both themes.
+
+### Motion design and interaction choreography
+
+Motion should clarify state and add tactility without turning the testimonial into a continuously animated showcase. The section is user-controlled: no autoplay, automatic slide rotation, scroll hijacking or cursor-dependent content.
+
+- **Section entry:** the `SectionTitle` number and label reveal with a small fade/position change. Its short rule draws from left to right and the lime accent dot travels across it. The headline reveals once with a restrained upward fade; supporting copy follows with a small vertical offset and a short delay.
+- **Headline pointer response:** on fine-pointer devices, only the second headline line (`in developers’ words.`) responds to pointer position. Use a spring-limited movement of approximately ±2.5px horizontally and ±1.8px vertically. Pointer exit returns it to rest. There is no cursor spotlight on the heading; do not add one.
+- **Card entrance and slide changes:** use a finite, directional transition. The incoming card starts with a small horizontal offset (about 30px in the navigation direction), an 8px vertical offset and a restrained 4px blur, then resolves to its natural position and sharpness. The outgoing card moves a little in the opposite direction and fades with a lighter blur. Keep the transition short (about 0.42s) with the shared `[0.22, 1, 0.36, 1]` easing.
+- **Card content reveal:** the decorative quote mark scales/fades into place; the testimonial copy fades upward by a few pixels; the author row follows slightly later. Keep these reveals brief and subordinate to reading. Do not animate individual letters or the actual testimonial text content.
+- **Pointer tilt and hover:** on fine-pointer devices only, the card uses a subtle 3D tilt capped around 1.35° on X and 1.6° on Y, driven by pointer position through the shared spring configuration. Hover lift is only 2px. The effect must not change the card's layout or cause neighboring content to shift.
+- **Cursor spotlight movement:** derive the radial-gradient center from pointer coordinates relative to the card. Smooth both axes through dedicated springs (`stiffness: 260`, `damping: 34`, `mass: 0.45`) rather than snapping the gradient on every pointer event. Fade in/out with a separate spring (`stiffness: 190`, `damping: 28`, `mass: 0.65`). On pointer exit, fade the light and return card tilt to neutral; do not animate React state for every pointer frame.
+- **Carousel navigation:** previous/next buttons wrap around. Direct progress selectors jump to the requested record. Use the shortest direction for a direct jump. The active progress segment widens with a restrained spring; inactive segments remain compact. Announce the current index through the existing polite live region.
+- **Drag and keyboard:** support horizontal drag/swipe only when more than one item exists. Change slides when movement exceeds roughly 68px or velocity exceeds roughly 520px/s; do not add momentum overshoot. Left/Right keys navigate when the card itself has focus. Keep clear visible focus indicators on all controls.
+- **Control feedback:** arrow icons shift by only a couple of pixels on hover; navigation buttons use a minimal 1px hover lift and a subtle press scale. Preserve the `8px` button radius across idle, hover, focus and active states.
+- **Single-item behavior:** when only one testimonial exists, omit previous/next controls, progress selectors and carousel-only instructions while retaining the quote and attribution composition.
+
+### Responsive, accessibility and performance rules
+
+- At mobile widths, stack the header, keep the quote measure readable, hide the decorative opening quote where space is constrained, and place carousel controls below the card. Drag/swipe must not interfere with vertical page scrolling (`touch-pan-y`).
+- Keep every carousel action available without hover. Pointer light and tilt are enhancements only; they never contain information or indicate the active item.
+- Detect fine-pointer capability before enabling cursor effects. Do not run tilt/spotlight on touch-only devices.
+- Respect `prefers-reduced-motion`: remove pointer tilt, pointer spotlight and heading parallax; suppress directional movement and blur in slide changes; retain only brief opacity/state changes needed to communicate navigation.
+- Preserve semantic carousel/slide roles, accessible labels for previous/next and each direct selector, `aria-current` for the active selector, and a polite announcement of the current index.
+- Keep the spotlight and ambient forms `aria-hidden` and `pointer-events-none`. Decorative layers must not intercept clicks, text selection or keyboard focus.
+- Avoid continuous animation, timers, autoplay, per-frame React state updates and unnecessary layout reads. Pointer coordinates should be measured only during relevant pointer events.
 
 ### Implementation status
 
-Implemented in `TestimonialsSection.js`. It retains the public approved/consented data endpoint and empty-state omission, optional avatar/initials attribution, one-at-a-time editorial card, direct navigation, directional transitions, drag/swipe, keyboard navigation, theme-aware card/title spotlights, reduced-motion handling and no autoplay. No API, moderation, consent or testimonial records were changed.
+Implemented in `TestimonialsSection.js`. The section uses the approved public API and is omitted while loading or when no public items are returned. It renders one editorial quote at a time with optional avatar/initials attribution, direct progress navigation, wrapping previous/next controls, keyboard navigation, threshold-based drag/swipe, directional slide transitions, spring-based card tilt and cursor spotlight, and a small second-line headline parallax. The card uses a deeper charcoal glass surface in dark mode and a deliberately reduced-intensity olive spotlight in light mode. No API, moderation, consent or testimonial records are changed by this section.
 
 ---
 

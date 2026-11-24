@@ -206,7 +206,7 @@ function TestimonialCard({
       }}
       className={
         "relative isolate min-h-[330px] overflow-hidden touch-pan-y cursor-grab select-none rounded-[12px] border bg-surface-subtle/65 p-5 transition-[border-color,background-color] duration-300 active:cursor-grabbing sm:min-h-[360px] sm:p-7 lg:p-9 " +
-        "[--testimonial-spot:rgba(48,108,39,0.32)] [--testimonial-spot-soft:rgba(48,108,39,0.13)] " +
+        "[--testimonial-spot:rgba(48,108,39,0.20)] [--testimonial-spot-soft:rgba(48,108,39,0.07)] " +
         "dark:bg-[#101310]/90 dark:backdrop-blur-2xl dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.035),0_18px_55px_rgba(0,0,0,0.3)] " +
         "dark:[--testimonial-spot:rgba(174,210,34,0.22)] dark:[--testimonial-spot-soft:rgba(174,210,34,0.075)] " +
         (spotlightVisible
