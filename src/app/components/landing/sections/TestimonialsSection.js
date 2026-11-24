@@ -165,7 +165,7 @@ function TestimonialCard({
       Engine.clear(engine);
       physicsRotate.set(0);
     };
-  }, [isActive, fallToken, reduceMotion, physicsRotate]);
+  }, [isActive, fallOnSwipe, reduceMotion, physicsRotate]);
 
   // The spotlight follows the pointer through springs instead of snapping
   // between mouse events, while its opacity eases in and out independently.
