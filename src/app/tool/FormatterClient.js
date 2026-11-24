@@ -13,6 +13,7 @@ export default function Formatter() {
     input, setInput, parser, setParser,
     componentSortEnabled, setComponentSortEnabled,
     componentRemoveDuplicates, setComponentRemoveDuplicates,
+    restoreNotice, setRestoreNotice,
   } = useFormatterDraft();
   const previousDraftRef = useRef({
     input, parser,
@@ -98,6 +99,12 @@ export default function Formatter() {
     },
     [],
   );
+
+  useEffect(() => {
+    if (!restoreNotice) return;
+    showToast({ type: "info", title: "Legacy history converted", description: restoreNotice, duration: 6000 });
+    setRestoreNotice("");
+  }, [restoreNotice, setRestoreNotice, showToast]);
 
   const handleProcessingAction = useCallback((action) => {
     pendingProcessingActionRef.current = { ...action };

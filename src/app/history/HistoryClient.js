@@ -148,12 +148,10 @@ export default function HistoryClient() {
   const {
     input,
     setInput,
-    setMode,
     setParser,
-    setSortEnabled,
-    setRemoveDuplicates,
     setComponentSortEnabled,
     setComponentRemoveDuplicates,
+    setRestoreNotice,
   } = useFormatterDraft();
 
   const [items, setItems] = useState([]);
@@ -266,18 +264,33 @@ export default function HistoryClient() {
   };
 
   const applyRestore = (item) => {
-    const mode = item.options?.mode === "component" ? "component" : "tailwind";
+    const isComponentRecord = item.options?.mode === "component";
     const sortEnabled = item.options?.sortEnabled === true;
-    const removeDuplicates =
-      sortEnabled && item.options?.removeDuplicates === true;
+    const removeDuplicates = sortEnabled && item.options?.removeDuplicates === true;
+    const savedSource = item.originalInput || "";
+    let restoredSource = savedSource;
+    setRestoreNotice("");
 
-    setInput(item.originalInput || "");
-    setMode(mode);
+    if (!isComponentRecord) {
+      const trimmedSource = savedSource.trim();
+      const containsMarkup = /<\s*\/?\s*[A-Za-z][\w:.-]*(?=[\s/>])/.test(trimmedSource);
+      if (containsMarkup) {
+        restoredSource = trimmedSource;
+        setRestoreNotice("An older Tailwind save containing JSX markup was restored as component source. Its original history entry is unchanged.");
+      } else {
+        restoredSource = [
+          "export function RestoredTailwindClasses() {",
+          `  return <div className={${JSON.stringify(trimmedSource)}} />;`,
+          "}",
+        ].join("\n");
+        setRestoreNotice("An older class-only save was wrapped in a JSX component so you can continue editing it. Its original history entry is unchanged.");
+      }
+    }
+
+    setInput(restoredSource);
     setParser(item.options?.parser === "tsx" ? "tsx" : "jsx");
-    setSortEnabled(mode === "tailwind" && sortEnabled);
-    setRemoveDuplicates(mode === "tailwind" && removeDuplicates);
-    setComponentSortEnabled(mode === "component" && sortEnabled);
-    setComponentRemoveDuplicates(mode === "component" && removeDuplicates);
+    setComponentSortEnabled(isComponentRecord && sortEnabled);
+    setComponentRemoveDuplicates(isComponentRecord && removeDuplicates);
     setRestoreTarget(null);
     router.push("/tool");
   };
