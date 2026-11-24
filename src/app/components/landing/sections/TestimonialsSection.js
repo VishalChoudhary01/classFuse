@@ -374,11 +374,6 @@ export default function TestimonialsSection() {
       pointerId: event.pointerId,
     };
 
-    try {
-      event.currentTarget.setPointerCapture(event.pointerId);
-    } catch {
-      // Pointer capture is an enhancement; the carousel still works without it.
-    }
   };
 
   const handlePointerUp = (event) => {
@@ -395,6 +390,9 @@ export default function TestimonialsSection() {
     }
 
     suppressClickRef.current = true;
+    window.setTimeout(() => {
+      suppressClickRef.current = false;
+    }, 0);
     handleCardNavigation(deltaX < 0 ? 1 : -1);
   };
 
