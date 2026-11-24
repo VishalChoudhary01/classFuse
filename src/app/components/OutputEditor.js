@@ -140,14 +140,14 @@ export default function OutputEditor({
   return (
     <section
       aria-labelledby="one-line-editor-title"
-      className={`relative flex min-h-[400px] h-full shrink-0 flex-col overflow-hidden rounded-[10px] border bg-editor transition-colors duration-300 dark:bg-dark-editor lg:min-h-0 ${copied ? ` border-editor-border-success dark:border-dark-editor-border-success ` : ` border-editor-border dark:border-dark-editor-border `}`}
+      className={`relative flex h-full min-h-[400px] shrink-0 flex-col overflow-hidden rounded-[10px] border bg-editor transition-colors duration-300 dark:bg-dark-editor lg:min-h-0 ${copied ? ` border-editor-border-success dark:border-dark-editor-border-success ` : ` border-editor-border dark:border-dark-editor-border `}`}
     >
       {/* =====================================================
                 HEADER
             ===================================================== */}
 
       <div
-        className={`flex min-h-12 shrink-0 items-center justify-between gap-3 border-b bg-editor-surface py-2 pl-4 pr-2 transition-colors duration-300 dark:bg-dark-editor-surface ${copied ? ` border-editor-border-success dark:border-dark-editor-border-success ` : ` border-editor-border dark:border-dark-editor-border `}`}
+        className={`flex min-h-10 shrink-0 items-center justify-between gap-3 border-b bg-editor-surface py-1.5 pl-4 pr-2 transition-colors duration-300 dark:bg-dark-editor-surface ${copied ? ` border-editor-border-success dark:border-dark-editor-border-success ` : ` border-editor-border dark:border-dark-editor-border `}`}
       >
         {/* =================================================
                     TITLE + STATUS

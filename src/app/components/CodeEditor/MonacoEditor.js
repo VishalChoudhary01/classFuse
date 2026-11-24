@@ -183,7 +183,7 @@ export default function MonacoEditor({
     contextmenu: true,
     quickSuggestions: !readOnly,
     suggestOnTriggerCharacters: !readOnly,
-    padding: { top: 16, bottom: 16 },
+    padding: { top: 12, bottom: 12 },
     scrollbar: {
       vertical: "auto",
       horizontal: "auto",

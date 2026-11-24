@@ -267,7 +267,7 @@ export default function CodeEditor({
             autoCorrect="off"
             aria-label={ariaLabel}
             placeholder={placeholder}
-            className="classfuse-scrollbar h-full min-h-[350px] w-full resize-none bg-transparent p-5 font-mono text-[13.5px] leading-7 tracking-[-0.01em] text-editor-text outline-none selection:bg-brand-lime/20 placeholder:text-editor-text-muted dark:text-dark-editor-text dark:selection:bg-brand-lime/15 dark:placeholder:text-dark-editor-text-muted"
+            className="classfuse-scrollbar h-full min-h-[350px] w-full resize-none bg-transparent px-5 py-3 font-mono text-[13.5px] leading-7 tracking-[-0.01em] text-editor-text outline-none selection:bg-brand-lime/20 placeholder:text-editor-text-muted dark:text-dark-editor-text dark:selection:bg-brand-lime/15 dark:placeholder:text-dark-editor-text-muted"
           />
         : isMobile === false
           ? <MonacoEditor

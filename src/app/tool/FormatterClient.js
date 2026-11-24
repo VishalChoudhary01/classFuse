@@ -666,7 +666,7 @@ export default function Formatter() {
   return (
     <>
       <main
-        className="flex min-h-[calc(100vh-64px)] flex-col overflow-hidden bg-background transition-colors duration-300 dark:bg-dark-background lg:h-[calc(100dvh-64px)] lg:min-h-0"
+        className="flex min-h-[calc(100vh-64px)] flex-col bg-background transition-colors duration-300 dark:bg-dark-background lg:h-[calc(100dvh-64px)] lg:min-h-0 lg:overflow-hidden"
       >
         <FormatterHeader
           parser={parser}

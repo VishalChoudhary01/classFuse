@@ -16,7 +16,7 @@ It is not a standalone JavaScript optimizer, refactoring tool, unused-import rem
 
 - JSX is the default parser.
 - TSX is available for TypeScript with JSX.
-- Parser choice belongs in the source editor header.
+- Parser choice lives in the compact workspace top rail, aligned to the top-right above the source/output panels.
 - There is no separate Tailwind-vs-Component mode in the agreed product UX.
 - The formatter accepts the full source string and parser choice.
 - The current endpoint limits request bytes to 512 KiB and source length to 160,000 characters.

@@ -106,7 +106,7 @@ Do not use marketing-heading sizes for editor panels. The primary work area is c
 ### Formatter target layout
 
 - Do not show a separate full-width Formatter Mode card.
-- Show the JSX/TSX parser choice in the source editor header.
+- Show only the animated formatter icon at the left of the compact top rail and the JSX/TSX parser control at the right; do not add a large page title or subtitle.
 - The source and output panels share the remaining available desktop height.
 - Keep the top formatter rail compact: animated formatter icon at the left, JSX/TSX parser control at the right; do not show a large Formatter title or explanatory subtitle.
 - Desktop: two columns, input first and output second. Use a single constrained grid row with `min-height: 0` so Monaco fills available height rather than pushing the page taller.
@@ -174,7 +174,7 @@ Guidance:
 
 ### Animated breadcrumbs
 
-- The formatter workspace header uses the same shared breadcrumb treatment for its current Formatter location; keep the parser selector and formatter controls independent from breadcrumb interaction.
+- The formatter workspace uses a compact animated icon in its top rail rather than a text breadcrumb or page-title block. Keep the parser selector independent from the icon's hover animation.
 - A breadcrumb without a valid destination is treated as the current page automatically. Mark current items with `active: true` explicitly for clarity; never render a Next.js link with an undefined or empty `href`.
 
 
