@@ -271,7 +271,7 @@ function TestimonialCard({
                     delay: reduceMotion ? 0 : 0.08,
                     ease: EASE,
                   }}
-                  className="float-left mr-[0.1em] mt-[0.04em] inline-block origin-bottom font-serif text-[2em] font-medium leading-[0.84] tracking-[-0.06em] text-brand-green/85 dark:text-brand-lime/85"
+                  className="float-left mr-[0.1em] mt-[0.04em] inline-block origin-bottom font-serif text-[2em] font-medium leading-[0.84] tracking-[-0.06em] text-brand-text-green dark:text-brand-lime/85"
                 >
                   {messageParts[2]}
                 </motion.span>
