@@ -7,7 +7,7 @@ import { FiMousePointer, FiX } from "react-icons/fi";
 
 import CodeEditor from "./CodeEditor";
 
-const JSX_PLACEHOLDER = String.raw`export default function Card() {
+const JSX_PLACEHOLDER = `export default function Card() {
   return (
     <section className="flex items-center gap-4 p-4">
       <h2 className="text-lg font-semibold">Welcome</h2>
@@ -15,7 +15,7 @@ const JSX_PLACEHOLDER = String.raw`export default function Card() {
   );
 }`;
 
-const TSX_PLACEHOLDER = String.raw`type CardProps = {
+const TSX_PLACEHOLDER = `type CardProps = {
   title: string;
 };
 
@@ -406,7 +406,16 @@ export default function InputEditor({
 
                     lg:min-h-0
                 "
+        role="button"
+        tabIndex={0}
+        aria-label="Source editor. Double-click or press Enter to clear the source."
         onDoubleClick={handleSourceDoubleClick}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            handleClear();
+          }
+        }}
         title="Double-click the source code area to clear it"
       >
         <motion.div
