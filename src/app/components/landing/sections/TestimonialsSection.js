@@ -353,7 +353,7 @@ export default function TestimonialsSection() {
     [activeIndex, goTo],
   );
 
-heading pointer handlers  if (!isLoaded || count === 0) return null;
+if (!isLoaded || count === 0) return null;
 
   return (
     <section
