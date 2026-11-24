@@ -57,7 +57,7 @@ function TestimonialCard({
   reduceMotion,
   isFinePointer,
   isActive,
-  fallOnSwipe,
+  fallOnActive,
   onActivate,
 }) {
   const name = item.name || "ClassFuse user";
@@ -84,9 +84,9 @@ function TestimonialCard({
   );
 
   useEffect(() => {
-    // The active card only falls after a real swipe. It stays still on first
-    // render and when navigation is triggered with arrows or the keyboard.
-    if (!isActive || !fallOnSwipe || reduceMotion) {
+    // The first card stays level on page load. Whenever navigation activates
+    // a different card, let its layout transition finish before it tips right.
+    if (!isActive || !fallOnActive || reduceMotion) {
       physicsRotate.set(0);
       return undefined;
     }
@@ -94,78 +94,89 @@ function TestimonialCard({
     const element = cardRef.current;
     if (!element) return undefined;
 
-    const { width, height } = element.getBoundingClientRect();
-    if (!width || !height) return undefined;
-
-    const { Bodies, Body, Composite, Constraint, Engine } = Matter;
-    const engine = Engine.create({ enableSleeping: true });
-    engine.gravity.x = 0;
-    engine.gravity.y = 1;
-    engine.gravity.scale = 0.012;
-    engine.positionIterations = 8;
-    engine.velocityIterations = 6;
-
-    const body = Bodies.rectangle(
-      width / 2,
-      -height / 2,
-      width,
-      height,
-      {
-        density: 0.0012,
-        friction: 0.85,
-        frictionAir: 0.09,
-        restitution: 0,
-        slop: 0.01,
-      },
-    );
-
-    // Pin the lower-left corner so gravity makes the active card topple
-    // clockwise, while the card itself remains in its carousel slot.
-    const pivot = Constraint.create({
-      pointA: { x: 0, y: 0 },
-      bodyB: body,
-      pointB: { x: -width / 2, y: height / 2 },
-      length: 0,
-      stiffness: 1,
-      damping: 0.16,
-    });
-
-    Composite.add(engine.world, [body, pivot]);
-    Body.setAngularVelocity(body, 0.027);
-
     let animationFrame = 0;
-    let frameCount = 0;
-    const landingAngle = 0.17;
-    const maxFrames = 48;
+    let startTimer = 0;
+    let engine;
 
-    const stepPhysics = () => {
-      Engine.update(engine, 1000 / 60);
-      frameCount += 1;
+    const startPhysics = () => {
+      const { width, height } = element.getBoundingClientRect();
+      if (!width || !height) return;
 
-      const angle = Math.max(0, body.angle);
+      const { Bodies, Body, Composite, Constraint, Engine } = Matter;
+      engine = Engine.create({ enableSleeping: true });
+      engine.gravity.x = 0;
+      engine.gravity.y = 1;
+      engine.gravity.scale = 0.012;
+      engine.positionIterations = 8;
+      engine.velocityIterations = 6;
 
-      if (angle >= landingAngle || frameCount >= maxFrames) {
-        Body.setAngle(body, landingAngle);
-        Body.setAngularVelocity(body, 0);
-        Body.setVelocity(body, { x: 0, y: 0 });
-        Body.setStatic(body, true);
-        physicsRotate.set((landingAngle * 180) / Math.PI);
-        return;
-      }
+      const body = Bodies.rectangle(
+        width / 2,
+        -height / 2,
+        width,
+        height,
+        {
+          density: 0.0012,
+          friction: 0.85,
+          frictionAir: 0.09,
+          restitution: 0,
+          slop: 0.01,
+        },
+      );
 
-      physicsRotate.set((angle * 180) / Math.PI);
+      // Keep the lower-left corner anchored and let the card rotate clockwise
+      // after it has reached its new active position in the carousel.
+      const pivot = Constraint.create({
+        pointA: { x: 0, y: 0 },
+        bodyB: body,
+        pointB: { x: -width / 2, y: height / 2 },
+        length: 0,
+        stiffness: 1,
+        damping: 0.16,
+      });
+
+      Composite.add(engine.world, [body, pivot]);
+      Body.setAngularVelocity(body, 0.027);
+
+      let frameCount = 0;
+      const landingAngle = 0.17;
+      const maxFrames = 48;
+
+      const stepPhysics = () => {
+        Engine.update(engine, 1000 / 60);
+        frameCount += 1;
+
+        const angle = Math.max(0, body.angle);
+
+        if (angle >= landingAngle || frameCount >= maxFrames) {
+          Body.setAngle(body, landingAngle);
+          Body.setAngularVelocity(body, 0);
+          Body.setVelocity(body, { x: 0, y: 0 });
+          Body.setStatic(body, true);
+          physicsRotate.set((landingAngle * 180) / Math.PI);
+          return;
+        }
+
+        physicsRotate.set((angle * 180) / Math.PI);
+        animationFrame = window.requestAnimationFrame(stepPhysics);
+      };
+
       animationFrame = window.requestAnimationFrame(stepPhysics);
     };
 
-    animationFrame = window.requestAnimationFrame(stepPhysics);
+    // Match the carousel's 420ms layout spring before starting the physical tilt.
+    startTimer = window.setTimeout(startPhysics, 430);
 
     return () => {
+      window.clearTimeout(startTimer);
       window.cancelAnimationFrame(animationFrame);
-      Composite.clear(engine.world, false);
-      Engine.clear(engine);
+      if (engine) {
+        Composite.clear(engine.world, false);
+        Engine.clear(engine);
+      }
       physicsRotate.set(0);
     };
-  }, [isActive, fallOnSwipe, reduceMotion, physicsRotate]);
+  }, [isActive, fallOnActive, reduceMotion, physicsRotate]);
 
   // The spotlight follows the pointer through springs instead of snapping
   // between mouse events, while its opacity eases in and out independently.
@@ -445,7 +456,7 @@ export default function TestimonialsSection({ initialItems = [] }) {
   const canNavigate = count > 1;
 
   const goTo = useCallback(
-    (nextIndex, directionHint, triggerFall = false) => {
+    (nextIndex, directionHint, triggerFall = true) => {
       if (!count) return;
 
       const normalized = ((nextIndex % count) + count) % count;
@@ -711,7 +722,7 @@ export default function TestimonialsSection({ initialItems = [] }) {
                     reduceMotion={reduceMotion}
                     isFinePointer={isFinePointer}
                     isActive={placement === "active"}
-                    fallOnSwipe={fallItemId === item.id}
+                    fallOnActive={fallItemId === item.id}
                     onActivate={() => goTo(index)}
                   />
                 </motion.div>
