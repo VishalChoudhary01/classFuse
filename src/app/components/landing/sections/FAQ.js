@@ -9,19 +9,19 @@ const faqs = [
     id: "what-formats",
     question: "What does ClassFuse format?",
     answer:
-      "ClassFuse formats complete React component source written in JavaScript with JSX or TypeScript with JSX (TSX). It formats the whole source and applies Tailwind-aware processing to supported static class and className values inside the component.",
+      "ClassFuse formats the complete React component source written in JavaScript with JSX or TypeScript with JSX (TSX). Tailwind-specific processing is scoped to supported static class and className values inside that source.",
   },
   {
     id: "not-only-classes",
-    question: "Is ClassFuse just a Tailwind class sorter?",
+    question: "Does Tailwind cleanup apply to the whole source module?",
     answer:
-      "No. You paste a complete component or source module, not a detached class string. ClassFuse formats the component source; Tailwind cleanup happens inside supported class and className values.",
+      "No. ClassFuse formats the complete component source. Tailwind normalization, ordering and duplicate/conflict removal are limited to supported static class and className values inside it; the rest of the module is formatted structurally, not rewritten by Tailwind cleanup.",
   },
   {
     id: "tailwind-controls",
     question: "Are Tailwind sorting and duplicate cleanup automatic?",
     answer:
-      "Supported static class values have their whitespace normalized by default, but their utility order is kept. You can turn on Tailwind ordering when you want classes sorted. Duplicate or conflicting utility cleanup is a separate option that works only while ordering is enabled.",
+      "Supported static class and className values have their whitespace normalized by default, while their utility order is kept. Tailwind ordering is optional. Duplicate or conflicting utility removal is also optional and only runs when ordering is enabled.",
   },
   {
     id: "dynamic-values",
@@ -230,7 +230,7 @@ export default function FAQ() {
               The short version
             </p>
             <p className="mt-2 text-[12px] leading-[1.8] text-foreground-muted dark:text-dark-foreground-muted">
-              Complete JSX/TSX source formatting. Tailwind order and conflict cleanup are optional. Your source is formatted, never executed.
+              The complete JSX/TSX source is formatted. Tailwind normalization is scoped to supported static class and className values; ordering and conflict cleanup are optional. Your code is formatted, never executed.
             </p>
           </div>
         </div>
