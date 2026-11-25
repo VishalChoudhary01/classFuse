@@ -1677,7 +1677,7 @@ Update this document only when a deliberate product/content decision changes.
 
 ### Reveal footer rebuild — 25 November 2026
 
-- Preserve the fixed footer behind the document and its exact matching reveal spacer heights: 680px mobile, 560px small/tablet and 470px large desktop. The spacer is the scroll trigger; do not convert the footer to normal document flow.
+- Preserve the fixed footer behind the document and its exact matching reveal spacer heights: 680px mobile, 560px small/tablet and 520px large desktop. The spacer is the scroll trigger; do not convert the footer to normal document flow.
 - Footer content closes the product story with the ClassFuse brand, the message “Make the next component easier to read.”, a concise whole-component JSX/TSX description, and the primary “Format a component” action linking to `/tool`.
 - Navigation is grouped under Explore (Formatter, How it works, Capabilities, Component demo, Source preservation and FAQ) and Connect (LinkedIn only). Do not add a GitHub social link.
 - The bottom line reads “Readable components. Intact behavior.” The prior animated workflow line, grid pattern and oversized `className` watermark are removed in favor of a restrained dark surface and low-contrast ambient light.
@@ -1685,3 +1685,12 @@ Update this document only when a deliberate product/content decision changes.
 - Matter.js owns only chip transforms; Motion owns the content entrance and CTA/link feedback. Do not animate the same transform with both systems. No cursor forces, drag behavior, scroll hijacking or perpetual physics loop.
 - Respect reduced motion with a static inline chip arrangement. Keep initial markup stable for hydration, observe the reveal spacer rather than the always-positioned footer, and clean up the observer, resize observer, visibility listener, animation frame and Matter world/engine on unmount.
 - Keep the scene contained within its strip at narrow widths; use deterministic chip ordering and responsive sizing. The scene must never be required for footer content or navigation to render.
+
+
+### Footer physics timing and viewport correction — 25 November 2026
+
+- Matter.Engine.update receives a delta capped at 16.667ms. Never pass a 32ms delta; elapsed time after a delayed frame is capped rather than forwarded as one large physics step.
+- Add a 450ms pause after the reveal spacer intersects before starting the dynamic Matter.js import and falling-chip scene, so the footer content is revealed before the physical motion begins.
+- Keep the component fragments enabled on mobile. Use tighter gaps and a smaller mobile label/padding scale so all five separate chips can sit within the available stage width without shrinking their physical bodies. Desktop/tablet retain the larger chip treatment.
+- Increase both the large-screen reveal spacer and fixed footer to 520px. Keep the mobile 680px and small/tablet 560px pair exact. Increase large-screen bottom padding so the copyright and closing tagline clear the viewport edge.
+- Pause RAF work while the document is hidden; resume from a fresh timestamp to avoid a large delta on return. Preserve cleanup of the delay timeout along with the observer, listeners, RAF and Matter engine.
