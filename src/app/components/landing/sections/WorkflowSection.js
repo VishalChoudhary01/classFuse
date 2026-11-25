@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useIconHover } from "@animateicons/react";
 import {
   motion,
   useReducedMotion,
@@ -56,48 +57,15 @@ function WorkflowStep({
   onHover,
   onFocus,
 }) {
-  const iconRef = useRef(null);
+  const { ref: iconRef, triggerProps } = useIconHover();
   const Icon = step.Icon;
   const isActive = activeIndex === index;
   const isComplete = activeIndex !== null && index < activeIndex;
   const descriptionId = `workflow-step-${step.number}-description`;
 
-  useEffect(() => {
-    const icon = iconRef.current;
-
-    if (!icon) return undefined;
-
-    if (!isActive || reduceMotion) {
-      icon.stopAnimation();
-      return undefined;
-    }
-
-    let isCancelled = false;
-    let resetTimer;
-    let restartTimer;
-
-    const playAnimation = () => {
-      if (isCancelled) return;
-
-      icon.startAnimation();
-      resetTimer = window.setTimeout(() => {
-        icon.stopAnimation();
-        restartTimer = window.setTimeout(playAnimation, 220);
-      }, 820);
-    };
-
-    playAnimation();
-
-    return () => {
-      isCancelled = true;
-      window.clearTimeout(resetTimer);
-      window.clearTimeout(restartTimer);
-      icon.stopAnimation();
-    };
-  }, [isActive, reduceMotion]);
-
   return (
     <motion.button
+      {...(reduceMotion ? {} : triggerProps)}
       type="button"
       aria-pressed={selectedIndex === index}
       aria-describedby={descriptionId}
