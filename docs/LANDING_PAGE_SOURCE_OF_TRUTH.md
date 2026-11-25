@@ -1797,3 +1797,14 @@ Update this document only when a deliberate product/content decision changes.
 - Desktop uses a left copy column and 190px right action column. Tablet and mobile stack the action below the copy; mobile action spans the content width.
 - Typography uses a fluid balanced 32px-to-54px heading, 13px/14px supporting copy, deliberate line-height and the shared 44px CTA / 8px radius treatment.
 - Reveal the copy and CTA once with a small opacity/y entrance and restrained stagger. Respect reduced motion and avoid looping/decorative motion.
+
+
+### Hero CTA icon interaction and responsive sizing — 25 November 2026
+
+- Preserve the existing Hero primary action exactly: authenticated visitors navigate to `/tool`; signed-out visitors enter the existing transition and login-modal flow with `/tool` as the callback destination. Keep the current loading/transition disabled state. This refinement changes presentation only.
+- The primary `ArrowRightIcon` uses the project's Animate Icons `useIconHover` interaction. Attach the trigger to the semantic button and the returned ref to the icon so pointer hover and keyboard focus each trigger one short animation. The icon remains still at rest; there is no automatic or perpetual loop.
+- Respect reduced-motion preferences by not attaching the hover/focus animation trigger and by disabling the button's lift/tap motion when reduced motion is requested. Keep the button's accessible text, focus treatment, disabled state and action unchanged.
+- Keep the secondary `See the transformation` arrow directional, with its existing subtle downward hover movement toward the demo section.
+- Keep the shared landing CTA treatment: 44px height, 8px radius, 20px horizontal padding and 12px label size. The pair stacks with full-width actions below 640px; from 640px through tablet widths it becomes a centered row with two equal flexible actions capped at 220px each; from 1024px upward each action returns to the established fixed 190px width.
+- The tablet row is constrained to 460px so it remains visually grouped rather than stretching across the full content column. Retain the existing 10–12px inter-button gap and the current mobile stacking order.
+- Do not change the shared CTA component, authentication logic, page-transition behavior, formatter routes or CTA copy as part of this Hero-only refinement.
