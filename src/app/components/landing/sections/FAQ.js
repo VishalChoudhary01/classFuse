@@ -195,7 +195,7 @@ export default function FAQ() {
 
       <div className="landing-container relative grid grid-cols-1 gap-9 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16 xl:gap-20">
         <div className="max-w-[560px]">
-          <SectionTitle title="Practical questions" titleNum="08" />
+          <SectionTitle title="Practical questions" titleNum="09" />
 
           <motion.h2
             id="faq-heading"

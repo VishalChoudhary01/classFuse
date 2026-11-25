@@ -127,7 +127,7 @@ export default function TailwindSyntax() {
         >
           {/* EYEBROW */}
 
-          <SectionTitle title={"Tailwind stays Tailwind"} titleNum={"04"} />
+          <SectionTitle title={"Tailwind stays Tailwind"} titleNum={"06"} />
 
           {/* COPY */}
 
@@ -198,9 +198,10 @@ export default function TailwindSyntax() {
               >
                 flex items-center
               </code>
-              . ClassFuse cleans whitespace and exact duplicates while keeping
-              responsive variants, arbitrary values, states, selectors, and
-              dark-mode utilities intact. Tailwind ordering stays optional.
+              . ClassFuse normalizes supported static class values while
+              keeping responsive variants, arbitrary values, states, selectors,
+              and dark-mode utilities intact. Tailwind ordering stays optional;
+              duplicate/conflict cleanup is an additional opt-in when ordering is enabled.
             </motion.p>
           </div>
         </div>

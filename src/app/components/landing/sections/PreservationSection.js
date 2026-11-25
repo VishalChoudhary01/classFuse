@@ -141,7 +141,7 @@ export default function PreservationSection() {
       <div className="landing-container relative">
         <div className="mb-10 grid grid-cols-1 gap-6 lg:mb-14 lg:grid-cols-[0.82fr_1.18fr] lg:items-end lg:gap-16">
           <div className="max-w-[650px]">
-            <SectionTitle titleNum="06" title="Source preservation" />
+            <SectionTitle titleNum="07" title="Source preservation" />
             <motion.h2
               id="preservation-heading"
               initial={reduceMotion ? false : { opacity: 0, y: 14 }}

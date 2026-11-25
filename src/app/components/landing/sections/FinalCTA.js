@@ -34,7 +34,7 @@ export default function FinalCTA() {
     <section id="get-started" aria-labelledby="final-cta-heading" className="landing-section relative isolate overflow-hidden border-t border-border bg-background dark:border-dark-border dark:bg-dark-background">
       <div aria-hidden="true" className="pointer-events-none absolute -right-[14%] top-[8%] size-[480px] rounded-full bg-brand-lime/[0.025] blur-[170px] dark:bg-brand-lime/[0.018]" />
       <div className="landing-container relative z-10">
-        <SectionTitle title="Ready when you are" titleNum="09" />
+        <SectionTitle title="Ready when you are" titleNum="10" />
 
         <motion.div
           initial={reduceMotion ? false : "hidden"}

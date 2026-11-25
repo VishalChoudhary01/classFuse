@@ -651,7 +651,7 @@ export default function TestimonialsSection() {
       <div className="landing-container relative">
         <div className="grid grid-cols-1 gap-7 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-16">
           <div>
-            <SectionTitle title="Community notes" titleNum="07" />
+            <SectionTitle title="Community notes" titleNum="08" />
             <div className="mt-6 max-w-[660px]">
               <motion.h2
                 id="testimonials-heading"
