@@ -215,7 +215,7 @@ function ExamplePanel({ activeCase, reduceMotion }) {
         </span>
       </div>
 
-      <div className="min-h-[310px] overflow-x-auto py-4 sm:min-h-[350px] sm:py-5">
+      <div className="classfuse-scrollbar max-w-full min-h-[310px] overflow-x-auto overscroll-x-contain py-4 sm:min-h-[350px] sm:py-5">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={activeCase.id}
@@ -258,14 +258,14 @@ export default function UseCasesSection() {
     <section
       id="use-cases"
       aria-labelledby="use-cases-heading"
-      className="relative isolate overflow-hidden border-t border-border bg-background py-16 dark:border-dark-border dark:bg-dark-background sm:py-20 lg:py-24"
+      className="landing-section relative isolate overflow-hidden border-t border-border bg-background dark:border-dark-border dark:bg-dark-background"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-44 top-[6%] size-[500px] rounded-full bg-brand-lime/[0.03] blur-[165px] dark:bg-brand-lime/[0.02]"
       />
 
-      <div className="relative mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-10 xl:px-14 2xl:px-16">
+      <div className="landing-container relative">
         <div className="mb-10 grid grid-cols-1 gap-6 lg:mb-14 lg:grid-cols-[0.78fr_1.22fr] lg:items-end lg:gap-16">
           <div className="max-w-[620px]">
             <SectionTitle titleNum="05" title="Made for component work" />
@@ -275,7 +275,7 @@ export default function UseCasesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.5 }}
               transition={{ duration: reduceMotion ? 0 : 0.58, ease: EASE }}
-              className="mt-6 text-balance text-[clamp(2.1rem,3.8vw,3.55rem)] font-semibold leading-[1.02] tracking-[-0.055em] text-foreground dark:text-dark-foreground"
+              className="landing-heading mt-6 text-foreground dark:text-dark-foreground"
             >
               When the component is ready,
               <span className="block text-foreground-muted dark:text-dark-foreground-muted">
@@ -293,7 +293,7 @@ export default function UseCasesSection() {
               delay: reduceMotion ? 0 : 0.08,
               ease: EASE,
             }}
-            className="max-w-[490px] pb-1 text-[13px] leading-[1.85] text-foreground-muted dark:text-dark-foreground-muted sm:text-[14px]"
+            className="landing-copy max-w-[490px] pb-1 text-foreground-muted dark:text-dark-foreground-muted"
           >
             ClassFuse fits into the moments when component code arrives quickly
             but still deserves a careful, readable finish.

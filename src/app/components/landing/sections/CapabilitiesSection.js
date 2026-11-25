@@ -234,11 +234,11 @@ export default function CapabilitiesSection() {
     <section
       id="capabilities"
       aria-labelledby="capabilities-heading"
-      className="relative isolate overflow-hidden border-t border-border bg-background py-16 dark:border-dark-border dark:bg-dark-background sm:py-20 lg:py-24"
+      className="landing-section relative isolate overflow-hidden border-t border-border bg-background dark:border-dark-border dark:bg-dark-background"
     >
       <div aria-hidden="true" className="pointer-events-none absolute -right-44 top-[4%] size-[520px] rounded-full bg-brand-lime/[0.035] blur-[170px] dark:bg-brand-lime/[0.022]" />
 
-      <div className="relative mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-10 xl:px-14 2xl:px-16">
+      <div className="landing-container relative">
         <div className="mb-10 grid grid-cols-1 gap-6 lg:mb-14 lg:grid-cols-[0.72fr_1.28fr] lg:items-end lg:gap-16">
           <SectionTitle titleNum="04" title="The details" />
           <div>
@@ -248,7 +248,7 @@ export default function CapabilitiesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.45 }}
               transition={{ duration: reduceMotion ? 0 : 0.58, ease: EASE }}
-              className="max-w-[820px] text-balance text-[clamp(2.1rem,3.9vw,3.75rem)] font-semibold leading-[1.01] tracking-[-0.055em] text-foreground dark:text-dark-foreground"
+              className="landing-heading max-w-[820px] text-foreground dark:text-dark-foreground"
             >
               The details matter.
               <span className="block text-foreground-muted dark:text-dark-foreground-muted">So does the code around them.</span>
@@ -258,7 +258,7 @@ export default function CapabilitiesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.45 }}
               transition={{ duration: reduceMotion ? 0 : 0.52, delay: reduceMotion ? 0 : 0.08, ease: EASE }}
-              className="mt-5 max-w-[700px] text-[13px] leading-[1.85] text-foreground-muted dark:text-dark-foreground-muted sm:text-[14px]"
+              className="landing-copy mt-5 max-w-[700px] text-foreground-muted dark:text-dark-foreground-muted"
             >
               ClassFuse combines whole-source formatting with focused Tailwind-aware processing, so you can improve readability without turning formatting into a refactor.
             </motion.p>
