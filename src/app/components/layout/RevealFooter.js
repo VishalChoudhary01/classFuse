@@ -35,8 +35,10 @@ export default function RevealFooter() {
     let rightWall;
     let visibilityHandler;
     let started = false;
+    let startTimeout = null;
 
     const cleanup = () => {
+      if (startTimeout !== null) window.clearTimeout(startTimeout);
       if (frameId !== null) cancelAnimationFrame(frameId);
       if (visibilityHandler) document.removeEventListener("visibilitychange", visibilityHandler);
       if (resizeObserver) resizeObserver.disconnect();
@@ -78,12 +80,9 @@ export default function RevealFooter() {
         rightWall = Bodies.rectangle(width + 18, height / 2, 36, height * 3, { isStatic: true });
 
         const count = chipRefs.current.length;
-        const gap = Math.min(16, width / 30);
+        const gap = Math.min(6, Math.max(3, width / 60));
         const nodes = chipRefs.current;
-        const naturalWidths = nodes.map((node) => node ? node.offsetWidth : 64);
-        const totalNatural = naturalWidths.reduce((sum, value) => sum + value, 0);
-        const scale = Math.min(1, (width - 20 - gap * (count - 1)) / totalNatural);
-        const widths = naturalWidths.map((value) => value * scale);
+        const widths = nodes.map((node) => (node ? node.offsetWidth : 64));
         const totalWidth = widths.reduce((sum, value) => sum + value, 0) + gap * (count - 1);
         let cursor = (width - totalWidth) / 2;
 
@@ -92,7 +91,7 @@ export default function RevealFooter() {
           const chipHeight = node ? node.offsetHeight : 30;
           const x = cursor + chipWidth / 2;
           cursor += chipWidth + gap;
-          const body = Bodies.rectangle(x, -28 - index * 34, chipWidth, chipHeight, {
+          const body = Bodies.rectangle(x, -chipHeight / 2 - 14 - index * 18, chipWidth, chipHeight, {
             chamfer: { radius: chipHeight / 2 },
             friction: 0.86,
             frictionStatic: 0.95,
@@ -104,6 +103,7 @@ export default function RevealFooter() {
           body.plugin = { node, chipWidth, chipHeight };
           if (node) {
             node.style.width = chipWidth + "px";
+            node.style.transition = "opacity 360ms ease";
             node.style.opacity = "1";
           }
           return body;
@@ -132,11 +132,12 @@ export default function RevealFooter() {
         const tick = (time) => {
           if (cancelled || !engine) return;
           if (document.hidden) {
-            frameId = requestAnimationFrame(tick);
+            frameId = null;
             return;
           }
 
-          const delta = previousTime ? Math.min(32, time - previousTime) : 16.667;
+          const elapsed = previousTime ? time - previousTime : 16.667;
+          const delta = Math.min(16.667, Math.max(1, elapsed));
           previousTime = time;
           Engine.update(engine, delta);
           renderPositions();
@@ -185,6 +186,7 @@ export default function RevealFooter() {
         chipRefs.current.forEach((node) => {
           if (!node) return;
           node.style.opacity = "1";
+          node.style.transition = "";
           node.style.transform = "";
           node.style.width = "";
         });
@@ -195,7 +197,10 @@ export default function RevealFooter() {
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
-        start();
+        startTimeout = window.setTimeout(() => {
+          startTimeout = null;
+          start();
+        }, 450);
       },
       { rootMargin: "0px 0px 120px 0px", threshold: 0 },
     );
@@ -210,12 +215,12 @@ export default function RevealFooter() {
 
   return (
     <>
-      <div ref={revealRef} aria-hidden="true" className="pointer-events-none -z-10 h-[680px] sm:h-[560px] lg:h-[470px]" />
+      <div ref={revealRef} aria-hidden="true" className="pointer-events-none -z-10 h-[680px] sm:h-[560px] lg:h-[520px]" />
 
-      <footer id="footer" className="fixed inset-x-0 bottom-0 z-0 h-[680px] overflow-hidden bg-[#0B0D0A] text-white sm:h-[560px] lg:h-[470px]">
+      <footer id="footer" className="fixed inset-x-0 bottom-0 z-0 h-[680px] overflow-hidden bg-[#0B0D0A] text-white sm:h-[560px] lg:h-[520px]">
         <FooterBackground />
 
-        <div className="landing-container relative z-10 flex h-full flex-col pb-5 pt-7 sm:pb-7 sm:pt-9 lg:pb-7 lg:pt-10">
+        <div className="landing-container relative z-10 flex h-full flex-col pb-6 pt-7 sm:pb-8 sm:pt-9 lg:pb-9 lg:pt-8">
           <div className="grid grid-cols-1 gap-7 sm:grid-cols-[1.1fr_0.9fr] sm:gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
             <div className="min-w-0">
               <motion.a href="/" whileHover={reduceMotion ? undefined : { x: 2 }} className="inline-flex items-center gap-3">
@@ -295,7 +300,7 @@ export default function RevealFooter() {
                     chipRefs.current[index] = node;
                   }}
                   className={
-                    "inline-flex h-[30px] items-center justify-center whitespace-nowrap rounded-full border border-brand-lime/20 bg-[#171D13] px-3 font-mono text-[10px] font-medium tracking-[0.01em] text-brand-lime shadow-[0_5px_18px_rgba(0,0,0,0.18)] " +
+                    "inline-flex h-[30px] items-center justify-center whitespace-nowrap rounded-full border border-brand-lime/20 bg-[#171D13] px-1.5 font-mono text-[8px] font-medium tracking-[0.01em] text-brand-lime shadow-[0_5px_18px_rgba(0,0,0,0.18)] sm:px-3 sm:text-[10px] " +
                     (reduceMotion ? "relative mr-2 mt-5" : "absolute left-0 top-0 opacity-0")
                   }
                   style={reduceMotion ? undefined : { willChange: "transform" }}
