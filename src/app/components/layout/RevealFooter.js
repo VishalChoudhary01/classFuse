@@ -671,43 +671,9 @@ export default function RevealFooter() {
                                 "
               >
                 <span
-                  className="
-                                        relative
-
-                                        flex h-1.5
-                                        w-1.5
-                                        shrink-0
-                                    "
-                >
-                  <span
-                    className="
-                                            absolute
-                                            inset-0
-
-                                            animate-ping
-                                            motion-reduce:animate-none
-
-                                            rounded-full
-
-                                            bg-brand-green
-
-                                            opacity-25
-                                        "
-                  />
-
-                  <span
-                    className="
-                                            relative
-
-                                            h-1.5
-                                            w-1.5
-
-                                            rounded-full
-
-                                            bg-brand-green
-                                        "
-                  />
-                </span>
+                  aria-hidden="true"
+                  className="size-1.5 shrink-0 rounded-full bg-brand-green shadow-[0_0_8px_rgba(97,197,59,0.22)]"
+                />
 
                 <span>Complete components. Optional Tailwind ordering.</span>
               </div>
