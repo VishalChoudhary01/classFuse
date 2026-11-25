@@ -233,7 +233,7 @@ The landing page uses the shared application Navbar. Do not create a second stic
 **Brand lockup**
 - Use the shared `Logo` component for the ClassFuse mark and `BrandInfo` for the wordmark, the **JSX / TSX** scope marker and the tagline **“Complete components. Intact behavior.”**
 - The scope marker and tagline are intentionally hidden at narrow/mobile widths to preserve space for account and theme controls; the ClassFuse wordmark remains visible.
-- Keep the logo hover response restrained: a small scale and rotation spring on hover, with a slight tap response.
+- Keep the logo dimensions aligned in Navbar and Footer: `h-5 w-10 md:h-5 md:w-12`. Keep the logo hover response restrained: a small scale and rotation spring on hover, with a slight tap response.
 - The same shared brand lockup is used by the footer through `BrandInfo variant="inverse"`, so the footer gets the exact same text, marker and tagline with colors suitable for its dark background. Do not hand-code a separate footer version of the brand copy.
 
 **Placement and scroll state**
@@ -1163,7 +1163,7 @@ Supporting access note:
 
 ### Shared brand lockup
 
-- Reuse the exact Navbar components: `Logo` for the image mark and `BrandInfo variant="inverse"` for the wordmark and brand text.
+- Reuse the exact Navbar components: `Logo` for the image mark at `h-5 w-10 md:h-5 md:w-12` and `BrandInfo variant="inverse"` for the wordmark and brand text.
 - Keep the JSX / TSX scope marker and exact tagline **“Complete components. Intact behavior.”** sourced from `BrandInfo`; do not reproduce these strings in a second handwritten footer lockup.
 - The inverse variant changes only the colors required for contrast on the dark footer. Brand copy, typography, badge treatment and responsive visibility remain shared with Navbar.
 - Keep the logo hover/tap response restrained and respect reduced-motion preferences.
