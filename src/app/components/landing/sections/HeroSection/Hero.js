@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
+import { useIconHover } from "@animateicons/react";
 import { useSession } from "next-auth/react";
 import { ArrowDownIcon, ArrowRightIcon } from "@animateicons/react/lucide";
 import { useContext } from "react";
@@ -54,6 +55,8 @@ const featureVariants = {
 };
 
 function HeroFormatButton() {
+  const reduceMotion = useReducedMotion();
+  const { ref: iconRef, triggerProps } = useIconHover();
   const { status } = useSession();
   const { openAuth } = useAuthModal();
   const { navigate, transitionThen, phase } = usePageTransition();
@@ -70,23 +73,30 @@ function HeroFormatButton() {
 
   return (
     <motion.button
+      {...(reduceMotion ? {} : triggerProps)}
       type="button"
       onClick={handleFormat}
       disabled={isBusy}
       aria-busy={isBusy}
-      whileHover={isBusy ? undefined : { y: -2 }}
-      whileTap={isBusy ? undefined : { scale: 0.98 }}
-      transition={{ duration: 0.2, ease: "easeOut" }}
+      whileHover={isBusy || reduceMotion ? undefined : { y: -1.5 }}
+      whileTap={isBusy || reduceMotion ? undefined : { scale: 0.985 }}
+      transition={{ duration: reduceMotion ? 0 : 0.2, ease: "easeOut" }}
       className={`
         ${CTA_BUTTON_BASE_CLASSES}
-        landing-cta w-full sm:w-[190px] sm:min-w-[190px]
+        landing-cta w-full sm:min-w-0 sm:max-w-[220px] sm:flex-1 lg:w-[190px] lg:min-w-[190px] lg:max-w-none lg:flex-none
         ${CTA_BUTTON_PRIMARY_CLASSES}
         disabled:cursor-not-allowed disabled:opacity-70
       `}
     >
       <span aria-hidden="true" className={CTA_BUTTON_GLOW_CLASS} />
       <span className="relative z-10">Format a component</span>
-      <ArrowRightIcon aria-hidden="true" size={15} duration={0.8} className="relative z-10 shrink-0" />
+      <ArrowRightIcon
+        ref={iconRef}
+        aria-hidden="true"
+        size={16}
+        duration={0.78}
+        className="relative z-10 shrink-0"
+      />
     </motion.button>
   );
 }
@@ -154,7 +164,7 @@ export default function Hero() {
 
             <motion.div
               variants={itemVariants}
-              className="mt-6 flex w-full flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center lg:justify-start"
+              className="mt-6 flex w-full flex-col items-stretch justify-center gap-2.5 sm:w-full sm:max-w-[460px] sm:flex-row sm:items-center sm:gap-3 lg:w-auto lg:max-w-none lg:justify-start"
             >
               <HeroFormatButton />
 
@@ -162,8 +172,9 @@ export default function Hero() {
                 href="#component-demo"
                 variant="outline"
                 icon={ArrowDownIcon}
+                iconSize={14}
                 iconHover="down"
-                className="landing-cta w-full sm:w-[190px] sm:min-w-[190px]"
+                className="landing-cta w-full sm:min-w-0 sm:max-w-[220px] sm:flex-1 lg:w-[190px] lg:min-w-[190px] lg:max-w-none lg:flex-none"
               >
                 See the transformation
               </CTALinkButton>

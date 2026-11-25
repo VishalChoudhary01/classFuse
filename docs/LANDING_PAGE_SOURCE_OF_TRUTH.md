@@ -664,6 +664,8 @@ The responsive timeline uses one connector system: a vertical rail on mobile and
 
 Step rows are keyboard-focusable selection controls with `aria-pressed`, not filled cards. Pointer hover and keyboard focus temporarily activate a step; click/tap pins the selected step until another is selected. The active state is communicated by a crisp number-marker outline, a small marker scale, title/icon color and the connector progress trace. No card background wash, active row panel, icon tile fill, large glow or persistent underline is used. Previous steps receive a quieter completed marker/icon treatment. Animate Icons components (File Code, Git Branch, Sliders Horizontal and Copy) are triggered from the full step row and settle on pointer leave.
 
+Workflow step icons use the shared `useIconHover` trigger pattern from `@animateicons/react`. Do not call icon `startAnimation()` or `stopAnimation()` imperatively from a React effect or timer: those controls can be invoked before the animated icon has mounted and cause a runtime error. Keep step activation/progress in React state and Motion, and let hover/focus trigger the icon animation. Respect reduced-motion preferences by disabling the icon trigger when reduced motion is requested.
+
 The responsive connector draws once on entry. On wide desktop, active progress responds to hover, focus or selection along the horizontal rail. On mobile/tablet, the connector segments align from marker center to marker center and previous steps receive the completed tint. No connector movement changes layout. Step content reveals with a short stagger, hover lift remains low-amplitude, and every automatic transition respects reduced-motion preferences. Native button keyboard behavior supports Enter and Space. The closing note reinforces that ClassFuse formats the source for review rather than executing or changing its behavior. The legacy `AICodingWorkflow.js` and its old visual subcomponents remain in the repository but are no longer imported by the landing page.
 
 ### Motion
@@ -1789,11 +1791,39 @@ Update this document only when a deliberate product/content decision changes.
 - Tablet continues to use the three-column grid and large desktop continues to use the five-column grid. Do not alter the category content panel, clipboard behavior or formatter API.
 
 
-### Final CTA implementation refinement — 25 November 2026
+### Final CTA section layout, typography and interaction — 25 November 2026
 
-- Replace the original nested CTA panel with an open editorial copy/action layout. No inner panel, separator, access note or decorative glow remains.
-- Current copy is “Your next component, easier to read.” followed by a single-sentence invitation to bring a JSX/TSX component into the formatter.
-- The single “Format a component” control now follows the same session-aware route as the Hero: authenticated users navigate to `/tool`; signed-out users go through the existing transition and login modal with `/tool` as callback; loading/transition states disable the action.
-- Desktop uses a left copy column and 190px right action column. Tablet and mobile stack the action below the copy; mobile action spans the content width.
-- Typography uses a fluid balanced 32px-to-54px heading, 13px/14px supporting copy, deliberate line-height and the shared 44px CTA / 8px radius treatment.
-- Reveal the copy and CTA once with a small opacity/y entrance and restrained stagger. Respect reduced motion and avoid looping/decorative motion.
+- Use one contained CTA surface as the section's visual focal point. Keep the surrounding section open and quiet; do not add a second nested card, access note, extra feature list, testimonials, or filler copy that repeats the Hero.
+- Reuse the shared `SectionTitle` treatment for the numbered overline and the site's `landing-heading` / `landing-copy` typography for the heading and supporting sentence. Keep the headline measure constrained (about 540px maximum) so it reads as a deliberate two-line statement rather than stretching across the panel.
+- Keep one concise supporting sentence directly beneath the headline: “Format a complete JSX or TSX component while keeping its logic, props and dynamic expressions intact.” Maintain a close but distinct vertical rhythm between heading and supporting copy; the copy should explain the action, not repeat the headline.
+- The panel uses a restrained theme-aware surface, thin border, soft shadow, a single brand-gradient hairline at the top, and one low-contrast diffused brand glow behind the content. These layers establish depth without competing with the headline or CTA. Do not add a grid pattern, multiple floating ornaments, or continuous ambient animation.
+- At mobile widths, stack the text block and full-width action with clear spacing. From the medium breakpoint, place the text block and 190px action in two columns with vertical centering; keep the heading and paragraph grouped as one message unit. Keep panel padding fluid so content never collides or overflows.
+- Reveal the panel once when it enters view (`once: true`): a small opacity/upward settle, followed by a short stagger for the overline, headline, supporting sentence and action. The top accent line may sweep once as part of that entrance. Do not replay on re-entry, tie motion to scroll progress, or add perpetual animation.
+- Make the action feel intentional: a restrained 2px lift on pointer hover, a subtle focus lift for keyboard users, a brief press scale, and a one-shot arrow hover/focus animation. The existing glow becomes visible on hover and keyboard focus. Keep the motion quick and tactile, not bouncy or attention-seeking.
+- Respect reduced-motion preferences for the panel entrance, child stagger, accent sweep, CTA lift/tap/focus feedback and icon trigger. The static panel and action remain fully visible and usable.
+- The “Format a component” action keeps the existing session-aware behavior: authenticated users navigate to `/tool`; signed-out users go through the existing transition and login modal with `/tool` as callback; loading/transition states disable the action. Do not change authentication, route or formatter behavior.
+- Keep the shared CTA at 44px height, 8px radius, 20px horizontal padding and its existing typography. It spans the content width on mobile and uses a 190px width from tablet through desktop.
+
+
+### Hero CTA icon interaction and responsive sizing — 25 November 2026
+
+- Preserve the existing Hero primary action exactly: authenticated visitors navigate to `/tool`; signed-out visitors enter the existing transition and login-modal flow with `/tool` as the callback destination. Keep the current loading/transition disabled state. This refinement changes presentation only.
+- The primary `ArrowRightIcon` uses the project's Animate Icons `useIconHover` interaction. Attach the trigger to the semantic button and the returned ref to the icon so pointer hover and keyboard focus each trigger one short animation. The icon remains still at rest; there is no automatic or perpetual loop.
+- Respect reduced-motion preferences by not attaching the hover/focus animation trigger and by disabling the button's lift/tap motion when reduced motion is requested. Keep the button's accessible text, focus treatment, disabled state and action unchanged.
+- Keep the secondary `See the transformation` arrow directional, with its existing subtle downward hover movement toward the demo section.
+- Keep the shared landing CTA treatment: 44px height, 8px radius, 20px horizontal padding and 12px label size. The pair stacks with full-width actions below 640px; from 640px through tablet widths it becomes a centered row with two equal flexible actions capped at 220px each; from 1024px upward each action returns to the established fixed 190px width.
+- The tablet row is constrained to 460px so it remains visually grouped rather than stretching across the full content column. Retain the existing 10–12px inter-button gap and the current mobile stacking order.
+- Do not change the shared CTA component, authentication logic, page-transition behavior, formatter routes or CTA copy as part of this Hero-only refinement.
+
+
+### Hero secondary CTA icon scale correction — 25 November 2026
+
+- The Hero's “See the transformation” down arrow is explicitly rendered at 14px so its vertical silhouette has a similar perceived footprint to the primary “Format a component” arrow at 16px. Match optical size, not only numeric SVG dimensions; do not rely on the SVG component's default 24px size or font-size alone to scale it.
+- `CTALinkButton` accepts an optional `iconSize` prop for callers that need a deliberate icon scale. When omitted, existing call sites retain their prior icon sizing; do not globally resize shared CTA icons.
+
+### Final CTA typography and width refinement — 25 November 2026
+
+- Match the two-tone headline treatment used by other landing sections: “Your next component,” on the primary foreground line, followed by “easier to read.” on a muted second line. Keep both lines in the shared `landing-heading` style; the second line is a color treatment, not a smaller subtitle.
+- Center the CTA surface inside the standard landing container with a fluid width and a `1120px` maximum. Avoid the previous `960px` cap, which made the panel feel too narrow beside the other section compositions.
+- Keep the heading measure generous (up to `640px`) and the supporting copy at `440px`, while preserving the grouped text column and separate 190px CTA action column at medium and larger widths.
+- Preserve the existing section copy, CTA behavior, interaction, entrance motion, theme treatment and standard outer landing-container gutters.

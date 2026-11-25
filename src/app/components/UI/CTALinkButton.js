@@ -34,6 +34,7 @@ export default function CTALinkButton({
   className = "",
 
   icon: Icon,
+  iconSize,
   iconPosition = "right",
   iconHover = "right",
 
@@ -76,6 +77,7 @@ export default function CTALinkButton({
 
   const icon = Icon && (
     <Icon
+      size={iconSize}
       aria-hidden="true"
       className={`
         relative z-10 shrink-0 text-[15px]
