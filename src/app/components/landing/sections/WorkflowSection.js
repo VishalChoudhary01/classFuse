@@ -166,7 +166,18 @@ function WorkflowStep({
               size={18}
               duration={0.78}
               aria-hidden="true"
-              className="relative z-10"
+              className={
+                "relative z-10 transition-colors duration-200 " +
+                (isActive || isComplete
+                  ? "text-brand-text-green dark:text-brand-lime"
+                  : "text-foreground-muted group-hover:text-brand-text-green dark:text-dark-foreground-muted dark:group-hover:text-brand-lime")
+              }
+              style={{
+                color:
+                  isActive || isComplete
+                    ? "var(--color-brand-text-green)"
+                    : undefined,
+              }}
             />
           </motion.span>
 
