@@ -1677,7 +1677,7 @@ Update this document only when a deliberate product/content decision changes.
 
 ### Reveal footer rebuild — 25 November 2026
 
-- Preserve the fixed footer behind the document and its exact matching reveal spacer heights: 680px mobile, 560px small/tablet and 520px large desktop. The spacer is the scroll trigger; do not convert the footer to normal document flow.
+- Preserve the fixed footer behind the document and its exact matching reveal spacer heights: 760px mobile, 560px small/tablet and 520px large desktop. The spacer is the scroll trigger; do not convert the footer to normal document flow.
 - Footer content closes the product story with the ClassFuse brand, the message “Make the next component easier to read.”, a concise whole-component JSX/TSX description, and the primary “Format a component” action linking to `/tool`.
 - Navigation is grouped under Explore (Formatter, How it works, Capabilities, Component demo, Source preservation and FAQ) and Connect (LinkedIn only). Do not add a GitHub social link.
 - The bottom line reads “Readable components. Intact behavior.” The prior animated workflow line, grid pattern and oversized `className` watermark are removed in favor of a restrained dark surface and low-contrast ambient light.
@@ -1692,5 +1692,12 @@ Update this document only when a deliberate product/content decision changes.
 - Matter.Engine.update receives a delta capped at 16.667ms. Never pass a 32ms delta; elapsed time after a delayed frame is capped rather than forwarded as one large physics step.
 - Add a 450ms pause after the reveal spacer intersects before starting the dynamic Matter.js import and falling-chip scene, so the footer content is revealed before the physical motion begins.
 - Keep the component fragments enabled on mobile. Use tighter gaps and a smaller mobile label/padding scale so all five separate chips can sit within the available stage width without shrinking their physical bodies. Desktop/tablet retain the larger chip treatment.
-- Increase both the large-screen reveal spacer and fixed footer to 520px. Keep the mobile 680px and small/tablet 560px pair exact. Increase large-screen bottom padding so the copyright and closing tagline clear the viewport edge.
+- Increase both the mobile reveal spacer and fixed footer to 760px, keeping small/tablet at 560px and large desktop at 520px. Keep the mobile and footer heights paired exactly. Increase large-screen bottom padding so the copyright and closing tagline clear the viewport edge.
 - Pause RAF work while the document is hidden; resume from a fresh timestamp to avoid a large delta on return. Preserve cleanup of the delay timeout along with the observer, listeners, RAF and Matter engine.
+
+
+### Footer rule removal and mobile safe spacing — 25 November 2026
+
+- Remove the decorative top reflection rule and the border lines around the Matter.js fragment stage. Do not add replacement separators; the stage is defined by spacing and the chips themselves.
+- Set the mobile fixed footer and its reveal spacer to 760px together. Increase mobile bottom padding to 40px so the copyright and final tagline have clear space from the viewport edge.
+- Keep the small/tablet height at 560px and large desktop at 520px, with the reveal spacer always matching the fixed footer at every breakpoint.
