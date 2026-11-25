@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useIconHover } from "@animateicons/react";
 import {
   motion,
   useReducedMotion,
@@ -56,48 +57,15 @@ function WorkflowStep({
   onHover,
   onFocus,
 }) {
-  const iconRef = useRef(null);
+  const { ref: iconRef, triggerProps } = useIconHover();
   const Icon = step.Icon;
   const isActive = activeIndex === index;
   const isComplete = activeIndex !== null && index < activeIndex;
   const descriptionId = `workflow-step-${step.number}-description`;
 
-  useEffect(() => {
-    const icon = iconRef.current;
-
-    if (!icon) return undefined;
-
-    if (!isActive || reduceMotion) {
-      icon.stopAnimation();
-      return undefined;
-    }
-
-    let isCancelled = false;
-    let resetTimer;
-    let restartTimer;
-
-    const playAnimation = () => {
-      if (isCancelled) return;
-
-      icon.startAnimation();
-      resetTimer = window.setTimeout(() => {
-        icon.stopAnimation();
-        restartTimer = window.setTimeout(playAnimation, 220);
-      }, 820);
-    };
-
-    playAnimation();
-
-    return () => {
-      isCancelled = true;
-      window.clearTimeout(resetTimer);
-      window.clearTimeout(restartTimer);
-      icon.stopAnimation();
-    };
-  }, [isActive, reduceMotion]);
-
   return (
     <motion.button
+      {...(reduceMotion ? {} : triggerProps)}
       type="button"
       aria-pressed={selectedIndex === index}
       aria-describedby={descriptionId}
@@ -112,10 +80,22 @@ function WorkflowStep({
         ease: EASE,
       }}
       onClick={() => onSelect(index)}
-      onHoverStart={() => onHover(index)}
-      onHoverEnd={() => onHover(null)}
-      onFocus={() => onFocus(index)}
-      onBlur={() => onFocus(null)}
+      onHoverStart={(event) => {
+        triggerProps.onHoverStart?.(event);
+        onHover(index);
+      }}
+      onHoverEnd={(event) => {
+        triggerProps.onHoverEnd?.(event);
+        onHover(null);
+      }}
+      onFocus={(event) => {
+        triggerProps.onFocus?.(event);
+        onFocus(index);
+      }}
+      onBlur={(event) => {
+        triggerProps.onBlur?.(event);
+        onFocus(null);
+      }}
       className="group relative z-10 flex min-w-0 items-start gap-4 rounded-[10px] px-0 pb-6 pt-0 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-4 focus-visible:ring-offset-background dark:focus-visible:ring-brand-lime dark:focus-visible:ring-offset-dark-background xl:flex-col xl:items-center xl:gap-0 xl:px-5 xl:pb-0 xl:text-center"
     >
       {index < steps.length - 1 && (
