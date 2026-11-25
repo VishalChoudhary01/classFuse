@@ -215,12 +215,12 @@ export default function RevealFooter() {
 
   return (
     <>
-      <div ref={revealRef} aria-hidden="true" className="pointer-events-none -z-10 h-[680px] sm:h-[560px] lg:h-[520px]" />
+      <div ref={revealRef} aria-hidden="true" className="pointer-events-none -z-10 h-[760px] sm:h-[560px] lg:h-[520px]" />
 
-      <footer id="footer" className="fixed inset-x-0 bottom-0 z-0 h-[680px] overflow-hidden bg-[#0B0D0A] text-white sm:h-[560px] lg:h-[520px]">
+      <footer id="footer" className="fixed inset-x-0 bottom-0 z-0 h-[760px] overflow-hidden bg-[#0B0D0A] text-white sm:h-[560px] lg:h-[520px]">
         <FooterBackground />
 
-        <div className="landing-container relative z-10 flex h-full flex-col pb-6 pt-7 sm:pb-8 sm:pt-9 lg:pb-9 lg:pt-8">
+        <div className="landing-container relative z-10 flex h-full flex-col pb-10 pt-7 sm:pb-8 sm:pt-9 lg:pb-9 lg:pt-8">
           <div className="grid grid-cols-1 gap-7 sm:grid-cols-[1.1fr_0.9fr] sm:gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
             <div className="min-w-0">
               <motion.a href="/" whileHover={reduceMotion ? undefined : { x: 2 }} className="inline-flex items-center gap-3">
@@ -292,7 +292,7 @@ export default function RevealFooter() {
               <span className="font-mono text-[9px] text-white/25 sm:text-[10px]">A little structure. No lost behavior.</span>
             </div>
 
-            <div ref={stageRef} aria-hidden="true" className="relative h-[76px] overflow-hidden border-y border-white/[0.08] sm:h-[82px]">
+            <div ref={stageRef} aria-hidden="true" className="relative h-[76px] overflow-hidden sm:h-[82px]">
               {fragments.map((fragment, index) => (
                 <span
                   key={fragment}
@@ -370,7 +370,6 @@ function FooterBackground() {
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       <div className="absolute -left-[18%] bottom-[-48%] size-[420px] rounded-full bg-brand-lime/[0.055] blur-[150px] sm:size-[520px]" />
       <div className="absolute -right-[18%] top-[-48%] size-[420px] rounded-full bg-brand-yellow/[0.035] blur-[150px] sm:size-[520px]" />
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-lime/20 to-transparent" />
     </div>
   );
 }
