@@ -230,7 +230,11 @@ Keep the existing global Navbar and theme toggle. The landing page should not cr
 - Secondary CTA label: **See the transformation**
 - Secondary CTA destination: \`/#component-demo\`
 - Workflow links may point to existing anchors.
-- Do not change authentication, profile menu or navigation behavior as part of the landing page redesign.
+- Keep authentication, account destinations, sign-in behavior and theme switching unchanged.
+- The global Navbar uses a compact desktop link row for How it works (`/#workflow`), Capabilities (`/#capabilities`) and FAQ (`/#faq`). Keep this row out of narrow layouts so the brand and account controls remain uncluttered.
+- The signed-in account menu opens on mouse hover on desktop and remains operable by click/tap. Pointer exit closes the hover-open menu; Escape closes it and returns focus to the trigger. Do not apply hover-only behavior to touch pointers.
+- Keep the logo lockup product-accurate: a JSX/TSX scope marker and the tagline “Complete components. Intact behavior.” Avoid positioning the formatter as only a Tailwind class cleaner.
+- Preserve the compact floating navbar treatment on scroll, with a restrained theme-aware surface, subtle border and shadow. Keep its scroll threshold and sticky placement predictable.
 
 ---
 
