@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import Image from "next/image";
 import { FiArrowUpRight } from "react-icons/fi";
 import { LuLinkedin } from "react-icons/lu";
-import logo from "../../../../public/images/classfuze-logo.png";
+import BrandInfo from "@/app/components/UI/BrandInfo";
+import Logo from "@/app/components/UI/Logo";
 
 const fragments = ["JSX", "props", "hooks", "expressions", "className"];
 
@@ -223,15 +223,26 @@ export default function RevealFooter() {
         <div className="landing-container relative z-10 flex h-full flex-col pb-10 pt-7 sm:pb-8 sm:pt-9 lg:pb-9 lg:pt-8">
           <div className="grid grid-cols-1 gap-7 sm:grid-cols-[1.1fr_0.9fr] sm:gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
             <div className="min-w-0">
-              <motion.a href="/" whileHover={reduceMotion ? undefined : { x: 2 }} className="inline-flex items-center gap-3">
-                <span className="relative flex size-10 items-center justify-center">
-                  <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full bg-brand-lime/10 blur-xl" />
-                  <Image src={logo} alt="" className="relative z-10 size-9 object-contain" />
-                </span>
-                <span>
-                  <span className="block text-[17px] font-semibold tracking-[-0.025em] text-white">ClassFuse</span>
-                  <span className="mt-0.5 block font-mono text-[8px] font-medium uppercase tracking-[0.12em] text-white/35">JSX / TSX COMPONENT FORMATTER</span>
-                </span>
+              <motion.a
+                href="/"
+                aria-label="ClassFuse home"
+                whileHover={reduceMotion ? undefined : { x: 2 }}
+                className="group inline-flex min-w-0 items-center gap-2.5"
+              >
+                <motion.span
+                  whileHover={reduceMotion ? undefined : { scale: 1.05, rotate: -2 }}
+                  whileTap={reduceMotion ? undefined : { scale: 0.96 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 22 }}
+                  className="relative flex shrink-0 items-center justify-center"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-1 rounded-full bg-brand-lime/8 opacity-0 blur-lg transition-opacity duration-300 group-hover:opacity-100"
+                  />
+                  <Logo className="h-6 w-12" />
+                </motion.span>
+
+                <BrandInfo variant="inverse" />
               </motion.a>
 
               <motion.div
