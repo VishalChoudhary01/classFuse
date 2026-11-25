@@ -103,39 +103,12 @@ export default function TailwindSyntax() {
   return (
     <section
       id="tailwind-syntax"
-      className="
-                relative
-                overflow-hidden
-
-                border-t
-                border-border
-                dark:border-dark-border
-
-                bg-background
-                dark:bg-dark-background
-
-                py-24
-                sm:py-28
-                lg:py-36
-            "
+      className="landing-section relative overflow-hidden border-t border-border bg-background dark:border-dark-border dark:bg-dark-background"
     >
       <SectionBackground />
 
       <div
-        className="
-                    relative
-                    z-10
-
-                    mx-auto
-                    w-full
-                    max-w-[1600px]
-
-                    px-5
-                    sm:px-8
-                    lg:px-10
-                    xl:px-14
-                    2xl:px-16
-                "
+        className="landing-container relative z-10"
       >
         {/* =================================================
                     INTRO
@@ -154,7 +127,7 @@ export default function TailwindSyntax() {
         >
           {/* EYEBROW */}
 
-          <SectionTitle title={"Tailwind stays Tailwind"} titleNum={"04"} />
+          <SectionTitle title={"Tailwind stays Tailwind"} titleNum={"06"} />
 
           {/* COPY */}
 
@@ -178,21 +151,7 @@ export default function TailwindSyntax() {
                 duration: 0.65,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="
-                                max-w-[800px]
-
-                                text-[38px]
-                                font-semibold
-                                leading-[1.02]
-                                tracking-[-0.05em]
-
-                                text-foreground
-                                dark:text-dark-foreground
-
-                                sm:text-[48px]
-                                lg:text-[56px]
-                                xl:text-[62px]
-                            "
+              className="landing-heading max-w-[800px] text-foreground dark:text-dark-foreground"
             >
               Built for the Tailwind
               <span
@@ -225,18 +184,7 @@ export default function TailwindSyntax() {
                 duration: 0.55,
                 delay: 0.08,
               }}
-              className="
-                                mt-6
-                                max-w-[680px]
-
-                                text-[14px]
-                                leading-7
-
-                                text-foreground-muted
-                                dark:text-dark-foreground-muted
-
-                                sm:text-[15px]
-                            "
+              className="landing-copy mt-5 max-w-[680px] text-foreground-muted dark:text-dark-foreground-muted"
             >
               Real class strings aren&apos;t always{" "}
               <code
@@ -250,9 +198,10 @@ export default function TailwindSyntax() {
               >
                 flex items-center
               </code>
-              . ClassFuse cleans whitespace and exact duplicates while keeping
-              responsive variants, arbitrary values, states, selectors, and
-              dark-mode utilities intact. Tailwind ordering stays optional.
+              . ClassFuse normalizes supported static class values while
+              keeping responsive variants, arbitrary values, states, selectors,
+              and dark-mode utilities intact. Tailwind ordering stays optional;
+              duplicate/conflict cleanup is an additional opt-in when ordering is enabled.
             </motion.p>
           </div>
         </div>
@@ -262,30 +211,7 @@ export default function TailwindSyntax() {
                 ================================================= */}
 
         <div
-          className="
-                        mt-16
-
-                        grid
-                        grid-cols-1
-
-                        overflow-hidden
-
-                        rounded-[12px]
-
-                        border
-                        border-[#D9E0D5]
-
-                        bg-[#F4F5F2]
-
-                        shadow-[0_24px_80px_rgba(24,33,22,0.06),inset_0_1px_0_rgba(255,255,255,0.9)]
-
-                        dark:border-dark-border
-                        dark:bg-dark-editor
-                        dark:shadow-none
-
-                        lg:mt-24
-                        lg:grid-cols-[330px_1fr]
-                    "
+          className="mt-8 grid min-w-0 grid-cols-1 overflow-hidden rounded-[12px] border border-[#D9E0D5] bg-[#F4F5F2] shadow-[0_24px_80px_rgba(24,33,22,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] dark:border-dark-border dark:bg-dark-editor dark:shadow-none sm:mt-10 xl:mt-12 xl:grid-cols-[minmax(220px,260px)_minmax(0,1fr)]"
         >
           {/* =============================================
                         LEFT NAVIGATION
@@ -526,17 +452,7 @@ function SyntaxWorkspace({ example }) {
 
   return (
     <div
-      className="
-                relative
-
-                min-h-[570px]
-
-                overflow-hidden
-
-                bg-[#F1F2EF]
-
-                dark:bg-[#101210]
-            "
+      className="relative min-h-[480px] min-w-0 overflow-hidden bg-[#F1F2EF] dark:bg-[#101210] sm:min-h-[520px]"
     >
       <WorkspaceBackground />
 
@@ -689,15 +605,7 @@ function SyntaxWorkspace({ example }) {
             duration: 0.28,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="
-                        relative
-                        z-10
-
-                        p-5
-
-                        sm:p-7
-                        lg:p-8
-                    "
+          className="relative z-10 min-w-0 p-4 sm:p-6 lg:p-8"
         >
           {/* DESCRIPTION */}
 

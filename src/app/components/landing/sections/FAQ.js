@@ -9,55 +9,49 @@ const faqs = [
     id: "what-formats",
     question: "What does ClassFuse format?",
     answer:
-      "ClassFuse formats complete JavaScript/JSX and TypeScript/TSX component source. It also applies Tailwind-aware cleanup to supported static class and className values inside the component.",
+      "ClassFuse formats the complete React component source written in JavaScript with JSX or TypeScript with JSX (TSX). Tailwind-specific processing is scoped to supported static class and className values inside that source.",
   },
   {
     id: "not-only-classes",
-    question: "Is ClassFuse only for HTML class strings?",
+    question: "Does Tailwind cleanup apply to the whole source module?",
     answer:
-      "No. The main workflow accepts a complete component or source file. The JSX/TSX parser formats the component source, while Tailwind-aware processing works inside supported static class and className values.",
+      "No. ClassFuse formats the complete component source. Tailwind normalization, ordering and duplicate/conflict removal are limited to supported static class and className values inside it; the rest of the module is formatted structurally, not rewritten by Tailwind cleanup.",
   },
   {
-    id: "parsers",
-    question: "Does it support both JSX and TSX?",
+    id: "tailwind-controls",
+    question: "Are Tailwind sorting and duplicate cleanup automatic?",
     answer:
-      "Yes. Choose JSX for JavaScript with JSX or TSX for TypeScript with JSX in the source editor header.",
-  },
-  {
-    id: "preservation",
-    question: "Will it change my component logic?",
-    answer:
-      "No. ClassFuse formats source; it does not run or refactor your component. Functions, hooks, props, event handlers, expressions, JSX children and Motion properties are preserved.",
+      "Supported static class and className values have their whitespace normalized by default, while their utility order is kept. Tailwind ordering is optional. Duplicate or conflicting utility removal is also optional and only runs when ordering is enabled.",
   },
   {
     id: "dynamic-values",
     question: "What happens to dynamic class values?",
     answer:
-      "Runtime expressions and template interpolations remain intact and in their original order. Safe static portions of a template literal can be normalized independently. Helper calls such as cn() and clsx() are preserved in the current version.",
+      "Dynamic expressions and template interpolations stay in their original order. Safe static parts of a class template can be normalized independently. Conditional expressions, variables, and helper calls such as cn() or clsx() are preserved rather than evaluated or rewritten.",
   },
   {
-    id: "sorting",
-    question: "Can I sort Tailwind classes?",
+    id: "motion",
+    question: "Does ClassFuse support Motion components?",
     answer:
-      "Yes. Tailwind ordering is optional. When sorting is off, supported class values have their whitespace normalized while their original utility sequence is kept.",
+      "Yes. Motion elements are formatted as part of the component source, and props such as initial, animate, whileHover, whileTap, whileInView, variants, and transition are preserved. ClassFuse does not run the animations or render a live preview.",
   },
   {
-    id: "duplicates",
-    question: "Can it remove duplicate or conflicting utilities?",
+    id: "preservation",
+    question: "Will it change my component logic?",
     answer:
-      "Yes, when you enable duplicate/conflict cleanup with Tailwind ordering. This cleanup is not silently applied when sorting is off.",
+      "No. ClassFuse formats source; it is not a refactoring tool. It preserves functions, hook calls and order, dependency arrays, props, spread attributes, event handlers, expressions, control flow, and JSX children.",
   },
   {
-    id: "account",
-    question: "Do I need an account?",
+    id: "account-history",
+    question: "Do I need an account, and can I save my formatted source?",
     answer:
-      "Yes. Sign in to open your formatter workspace. Once you’re signed in, we’ll take you straight to the tool.",
+      "An active signed-in account is required to open the formatter workspace. After signing in, use Save to keep the original source, formatted output, parser, and formatting options in your private history. Each account can keep up to five saved entries; you can preview, restore, or delete them.",
   },
   {
     id: "execution",
     question: "Does ClassFuse execute or preview my component?",
     answer:
-      "No. ClassFuse parses and formats source code only. It does not execute pasted code, mount the component or render a live preview.",
+      "No. ClassFuse parses and formats source code only. It does not execute pasted code, mount your component, or render a live preview.",
   },
 ];
 
@@ -192,16 +186,16 @@ export default function FAQ() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative isolate overflow-hidden border-t border-border bg-background py-16 dark:border-dark-border dark:bg-dark-background sm:py-20 lg:py-24"
+      className="landing-section relative isolate overflow-hidden border-t border-border bg-background dark:border-dark-border dark:bg-dark-background"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-48 top-[8%] size-[460px] rounded-full bg-brand-lime/[0.025] blur-[160px] dark:bg-brand-lime/[0.018]"
       />
 
-      <div className="relative mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-9 px-5 sm:px-8 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16 lg:px-10 xl:gap-20 xl:px-14 2xl:px-16">
+      <div className="landing-container relative grid grid-cols-1 gap-9 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16 xl:gap-20">
         <div className="max-w-[560px]">
-          <SectionTitle title="Practical questions" titleNum="08" />
+          <SectionTitle title="Practical questions" titleNum="09" />
 
           <motion.h2
             id="faq-heading"
@@ -209,7 +203,7 @@ export default function FAQ() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: reduceMotion ? 0 : 0.56, ease: EASE }}
-            className="mt-6 text-balance text-[clamp(2.1rem,3.8vw,3.55rem)] font-semibold leading-[1.02] tracking-[-0.055em] text-foreground dark:text-dark-foreground"
+            className="landing-heading mt-6 text-foreground dark:text-dark-foreground"
           >
             Clear answers.
             <span className="block text-foreground-muted dark:text-dark-foreground-muted">
@@ -226,10 +220,9 @@ export default function FAQ() {
               delay: reduceMotion ? 0 : 0.07,
               ease: EASE,
             }}
-            className="mt-5 max-w-[430px] text-[13px] leading-[1.85] text-foreground-muted dark:text-dark-foreground-muted sm:text-[14px]"
+            className="landing-copy mt-5 max-w-[430px] text-foreground-muted dark:text-dark-foreground-muted"
           >
-            What ClassFuse formats, what it leaves untouched, and how the
-            formatter workspace works.
+            Tailwind controls, source preservation, and saving your work.
           </motion.p>
 
           <div className="mt-7 max-w-[390px] border-l border-brand-lime/45 pl-4">
@@ -237,9 +230,7 @@ export default function FAQ() {
               The short version
             </p>
             <p className="mt-2 text-[12px] leading-[1.8] text-foreground-muted dark:text-dark-foreground-muted">
-              Whole-component formatting. Optional Tailwind ordering, with
-              duplicate cleanup available alongside sorting. Your source is
-              formatted, never executed.
+              The complete JSX/TSX source is formatted. Tailwind normalization is scoped to supported static class and className values; ordering and conflict cleanup are optional. Your code is formatted, never executed.
             </p>
           </div>
         </div>

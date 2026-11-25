@@ -1,7 +1,7 @@
 # ClassFuse — Landing Page Source of Truth
 
 **Status:** Approved product, content, experience and motion blueprint  
-**Working branch:** \`feature/landing-page\`  
+**Working branch:** `feature/main-landing-responsive-system` (based on `main`)
 **Product name:** ClassFuse  
 **Scope:** Public homepage, its sections, copy, visual system, interaction and motion engineering  
 **Last updated:** 24 November 2026
@@ -149,13 +149,13 @@ The homepage should move through a clear decision journey:
 | 02 | \`component-demo\` | Watch a component transform | What changes in my source? |
 | 03 | \`workflow\` | A clear four-step workflow | How do I use it? |
 | 04 | \`capabilities\` | Built for real component source | Which capabilities matter? |
-| 05 | \`use-cases\` | Fits the way frontend work happens | When is it useful? |
-| 06 | \`preservation\` | Format the source. Keep the behavior. | What stays untouched? |
-| 07 | \`testimonials\` | Developer feedback | What do real users say? |
-| 08 | \`faq\` | Practical questions | Are my concerns covered? |
-| 09 | \`final-cta\` | Put the component through ClassFuse | What should I do next? |
-| 10 | \`footer\` | Product and supporting links | Where can I go next? |
-
+| 05 | `use-cases` | Fits the way frontend work happens | When is it useful? |
+| 06 | `tailwind-syntax` | Tailwind stays Tailwind | Which syntax patterns remain intact? |
+| 07 | `preservation` | Format the source. Keep the behavior. | What stays untouched? |
+| 08 | `testimonials` | Developer feedback | What do real users say? |
+| 09 | `faq` | Practical questions | Are my concerns covered? |
+| 10 | `final-cta` | Put the component through ClassFuse | What should I do next? |
+| 11 | `footer` | Product and supporting links | Where can I go next? |
 Testimonials are conditional: render this section only when the public API returns approved, consented testimonials. Do not show placeholder quotes, fabricated people or empty testimonial cards.
 
 ### 3.2 Navigation and CTA contract
@@ -542,22 +542,22 @@ Steps:
 
 ### Layout and layering
 
-- Use a horizontal four-step flow on wide screens, with four aligned columns and a restrained shared connector.
-- Switch to a vertical sequence on narrow screens; the connector becomes a short vertical rail and must not overflow.
-- Build a fine connector line behind the numbered step markers, keeping the line visually subordinate to the content.
+- Use one horizontal connector only at wide desktop widths (xl and above), passing through the exact center of four evenly spaced number markers.
+- At mobile and tablet widths, use one vertical connector along the left edge, centered through each 48px marker; keep step copy in a separate aligned column to its right.
+- Each mobile connector segment must start/end at the marker centers, so the number box reads as attached to the timeline rather than offset from it.
+- Do not layer a background grid, vertical rail, desktop rail or individual decorative step rules on top of each other. Render only the connector appropriate to the active breakpoint.
 - Keep each step to the exact title, one concise sentence and a matching Animate Icon visual cue.
-- Avoid four giant cards, repeated shadows and excessive rounded surfaces; use open editorial spacing, fine separators and compact markers.
-- Background may use a low-opacity technical grid; the connector carries the section's visual identity.
+- Avoid four giant cards, repeated shadows and excessive rounded surfaces; use open editorial spacing, compact 48px markers and a restrained active tint.
 
 ### Implemented status
 
 Implemented as `WorkflowSection.js`, replacing the former AI-handoff story in the homepage sequence. The section uses the approved four-step content and is anchored at `#workflow`. The copy now describes the actual path: paste complete source, choose JSX/TSX, configure optional Tailwind ordering and duplicate cleanup, then review and copy from the signed-in formatter workspace. Private history is described only as an account feature.
 
-The layout uses four open editorial columns on wide screens with a fine horizontal connector behind the numbered markers, two columns at tablet sizes and a vertical sequence with a vertical connector on mobile. It avoids heavy card containers and uses a restrained surface wash only while a step is active. Number markers use the compact 7px radius; icon hit-surfaces use the 8px radius.
+The responsive timeline uses one connector system: a vertical rail on mobile and tablet, aligned to the center of each 48px number marker, and one horizontal rail through the four marker centers on wide desktop screens. The connector is not offset from the numbered boxes. The decorative background grid and redundant per-step divider rules are removed, so no horizontal/vertical line layers overlap. Step rows use open editorial spacing and 7px marker corners; they do not gain a colored card background on hover or selection.
 
-Step cards are keyboard-focusable selection controls with `aria-pressed`. Pointer hover and keyboard focus temporarily activate a step; click/tap pins the selected step until another is selected. The active state coordinates the number marker, icon tint/halo, heading contrast, short underline and a lime progress trace on the connector. Previous steps receive a quieter completed treatment. Animate Icons components (File Code, Git Branch, Sliders Horizontal and Copy) respond to the relevant step hover and settle on pointer leave.
+Step rows are keyboard-focusable selection controls with `aria-pressed`, not filled cards. Pointer hover and keyboard focus temporarily activate a step; click/tap pins the selected step until another is selected. The active state is communicated by a crisp number-marker outline, a small marker scale, title/icon color and the connector progress trace. No card background wash, active row panel, icon tile fill, large glow or persistent underline is used. Previous steps receive a quieter completed marker/icon treatment. Animate Icons components (File Code, Git Branch, Sliders Horizontal and Copy) are triggered from the full step row and settle on pointer leave.
 
-The base connector draws once on entry. Active progress then responds to hover, focus or selection without shifting the layout. Step content reveals with a short stagger, hover lift remains low-amplitude, and every automatic transition respects reduced-motion preferences. Native button keyboard behavior supports Enter and Space. The closing note reinforces that ClassFuse formats the source for review rather than executing or changing its behavior. The legacy `AICodingWorkflow.js` and its old visual subcomponents remain in the repository but are no longer imported by the landing page.
+The responsive connector draws once on entry. On wide desktop, active progress responds to hover, focus or selection along the horizontal rail. On mobile/tablet, the connector segments align from marker center to marker center and previous steps receive the completed tint. No connector movement changes layout. Step content reveals with a short stagger, hover lift remains low-amplitude, and every automatic transition respects reduced-motion preferences. Native button keyboard behavior supports Enter and Space. The closing note reinforces that ClassFuse formats the source for review rather than executing or changing its behavior. The legacy `AICodingWorkflow.js` and its old visual subcomponents remain in the repository but are no longer imported by the landing page.
 
 ### Motion
 
@@ -565,7 +565,8 @@ The base connector draws once on entry. Active progress then responds to hover, 
 - Reveal the four steps in sequence with a short stagger and low-distance opacity/y transitions.
 - Bring in each short description with its step; avoid animating every word separately.
 - Use Animate Icons for the component input, parser choice, formatting options and copy/review cues. Trigger their hand-crafted motion on hover of the relevant step, then let them settle on pointer leave.
-- Use a restrained step-marker and underline hover response, not a persistent pulsing or autoplay effect.
+- Use a restrained number-marker outline/scale response and a small icon transform; do not fill the step row or animate an underlying card background.
+- Keep the full step row as the Animate Icons trigger region. The icon should animate once on hover/focus and settle on pointer leave; do not add a persistent pulse or autoplay loop.
 - Respect reduced motion by presenting the complete static workflow with the connector already visible.
 
 ---
@@ -901,41 +902,50 @@ Do not replace the live data source with fixtures or alter moderation, consent, 
 
 ### Approved FAQ content
 
+The FAQ should follow the questions a developer is likely to ask while evaluating the actual formatter. Keep the sequence deliberate: scope → Tailwind behavior → dynamic values → Motion and preservation → account/history → execution boundary.
+
 **What does ClassFuse format?**
 
-> ClassFuse formats complete JavaScript/JSX and TypeScript/TSX component source. It also applies Tailwind-aware cleanup to supported static class and className values inside the component.
+> ClassFuse formats complete React component source written in JavaScript with JSX or TypeScript with JSX (TSX). It formats the whole source and applies Tailwind-aware processing to supported static class and className values inside the component.
 
-**Is ClassFuse only for HTML class strings?**
+**Is ClassFuse just a Tailwind class sorter?**
 
-> No. The main workflow accepts a complete component or source file. The JSX/TSX parser formats the component source, while Tailwind-aware processing works inside supported static class and className values.
+> No. You paste a complete component or source module, not a detached class string. ClassFuse formats the component source; Tailwind cleanup happens inside supported class and className values.
 
-**Does it support both JSX and TSX?**
+**Are Tailwind sorting and duplicate cleanup automatic?**
 
-> Yes. Choose JSX for JavaScript with JSX or TSX for TypeScript with JSX in the source editor header.
-
-**Will it change my component logic?**
-
-> No. ClassFuse formats source; it does not run or refactor your component. It preserves functions, hooks, props, event handlers, expressions, JSX children and Motion properties.
+> Supported static class values have their whitespace normalized by default, but their utility order is kept. You can turn on Tailwind ordering when you want classes sorted. Duplicate or conflicting utility cleanup is a separate option that works only while ordering is enabled.
 
 **What happens to dynamic class values?**
 
-> Runtime expressions and template interpolations remain intact and in their original order. Safe static portions of a template literal can be normalized independently. Helper calls such as cn() and clsx() are preserved in the current version.
+> Dynamic expressions and template interpolations stay in their original order. Safe static parts of a class template can be normalized independently. Conditional expressions, variables, and helper calls such as cn() or clsx() are preserved rather than evaluated or rewritten.
 
-**Can I sort Tailwind classes?**
+**Does ClassFuse support Motion components?**
 
-> Yes. Tailwind ordering is optional. When it is off, supported class values have their whitespace normalized while their original utility sequence is kept.
+> Yes. Motion elements are formatted as part of the component source, and props such as initial, animate, whileHover, whileTap, whileInView, variants, and transition are preserved. ClassFuse does not run the animations or render a live preview.
 
-**Can it remove duplicate or conflicting utilities?**
+**Will it change my component logic?**
 
-> Yes, when duplicate/conflict cleanup is enabled with Tailwind ordering. This cleanup is not silently applied when sorting is off.
+> No. ClassFuse formats source; it is not a refactoring tool. It preserves functions, hook calls and order, dependency arrays, props, spread attributes, event handlers, expressions, control flow, and JSX children.
 
-**Do I need an account?**
+**Do I need an account, and can I save my formatted source?**
 
-> An active signed-in account is required to open the formatter workspace. Signed-out visitors use the existing sign-in flow and return to /tool after authentication.
+> An active signed-in account is required to open the formatter workspace. After signing in, use Save to keep the original source, formatted output, parser, and formatting options in your private history. Each account can keep up to five saved entries; you can preview, restore, or delete them.
 
 **Does ClassFuse execute or preview my component?**
 
-> No. ClassFuse parses and formats source code only. It does not execute pasted code, mount the component or render a live preview.
+> No. ClassFuse parses and formats source code only. It does not execute pasted code, mount your component, or render a live preview.
+
+### FAQ content rules
+
+- Describe the formatter as a complete JSX/TSX component-source formatter, not a detached HTML/class-string tool.
+- State that class whitespace normalization is automatic for supported static values; Tailwind ordering is optional; conflict cleanup only works when ordering is enabled.
+- Be precise about dynamic values: normalize safe static template segments but do not claim to evaluate or rewrite runtime expressions, conditionals, cn(), or clsx().
+- Name Motion support as source preservation, not animation execution or preview.
+- Explain the workspace sign-in gate and the five-entry private history limit without claiming unlimited storage.
+- Do not promise arbitrary JavaScript/TypeScript project formatting, semantic refactoring, import usage analysis, code generation, or runtime validation.
+- Keep answers concise enough to scan; place technical nuance in the answer rather than adding badges, diagrams, or another feature list.
+- Keep one accordion answer open at a time, retain the first item as the default open item, and preserve the existing keyboard, aria, reduced-motion, theme, and responsive behavior.
 
 ### Layout and visual treatment
 
@@ -1195,6 +1205,11 @@ Timing is a design target; tune against real rendering and reading speed.
 ### 6.3 Scroll behavior
 
 - The landing page must remain a normal, vertically scrollable document using the existing Lenis integration.
+- Use the shared `.landing-container` for consistent max-width and gutters: 20px mobile, 32px sm, 40px lg, 56px xl and 64px 2xl.
+- Use `.landing-section` (64px mobile, 80px sm, 96px lg) and `.landing-section--compact` for the proof strip.
+- Use `.landing-heading` and `.landing-copy` for a shared section-title/body-copy scale. Allow local max-widths to shape line length, not create a different typographic system.
+- Use `.landing-cta` for prominent landing-page actions: 44px height, 8px radius, 20px horizontal padding and 12px label size. Hero primary/secondary, component-demo Format and final CTA actions share an exact 190px desktop width and stretch full width on narrow screens.
+- Keep small utility controls (parser selectors, category tabs, copy icons, carousel arrows) compact by intent; the standard size applies to primary/secondary conversion and format actions, not every button.
 - Do not hijack wheel input or lock the page for multi-viewport storytelling.
 - Avoid long sticky sections such as a 420svh pinned demo unless a measured usability reason justifies it.
 - Prefer short in-view reveals and user-controlled demos.
@@ -1231,8 +1246,9 @@ Timing is a design target; tune against real rendering and reading speed.
 - Reduce parser stream count and scene detail.
 - Keep hero copy and parser balanced; stack if width is constrained.
 - Use two-column feature layout where card text remains readable.
-- Component demo may stack if code becomes too narrow.
-- Workflow may become two-by-two.
+- Component demo may stack if code becomes too narrow; horizontal scrolling must stay inside code panels.
+- Keep the workflow as a connected vertical sequence until the wide desktop breakpoint, with number markers centered on the rail.
+- Keep the syntax category selector in its own horizontally scrollable strip and reduce the workspace sidebar width at large desktop widths.
 
 ### Mobile
 
@@ -1240,13 +1256,41 @@ Timing is a design target; tune against real rendering and reading speed.
 - Use one or two incoming streams and a simplified core representation.
 - Render the code example with readable text and intentional horizontal code scrolling, never page-level horizontal overflow.
 - Stack input and output panels.
-- Workflow becomes a vertical list.
-- Feature cards become one column or a carefully designed compact two-column grid.
+- Workflow becomes a vertical timeline with number boxes attached to the left rail; step text aligns in one clean content column.
+- Feature/proof cards use consistent grid gaps and borders without decorative divider lines crossing cards.
+- CTA pairs stack at equal full width and identical 44px height; use an exact 190px width when displayed side-by-side on larger screens.
 - Keep tap targets and CTA spacing generous.
+- Reduce syntax-lab minimum height and panel padding so the category/workspace demo does not dominate the mobile viewport.
 - Reduce particle count, rendering resolution and animation amplitude.
 - Test at narrow widths and browser zoom.
 
 ---
+
+### 7.1 Responsive consistency implementation — 25 November 2026
+
+The responsive layout system is now shared across the active landing page:
+
+- `.landing-container` provides one 1600px shell with consistent gutters at each breakpoint.
+- `.landing-section` and `.landing-section--compact` provide a common vertical rhythm.
+- `.landing-heading` and `.landing-copy` standardize section titles and lead paragraphs while retaining controlled local max-widths.
+- `.landing-cta` standardizes primary/secondary landing actions at 44px high, 8px radius, 20px horizontal padding and 12px labels. The hero actions, demo Format action and final CTA share an exact 190px desktop width and full-width mobile behavior.
+- The Tailwind syntax lab uses the shared shell and typography, a narrower fluid desktop category sidebar and a shorter mobile workspace. Horizontal category/code scrolling stays inside its own surface.
+- Product proof cards use consistent gaps and self-contained borders rather than stacked top/bottom divider lines.
+- Testimonials navigation spacing is reduced on narrow screens. The FAQ and preservation sections use the same section/container/type scale.
+- The reveal footer continues to use its fixed behind-content reveal behavior; only its content container now shares the same 1600px gutter system.
+
+The workflow timeline is intentionally breakpoint-specific: a connected vertical rail aligned through the center of each 48px marker on mobile/tablet, and one horizontal rail through all four marker centers on wide desktop screens. The decorative background grid and redundant horizontal rules are removed. The marker boxes are visually attached to the connector instead of sitting offset beside it.
+
+
+### Workflow interaction refinement — 25 November 2026
+
+- Keep step rows visually open. Hover, focus and selection must not introduce a colored row/card background.
+- Use only a restrained active marker outline/scale, title/icon color change and a progress segment along the desktop connector.
+- Keep the number marker physically centered on the connector at every breakpoint; do not translate the entire row or card on hover.
+- Keep icon animation attached to the full row through `useIconHover`; one short motion then settle on pointer leave.
+- Align mobile descriptions under the title text (after the 32px icon and 12px gap), while the marker/rail remains in its own left column.
+- On wide desktop, center the marker, icon/title group and description on the same column axis. Use spring-smoothed connector progress and short staggered entrance reveals.
+- Tablet and mobile retain the vertical sequence; horizontal timeline mode starts only at the wide desktop breakpoint. Preserve reduced-motion and keyboard focus/selection behavior.
 
 ## 8. Technical architecture and integration
 
@@ -1396,7 +1440,7 @@ Do not keyword-stuff the visible page. Metadata must match the actual supported 
 | \`ScrollTransformation.js\` | Replaced in the homepage by \`ComponentDemo.js\`; retain the old source temporarily for safe migration, then remove after regression verification |
 | \`AICodingWorkflow.js\` | Reframe as one use case, not the core product definition |
 | \`BentoFeatures.js\` | Rebuild as the capability grid using the six defined capabilities |
-| \`TailwindSyntax.js\` | Remove redundant long standalone Tailwind-only marketing section; incorporate syntax support into the demo, capabilities and FAQ |
+| `TailwindSyntax.js` | Keep the live syntax lab as a distinct section after Use Cases; use the shared responsive shell, and describe duplicate/conflict cleanup as opt-in with Tailwind ordering |
 | \`TestimonialsSection.js\` | Keep the live approved/consented data behavior; refresh heading and visual treatment |
 | \`FinalCTA.js\` | Replace oversized repeated workflow copy with the focused final CTA defined above |
 | \`FAQ.js\` | Replace legacy class-only answers with the whole-component FAQ defined above |
@@ -1448,19 +1492,22 @@ Do not delete existing section source until the new implementation is integrated
 ### Phase 4 — Testimonials, FAQ, final CTA and footer
 
 - Preserve live approved testimonial fetching and empty-state omission.
-- Refresh FAQ based on actual behavior.
+- Keep the current eight-question FAQ in FAQ.js and cross-check every answer against the component formatter specification, tool page auth guard, and history quota. Preserve the accordion interaction model.
 - Update final conversion section and footer.
 
-**Gate:** Navigation destinations work and no fabricated proof/content is present.
+**Gate:** Navigation destinations work, no fabricated proof/content is present, and the FAQ's eight questions and answers match the live formatter capabilities, preservation behavior, sign-in gate, five-entry history limit, and no-execution boundary.
 
 ### Phase 5 — Responsive, theme and performance refinement
 
 - Review each section in dark and light theme.
-- Verify mobile/tablet compositions.
+- Verify mobile/tablet/desktop composition for every live section: Hero, Product Proof, Component Demo, Workflow, Capabilities, Use Cases, Tailwind Syntax, Preservation, Testimonials, FAQ, Final CTA and reveal Footer.
+- Verify shared container widths/gutters, section spacing, heading/body typography, card radii, layering and CTA sizing in both themes.
+- Verify the Workflow line and number marker remain exactly attached at mobile/tablet widths and one horizontal connector runs through marker centers on wide screens.
+- Verify CTA pairs have equal height/width behavior, the final CTA stacks before its content column becomes too narrow, and syntax/code previews scroll internally rather than widening the document.
 - Test reduced motion, keyboard operation, natural scroll and the static SVG state.
 - Measure page load, bundle size, Core Web Vitals and animation smoothness.
 
-**Gate:** No visual or functional regression across themes and viewport sizes.
+**Gate:** No horizontal document overflow, clipped content, overlapping decorative rails, inconsistent primary CTA dimensions or visual regression across themes and mobile/tablet/desktop viewports.
 
 ### Phase 6 — Regression and documentation closeout
 
@@ -1500,3 +1547,11 @@ Update this document only when a deliberate product/content decision changes.
 10. Existing app, auth, formatter and admin functionality is preserved.
 11. Performance must be measured. A visually rich implementation that makes the page lag is not acceptable.
 12. This file is the one landing-page source of truth; do not create parallel overlapping landing-page plans or copy documents.
+
+
+### Workflow hover progress regression fix — 25 November 2026
+
+- Keep the active connector progress reactive to the hovered, focused or selected step. Drive the spring MotionValue with the current progress value whenever the active index changes; do not initialize a spring once and leave it disconnected from later hover state.
+- Preserve the brand accent across both themes: use the light-theme brand green and the dark-theme lime token for the active timeline trace and completed vertical segments.
+- Mobile and tablet keep the vertical progress segments aligned to the marker centers; desktop keeps the horizontal spring-smoothed trace. No card background fill is introduced.
+- Keep Animate Icons hover behavior on the step interaction; icons must animate on hover and settle when the pointer leaves. Respect reduced-motion preferences.
