@@ -104,12 +104,36 @@ export default function TailwindSyntax() {
   const [activeId, setActiveId] = useState("arbitrary");
   const [copyState, setCopyState] = useState("idle");
   const copyTimeoutRef = useRef(null);
+  const categoryNavRef = useRef(null);
+  const categoryButtonRefs = useRef({});
   const reduceMotion = useReducedMotion();
 
   const activeExample =
     examples.find((example) => example.id === activeId) ?? examples[0];
 
   const classValue = activeExample.classes.join(" ");
+
+  useEffect(() => {
+    const categoryNav = categoryNavRef.current;
+    const activeButton = categoryButtonRefs.current[activeId];
+
+    if (
+      !categoryNav ||
+      !activeButton ||
+      !window.matchMedia("(max-width: 639px)").matches
+    ) {
+      return;
+    }
+
+    const nextScrollLeft =
+      activeButton.offsetLeft -
+      (categoryNav.clientWidth - activeButton.offsetWidth) / 2;
+
+    categoryNav.scrollTo({
+      left: Math.max(0, nextScrollLeft),
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  }, [activeId, reduceMotion]);
 
   useEffect(() => {
     return () => {
@@ -193,9 +217,10 @@ export default function TailwindSyntax() {
 
         <div className="mt-9 sm:mt-11 lg:mt-14">
           <div
+            ref={categoryNavRef}
             role="group"
             aria-label="Explore Tailwind syntax examples"
-            className="grid grid-cols-2 gap-x-2 gap-y-1 border-b border-border pb-3 dark:border-dark-border sm:grid-cols-3 lg:grid-cols-5 lg:gap-3"
+            className="relative flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain border-b border-border pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden dark:border-dark-border sm:grid sm:grid-cols-3 sm:overflow-visible sm:overscroll-x-auto sm:border-b-0 sm:pb-0 lg:grid-cols-5 lg:gap-3"
           >
             {examples.map((example, index) => (
               <SyntaxCategoryButton
@@ -207,6 +232,9 @@ export default function TailwindSyntax() {
                   setActiveId(example.id);
                   setCopyState("idle");
                 }}
+                buttonRef={(node) => {
+                  categoryButtonRefs.current[example.id] = node;
+                }}
                 reduceMotion={reduceMotion}
               />
             ))}
@@ -217,6 +245,7 @@ export default function TailwindSyntax() {
               key={activeExample.id}
               id="tailwind-syntax-panel"
               role="region"
+              aria-labelledby={"tailwind-syntax-tab-" + activeExample.id}
               aria-label={activeExample.label + " syntax example"}
               initial={reduceMotion ? false : { opacity: 0, y: 9 }}
               animate={{ opacity: 1, y: 0 }}
@@ -349,6 +378,7 @@ function SyntaxCategoryButton({
   index,
   active,
   onClick,
+  buttonRef,
   reduceMotion,
 }) {
   const { ref, triggerProps } = useIconHover();
@@ -357,12 +387,14 @@ function SyntaxCategoryButton({
   return (
     <motion.button
       {...triggerProps}
+      ref={buttonRef}
+      id={"tailwind-syntax-tab-" + example.id}
       type="button"
       onClick={onClick}
       aria-pressed={active}
       aria-controls="tailwind-syntax-panel"
       whileTap={reduceMotion ? undefined : { scale: 0.985 }}
-      className="group relative flex min-h-12 min-w-0 items-center gap-2 rounded-[7px] px-2.5 py-2 text-left outline-none transition-colors hover:bg-surface-subtle/60 focus-visible:ring-2 focus-visible:ring-brand-green/35 dark:hover:bg-dark-surface-subtle/55 dark:focus-visible:ring-brand-lime/35 sm:gap-2.5 sm:px-3"
+      className="group relative flex min-h-12 w-[152px] shrink-0 snap-center items-center gap-2 rounded-[7px] px-2.5 py-2 text-left outline-none transition-colors hover:bg-surface-subtle/60 focus-visible:ring-2 focus-visible:ring-brand-green/35 dark:hover:bg-dark-surface-subtle/55 dark:focus-visible:ring-brand-lime/35 sm:w-auto sm:min-w-0 sm:shrink sm:gap-2.5 sm:px-3"
     >
       {active && (
         <motion.span
