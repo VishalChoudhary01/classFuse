@@ -88,6 +88,7 @@ function FinalFormatButton({ reduceMotion }) {
       disabled={isBusy}
       aria-busy={isBusy}
       whileHover={isBusy || reduceMotion ? undefined : { y: -2 }}
+      whileFocus={isBusy || reduceMotion ? undefined : { y: -1 }}
       whileTap={isBusy || reduceMotion ? undefined : { scale: 0.985 }}
       transition={{ duration: reduceMotion ? 0 : 0.2, ease: EASE }}
       className={`
@@ -98,7 +99,7 @@ function FinalFormatButton({ reduceMotion }) {
         disabled:cursor-not-allowed disabled:opacity-70
       `}
     >
-      <span aria-hidden="true" className={CTA_BUTTON_GLOW_CLASS} />
+      <span aria-hidden="true" className={`${CTA_BUTTON_GLOW_CLASS} group-focus-visible:opacity-100`} />
       <span className="relative z-10">Format a component</span>
       <ArrowRightIcon
         ref={iconRef}
@@ -160,7 +161,7 @@ export default function FinalCTA() {
                 id="final-cta-heading"
                 custom={reduceMotion}
                 variants={itemVariants}
-                className="landing-heading mt-6 max-w-[620px] text-foreground dark:text-dark-foreground"
+                className="landing-heading mt-5 max-w-[540px] text-foreground dark:text-dark-foreground"
               >
                 Your next component, easier to read.
               </motion.h2>
@@ -168,7 +169,7 @@ export default function FinalCTA() {
               <motion.p
                 custom={reduceMotion}
                 variants={itemVariants}
-                className="landing-copy mt-4 max-w-[560px] text-foreground-muted dark:text-dark-foreground-muted"
+                className="landing-copy mt-3 max-w-[500px] text-foreground-muted dark:text-dark-foreground-muted"
               >
                 Format a complete JSX or TSX component while keeping its logic,
                 props and dynamic expressions intact.
