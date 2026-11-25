@@ -637,7 +637,7 @@ export default function TestimonialsSection() {
       ref={sectionRef}
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="relative isolate overflow-hidden border-t border-border bg-background py-16 dark:border-dark-border dark:bg-dark-background sm:py-20 lg:py-24"
+      className="landing-section relative isolate overflow-hidden border-t border-border bg-background dark:border-dark-border dark:bg-dark-background"
     >
       <div
         aria-hidden="true"
@@ -648,7 +648,7 @@ export default function TestimonialsSection() {
         className="pointer-events-none absolute -left-64 bottom-[-28%] size-[460px] rounded-full bg-brand-green/[0.025] blur-[150px] dark:bg-brand-green/[0.025]"
       />
 
-      <div className="relative mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-10 xl:px-14 2xl:px-16">
+      <div className="landing-container relative">
         <div className="grid grid-cols-1 gap-7 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-16">
           <div>
             <SectionTitle title="Community notes" titleNum="07" />
@@ -659,7 +659,7 @@ export default function TestimonialsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{ duration: reduceMotion ? 0 : 0.55, ease: EASE }}
-                className="relative z-10 text-[clamp(2.35rem,4.2vw,4.2rem)] font-semibold leading-[0.99] tracking-[-0.06em] text-foreground dark:text-dark-foreground"
+                className="landing-heading relative z-10 text-foreground dark:text-dark-foreground"
               >
                 A clearer flow,
                 <span className="block text-foreground-muted dark:text-dark-foreground-muted">
@@ -680,7 +680,7 @@ export default function TestimonialsSection() {
             }}
             className="flex flex-col items-start justify-between gap-4 lg:items-end lg:pb-1"
           >
-            <p className="max-w-[470px] text-[13px] leading-[1.9] text-foreground-muted dark:text-dark-foreground-muted sm:text-[14px] lg:text-right">
+            <p className="landing-copy max-w-[470px] text-foreground-muted dark:text-dark-foreground-muted lg:text-right">
               First-hand notes from developers who have shared how ClassFuse fits into their component workflow.
             </p>
           </motion.div>
@@ -765,7 +765,7 @@ export default function TestimonialsSection() {
           </div>
 
           {canNavigate && (
-            <div className="relative z-30 mt-20 flex items-center justify-between gap-4 px-0.5">
+            <div className="relative z-30 mt-10 flex items-center justify-between gap-3 px-0.5 sm:mt-12 sm:gap-4 lg:mt-14">
               <motion.button
                 type="button"
                 onClick={() => goTo(activeIndex - 1, -1)}
