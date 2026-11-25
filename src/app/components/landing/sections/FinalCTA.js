@@ -46,12 +46,19 @@ const itemVariants = {
 };
 
 const accentVariants = {
-  hidden: { scaleX: 0, opacity: 0.5 },
-  visible: {
+  hidden: (reduceMotion) => ({
+    scaleX: reduceMotion ? 1 : 0,
+    opacity: 0.5,
+  }),
+  visible: (reduceMotion) => ({
     scaleX: 1,
     opacity: 1,
-    transition: { duration: 0.85, delay: 0.1, ease: EASE },
-  },
+    transition: {
+      duration: reduceMotion ? 0 : 0.85,
+      delay: reduceMotion ? 0 : 0.1,
+      ease: EASE,
+    },
+  }),
 };
 
 function FinalFormatButton({ reduceMotion }) {
@@ -126,6 +133,7 @@ export default function FinalCTA() {
         >
           <motion.span
             aria-hidden="true"
+            custom={reduceMotion}
             variants={accentVariants}
             className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px origin-left bg-linear-to-r from-brand-green/80 via-brand-lime/80 to-transparent dark:from-brand-lime/90 dark:via-brand-green/60"
           />
