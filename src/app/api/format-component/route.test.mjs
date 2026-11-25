@@ -81,36 +81,26 @@ test("formats TSX when the TSX parser is explicitly selected", async () => {
   assert.ok(result.output.includes("children: ReactNode"));
 });
 
-test("warns in JSX mode, then formats the unchanged source when retried as TSX", async () => {
-  const code = [
-    'import React, { useState } from "react";',
-    "type Props = { label: string };",
-    "export default function Card({ label }: Props): React.JSX.Element {",
-    "  const [value, setValue] = useState<string>(label);",
-    "  return <button onClick={() => setValue(label)}>{value}</button>;",
-    "}",
-  ].join("\n");
+test("explains when TypeScript source is submitted with the JSX parser", async () => {
+  const response = await POST(
+    createRequest({
+      parser: "jsx",
+      code: [
+        'import React, { useState } from "react";',
+        "type Props = { label: string };",
+        "export default function Card({ label }: Props): React.JSX.Element {",
+        "  const [value, setValue] = useState<string>(label);",
+        "  return <button onClick={() => setValue(label)}>{value}</button>;",
+        "}",
+      ].join("\n"),
+    }),
+  );
+  const result = await response.json();
 
-  const jsxResponse = await POST(createRequest({ parser: "jsx", code }));
-  const jsxResult = await jsxResponse.json();
-
-  assert.equal(jsxResponse.status, 422);
-  assert.equal(jsxResult.code, "INVALID_COMPONENT_SYNTAX");
-  assert.match(jsxResult.error, /Switch the parser to TSX/);
-  assert.equal(Object.hasOwn(jsxResult, "output"), false);
-  assert.equal(typeof jsxResult.line, "number");
-  assert.equal(typeof jsxResult.column, "number");
-
-  // The source is not edited or discarded by the JSX parser error.
-  const tsxResponse = await POST(createRequest({ parser: "tsx", code }));
-  const tsxResult = await tsxResponse.json();
-
-  assert.equal(tsxResponse.status, 200);
-  assert.ok(tsxResult.output.includes("type Props = { label: string }"));
-  assert.ok(tsxResult.output.includes("useState<string>(label)"));
-  assert.ok(tsxResult.output.includes("<button"));
-  assert.ok(tsxResult.output.includes("{value}"));
-  assert.ok(tsxResult.output.trim().length > 0);
+  assert.equal(response.status, 422);
+  assert.equal(result.code, "INVALID_COMPONENT_SYNTAX");
+  assert.match(result.error, /Select the TSX parser/);
+  assert.equal(Object.hasOwn(result, "output"), false);
 });
 
 test("returns a useful parser error and location for invalid source", async () => {
@@ -239,4 +229,47 @@ test("preserves dynamic template expressions while sorting each static segment",
   assert.ok(result.output.includes("flex text-white"));
   assert.ok(result.output.includes("block rounded-xl"));
   assert.equal(result.changes.staticClassSegmentsSorted, 2);
+});
+
+
+test("formats TSX and sorts its Tailwind classes in the selected TSX mode", async () => {
+  const response = await POST(
+    createRequest({
+      parser: "tsx",
+      sortEnabled: true,
+      code: [
+        "type Props = { active: boolean };",
+        "export function Card({ active }: Props) {",
+        '  return <section className="gap-4 flex items-center" data-active={active} />;',
+        "}",
+      ].join("\\n"),
+    }),
+  );
+  const result = await response.json();
+
+  assert.equal(response.status, 200);
+  assert.equal(result.code, undefined);
+  assert.ok(result.output.includes('className="'));
+  assert.ok(!result.output.includes('className="gap-4 flex items-center"'));
+  assert.equal(result.changes.staticClassSegmentsSorted, 1);
+});
+
+test("formats JSX and sorts Tailwind classes without changing JSX syntax", async () => {
+  const response = await POST(
+    createRequest({
+      parser: "jsx",
+      sortEnabled: true,
+      code: [
+        "export function Card({ active }) {",
+        '  return <section className="gap-4 flex items-center" data-active={active} />;',
+        "}",
+      ].join("\\n"),
+    }),
+  );
+  const result = await response.json();
+
+  assert.equal(response.status, 200);
+  assert.ok(result.output.includes("<section"));
+  assert.ok(result.output.includes('data-active={active}'));
+  assert.equal(result.changes.staticClassSegmentsSorted, 1);
 });

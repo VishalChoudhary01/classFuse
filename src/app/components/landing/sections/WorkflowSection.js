@@ -30,9 +30,9 @@ const steps = [
   },
   {
     number: "03",
-    title: "Format your way",
+    title: "Format the component",
     description:
-      "Normalize the source, then enable Tailwind ordering or conflict cleanup when needed.",
+      "Format the full JSX/TSX source. Optional Tailwind ordering and duplicate/conflict cleanup apply only to supported static class and className values.",
     Icon: SlidersHorizontalIcon,
   },
   {
@@ -130,7 +130,7 @@ function WorkflowStep({
               duration: reduceMotion ? 0 : 0.36,
               ease: EASE,
             }}
-            className="absolute inset-0 origin-top bg-brand-text-green dark:bg-brand-lime"
+            className="absolute inset-0 origin-top bg-linear-to-b from-[#617F32] via-[#8CAF36] to-[#477C36] dark:from-[#D7EBA2] dark:via-[#AED222] dark:to-[#70C94B]"
           />
         </span>
       )}
@@ -138,11 +138,6 @@ function WorkflowStep({
       <motion.span
         animate={{
           scale: isActive ? 1.035 : 1,
-          borderColor: isActive
-            ? "rgba(168, 209, 67, 0.72)"
-            : isComplete
-              ? "rgba(168, 209, 67, 0.38)"
-              : "var(--workflow-marker-border)",
         }}
         transition={
           reduceMotion
@@ -152,14 +147,11 @@ function WorkflowStep({
         className={
           "relative z-10 flex size-12 shrink-0 items-center justify-center rounded-[7px] border bg-background font-mono text-[10px] font-semibold tracking-[0.08em] text-foreground-muted dark:bg-dark-background dark:text-dark-foreground-muted " +
           (isActive
-            ? "text-brand-text-green shadow-[0_0_0_3px_rgba(145,200,38,0.07)] dark:text-brand-lime"
+            ? "border-[#617F32] text-brand-text-green dark:border-[#AED222] dark:text-brand-lime"
             : isComplete
-              ? "text-brand-text-green dark:text-brand-lime"
-              : "border-border group-hover:text-brand-text-green dark:border-dark-border dark:group-hover:text-brand-lime")
+              ? "border-[#8CAF36]/85 text-brand-text-green dark:border-brand-lime/75 dark:text-brand-lime"
+              : "border-border group-hover:border-[#8CAF36]/80 group-hover:text-brand-text-green dark:border-dark-border dark:group-hover:border-brand-lime/65 dark:group-hover:text-brand-lime")
         }
-        style={{
-          "--workflow-marker-border": "var(--color-border, rgba(128,128,128,0.28))",
-        }}
       >
         <span className="relative z-10">{step.number}</span>
         <motion.span
@@ -171,7 +163,7 @@ function WorkflowStep({
               ? { duration: 0 }
               : { duration: 0.2, ease: EASE }
           }
-          className="pointer-events-none absolute inset-[-4px] rounded-[10px] border border-brand-lime/55"
+          className="pointer-events-none absolute inset-[-4px] rounded-[10px] border-[1.5px] border-[#8CAF36]/95 dark:border-[#AED222]/95"
         />
       </motion.span>
 
@@ -319,8 +311,9 @@ export default function WorkflowSection() {
             }}
             className="landing-copy max-w-[470px] pb-1 text-foreground-muted dark:text-dark-foreground-muted"
           >
-            No setup ritual. Paste the component, choose its parser, decide how
-            you want Tailwind utilities handled, then review the result.
+            Paste the component, choose JSX or TSX, and decide whether to sort
+            or deduplicate supported static Tailwind class values before
+            reviewing the complete formatted source.
           </motion.p>
         </div>
 
@@ -341,7 +334,7 @@ export default function WorkflowSection() {
             />
             <motion.span
               style={{ scaleX: reduceMotion ? progress : springProgress }}
-              className="absolute inset-0 origin-left bg-brand-text-green dark:bg-brand-lime"
+              className="absolute inset-0 origin-left bg-linear-to-r from-[#617F32] via-[#8CAF36] to-[#477C36] dark:from-[#D7EBA2] dark:via-[#AED222] dark:to-[#70C94B]"
             />
           </div>
 
@@ -377,7 +370,7 @@ export default function WorkflowSection() {
             Your source stays yours. ClassFuse formats it for review.
           </p>
           <p className="font-mono text-[9px] leading-5 text-foreground-subtle dark:text-dark-foreground-subtle">
-            JSX / TSX <span className="px-1 opacity-50">·</span> Tailwind-aware
+            JSX / TSX <span className="px-1 opacity-50">·</span> Static class values
             <span className="px-1 opacity-50">·</span> Behavior preserved
           </p>
         </motion.div>

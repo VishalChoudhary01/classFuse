@@ -137,9 +137,9 @@ export default function Hero() {
               variants={itemVariants}
               className="max-w-[610px] text-balance font-sans text-[clamp(2.35rem,4.8vw,4.8rem)] font-semibold leading-[0.98] tracking-[-0.06em] text-foreground dark:text-dark-foreground"
             >
-              Format the whole component.
+              Readable components.
               <span className="mt-1.5 block bg-linear-to-r from-[#617F32] via-[#8CAF36] to-[#477C36] bg-clip-text text-transparent dark:from-[#D7EBA2] dark:via-[#AED222] dark:to-[#70C94B]">
-                Keep the intent.
+                Without a rewrite.
               </span>
             </motion.h1>
 
@@ -147,9 +147,9 @@ export default function Hero() {
               variants={itemVariants}
               className="mt-5 max-w-[510px] text-pretty text-[13px] leading-[1.7] text-foreground-muted dark:text-dark-foreground-muted sm:mt-6 sm:text-[15px] sm:leading-[1.75]"
             >
-              ClassFuse formats complete JSX and TSX source, cleans supported
-              Tailwind class values, and keeps your component logic, props and
-              dynamic expressions in place.
+              ClassFuse formats complete React components in JSX and TSX,
+              cleans supported Tailwind class values, and keeps your component
+              logic, props and dynamic expressions intact.
             </motion.p>
 
             <motion.div
@@ -174,7 +174,7 @@ export default function Hero() {
               className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 lg:justify-start"
             >
               <FeatureMicrocopy>Complete source</FeatureMicrocopy>
-              <FeatureMicrocopy>Tailwind-aware cleanup</FeatureMicrocopy>
+              <FeatureMicrocopy>Static class-value cleanup</FeatureMicrocopy>
               <FeatureMicrocopy>Optional sort &amp; dedupe</FeatureMicrocopy>
             </motion.div>
 

@@ -1,10 +1,10 @@
 # ClassFuse — Landing Page Source of Truth
 
 **Status:** Approved product, content, experience and motion blueprint  
-**Working branch:** `feature/main-landing-responsive-system` (based on `main`)
+**Working branch:** `final`
 **Product name:** ClassFuse  
 **Scope:** Public homepage, its sections, copy, visual system, interaction and motion engineering  
-**Last updated:** 24 November 2026
+**Last updated:** 25 November 2026
 
 This is the single authoritative brief for the ClassFuse public landing page. It owns the landing page's information architecture, product messaging, section content, visual composition, layering, motion choreography, responsive behavior, theme behavior and performance acceptance criteria.
 
@@ -38,13 +38,15 @@ Review, copy or save the result
 
 ### 1.2 The product promise
 
-**Messy component in. Clean component out.**
+**Primary promise:**
+
+> Readable components. Without a rewrite.
 
 Supporting explanation:
 
-> ClassFuse formats complete JSX and TSX components—not just class strings. It cleans up source layout, makes Tailwind class values easier to read, and preserves the code you wrote.
+> ClassFuse formats complete React components in JSX and TSX, cleans supported Tailwind class values, and keeps component logic intact.
 
-The promise is about clarity and predictable formatting, not code generation or automatic refactoring.
+The outcome is a clearer, more consistent source file that is easier to scan, review and maintain. Formatting is not code generation, semantic refactoring, runtime validation or a guarantee that the resulting application is bug-free.
 
 ### 1.3 What the formatter actually does
 
@@ -76,55 +78,91 @@ Do not state or imply that ClassFuse:
 
 Prefer **formats**, **organizes**, **normalizes**, **preserves**, **optional ordering** and **duplicate cleanup**. Avoid vague or inflated claims such as “AI-powered code intelligence”, “zero bugs”, “perfect code” or “instant code optimization”.
 
+Describe benefits in practical terms: less visual noise, easier scanning, clearer styling intent, consistent source formatting, and easier code review and maintenance. Do not promise faster runtime performance, smaller bundles, fewer bugs or measurable productivity gains. A single-line import or class value is a formatting preference/readability improvement, not a runtime optimization.
+
+
+### 1.5 Shared-codebase positioning: team-friendly, not team collaboration
+
+ClassFuse is a developer formatting tool that can be useful to both individual developers and people contributing to a shared codebase. Its team benefit is indirect: when developers use consistent formatting on their own component source, teammates have less formatting noise to work through when reading, reviewing and maintaining that code.
+
+**Approved team-friendly message:**
+
+> Keep component code consistent and easier for everyone to read and maintain.
+
+Supporting explanation:
+
+> ClassFuse gives each developer a straightforward way to format complete JSX/TSX components. The resulting source is easier for teammates to scan and review when it is shared in a project.
+
+This positioning describes a code-quality benefit in a shared codebase. It does **not** mean ClassFuse provides team collaboration or team administration.
+
+Do not claim or imply that the product currently provides shared team workspaces, member invitations, shared history, shared settings, role/seat management, team billing, centralized policy enforcement, organization dashboards or collaboration workflows. Each developer uses ClassFuse independently; project conventions, code review and enforcement remain with the team's existing tools and process.
+
+### 1.6 Current product surface and upcoming VS Code extension
+
+**Available now:** the ClassFuse web application and its component formatter workspace at `/tool`. The landing page's Hero, Product Proof, Component Demo, Workflow, Capabilities, Use Cases, Tailwind Syntax, Preservation and primary CTA must describe this current web experience and its verified behavior.
+
+**Upcoming surface:** a VS Code extension is a separate planned way to access ClassFuse. It is not the current web formatter, and extension-specific commands, editor integrations, settings, shortcuts, language support, workspace behavior and compatibility must not be described as already implemented until they exist and are verified.
+
+Use the phrase **VS Code extension — Coming soon** in one location only: the FAQ section, as a single question about extension availability. The answer should make clear that the web formatter is available now and the extension is a separate upcoming surface. Do not add “Coming soon” labels to the existing product sections, current formatter capabilities, workflow steps, demo output, testimonials, or main CTA.
+
+Do not create a full “Coming soon” section for capabilities that already work. Do not imply that the entire ClassFuse product or website is upcoming. If the extension's status changes, update this one FAQ entry and the extension's own release notes; only describe it as in development, beta or available when that status is verifiable.
+
+
 ---
 
 ## 2. Positioning and audience
 
 ### 2.1 Primary audience
 
-1. **React and Next.js developers** who work with complete JSX/TSX components and want consistent, readable source.
-2. **Frontend developers using Tailwind CSS** whose class values become difficult to scan in large components.
-3. **AI-assisted developers** who receive generated components and want to format and review the result before using it.
-4. **Frontend teams and design-system contributors** who want predictable component formatting and optional Tailwind ordering.
+1. **React and Next.js developers** who work with complete JSX/TSX components and want readable, consistent source.
+2. **Frontend developers using Tailwind CSS** whose class values become difficult to scan in larger components.
+3. **AI-assisted developers** who receive generated components and want to format and review the source before using it.
+4. **Developers contributing to shared codebases, reusable UI and design systems** who want component source to be easier for teammates to read and maintain.
 
-Do not position the product exclusively for AI-generated code. AI-assisted development is a relevant use case, not the entire market.
+Do not position ClassFuse exclusively for AI-generated code. AI-assisted development is one relevant use case, not the entire market. Do not position it as a team-collaboration product.
 
 ### 2.2 User problem
 
-Developers often receive or write complete components containing:
+A component can work correctly while its source becomes harder to scan as it grows. Common sources of formatting noise include:
 
-- Multi-line imports and component declarations.
-- JSX opening tags with long attribute lists.
-- Nested JSX expressions and conditional rendering.
-- Long multiline Tailwind values.
-- Repeated utilities and inconsistent ordering.
-- Motion props, event handlers and dynamic class expressions mixed with static markup.
+- Expanded or inconsistent import declarations.
+- Long JSX opening tags and nested markup.
+- Multiline static Tailwind class values with irregular whitespace.
+- Repeated utilities and class strings with inconsistent ordering.
+- Recognized conflicting utility combinations that a developer may want to clean up deliberately.
+- Dynamic expressions, event handlers and Motion props sitting beside static markup.
 
-Manually cleaning only a class string does not solve the source-formatting problem. ClassFuse works on the component source while applying Tailwind-aware cleanup where it is safe.
+The problem is not that the component is broken. The source simply carries avoidable visual noise, which makes it harder for a developer or teammate to follow the structure and styling intent.
+
+ClassFuse formats the complete component source and applies Tailwind-aware processing only to supported static class values. It is a formatting step before code is reviewed or used—not a substitute for code review, tests or project conventions.
 
 ### 2.3 Differentiation
 
 The central differentiator is:
 
-**Whole-component formatting with Tailwind-aware class cleanup.**
+**Whole-component JSX/TSX formatting with focused Tailwind-aware class cleanup and behavior preservation.**
 
-The page must repeatedly make the distinction visible:
+The page should make four distinctions clear:
 
-- Input is a complete component, not a detached class string.
-- The JSX/TSX parser is explicit.
-- The component is formatted as source.
-- Tailwind processing applies inside supported static class values.
+- Input is a complete component or source module, not a detached class string.
+- Source layout is formatted as a whole; safe import declarations and supported static class values receive their documented normalization.
+- Tailwind ordering and duplicate/conflict cleanup are deliberate optional controls, not automatic behavior.
 - Dynamic code and component behavior remain intact.
+
+Class ordering must not be presented as a way to control which CSS declaration wins. The order of tokens in an HTML class attribute does not determine the CSS cascade. Optional ordering exists for a predictable, readable utility sequence. Optional duplicate/conflict cleanup uses recognized utility-group rules; it does not inspect computed browser styles or guarantee semantic equivalence for arbitrary custom classes.
 
 ### 2.4 Message hierarchy
 
 | Priority | Message | Where it appears |
 |---|---|---|
-| 1 | Format complete JSX/TSX components | Hero headline and first paragraph |
-| 2 | Tailwind-aware cleanup happens inside the component | Hero visual and component demo |
-| 3 | Sort and remove duplicates when desired | Demo controls and feature section |
-| 4 | Keep component logic, props and Motion behavior intact | Preservation section |
-| 5 | Sign in to open the formatter workspace | Hero CTA and existing authentication modal |
+| 1 | Readable components without a rewrite | Hero headline and first paragraph |
+| 2 | Format complete JSX/TSX source, not only class strings | Hero and Product Proof |
+| 3 | Reduce source-layout and static class-value noise | Product Proof and illustrative demo |
+| 4 | Tailwind ordering and duplicate/conflict cleanup are optional | Demo controls, Capabilities and FAQ |
+| 5 | Preserve component logic, props, handlers and dynamic expressions | Hero and Preservation |
+| 6 | Make code easier for teammates to scan and maintain in shared codebases | Use Cases; never as a collaboration-feature claim |
+| 7 | Sign in to open the formatter workspace | Existing CTA and authentication flow |
+
 
 ---
 
@@ -132,43 +170,98 @@ The page must repeatedly make the distinction visible:
 
 The homepage should move through a clear decision journey:
 
-1. **Understand:** This formats complete React component source.
-2. **See:** Watch a real component move from messy input to clean formatted output.
-3. **Trust:** Understand exactly what changes and what is preserved.
-4. **Evaluate:** Learn the workflow, parser choices and Tailwind-aware controls.
-5. **Relate:** Recognize relevant development workflows and use cases.
-6. **Resolve:** Get precise answers about JSX/TSX, dynamic classes, ordering and account requirements.
-7. **Act:** Open the formatter.
+1. **Recognize the problem:** a component may work, but formatting noise makes the source harder to scan and review.
+2. **Understand the promise:** ClassFuse makes complete JSX/TSX components more readable without rewriting their logic.
+3. **See the difference:** inspect a clearly labelled, illustrative local example showing source layout and Tailwind class cleanup.
+4. **Trust the boundaries:** understand what formatting changes and what remains untouched.
+5. **Evaluate the workflow:** learn the parser choices and optional Tailwind controls.
+6. **Relate to real work:** see individual, AI-assisted, everyday React/Next.js and shared-codebase use cases.
+7. **Resolve concerns:** get accurate answers about dynamic values, CSS ordering, optional conflict cleanup, account/history and execution boundaries.
+8. **Act:** open the formatter workspace.
 
 ### 3.1 Canonical section order
 
 | Order | Section ID | Working name | User question answered |
 |---:|---|---|---|
-| 00 | \`hero\` | The component formatter | What is ClassFuse? |
-| 01 | \`product-proof\` | More than a class string cleaner | What exactly does it work on? |
-| 02 | \`component-demo\` | Watch a component transform | What changes in my source? |
-| 03 | \`workflow\` | A clear four-step workflow | How do I use it? |
-| 04 | \`capabilities\` | Built for real component source | Which capabilities matter? |
-| 05 | `use-cases` | Fits the way frontend work happens | When is it useful? |
+| 00 | `hero` | Readable components. Without a rewrite. | What outcome does ClassFuse provide? |
+| 01 | `product-proof` | The component works. The source is harder to review. | What problem does it solve? |
+| 02 | `component-demo` | One component, shown as an illustration | What kinds of source changes should I expect? |
+| 03 | `workflow` | A clear four-step workflow | How do I use it? |
+| 04 | `capabilities` | The formatting details | Which capabilities matter? |
+| 05 | `use-cases` | Fits individual and shared-codebase work | When is it useful? |
 | 06 | `tailwind-syntax` | Tailwind stays Tailwind | Which syntax patterns remain intact? |
 | 07 | `preservation` | Format the source. Keep the behavior. | What stays untouched? |
 | 08 | `testimonials` | Developer feedback | What do real users say? |
 | 09 | `faq` | Practical questions | Are my concerns covered? |
-| 10 | `final-cta` | Put the component through ClassFuse | What should I do next? |
+| 10 | `final-cta` | Give your next component a cleaner finish | What should I do next? |
 | 11 | `footer` | Product and supporting links | Where can I go next? |
+
 Testimonials are conditional: render this section only when the public API returns approved, consented testimonials. Do not show placeholder quotes, fabricated people or empty testimonial cards.
 
-### 3.2 Navigation and CTA contract
+### 3.1.1 Content placement: what belongs in each section
 
-Keep the existing global Navbar and theme toggle. The landing page should not create a competing second navigation system.
+Keep each message in the section where a visitor naturally expects it. Do not repeat the same feature explanation across the whole page and do not turn every section into a roadmap placeholder.
 
-- Primary CTA label: **Format a component**
-- Primary CTA: signed-in visitors use the page transition to open `/tool`; signed-out visitors see the same cover/reveal transition followed by the existing login modal with `/tool` as the callback destination.
+| Section | Its job | Put this content here | Keep out of this section |
+|---|---|---|---|
+| **Hero** | State the product promise immediately | Complete JSX/TSX formatting, readability, and preserved behavior; primary action to the web formatter | VS Code extension announcement, team-feature claims, detailed option explanations, “Coming soon” |
+| **Product Proof** | Make the developer problem recognizable | Formatting noise, long JSX attributes, multiline classes, imports, repeated utilities, and why consistent source is easier to review | Future roadmap items, detailed parser instructions, account/history details |
+| **Component Demo** | Make the transformation understandable | The fixed local JSX/TSX illustration, whitespace normalization, safe import compaction, repeated utilities, optional sorting/conflict-cleanup concepts, and a clear local-preview disclosure | Claims of a live API run, editable source workspace, executable preview, or a coming-soon feature |
+| **Workflow** | Explain how the current web formatter is used | Paste source, select JSX/TSX, choose optional Tailwind controls, review/copy/save; mention sign-in only where needed | Future extension workflow, collaboration, shared team steps, or features not in the current workspace |
+| **Capabilities** | List only implemented formatter behavior | Whole-source formatting, supported static class-value normalization, optional Tailwind ordering, opt-in conflict cleanup, preservation | VS Code-only capabilities, unimplemented integrations, pricing/team features, roadmap placeholders |
+| **Use Cases** | Show when developers benefit from the tool | AI-assisted output review, everyday React/Next.js work, reusable UI and readable shared codebases | Claims of shared workspaces or automatic team-wide enforcement; do not present the VS Code extension as an available use case |
+| **Tailwind Syntax** | Demonstrate supported syntax stays intact | Responsive variants, arbitrary values, modifiers, selectors and static/dynamic boundaries | Extension commands, workspace setup or generic roadmap announcements |
+| **Preservation** | Build trust about transformation boundaries | What formatting changes versus what remains untouched, including logic and dynamic expressions | New feature announcements, team collaboration language, broad guarantees beyond the formatter contract |
+| **Testimonials** | Show verified developer feedback | Only approved, consented feedback returned by the public endpoint | Placeholder quotes, extension claims, roadmap copy, fabricated team outcomes |
+| **FAQ** | Answer product questions and state boundaries | Parser, Tailwind options, dynamic values, CSS ordering, preservation, account/history, no-execution, and the single VS Code extension status item | Repeated feature cards, a full roadmap, unverified release dates |
+| **Final CTA** | Convert visitors to the current web formatter | One clear action to open `/tool` | VS Code extension as the primary action, multiple competing CTAs, “Coming soon” |
+| **Footer** | Provide product navigation and creator links | Current formatter destination, workflow, capabilities, demo, preservation and FAQ links | Repeated roadmap labels or an extension download link before a real release exists |
+
+The page should feel like one coherent story: **problem → product promise → illustrative proof → current workflow → implemented capabilities → relevant use cases → preservation and trust → questions → current web-tool action**. A future product surface is a small, clearly separated status note—not the theme of every section.
+
+
+### 3.2 Global Navbar and CTA contract — implemented behavior
+
+The landing page uses the shared application Navbar. Do not create a second sticky navigation layer inside the homepage.
+
+**Implementation files**
+- `src/app/components/layout/Navbar.js`
+- `src/app/components/UI/Logo.js`
+- `src/app/components/UI/BrandInfo.js`
+- `src/app/components/UI/ThemeToggle.js`
+
+**Brand lockup**
+- Use the shared `Logo` component for the ClassFuse mark and `BrandInfo` for the wordmark, the **JSX / TSX** scope marker and the tagline **“Complete components. Intact behavior.”**
+- The scope marker and tagline are intentionally hidden at narrow/mobile widths to preserve space for account and theme controls; the ClassFuse wordmark remains visible.
+- Keep the logo dimensions aligned in Navbar and Footer: `h-5 w-10 md:h-5 md:w-12`. Keep the logo hover response restrained: a small scale and rotation spring on hover, with a slight tap response.
+- The same shared brand lockup is used by the footer through `BrandInfo variant="inverse"`, so the footer gets the exact same text, marker and tagline with colors suitable for its dark background. Do not hand-code a separate footer version of the brand copy.
+
+**Placement and scroll state**
+- The Navbar is sticky at `top: 0`, full width, above page content at `z-40`.
+- It enters with a short opacity / vertical reveal.
+- When scroll position passes 20px, the inner shell animates from its wide, flat state to a centered compact surface with an 1180px maximum width, 12px top offset and 18px radius.
+- Preserve the theme-aware light/dark surfaces, fine border, restrained shadow and backdrop blur. Keep the theme toggle inside the shared right-side control group.
+- Keep the header's own horizontal and top spacing as implemented; do not introduce a negative sticky offset.
+
+**Navigation**
+- Desktop-only links: How it works (`/#workflow`), Capabilities (`/#capabilities`) and FAQ (`/#faq`). Hide this row below the large breakpoint so the brand, sign-in/account control and theme toggle retain space.
+- Keep the primary product CTA label **Format a component** and destination `/tool`. Signed-in visitors use the existing page transition; signed-out visitors are sent through the existing login modal and return to `/tool` after authentication.
+- The secondary landing CTA is **See the transformation**, targeting `/#component-demo`.
+- Footer links may point to the existing homepage anchors and workspace route; do not create a duplicate global navigation system.
+
+**Account and authentication behavior**
+- While session status is loading, render the compact neutral account placeholder.
+- Signed-out state exposes the **Sign In** action, which opens the existing login modal. Do not replace this with a separate auth page or independent form.
+- Signed-in state shows a compact initials/name trigger. The account menu can open on mouse hover and remains operable by click/tap; hover behavior must not be applied to touch pointers.
+- The menu closes on pointer down outside or Escape. Escape returns focus to the trigger.
+- Preserve active-route treatment for account destinations: workspace, formatting history, testimonial settings, account settings and the admin workspace for admin users.
+- Sign out clears the formatter draft and redirects to `/`. Do not alter these authentication, account or draft behaviors during visual refinements.
+
+**Navigation and CTA invariants**
+- Keep authentication, account destinations, sign-in behavior, theme switching and page-transition behavior unchanged.
 - Do not add a static sign-in reassurance line beneath the hero CTAs.
-- Secondary CTA label: **See the transformation**
-- Secondary CTA destination: \`/#component-demo\`
-- Workflow links may point to existing anchors.
-- Do not change authentication, profile menu or navigation behavior as part of the landing page redesign.
+- Do not claim that a link or navigation element performs a workflow that is not implemented.
+- The brand tagline must remain “Complete components. Intact behavior.” and the product must not be positioned as only a Tailwind class cleaner.
 
 ---
 
@@ -251,7 +344,7 @@ Older section specifications below may contain references to the previous 3px sy
 
 The following copy is the recommended first implementation. Copy may be tuned for fit and readability, but the meaning and product accuracy must remain.
 
-# 00 — Hero: The component formatter
+# 00 — Hero: Readable components. Without a rewrite.
 
 **Section ID:** \`hero\`  
 **Primary objective:** Communicate whole-component JSX/TSX formatting immediately and make the formatter the obvious next action.
@@ -264,12 +357,12 @@ Eyebrow:
 
 Headline:
 
-> Clean up the component.  
-> Keep what makes it work.
+> Readable components.  
+> Without a rewrite.
 
 Supporting paragraph:
 
-> ClassFuse formats complete React components—not just class strings. It organizes JSX/TSX source, cleans supported Tailwind class values, and keeps your component logic intact.
+> ClassFuse formats complete React components in JSX and TSX, cleans supported Tailwind class values, and keeps your component logic intact.
 
 Primary CTA: **Format a component**
 
@@ -277,10 +370,10 @@ Secondary CTA: **See the transformation**
 
 Optional compact capability labels:
 
-- Complete component source
-- JSX and TSX
+- Complete JSX/TSX source
+- Readable source layout
 - Tailwind-aware cleanup
-- Optional sort and dedupe
+- Logic stays intact
 
 ### Layout and composition
 
@@ -363,7 +456,7 @@ The component uses `useInView` to pause the loop when it is away from the viewpo
 
 ---
 
-# 01 — Product proof: More than a class string cleaner
+# 01 — Product proof: The component works. The source is harder to review.
 
 **Section ID:** \`product-proof\`  
 **Objective:** Correct the old mental model before the detailed demo.
@@ -372,18 +465,21 @@ The component uses `useInView` to pause the loop when it is away from the viewpo
 
 Heading:
 
-> Not another class-string cleaner.
+> The component works.  
+> The source is harder to review.
 
 Supporting paragraph:
 
-> ClassFuse works with the component around the classes. Paste a complete JSX or TSX component, choose the parser, and format the source in one pass.
+> Long JSX attributes, multiline class values, expanded imports and repeated utilities add visual noise. ClassFuse gives complete JSX/TSX source a consistent finish without turning formatting into a component rewrite.
 
 Four proof points:
 
-1. **Whole source** — Format imports, component layout, JSX structure and supported source formatting in context.
-2. **JSX or TSX** — Choose the parser that matches the component you are formatting.
-3. **Tailwind-aware** — Normalize safe static class values and optionally apply Tailwind ordering.
-4. **Behavior stays yours** — Keep hooks, props, handlers, dynamic expressions and Motion configuration intact.
+1. **Less layout noise** — Format the complete source and compact safe import declarations so the structure is easier to scan.
+2. **Cleaner static class values** — Normalize supported whitespace inside multiline class and className values.
+3. **Intentional Tailwind controls** — Choose utility ordering, then opt into duplicate/conflict cleanup when it is useful.
+4. **The behavior stays yours** — Preserve hooks, props, handlers, Motion settings and dynamic expressions.
+
+The section should explain the problem and the practical benefit. Avoid simply repeating a list of formatter features already explained in the Hero and Capabilities sections.
 
 ### Layout and visual layering
 
@@ -418,7 +514,7 @@ The four icons use Animate Icons `CodeIcon`, `GitBranchIcon`, `LayersIcon` and `
 
 ---
 
-# 02 — Component demo: Watch a component transform
+# 02 — Component demo: One component, shown as an illustration
 
 **Section ID:** \`component-demo\`  
 **Objective:** Prove the complete-source workflow with a credible before/after component example.
@@ -435,14 +531,18 @@ Heading:
 
 Supporting paragraph:
 
-> This is the actual component formatter, not a pre-baked animation. Run a complete JSX or TSX component through ClassFuse to format its source, compact supported static class values, and preserve props, event handlers, dynamic expressions and Motion settings.
+> Explore a fixed JSX/TSX example. Switch the parser and formatting options to see how source layout and supported static Tailwind values can become easier to scan.
 
 Panel labels:
 
-- Input: **Original component**
-- Output: **Formatted component**
-- State labels: **JSX parser** / **TSX parser**
+- Input: **Original example**
+- Output: **Illustrative result**
+- State labels: **JSX example** / **TSX example**
 - Optional settings: **Tailwind order** / **Remove duplicates**
+
+Keep a visible, plain-language disclosure beside the example:
+
+> Curated local preview. This example does not call the formatter API or execute the component.
 
 ### Example source for the visual demo
 
@@ -451,7 +551,9 @@ Use a realistic component, not a detached HTML element. Keep the example small e
 Input concept:
 
 ~~~jsx
-import { motion } from "motion/react";
+import {
+  motion,
+} from "motion/react";
 
 export function FeatureCard({ active, onSelect, title }) {
   return (
@@ -464,13 +566,11 @@ export function FeatureCard({ active, onSelect, title }) {
       className="
         group relative flex flex-col gap-4 gap-4
         items-start rounded-xl rounded-xl
-        border border-zinc-200 bg-white px-5 py-4
+        border border-zinc-200 bg-white p-6 p-4
         dark:border-zinc-800 dark:bg-zinc-950
       "
     >
-      <span
-        className={active ? "text-lime-600" : "text-zinc-950"}
-      >
+      <span className={active ? "text-lime-600" : "text-zinc-950"}>
         {title}
       </span>
     </motion.button>
@@ -478,41 +578,48 @@ export function FeatureCard({ active, onSelect, title }) {
 }
 ~~~
 
-The TSX parser uses the equivalent sample with a typed `FeatureCardProps` declaration. The source editor remains editable so visitors can inspect the real parser response, switch between JSX and TSX, and test malformed source diagnostics.
+The TSX example should add a typed `FeatureCardProps` declaration while keeping the same component behavior and class-value example.
 
-The demo sends the currently visible source and selected options to `POST /api/format-component`. It renders the returned output, static class-token count and removed-duplicate count; it does not use hard-coded output text or a simulated transformation. The initial Tailwind-order and duplicate-removal options are off, matching the formatter defaults.
+The sample should intentionally demonstrate:
 
-The example contains duplicate utilities in a supported static class value and a conditional dynamic class expression on a nested element. Duplicate cleanup is only effective while Tailwind ordering is enabled. The dynamic conditional class expression, event handler, props and Motion settings remain intact.
+- A safe multiline import declaration that can be compacted to one line without reordering imports or changing their meaning.
+- A multiline static className value with irregular whitespace that can be normalized.
+- Exact repeated utilities such as `gap-4` and `rounded-xl`.
+- A recognizable utility-group conflict such as `p-6 p-4`, so the optional conflict-cleanup concept is visible.
+- Motion props, an event handler, props and a conditional dynamic class expression that remain unchanged.
+
+Do not claim that class attribute token order decides which CSS rule wins. Tailwind ordering is a readability/consistency convention. Duplicate/conflict cleanup is a separate opt-in transformation based on recognized utility groups, not a browser cascade calculation.
+
+The JSX and TSX samples are fixed examples. The visitor does not edit arbitrary source or submit it to the formatter API from this section. The local controls switch between curated source/output templates. Keep the local-preview disclosure visible; never describe this as a live API run, an editable formatter workspace or an executed component.
 
 ### Layout and layering
 
-- Place the editorial heading and explanation above a compact control rail, then use two balanced developer-workspace panes: original source on the left and formatted output on the right.
-- Keep the parser selector in the source-pane context. Keep Tailwind ordering and duplicate-removal options visible but subordinate to the main Format component action.
+- Place the editorial heading and explanation above a compact control rail, then use two balanced illustrative code panes: original example on the left and curated result on the right.
+- Keep the JSX/TSX selector in the source-pane context. Keep Tailwind ordering and duplicate-removal options visible but subordinate to the example.
 - Use existing editor surface tokens, thin borders, monospaced typography and a readable code line-height. Avoid dashboard chrome and oversized rounded cards.
-- Keep both panes independently scrollable with a useful minimum height; controls and status feedback must remain outside their scroll areas.
-- Show an explicit empty output state before the first run, then render the actual API response. Provide copy feedback only when formatted output exists.
-- Show compact result metadata: static class-token count, enabled Tailwind-order state and duplicate/conflict removal count when that option is active.
-- Mobile: stack source then output, let the controls wrap naturally, and keep the format action reachable without horizontal scrolling.
+- Keep both panes independently scrollable with a useful minimum height; controls and disclosure text must remain outside their scroll areas.
+- Label the output as an illustrative result. Do not present preset values or counts as metrics returned by the formatter API.
+- Mobile: stack source then output, let the controls wrap naturally, and keep the example readable without horizontal document scrolling.
 
 ### Implemented status
 
-Implemented as `ComponentDemo.js` and placed directly after Product Proof. The old pinned `ScrollTransformation` is no longer rendered on the homepage; its source remains in the repository during migration and is not deleted as part of this change.
+Implemented as `ComponentDemo.js` and placed directly after Product Proof. The current section is a fixed, local illustration: it contains curated JSX and TSX source strings, preset output templates and local state for the parser and Tailwind options. It does not call `POST /api/format-component`, does not accept arbitrary editable source and does not execute or render the sample component.
 
-The demo uses an editable, realistic Motion-based `FeatureCard` component with JSX and TSX variants. Visitors can switch parsers, change the source, enable Tailwind ordering, enable duplicate removal when sorting is on, and run the real component formatter endpoint. The output pane displays the response from `POST /api/format-component`; there is no hard-coded or simulated output. Formatting errors include line/column details when the API provides them. The output can be copied after a successful run.
+The parser selector changes between the fixed JSX and TSX examples. The Tailwind-order and Remove duplicates controls select preset output strings; they do not run the production sorting or conflict-cleanup pipeline. The copy action copies the currently displayed illustrative output. Replay restarts the local presentation. Any counts/status shown in this section describe the curated example only, not a formatter API response.
 
-Default options mirror the formatter provider defaults: JSX, Tailwind ordering off and duplicate removal off. Whitespace normalization and whole-source Prettier formatting always run. The sample includes duplicated static class utilities and a conditional dynamic class expression, so the live result can demonstrate safe static processing while showing that runtime logic remains untouched. The UI invalidates stale output when source, parser or options change.
-
-The section uses existing editor color tokens, independently scrollable code panes, a responsive stacked mobile layout and restrained Motion transitions. File, format and copy affordances use Animate Icons and trigger on interaction. The section does not execute or render the component.
+The section already discloses that it is a curated local example preview. Keep that disclosure clear and adjacent to the code panes. Future copy changes must preserve this boundary unless the implementation is deliberately changed and verified separately.
 
 ### Motion choreography
 
-- Reveal the intro once with a restrained opacity/y transition. Do not animate source characters or constantly move code lines.
-- Formatting is user-triggered. Show a clear in-progress state, then resolve the output pane when the API responds; expose parser errors with line/column details when supplied.
-- Changing the parser, source or options invalidates the previous result so output can never appear to represent stale settings.
-- The Format component control sends the actual `/api/format-component` request. The copy control copies only the returned formatted output.
-- Keep icon use consistent with §6.2: use Animate Icons for the file-code, format-arrow and copy affordances, with hover-triggered motion rather than automatic loops.
-- Respect reduced motion for panel/reveal transitions and maintain keyboard focus, labels and disabled states.
+- Reveal the intro once with a restrained opacity/y entrance. Do not animate source characters or constantly move code lines.
+- Parser selection swaps the fixed JSX/TSX example and its corresponding preset output.
+- Tailwind option controls switch between local illustrative output states; they do not send a request to the formatter API.
+- Replay restarts the example presentation, and Copy copies only the displayed illustrative output.
+- Do not show API loading states, live parser diagnostics or API-derived metrics in this section.
+- Keep icon use consistent with §6.2: use Animate Icons for the file-code and copy affordances, with hover-triggered motion rather than automatic loops.
+- Respect reduced motion for panel/reveal transitions and maintain keyboard focus and labels.
 - Never use scroll progress to pin the whole section for several viewport heights. Let the page scroll naturally.
+
 
 ---
 
@@ -582,47 +689,44 @@ Eyebrow: **THE DETAILS**
 
 Heading:
 
-> The details matter. So does the code around them.
+> Clear source. Intentional styling.  
+> Your logic, unchanged.
 
 Supporting paragraph:
 
-> ClassFuse combines whole-source formatting with focused Tailwind-aware processing, so you can improve readability without turning formatting into a refactor.
+> ClassFuse combines whole-source formatting with focused Tailwind-aware processing, giving components a more consistent read without turning formatting into a refactor.
 
 Capability cards:
 
 **1. Complete component formatting**
 
-> Format JSX and TSX component source—not only the class attribute. Keep imports, component structure and expressions in context.
+> Format complete JSX and TSX component source—not only a detached class attribute. Keep imports, JSX structure and expressions in context.
 
-**2. Tailwind-aware class cleanup**
+**2. Consistent source layout**
 
-> Compact supported multiline static class values while preserving responsive variants, arbitrary values, selectors and dark-mode utilities.
+> Use consistent indentation and source formatting. Safe import declarations with specifiers are compacted without reordering imports or removing unused ones.
 
-**3. Optional Tailwind ordering**
+**3. Static class-value normalization**
 
-> Apply the Tailwind-aware ordering pass when you want a predictable class sequence. Leave the original order in place when you prefer.
+> Normalize supported whitespace in static class and className values while preserving dynamic expressions and template interpolations.
 
-**4. Duplicate and conflict cleanup**
+**4. Optional Tailwind ordering**
 
-> Enable duplicate/conflict cleanup as part of the Tailwind-aware options. The formatter applies the documented option dependency rather than silently changing classes.
+> Apply Tailwind-aware utility ordering when you want a predictable, readable sequence. Leave the original order when you prefer.
 
-**5. Dynamic values stay dynamic**
+**5. Opt-in duplicate/conflict cleanup**
 
-> Keep runtime expressions and template interpolations intact. Safe static portions can be normalized without rewriting the dynamic expression.
+> Remove exact duplicates and recognized conflicting utilities only when the cleanup option is enabled with Tailwind ordering.
 
-**6. Copy and private history**
+**6. Component behavior preserved**
 
-> Copy the formatted result immediately. Sign in when you want to save and revisit your recent work.
+> Keep hooks, props, handlers, Motion settings, expressions and JSX children intact. ClassFuse formats source; it does not execute or refactor the component.
 
 ### Implemented status
 
-Implemented as `CapabilitiesSection.js` and rendered immediately after the four-step workflow. It replaces the older `CapabilitiesSection.js` homepage section; the legacy file and its child components remain in the repository but are no longer part of the active homepage.
+Implemented as `CapabilitiesSection.js` and rendered immediately after the four-step workflow. The existing six-card bento composition and interaction remain the presentation system. The next content pass should use the six distinct messages above, avoiding repeated versions of the same whole-source and preservation claims. No visual, hover, animation or layout change is implied by this content update.
 
-The six capability stories use the approved claims: complete JSX/TSX component formatting; Tailwind-aware cleanup of supported static class values; optional Tailwind ordering; duplicate/conflict cleanup only when ordering is enabled; preservation of dynamic expressions and template interpolations; and copy plus signed-in account history.
-
-The asymmetrical bento layout leads with a large whole-source example, pairs Tailwind cleanup with ordering and duplicate controls, then gives dynamic values and account history their own supporting spaces. Abstract visual artifacts stay small and readable rather than becoming miniature dashboards. Six semantic Animate Icons are used: File Code, Layers, List Ordered, Copy Check, Code and History. Each icon animates on hover only; cards reveal once with a short stagger and a low-distance rise. The section respects reduced motion, uses existing theme/editor tokens and avoids full-card tilt, large shadow jumps and perpetual loops.
-
-The previous BentoFeatures introduction claimed that duplicate utilities disappear during ordinary cleanup. This is corrected: whitespace normalization is always on, Tailwind ordering is optional, and duplicate/conflict cleanup runs only when the user enables it with ordering.
+The copy must keep automatic source formatting separate from optional Tailwind ordering and opt-in duplicate/conflict cleanup. Account history belongs in the workflow and FAQ rather than being used as a core formatting capability.
 
 ### Layout and visual layering
 
@@ -657,11 +761,12 @@ Eyebrow: **MADE FOR COMPONENT WORK**
 
 Heading:
 
-> When the component is ready, make the source easier to work with.
+> When the component is ready,  
+> make the source easier to work with.
 
 Supporting paragraph:
 
-> ClassFuse fits into the moments when component code arrives quickly but still deserves a careful, readable finish.
+> ClassFuse fits the moments when component code arrives quickly but still deserves a careful, readable finish.
 
 Use-case 1 — **AI-assisted component output**
 
@@ -671,17 +776,17 @@ Use-case 2 — **Everyday React and Next.js work**
 
 > Bring consistency to components with long opening tags, nested JSX, props and Tailwind values spread across multiple lines.
 
-Use-case 3 — **Reusable UI and design systems**
+Use-case 3 — **Shared UI and codebases**
 
-> Keep utility-heavy components easier to scan. Apply Tailwind ordering when a consistent sequence helps your team.
+> Give reusable components a predictable, readable finish before sharing them with teammates. Consistent source is easier for everyone to scan, review and maintain.
+
+The third use case describes an indirect code-quality benefit. It must not imply shared workspaces, collaboration, automatic team policy enforcement or centralized formatting settings.
 
 ### Implemented status
 
-Implemented as `UseCasesSection.js` and rendered directly after Capabilities. The section uses a selectable three-scenario composition instead of an autoplay carousel: AI-assisted component output, everyday React/Next.js work, and reusable UI/design systems. Selecting a scenario crossfades a matching illustrative source fragment into the adjacent code surface.
+Implemented as `UseCasesSection.js` and rendered directly after Capabilities. The section uses a selectable three-scenario composition instead of an autoplay carousel: AI-assisted component output, everyday React/Next.js work, and shared UI/codebases. Selecting a scenario crossfades a matching illustrative source fragment into the adjacent code surface.
 
-The copy stays within the product contract: generated JSX/TSX is something a developer can format and review before integration; everyday components may contain long opening tags, nested JSX, props and multiline Tailwind values; reusable UI work benefits from scan-friendly utility classes and optional ordering. The section does not claim an AI integration or automatic design-system enforcement.
-
-Each scenario uses a semantic Animate Icon (Sparkles, Component and Blocks) with interaction-triggered path animation. The selected scenario is exposed with `aria-pressed`, the source fragment is labelled illustrative and not executed, and the active sample updates only when the visitor selects another scenario. The code panel uses existing editor tokens, horizontal overflow for narrow code, a small active-line cue and a short crossfade/translation. The section respects reduced motion and does not autoplay.
+The shared-codebase scenario explains that consistently formatted components are easier for teammates to scan and maintain. It does not claim an AI integration, shared team workspace, collaboration workflow or automatic design-system enforcement. The source fragments remain illustrative and are not executed.
 
 ### Layout and visual layering
 
@@ -700,6 +805,36 @@ Each scenario uses a semantic Animate Icon (Sparkles, Component and Blocks) with
 - Do not autoplay a carousel or change content while someone is reading.
 
 ---
+
+### Tailwind Syntax section refinement — 25 November 2026
+
+Implemented in `src/app/components/landing/sections/TailwindSyntax.js`.
+
+**Purpose:** demonstrate that supported Tailwind syntax patterns remain intact during supported static class-value normalization. This section is a syntax-preservation explorer, not a second formatter workspace or code editor.
+
+**Visual structure**
+- Remove the decorative section grid, oversized bracket watermark and the workspace grid background. Keep the section on the normal theme-aware page surface with a simple top divider.
+- Remove the faux editor chrome, code-context panel, multiline “before” panel, transform divider, output panel and desktop-only trust sidebar.
+- Keep the editorial heading and supporting copy, then show five compact category controls: Responsive, Arbitrary values, Selectors, States and Dark mode.
+- Selecting a category reveals its short explanation, preservation note and readable utility-token chips. Highlight tokens containing a variant prefix so visitors can quickly recognize the syntax being discussed.
+- Provide one copy action for the active class-value example. It copies the exact joined sample tokens and reports copied/error state; it does not call the formatter API.
+- Keep the closing boundary explicit: only supported static `class`/`className` values are normalized; dynamic expressions and component behavior are outside this class-value cleanup.
+
+**Interaction and motion**
+- Use Motion for a shared active-category indicator, a short content crossfade and a small stagger on the utility chips. Do not animate continuously or pin the section during scroll.
+- Use `@animateicons/react` semantic Lucide icons with `useIconHover` on the category controls. Trigger the icon animation on interaction and let it settle; do not add automatic icon loops.
+- Respect `useReducedMotion` for entrances, category transitions, button feedback and the active indicator.
+- Keep native buttons, `aria-pressed`, visible keyboard focus and a labelled example region. Category changes must work with keyboard and pointer.
+- On mobile, the category rail scrolls horizontally rather than wrapping into a second row. Each tab is a fixed-width snap point with touch-friendly horizontal overflow; hide the visual scrollbar without disabling native touch/trackpad scrolling.
+- Whenever the active category changes, calculate the active button's position relative to the tab rail and smoothly center it within the visible rail. Clamp the target scroll position to the rail's scrollable range, and use immediate scrolling when reduced motion is enabled.
+- Keep the mobile horizontal rail behavior below the `sm` breakpoint only. Preserve the existing three-column `sm` grid and five-column `lg` desktop grid.
+- Keep category navigation breakpoint-specific: on mobile (below 640px), use a single horizontal, touch-scrollable tab rail with fixed-width snap-centered controls and a hidden scrollbar; on small/tablet screens use a three-column grid; on wide desktop use five columns. The example content stacks below the category controls.
+- Do not use Matter.js here. There is no physical object, drag interaction or spatial relationship that benefits from a physics simulation; it would add complexity and runtime work without improving syntax comprehension.
+
+**Product accuracy**
+- These are curated illustrative Tailwind token examples, not formatter output, computed CSS or a live API response.
+- Do not imply that token order controls the CSS cascade. Ordering remains an optional readability convention, and duplicate/conflict cleanup remains a separate opt-in.
+- Keep the copy aligned with the actual supported static-value processing and preservation contract. Do not claim that arbitrary dynamic expressions are parsed or transformed.
 
 # 06 — Preservation: Format the source. Keep the behavior.
 
@@ -902,7 +1037,7 @@ Do not replace the live data source with fixtures or alter moderation, consent, 
 
 ### Approved FAQ content
 
-The FAQ should follow the questions a developer is likely to ask while evaluating the actual formatter. Keep the sequence deliberate: scope → Tailwind behavior → dynamic values → Motion and preservation → account/history → execution boundary.
+The FAQ should follow the questions a developer is likely to ask while evaluating the actual formatter. Keep the sequence deliberate: scope → Tailwind behavior and CSS ordering → dynamic values → Motion and preservation → account/history → execution boundary.
 
 **What does ClassFuse format?**
 
@@ -916,6 +1051,10 @@ The FAQ should follow the questions a developer is likely to ask while evaluatin
 
 > Supported static class values have their whitespace normalized by default, but their utility order is kept. You can turn on Tailwind ordering when you want classes sorted. Duplicate or conflicting utility cleanup is a separate option that works only while ordering is enabled.
 
+**Does class attribute order decide which Tailwind utility wins?**
+
+> No. The order of class names in the HTML attribute does not decide the CSS cascade. Optional Tailwind ordering gives class strings a predictable, readable sequence. Duplicate/conflict cleanup is a separate opt-in step that removes exact duplicates and recognized conflicting utility groups; it does not inspect computed browser styles.
+
 **What happens to dynamic class values?**
 
 > Dynamic expressions and template interpolations stay in their original order. Safe static parts of a class template can be normalized independently. Conditional expressions, variables, and helper calls such as cn() or clsx() are preserved rather than evaluated or rewritten.
@@ -927,6 +1066,10 @@ The FAQ should follow the questions a developer is likely to ask while evaluatin
 **Will it change my component logic?**
 
 > No. ClassFuse formats source; it is not a refactoring tool. It preserves functions, hook calls and order, dependency arrays, props, spread attributes, event handlers, expressions, control flow, and JSX children.
+
+**Is a VS Code extension available? — Coming soon**
+
+> The ClassFuse web formatter is available now. A VS Code extension is planned as a separate way to use ClassFuse; it is not part of the current web workspace yet. Extension availability and supported editor features will be announced separately.
 
 **Do I need an account, and can I save my formatted source?**
 
@@ -943,9 +1086,10 @@ The FAQ should follow the questions a developer is likely to ask while evaluatin
 - Be precise about dynamic values: normalize safe static template segments but do not claim to evaluate or rewrite runtime expressions, conditionals, cn(), or clsx().
 - Name Motion support as source preservation, not animation execution or preview.
 - Explain the workspace sign-in gate and the five-entry private history limit without claiming unlimited storage.
+- Keep the VS Code extension status in this FAQ answer only. Do not repeat “Coming soon” in the Hero, Product Proof, Demo, Workflow, Capabilities, Use Cases, Preservation, Testimonials, Final CTA or Footer.
 - Do not promise arbitrary JavaScript/TypeScript project formatting, semantic refactoring, import usage analysis, code generation, or runtime validation.
 - Keep answers concise enough to scan; place technical nuance in the answer rather than adding badges, diagrams, or another feature list.
-- Keep one accordion answer open at a time, retain the first item as the default open item, and preserve the existing keyboard, aria, reduced-motion, theme, and responsive behavior.
+- Keep one accordion answer open at a time, retain the first item as the default open item, and preserve the existing keyboard, aria, reduced-motion, theme, and responsive behavior. The content plan contains ten questions, including CSS-ordering and VS Code extension-status answers.
 
 ### Layout and visual treatment
 
@@ -964,79 +1108,111 @@ The FAQ should follow the questions a developer is likely to ask while evaluatin
 - Collapse and expand answer height with a light opacity transition. Respect reduced-motion preferences and avoid blur-heavy movement.
 - Do not animate the whole section repeatedly on scroll.
 
-# 09 — Final CTA: Give your next component a cleaner finish
+# 09 — Final CTA: Your next component, easier to read
 
+| `FinalCTA.js` | Open editorial CTA with concise copy and one session-aware `/tool` action; responsive copy/action grid and reduced-motion entrance |
 **Section ID:** `get-started`  
-**Objective:** Close the page with one clear, low-friction action. This section is a conversion moment, not another workflow explanation.
+**Objective:** Give visitors one clear next step: open the existing ClassFuse formatter and try it with a component. This is a concise conversion moment, not another feature explanation.
 
-### Final content
+### Content
+
+Section marker: **READY WHEN YOU ARE** (number 10).
 
 Heading:
 
-> Give your next component a cleaner finish.
+> Your next component, easier to read.
 
 Supporting paragraph:
 
-> Format complete JSX or TSX with optional Tailwind controls. Your component logic stays intact.
+> Bring a JSX or TSX component into the formatter. Review the formatted source while keeping its behavior intact.
 
-Primary CTA: **Format a component** — link to `/tool`.
+Primary action:
 
-Supporting access note:
+- **Format a component**
 
-> Sign-in is handled when you need access to your workspace.
+Do not add a second CTA, access reassurance, sign-in explanation, feature list, repeated workflow steps, JSX/TSX badge, stats, trust badges or extra utility labels. The preceding sections already explain product capabilities, preservation and account behavior. The CTA should make the next action obvious without repeating that information.
 
-### Layout and visual treatment
+### Layout and responsive composition
 
-- Use one quiet, contained conversion surface with the 12px card radius.
-- Desktop: generous editorial copy on the left and one decisive CTA on the right, separated by a fine divider.
-- Mobile: stack the copy first and the action second; keep the CTA prominent without adding extra content blocks.
-- Remove the repeated four-step workflow, repeated JSX/TSX eyebrow and repeated Tailwind-option explanation. Those details already have dedicated sections above.
-- Keep only one primary action. Do not add a secondary CTA, feature list, badges, extra workflow labels, statistics or decorative UI cards.
-- Use the existing theme-aware surface, border and typography tokens. Reserve green for the primary action and a restrained accent edge.
-- Keep ambient light extremely subtle and static. Do not add a full-height stage, floating class confetti, constant pings or large moving background elements.
-- Keep the headline as the dominant element; the supporting paragraph should be short enough to scan in one breath.
+- Use the shared `.landing-section` vertical rhythm and `.landing-container` width/gutter system. Keep the theme-aware page background and one subtle top section boundary.
+- Use an open editorial composition, not a nested card or split bordered panel. Remove the old outer card surface, inner CTA panel, divider, decorative accent strip and local glow layers.
+- **Desktop (lg and above):** place the copy on the left and the CTA in a fixed 190px action column on the right, vertically centered. Keep the text column fluid with a max width around 760px and the supporting copy around 590px. Use a deliberate 14px column gap at wide breakpoints.
+- **Tablet:** keep the copy above the action with generous vertical separation; the button can remain at its natural 190px width.
+- **Mobile:** one column, left-aligned copy, a natural headline wrap, then a full-width CTA. Do not center the content or force headline line breaks.
+- Keep the component visually light. Whitespace and hierarchy define the group; do not add replacement cards, extra borders, decorative icons or background artwork.
 
-### Motion and interaction
+### Typography and spacing
 
-- Reveal the single conversion surface once with a small opacity/vertical entrance and restrained stagger between copy and action.
-- Keep hover movement on the CTA to a subtle 1px lift; the arrow may shift a few pixels. Avoid pulsing, repeated loops, large scale changes or attention-grabbing sheen sweeps.
-- Respect `prefers-reduced-motion`.
-- Keep the CTA as a normal accessible link to `/tool`; the existing authentication redirect handles signed-out visitors.
-- Keep a visible keyboard focus ring and follow the global radius tokens: 12px card and 8px button.
-- The section follows the FAQ and hands off directly to the existing footer.
+- Use a balanced heading with approximately 32px mobile sizing, scaling fluidly to a maximum near 54px on wide desktop. Keep tight leading (about 1.04) and negative tracking (about -0.055em).
+- Supporting text uses 13px on mobile and 14px from the small breakpoint upward, with approximately 1.8–1.85 line-height and a readable maximum width.
+- The heading and paragraph are separated by 16px on mobile and 20px on larger screens.
+- The content/action row begins 28px after the section marker on mobile, 36px on small/tablet and 44px on wide desktop.
+- Keep the shared primary CTA height at 44px, 8px button radius and 190px width on larger layouts. On mobile it fills the available content width.
+
+### CTA behavior and authentication
+
+- Use a session-aware button, consistent with the Hero's `HeroFormatButton` behavior.
+- If session status is loading, disable the CTA and expose `aria-busy`.
+- If authenticated, invoke the existing page-transition navigation to `/tool`.
+- If signed out, use the existing `transitionThen` flow and open the current login modal with `/tool` as the callback destination.
+- Do not add an independent login page, auth form or duplicate authentication state.
+- Keep the button keyboard-operable, with a visible focus ring and disabled feedback while session/navigation is busy.
+- Preserve the accessible name **Format a component**.
+
+### Motion
+
+- Reveal the copy group and CTA once in view with a short opacity and 10px vertical entrance; use a restrained 100ms stagger.
+- Keep the CTA hover response to a 2px lift and the tap response subtle. Use the existing Animate Icons `ArrowRightIcon` at the button end.
+- Respect `useReducedMotion`: disable the entrance displacement, hover lift and tap scaling.
+- No looping animation, pulse, glow sweep, floating object, physics or scroll pinning.
+
+### Implementation status
+
+Implemented in `FinalCTA.js` after the FAQ and immediately before `RevealFooter`. The previous nested bordered panel, inner divider, access note and local glow decorations are removed. The section now uses an open copy/action grid with the shared landing-page container, typography and CTA tokens.
+
+The action is now a session-aware button matching the Hero's behavior: authenticated users use `navigate("/tool")`; signed-out users pass through `transitionThen(() => openAuth("login", "/tool"))`; loading or active-transition states disable the button and expose `aria-busy`. It does not change the authentication provider, modal or formatter route.
 
 # 10 — Footer: Scroll-revealed finish
 
-**Component:** `src/app/components/layout/RevealFooter.js`  
+| `Navbar.js` / `Logo.js` / `BrandInfo.js` | Shared sticky global navigation, theme-aware compact shell, desktop anchor row, responsive brand lockup, authentication/account menu and theme toggle |
+| `RevealFooter.js` | Fixed behind-content reveal with paired responsive heights, shared inverse Navbar brand lockup, `/tool` CTA, Explore/Connect links and one-shot Matter.js fragment settle |
 **Section ID:** `footer`  
-**Objective:** Close the landing page with the original layered reveal interaction, product-accurate positioning and useful navigation.
+**Objective:** Close the landing page with a useful product action, a consistent brand lockup and a restrained Matter.js moment while preserving the fixed reveal architecture.
 
-### Reveal behavior — preserve this interaction
+### Reveal behavior — required architecture
 
-- Keep the reserved reveal spacer after the homepage content: `h-[680px]`, `sm:h-[560px]`, `lg:h-[470px]`.
-- Keep the footer fixed to the viewport bottom behind the main page content at `z-0`.
-- Keep the homepage main content above it at `z-10`. As the user scrolls through the transparent reveal space at the bottom, the fixed footer is exposed progressively. This scroll-reveal composition is intentional and must not be replaced with a normal-flow footer.
-- Keep the footer's original layered composition, ambient grid and low-opacity green atmosphere.
-- Keep the animated thread/line motif, central parser pulse and output-line reveal. These should remain understated and should not compete with the footer content.
-- Honor `prefers-reduced-motion`: render the same footer and reveal geometry, but stop continuous opacity/scale loops and avoid animated hover movement.
+- Keep the reveal spacer immediately after homepage content and keep its dimensions exactly paired with the fixed footer: `h-[760px]`, `sm:h-[560px]`, `lg:h-[520px]`.
+- The footer is fixed to the viewport bottom at `z-0`; the homepage content remains above it at `z-10`. Scrolling through the transparent spacer progressively exposes the footer.
+- Do not replace this with a normal-flow footer, alter the z-index relationship or allow the spacer/footer heights to drift apart.
+- The footer is a dark brand surface in both application themes. Use restrained ambient green/yellow light only; there is no grid background, oversized `className` watermark, top reflection rule or horizontal separator around the physics strip.
+- Keep the bottom area inside the footer's own padding. At mobile, use 40px bottom padding; tablet and desktop retain their separately tuned spacing. Avoid clipping the copyright or closing tagline against the viewport edge.
 
-### Brand statement
+### Shared brand lockup
 
-> ClassFuse  
-> JSX / TSX component formatter
+- Reuse the exact Navbar components: `Logo` for the image mark at `h-5 w-10 md:h-5 md:w-12` and `BrandInfo variant="inverse"` for the wordmark and brand text.
+- Keep the JSX / TSX scope marker and exact tagline **“Complete components. Intact behavior.”** sourced from `BrandInfo`; do not reproduce these strings in a second handwritten footer lockup.
+- The inverse variant changes only the colors required for contrast on the dark footer. Brand copy, typography, badge treatment and responsive visibility remain shared with Navbar.
+- Keep the logo hover/tap response restrained and respect reduced-motion preferences.
+- The brand link returns to the home page and has the accessible name **ClassFuse home**.
+
+### Footer message and primary action
 
 Heading:
 
-> Format the component.  
-> Keep the behavior.
+> Make the next component easier to read.
 
 Supporting paragraph:
 
-> Format complete JSX and TSX component source. Clean supported Tailwind class values, choose ordering when you need it, and keep your component logic intact.
+> Format complete JSX and TSX components. Keep the logic, props and expressions that make them yours.
+
+Primary action:
+- **Format a component** — `/tool`
+
+The heading and copy describe the actual whole-component formatter. Do not position the product as an HTML-only formatter or claim it executes, previews or refactors pasted source.
 
 ### Navigation
 
-**Product**
+**Explore**
 - Formatter — `/tool`
 - How it works — `/#workflow`
 - Capabilities — `/#capabilities`
@@ -1044,29 +1220,38 @@ Supporting paragraph:
 - Source preservation — `/#preservation`
 - FAQ — `/#faq`
 
-**Elsewhere**
-- GitHub profile — `https://github.com/VishalChoudhary01`
+**Connect**
 - LinkedIn profile — `https://www.linkedin.com/in/vishal-kumar-choudhary-frontend-developer/`
 
-These external links point to the existing creator profiles, not official ClassFuse brand accounts. Do not add unverified contact, legal or social destinations.
+LinkedIn is the only social link in the current footer. Do not add a GitHub social icon/link or imply that the profile is an official ClassFuse brand account. The nav uses compact hover movement, opacity affordances and visible keyboard focus. All links remain real anchors with their existing destinations.
 
-### Footer workflow motif
+### Matter.js fragment scene
 
-The animated visual should read as a component-source transformation, not a standalone class-string cleaner:
+- The strip contains five distinct decorative chips: `JSX`, `props`, `hooks`, `expressions` and `className`. It is not a formatter preview, code execution surface or interactive game.
+- The scene starts only after the reveal spacer intersects. Wait 450ms after that trigger so the footer message becomes visible before the chips begin to settle.
+- Dynamically import `matter-js` when the scene is triggered; do not load or initialize its engine on initial page render.
+- Use a small group of rectangular capsule-like bodies, a static floor and side boundaries, low gravity, high friction, low restitution and engine sleeping. The pieces should settle once and remain still.
+- Pass `Engine.update` a delta no greater than 16.667ms. A delayed animation frame must not forward a 32ms or larger delta into Matter.
+- Run a single owned `requestAnimationFrame` loop. Stop when all bodies sleep after the minimum run or at the hard frame cap. Pause while the document is hidden and restart with a fresh timestamp when visible.
+- Keep the stage responsive with `ResizeObserver`; reposition boundaries and keep bodies within the resized stage.
+- Matter.js owns chip position/rotation transforms only. Motion owns the content entrance and link/CTA feedback. Never let both systems write the same transform.
+- No cursor force, dragging, perpetual bounce, hover-triggered physics or scroll hijacking.
 
-`component → format → preserve → optional Tailwind → ready source`
+### Reduced motion, fallback and cleanup
 
-The order and duplicate cleanup controls remain optional. Do not imply that duplicate removal runs automatically.
+- Respect `useReducedMotion`: keep the same five labels in a static inline arrangement; do not initialize Matter.js in this case.
+- Keep the server render and first client render deterministic. The physics scene is decorative and must not be required for navigation, copy or CTA content to render.
+- If dynamic import or scene setup fails, show the labels in their normal static layout.
+- On unmount, clear the reveal delay timeout, intersection observer, resize observer, visibility listener, animation frame, Matter composite and engine.
+- Keep all nonessential animation reduced or static when the user requests reduced motion.
 
-### Layout and styling
+### Responsive and visual composition
 
-- Retain the original responsive reveal dimensions and the layered dark footer composition.
-- Keep existing product brand glow, animated center motif, bottom rule and large low-opacity `className` watermark.
-- Preserve readable contrast and responsive spacing.
-- Keep compact link hover affordances and keyboard focus states.
-- Keep copyright year dynamic.
-- The reveal spacer and fixed footer are intentional architecture; do not remove or flatten them during a visual cleanup.
-
+- **Mobile:** footer/spacer height 760px; brand lockup, heading, copy and primary action appear first; Explore and Connect remain a readable two-column navigation group; all five Matter chips remain present and fit without horizontal page overflow; the physics strip stays visible above copyright; 40px bottom padding keeps the closing line clear of the viewport edge.
+- **Tablet:** footer/spacer height 560px; use the compact two-column content arrangement and maintain space between navigation and the physics strip.
+- **Desktop:** footer/spacer height 520px; use a wider brand/content column beside Explore and Connect; keep the chip stage and the copyright/tagline baseline clear of the lower viewport edge.
+- Do not add decorative horizontal rules to separate the footer content. Use whitespace and typography to define groups.
+- Keep the copyright year dynamic and the closing line **“Readable components. Intact behavior.”**
 
 ---
 
@@ -1454,7 +1639,7 @@ Do not delete existing section source until the new implementation is integrated
 
 ### Phase 0 — Foundation and inventory
 
-- Confirm current working branch is \`feature/landing-page\`.
+- Confirm current working branch is `final`.
 - Inspect all current landing components, theme tokens, navbar and page-transition behavior.
 - Confirm all copy and claims against the formatter specification and actual API.
 - Keep this document as the content/layout/motion source of truth.
@@ -1472,14 +1657,15 @@ Do not delete existing section source until the new implementation is integrated
 
 **Gate:** No code/editor artwork remains in the hero; the thread composition is visible at desktop and mobile sizes and does not block scrolling or CTA interaction.
 
-### Phase 2 — Component transformation and workflow
+### Phase 2 — Component illustration and workflow
 
-- Build the whole-component before/after demo.
-- Verify the illustrative output against the real formatter pipeline.
-- Implement the workflow section.
-- Add keyboard-accessible options and replay controls if required.
+- Keep the homepage component demo as a fixed, local illustration unless a separate implementation decision changes it.
+- Update the source example to show a safe multiline import, irregular static class whitespace, exact repeated utilities and a recognizable utility-group conflict.
+- Make the JSX/TSX toggle and Tailwind option controls demonstrate the concepts without implying that they invoke the production formatter API.
+- Keep the local-preview disclosure visible and accurate.
+- Implement or refine the workflow section using the real formatter behavior described in the formatter specification.
 
-**Gate:** A visitor can understand the complete-component workflow without reading documentation. Every icon used by the demo/workflow follows the Animated icon system in §6.2; no static icon-library substitutions or perpetual icon loops.
+**Gate:** A visitor can understand the complete-component workflow and distinguish the illustrative landing-page preview from the real formatter workspace. Every icon used by the demo/workflow follows the Animated icon system in §6.2; no static icon-library substitutions or perpetual icon loops.
 
 ### Phase 3 — Capabilities, use cases and preservation
 
@@ -1492,10 +1678,10 @@ Do not delete existing section source until the new implementation is integrated
 ### Phase 4 — Testimonials, FAQ, final CTA and footer
 
 - Preserve live approved testimonial fetching and empty-state omission.
-- Keep the current eight-question FAQ in FAQ.js and cross-check every answer against the component formatter specification, tool page auth guard, and history quota. Preserve the accordion interaction model.
+- Keep the planned ten-question FAQ content aligned in FAQ.js and cross-check every answer against the component formatter specification, CSS cascade distinction, tool page auth guard, and history quota. Preserve the accordion interaction model.
 - Update final conversion section and footer.
 
-**Gate:** Navigation destinations work, no fabricated proof/content is present, and the FAQ's eight questions and answers match the live formatter capabilities, preservation behavior, sign-in gate, five-entry history limit, and no-execution boundary.
+**Gate:** Navigation destinations work, no fabricated proof/content is present, and the FAQ's ten planned questions and answers match the live formatter capabilities, CSS ordering distinction, preservation behavior, sign-in gate, five-entry history limit, and no-execution boundary.
 
 ### Phase 5 — Responsive, theme and performance refinement
 
@@ -1547,6 +1733,8 @@ Update this document only when a deliberate product/content decision changes.
 10. Existing app, auth, formatter and admin functionality is preserved.
 11. Performance must be measured. A visually rich implementation that makes the page lag is not acceptable.
 12. This file is the one landing-page source of truth; do not create parallel overlapping landing-page plans or copy documents.
+13. The web formatter is the current product surface. A VS Code extension is a separate upcoming surface and must appear only in the dedicated FAQ status item until it is released.
+14. Do not label all landing-page sections or current capabilities “Coming soon”. Only the specifically planned VS Code extension receives that status, and only in the FAQ.
 
 
 ### Workflow hover progress regression fix — 25 November 2026
@@ -1555,3 +1743,57 @@ Update this document only when a deliberate product/content decision changes.
 - Preserve the brand accent across both themes: use the light-theme brand green and the dark-theme lime token for the active timeline trace and completed vertical segments.
 - Mobile and tablet keep the vertical progress segments aligned to the marker centers; desktop keeps the horizontal spring-smoothed trace. No card background fill is introduced.
 - Keep Animate Icons hover behavior on the step interaction; icons must animate on hover and settle when the pointer leaves. Respect reduced-motion preferences.
+
+
+### Reveal footer rebuild — 25 November 2026
+
+- Preserve the fixed footer behind the document and its exact matching reveal spacer heights: 760px mobile, 560px small/tablet and 520px large desktop. The spacer is the scroll trigger; do not convert the footer to normal document flow.
+- Footer content closes the product story with the ClassFuse brand, the message “Make the next component easier to read.”, a concise whole-component JSX/TSX description, and the primary “Format a component” action linking to `/tool`.
+- Navigation is grouped under Explore (Formatter, How it works, Capabilities, Component demo, Source preservation and FAQ) and Connect (LinkedIn only). Do not add a GitHub social link.
+- The bottom line reads “Readable components. Intact behavior.” The prior animated workflow line, grid pattern and oversized `className` watermark are removed in favor of a restrained dark surface and low-contrast ambient light.
+- The component-fragment strip is decorative, not a formatter preview or interactive game. Its labels (JSX, props, hooks, expressions and className) remain distinct. Matter.js gives them one short gravity/collision settle when the reveal spacer enters view; the engine is dynamically imported only when needed, uses sleeping bodies, and is stopped after settling or a hard frame cap.
+- Matter.js owns only chip transforms; Motion owns the content entrance and CTA/link feedback. Do not animate the same transform with both systems. No cursor forces, drag behavior, scroll hijacking or perpetual physics loop.
+- Respect reduced motion with a static inline chip arrangement. Keep initial markup stable for hydration, observe the reveal spacer rather than the always-positioned footer, and clean up the observer, resize observer, visibility listener, animation frame and Matter world/engine on unmount.
+- Keep the scene contained within its strip at narrow widths; use deterministic chip ordering and responsive sizing. The scene must never be required for footer content or navigation to render.
+
+
+### Footer physics timing and viewport correction — 25 November 2026
+
+- Matter.Engine.update receives a delta capped at 16.667ms. Never pass a 32ms delta; elapsed time after a delayed frame is capped rather than forwarded as one large physics step.
+- Add a 450ms pause after the reveal spacer intersects before starting the dynamic Matter.js import and falling-chip scene, so the footer content is revealed before the physical motion begins.
+- Keep the component fragments enabled on mobile. Use tighter gaps and a smaller mobile label/padding scale so all five separate chips can sit within the available stage width without shrinking their physical bodies. Desktop/tablet retain the larger chip treatment.
+- Increase both the mobile reveal spacer and fixed footer to 760px, keeping small/tablet at 560px and large desktop at 520px. Keep the mobile and footer heights paired exactly. Increase large-screen bottom padding so the copyright and closing tagline clear the viewport edge.
+- Pause RAF work while the document is hidden; resume from a fresh timestamp to avoid a large delta on return. Preserve cleanup of the delay timeout along with the observer, listeners, RAF and Matter engine.
+
+
+### Footer rule removal and mobile safe spacing — 25 November 2026
+
+- Remove the decorative top reflection rule and the border lines around the Matter.js fragment stage. Do not add replacement separators; the stage is defined by spacing and the chips themselves.
+- Set the mobile fixed footer and its reveal spacer to 760px together. Increase mobile bottom padding to 40px so the copyright and final tagline have clear space from the viewport edge.
+- Keep the small/tablet height at 560px and large desktop at 520px, with the reveal spacer always matching the fixed footer at every breakpoint.
+
+
+### Navbar and footer implementation alignment — 25 November 2026
+
+- Treat the current `Navbar.js`, `Logo.js` and `BrandInfo.js` implementations as the source for the global navigation and shared brand lockup. The footer uses the same `Logo` and `BrandInfo` components rather than separate hard-coded logo/tagline markup.
+- `BrandInfo` supports `variant="inverse"`. This preserves the exact ClassFuse wordmark, JSX / TSX badge and “Complete components. Intact behavior.” tagline while switching to high-contrast colors for the dark footer. Default Navbar colors remain unchanged.
+- Navbar and Footer are both documented from implemented behavior, not the older design blueprint. Keep their actual routes, breakpoints, scroll behavior, menu interaction, brand treatment and footer physics lifecycle synchronized with this file.
+
+
+### Tailwind syntax mobile tab rail — 25 November 2026
+
+- `TailwindSyntax.js` uses a single horizontal, touch-scrollable category row below the `sm` breakpoint. The five existing categories remain in their current order and retain their current labels, icons, content, copy action and active-state behavior.
+- Mobile buttons use fixed width and center snap alignment to make horizontal swiping predictable. Hide only the scrollbar decoration; retain native horizontal scrolling for touch and trackpads.
+- On category change, center the selected button in the visible rail using the button and rail bounding rectangles plus the current scroll offset. Clamp the scroll target to the actual scrollable range so first and last tabs remain reachable without overscrolling.
+- Use smooth scrolling when motion is allowed and immediate scrolling under reduced-motion preference.
+- Tablet continues to use the three-column grid and large desktop continues to use the five-column grid. Do not alter the category content panel, clipboard behavior or formatter API.
+
+
+### Final CTA implementation refinement — 25 November 2026
+
+- Replace the original nested CTA panel with an open editorial copy/action layout. No inner panel, separator, access note or decorative glow remains.
+- Current copy is “Your next component, easier to read.” followed by a single-sentence invitation to bring a JSX/TSX component into the formatter.
+- The single “Format a component” control now follows the same session-aware route as the Hero: authenticated users navigate to `/tool`; signed-out users go through the existing transition and login modal with `/tool` as callback; loading/transition states disable the action.
+- Desktop uses a left copy column and 190px right action column. Tablet and mobile stack the action below the copy; mobile action spans the content width.
+- Typography uses a fluid balanced 32px-to-54px heading, 13px/14px supporting copy, deliberate line-height and the shared 44px CTA / 8px radius treatment.
+- Reveal the copy and CTA once with a small opacity/y entrance and restrained stagger. Respect reduced motion and avoid looping/decorative motion.

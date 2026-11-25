@@ -8,6 +8,11 @@ const nextConfig = {
     "tailwind-merge",
   ],
 
+  outputFileTracingIncludes: {
+    "/api/format-component": [
+      "./src/app/globals.css",
+    ],
+  },
 };
 
 export default nextConfig;

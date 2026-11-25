@@ -7,236 +7,15 @@ import { FiMousePointer, FiX } from "react-icons/fi";
 
 import CodeEditor from "./CodeEditor";
 
-const JSX_PLACEHOLDER = `import { motion } from "motion/react";
+const JSX_SOURCE_PLACEHOLDER = "import { motion } from \"motion/react\";\n\nexport default function FeatureCard({ title, description, active }) {\n  return (\n    <motion.article\n      initial={{ opacity: 0, y: 18 }}\n      animate={{ opacity: 1, y: 0 }}\n      whileHover={{ y: -4, scale: 1.01 }}\n      transition={{ type: \"spring\", stiffness: 280, damping: 24 }}\n      className=\"\n        relative flex flex-col gap-6\n        rounded-2xl border border-slate-200\n        bg-white p-6 p-4 shadow-sm\n        items-start gap-4\n        dark:border-slate-800 dark:bg-slate-950\n      \"\n    >\n      <motion.span\n        initial={{ opacity: 0, x: -8 }}\n        animate={{ opacity: active ? 1 : 0.65, x: 0 }}\n        className=\"text-xs font-semibold uppercase tracking-widest text-lime-700\"\n      >\n        {active ? \"Active\" : \"Preview\"}\n      </motion.span>\n\n      <div className=\"flex w-full flex-col gap-2\">\n        <h2 className=\"text-xl font-semibold tracking-tight text-slate-950 dark:text-white\">\n          {title}\n        </h2>\n        <p className=\"text-sm leading-6 text-slate-600 dark:text-slate-400\">\n          {description}\n        </p>\n      </div>\n\n      <motion.div\n        initial={{ opacity: 0, x: -8 }}\n        animate={{ opacity: 1, x: 0 }}\n        className=\"\n          flex items-center gap-3\n          rounded-xl bg-slate-50 px-4 py-3\n          border border-slate-200\n          dark:border-slate-800 dark:bg-slate-900\n        \"\n      >\n        <span className=\"size-2 rounded-full bg-lime-500\" />\n        <span className=\"text-xs font-medium text-slate-700 dark:text-slate-300\">\n          Motion-ready component\n        </span>\n      </motion.div>\n    </motion.article>\n  );\n}";
 
-const metrics = [
-  { label: "Projects shipped", value: "24", detail: "+12% this month" },
-  { label: "Team members", value: "08", detail: "Across 3 teams" },
-  { label: "Uptime", value: "99.9%", detail: "Last 30 days" },
-];
-
-export default function FeatureCard() {
-  return (
-    <motion.section
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -5 }}
-      transition={{ duration: 0.35, ease: "easeOut" }}
-      className="
-        group relative isolate overflow-hidden
-        rounded-2xl border border-slate-200/70
-        bg-white p-6 shadow-sm
-        transition-colors duration-300
-        hover:border-indigo-300
-        dark:border-slate-700 dark:bg-slate-950
-      "
-    >
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/60 to-transparent" />
-
-      <div className="
-        flex flex-col justify-between gap-5
-        sm:flex-row sm:items-start
-      ">
-        <div className="max-w-xl space-y-2">
-          <span className="
-            inline-flex items-center gap-2
-            rounded-full bg-indigo-50 px-3 py-1
-            text-xs font-semibold text-indigo-700
-            dark:bg-indigo-400/10 dark:text-indigo-300
-          ">
-            <span className="size-1.5 rounded-full bg-indigo-500" />
-            Overview
-          </span>
-
-          <h2 className="
-            text-2xl font-semibold tracking-tight
-            text-slate-950 dark:text-white
-          ">
-            Your workspace, at a glance
-          </h2>
-
-          <p className="
-            max-w-lg text-sm leading-6
-            text-slate-600 dark:text-slate-400
-          ">
-            Track progress, understand team activity, and keep every project moving.
-          </p>
-        </div>
-
-        <motion.button
-          whileHover={{ scale: 1.04 }}
-          whileTap={{ scale: 0.96 }}
-          transition={{ type: "spring", stiffness: 360, damping: 22 }}
-          className="
-            inline-flex shrink-0 items-center justify-center
-            rounded-lg bg-slate-950 px-4 py-2.5
-            text-sm font-medium text-white
-            hover:bg-indigo-700
-            dark:bg-white dark:text-slate-950
-          "
-        >
-          View report
-        </motion.button>
-      </div>
-
-      <div className="
-        mt-7 grid grid-cols-1 gap-3
-        sm:grid-cols-2 lg:grid-cols-3
-      ">
-        {metrics.map((metric, index) => (
-          <motion.article
-            key={metric.label}
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ delay: index * 0.08, duration: 0.3 }}
-            className="
-              rounded-xl border border-slate-200
-              bg-slate-50/80 p-4
-              dark:border-slate-800 dark:bg-slate-900/70
-            "
-          >
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              {metric.label}
-            </p>
-            <div className="mt-3 flex items-end justify-between gap-3">
-              <strong className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
-                {metric.value}
-              </strong>
-              <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-                {metric.detail}
-              </span>
-            </div>
-          </motion.article>
-        ))}
-      </div>
-    </motion.section>
-  );
-}`;
-
-const TSX_PLACEHOLDER = `import { motion } from "motion/react";
-
-type Metric = {
-  label: string;
-  value: string;
-  detail: string;
-};
-
-type FeatureCardProps = {
-  title: string;
-  description: string;
-  metrics: Metric[];
-};
-
-export default function FeatureCard({
-  title,
-  description,
-  metrics,
-}: FeatureCardProps) {
-  return (
-    <motion.section
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -5 }}
-      transition={{ duration: 0.35, ease: "easeOut" }}
-      className="
-        group relative isolate overflow-hidden
-        rounded-2xl border border-slate-200/70
-        bg-white p-6 shadow-sm
-        transition-colors duration-300
-        hover:border-indigo-300
-        dark:border-slate-700 dark:bg-slate-950
-      "
-    >
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/60 to-transparent" />
-
-      <div className="
-        flex flex-col justify-between gap-5
-        sm:flex-row sm:items-start
-      ">
-        <div className="max-w-xl space-y-2">
-          <span className="
-            inline-flex items-center gap-2
-            rounded-full bg-indigo-50 px-3 py-1
-            text-xs font-semibold text-indigo-700
-            dark:bg-indigo-400/10 dark:text-indigo-300
-          ">
-            <span className="size-1.5 rounded-full bg-indigo-500" />
-            Workspace
-          </span>
-
-          <h2 className="
-            text-2xl font-semibold tracking-tight
-            text-slate-950 dark:text-white
-          ">
-            {title}
-          </h2>
-
-          <p className="
-            max-w-lg text-sm leading-6
-            text-slate-600 dark:text-slate-400
-          ">
-            {description}
-          </p>
-        </div>
-
-        <motion.button
-          whileHover={{ scale: 1.04 }}
-          whileTap={{ scale: 0.96 }}
-          transition={{ type: "spring", stiffness: 360, damping: 22 }}
-          className="
-            inline-flex shrink-0 items-center justify-center
-            rounded-lg bg-slate-950 px-4 py-2.5
-            text-sm font-medium text-white
-            hover:bg-indigo-700
-            dark:bg-white dark:text-slate-950
-          "
-        >
-          View report
-        </motion.button>
-      </div>
-
-      <div className="
-        mt-7 grid grid-cols-1 gap-3
-        sm:grid-cols-2 lg:grid-cols-3
-      ">
-        {metrics.map((metric, index) => (
-          <motion.article
-            key={metric.label}
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ delay: index * 0.08, duration: 0.3 }}
-            className="
-              rounded-xl border border-slate-200
-              bg-slate-50/80 p-4
-              dark:border-slate-800 dark:bg-slate-900/70
-            "
-          >
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              {metric.label}
-            </p>
-            <div className="mt-3 flex items-end justify-between gap-3">
-              <strong className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
-                {metric.value}
-              </strong>
-              <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-                {metric.detail}
-              </span>
-            </div>
-          </motion.article>
-        ))}
-      </div>
-    </motion.section>
-  );
-}`;
+const TSX_SOURCE_PLACEHOLDER = "import { motion } from \"motion/react\";\n\ntype FeatureCardProps = {\n  title: string;\n  description: string;\n  active: boolean;\n};\n\nexport default function FeatureCard({\n  title,\n  description,\n  active,\n}: FeatureCardProps) {\n  return (\n    <motion.article\n      initial={{ opacity: 0, y: 18 }}\n      animate={{ opacity: 1, y: 0 }}\n      whileHover={{ y: -4, scale: 1.01 }}\n      transition={{ type: \"spring\", stiffness: 280, damping: 24 }}\n      className=\"\n        relative flex flex-col gap-6\n        rounded-2xl border border-slate-200\n        bg-white p-6 p-4 shadow-sm\n        items-start gap-4\n        dark:border-slate-800 dark:bg-slate-950\n      \"\n    >\n      <motion.span\n        initial={{ opacity: 0, x: -8 }}\n        animate={{ opacity: active ? 1 : 0.65, x: 0 }}\n        className=\"text-xs font-semibold uppercase tracking-widest text-lime-700\"\n      >\n        {active ? \"Active\" : \"Preview\"}\n      </motion.span>\n\n      <div className=\"flex w-full flex-col gap-2\">\n        <h2 className=\"text-xl font-semibold tracking-tight text-slate-950 dark:text-white\">\n          {title}\n        </h2>\n        <p className=\"text-sm leading-6 text-slate-600 dark:text-slate-400\">\n          {description}\n        </p>\n      </div>\n\n      <motion.div\n        initial={{ opacity: 0, x: -8 }}\n        animate={{ opacity: 1, x: 0 }}\n        className=\"\n          flex items-center gap-3\n          rounded-xl bg-slate-50 px-4 py-3\n          border border-slate-200\n          dark:border-slate-800 dark:bg-slate-900\n        \"\n      >\n        <span className=\"size-2 rounded-full bg-lime-500\" />\n        <span className=\"text-xs font-medium text-slate-700 dark:text-slate-300\">\n          Motion-ready component\n        </span>\n      </motion.div>\n    </motion.article>\n  );\n}";
 
 export default function InputEditor({
   input,
   setInput,
   classCount,
   parser = "jsx",
-  onClearStart,
 }) {
   const [isClearing, setIsClearing] = useState(false);
 
@@ -252,7 +31,6 @@ export default function InputEditor({
     }
 
     setIsClearing(true);
-    onClearStart?.();
 
     if (clearTimeoutRef.current) {
       clearTimeout(clearTimeoutRef.current);
@@ -265,18 +43,13 @@ export default function InputEditor({
   };
 
   const handleSourceDoubleClick = (event) => {
-    const target = event.target;
-
     if (
-      target instanceof Element &&
-      target.closest(
+      event.target.closest(
         "button, [role='button'], .suggest-widget, .monaco-hover, .parameter-hints-widget, .monaco-menu",
       )
     ) {
       return;
     }
-
-    if (!input.trim()) return;
 
     event.preventDefault();
     handleClear();
@@ -615,9 +388,10 @@ export default function InputEditor({
 
                     lg:min-h-0
                 "
+        onDoubleClick={handleSourceDoubleClick}
+        title="Double-click the source code area to clear it"
       >
         <motion.div
-          onDoubleClick={handleSourceDoubleClick}
           animate={{
             opacity: isClearing ? 0 : 1,
             filter: isClearing ? "blur(2px)" : "blur(0px)",
@@ -647,7 +421,7 @@ export default function InputEditor({
             topInset={input.trim() ? 30 : 0}
             autoFocus
             ariaLabel="Complete JSX or TSX component source"
-            placeholder={parser === "tsx" ? TSX_PLACEHOLDER : JSX_PLACEHOLDER}
+            placeholder={parser === "tsx" ? TSX_SOURCE_PLACEHOLDER : JSX_SOURCE_PLACEHOLDER}
           />
         </motion.div>
       </div>

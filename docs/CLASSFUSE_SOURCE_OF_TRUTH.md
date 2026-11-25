@@ -1,13 +1,13 @@
 # ClassFuse — project source of truth
 
 **Repository:** VishalChoudhary01/classFuse  
-**Current focused implementation branch:** feature/landing-page (public landing page)  
+**Current integrated implementation branch:** **final** (landing page and component formatter)  
 **Last documentation review:** 25 November 2026  
 **Product:** ClassFuse
 
 ## 1. Product definition
 
-ClassFuse is a developer tool that formats complete React component source while preserving behavior and applying Tailwind-aware class cleanup inside JSX.
+ClassFuse is a developer tool that formats complete React component source in JSX or TSX while preserving behavior. It always normalizes supported static Tailwind class values and can optionally apply Tailwind's recommended order and remove conflicting utilities.
 
 **Product promise:** Messy component in. Clean component out.
 
@@ -49,7 +49,7 @@ ClassFuse is one component formatter. JSX and TSX are parser choices, not separa
 | Formatter behavior and safety | [Component formatter specification](./formatter/COMPONENT_FORMATTER_SPEC.md) |
 | HTTP endpoints and contracts | [API reference](./api/API_REFERENCE.md) |
 | Auth.js, MongoDB, collections, and backend security | [Backend architecture](./backend/BACKEND_ARCHITECTURE.md) |
-| Delivered single-workspace implementation record | [Formatter implementation record](./plans/FORMATTER_SINGLE_WORKSPACE_IMPLEMENTATION_PLAN.md) |
+| Formatter workspace implementation record | [Formatter implementation plan](./plans/FORMATTER_SINGLE_WORKSPACE_IMPLEMENTATION_PLAN.md) |
 | User history, testimonials, and admin feature plan | [Authentication/history/admin plan](./AUTHENTICATION-HISTORY-ADMIN-IMPLEMENTATION-PLAN.md) |
 
 These documents are separated by responsibility. This file owns cross-product decisions and document hierarchy, not every low-level API or CSS detail.
@@ -91,12 +91,16 @@ There is no active Supabase/PostgreSQL architecture in the current implementatio
 
 ### Formatter
 
-- One source editor.
-- JSX/TSX parser selector in the input editor header.
-- One complete-source formatting pipeline.
-- One source-preserving output editor.
-- Tailwind sort and duplicate-removal options are attached to that pipeline.
-- Copy and saved-history actions remain available.
+- The /tool workspace is one complete-component formatter; JSX and TSX are parser selections, not separate tools or modes.
+- JSX is selected by default. TSX accepts TypeScript syntax together with JSX.
+- The source editor supplies parser-specific JSX/TSX starter examples. They demonstrate multiline Tailwind classes and Motion properties; placeholders are not preloaded source values.
+- Source edits trigger formatting automatically after a 300 ms debounce through POST /api/format-component.
+- Changing JSX/TSX preserves the source text, aborts and invalidates the previous request, clears stale output/diagnostics/counts, remounts both editor models, and formats the preserved source using the newly selected parser.
+- TSX syntax submitted while JSX is selected receives a specific 422 instruction to switch to TSX. The original source is not discarded. Other syntax errors also preserve the source and return line/column when available.
+- Safe static class/className whitespace is normalized on every successful format. Tailwind order is optional; duplicate/conflict removal is optional and only active when ordering is enabled.
+- Changing either Tailwind option triggers the same complete-source formatting pipeline. Turning ordering off also turns duplicate removal off.
+- The source Clear button and double-click-in-source shortcut clear the source; the next empty-source state clears output and formatting diagnostics.
+- The output is a complete formatted component. Copy and explicit private-history Save actions remain available; saving history requires an authenticated user, formatting does not.
 
 ### Account platform
 
@@ -152,16 +156,12 @@ There is no active Supabase/PostgreSQL architecture in the current implementatio
 - Preserve existing tests and build gates. Add tests for each new behavior rather than weakening existing checks.
 - Make changes in small phases and verify Node tests, Biome, and the production build before considering a phase complete.
 
-## 10. Formatter implementation status
+## 10. Current formatter implementation baseline
 
-The single component-source workspace is implemented on the formatter integration branch and documented in the [Component formatter specification](./formatter/COMPONENT_FORMATTER_SPEC.md).
+The integrated **final** branch contains the single-workspace formatter. Treat the [component formatter specification](./formatter/COMPONENT_FORMATTER_SPEC.md) as the detailed behavior contract and the [API reference](./api/API_REFERENCE.md) as the HTTP contract.
 
-- The source accepts complete React component/file source; JSX is the default parser and TSX is selected from the compact workspace rail.
-- A TSX source pasted in JSX mode receives an explicit parser-mismatch message without losing its source. Selecting TSX retries the retained source.
-- Tailwind whitespace normalization, optional ordering, and optional conflict removal run inside the complete-source AST pipeline.
-- Parser-specific full-component placeholders demonstrate nested Tailwind classes and Motion props. Mobile uses one native textarea placeholder; desktop uses one Monaco overlay.
-- The source Clear button and double-click shortcut cancel pending formatting and reset output/error/metrics before the source is emptied.
-- New history entries save complete source/output and parser/options. Older Tailwind-only entries remain restorable through a JSX wrapper without mutating the stored record.
-- The standalone /api/format-tailwind route is retired. The component endpoint is the only formatter API used by the workspace.
+The primary client uses only POST /api/format-component. The separate /api/format-tailwind route remains a legacy compatibility route and is not called by the /tool workspace.
 
-Implementation record: [Formatter single-workspace implementation](./plans/FORMATTER_SINGLE_WORKSPACE_IMPLEMENTATION_PLAN.md). The current formatter integration is tracked by [PR #16](https://github.com/VishalChoudhary01/classFuse/pull/16), targeting develop. Main and production are not part of that PR.
+Parser changes are state transitions, not source conversions: preserve the exact input, invalidate work performed under the previous parser, reset stale output/diagnostics, and re-run formatting under the selected parser. Never rewrite TSX into JSX or clear source merely because the selected parser rejects it.
+
+The complete formatter behavior includes the request lifecycle, parser-specific Monaco models and placeholders, automatic whitespace normalization, optional Tailwind sorting/conflict cleanup, source-preserving errors, copy/save, and history restoration. Do not change these behaviors without updating the specification, API reference, and regression tests together.

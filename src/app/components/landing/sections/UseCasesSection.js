@@ -75,10 +75,10 @@ const useCases = [
   {
     id: "design-system",
     number: "03",
-    label: "Reusable UI & design systems",
-    title: "Make shared components easier to scan.",
+    label: "Shared UI & codebases",
+    title: "Keep shared components easier to review.",
     description:
-      "Keep utility-heavy components easier to review. Apply Tailwind ordering when a consistent class sequence helps your team.",
+      "Give reusable components a predictable, readable finish before sharing them with teammates. Consistent source is easier for everyone to scan, review and maintain.",
     context: "Button.jsx",
     Icon: BlocksIcon,
     lines: [
