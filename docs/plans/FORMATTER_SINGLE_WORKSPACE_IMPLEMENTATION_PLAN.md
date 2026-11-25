@@ -1,7 +1,7 @@
-# Formatter single-workspace implementation plan
+# Formatter single-workspace implementation record
 
-**Status:** Approved plan; implementation not yet complete.  
-**Branch:** feature/admin-page  
+**Status:** Implemented on final; retained as the delivery/acceptance record.  
+**Integrated branch:** final  
 **Scope:** Remove the temporary two-mode formatter UI and make complete JSX/TSX component formatting the single primary workflow.
 
 ## 1. Objective
@@ -18,17 +18,18 @@ Target:
 
 Do not rebuild the engine or reintroduce a standalone Tailwind mode.
 
-## 2. Current code baseline
+## 2. Current implementation baseline
 
-The current branch still contains a transitional dual-mode client:
+The integrated final branch contains one complete-source component formatter:
 
-- FormatterDraftProvider.js stores mode, parser, separate Tailwind and component sort flags.
-- FormatterClient.js branches between normalizeClasses() plus /api/format-tailwind and /api/format-component.
-- The workspace renders a full-width Formatter Mode selector above the editors.
-- InputEditor receives a mode prop and changes label/placeholder by mode.
-- OutputEditor receives a mode prop and has two output renderers.
-- History records can include options.mode and component parser metadata.
-- Older records may have no mode or may be explicit tailwind.
+- FormatterDraftProvider.js stores source, parser, Tailwind-order preference, and duplicate-removal preference.
+- FormatterClient.js calls /api/format-component as the only primary formatting route. It debounces requests by 300 ms, aborts stale work, ignores late responses, and preserves source on errors.
+- JSX is the default parser. TSX is selected explicitly. Parser switching preserves the source, clears stale output/diagnostics, remounts the editor models, and formats the same source with the newly selected parser.
+- InputEditor.js supplies parser-specific JSX and TSX examples; the placeholders demonstrate multiline Tailwind classes and Motion props and are not preloaded input values.
+- OutputEditor.js exposes optional Tailwind ordering and (only while sorting is enabled) optional duplicate/conflict cleanup, along with copy and save actions.
+- /api/format-component validates the payload and runs the complete AST-based formatting pipeline.
+- /api/format-tailwind remains a legacy compatibility route and is not called by the primary tool.
+- History preserves the input/output and the selected parser/formatting options for component records.
 
 The component engine is implemented in:
 
@@ -40,7 +41,9 @@ The component engine is implemented in:
 - src/app/lib/formatter/tailwind-service.js
 - src/app/api/format-component/route.js
 
-## 3. Target user experience
+For exact behavior and API response shapes, see the component formatter specification and the API reference.
+
+## 3. Implemented user experience
 
 ### Source editor header
 
@@ -240,18 +243,18 @@ npm run build
 
 Do not weaken CI scope to make a check pass.
 
-## 13. Phase status
+## 13. Delivery status
 
-| Phase | Status |
+| Phase | Delivery state |
 |---|---|
-| Phase 0 — Re-audit current component engine | Not started |
-| Phase 1 — Simplify draft provider | Not started |
-| Phase 2 — Single component API pipeline | Not started |
-| Phase 3 — JSX/TSX source header | Not started |
-| Phase 4 — Unified formatted output | Not started |
-| Phase 5 — Grid/viewport correction | Not started |
-| Phase 6 — Legacy history compatibility | Not started |
-| Phase 7 — Brand metadata | Not started |
-| Phase 8 — Tests and regression | Not started |
+| Phase 0 — Re-audit current component engine | Completed |
+| Phase 1 — Simplify draft provider | Completed |
+| Phase 2 — Single component API pipeline | Completed |
+| Phase 3 — JSX/TSX source header | Completed |
+| Phase 4 — Unified formatted output | Completed |
+| Phase 5 — Grid/viewport correction | Completed |
+| Phase 6 — History compatibility | Implemented in the current workspace; retain legacy-record regression coverage |
+| Phase 7 — Brand metadata | Completed |
+| Phase 8 — Tests and regression coverage | Regression cases are part of the repository test suite; rerun the checks below after changes |
 
-The current branch has a working transitional dual-mode implementation and a component formatting backend. Do not mark the single-workspace refactor complete until the phases and exit gates above have been verified.
+The single-workspace formatter is implemented on final. This file is a historical implementation/acceptance record, not a list of upcoming tasks. Use the current formatter specification as the source of truth when implementation details evolve.

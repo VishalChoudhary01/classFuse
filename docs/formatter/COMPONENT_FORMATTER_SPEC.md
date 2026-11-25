@@ -2,7 +2,7 @@
 
 **Product mode:** one component formatter  
 **Parser choices:** JSX and TSX  
-**Status:** current engine exists; single-workspace UI simplification is the next planned change.
+**Status:** implemented on final; this document describes the current formatter behavior and API contract.
 
 ## 1. Product behavior
 
@@ -28,21 +28,25 @@ It is not a standalone JavaScript optimizer, refactoring tool, unused-import rem
 - Configure the JavaScript and TypeScript language services with the React JSX emit mode.
 - Pasted source is not a full project workspace. Keep Monaco syntax diagnostics enabled, but disable semantic project diagnostics that produce false missing-module or missing-React-type errors without the user's dependency declarations and `tsconfig`.
 - The server-side Babel parser remains authoritative. JSX selection accepts JavaScript + JSX; TSX selection accepts TypeScript + JSX. Never silently switch parser modes.
-- When source parses as TSX but JSX is selected, explain that the user should select TSX rather than showing only a generic parse failure.
+- When source parses as TSX but JSX is selected, the API returns HTTP 422 with a parser-specific instruction to select TSX. The client keeps the original source.
+- On a parser switch, preserve the source text and formatting options; abort/invalidate the previous request; clear previous output, counts, and error; change the parser; and automatically format the same source with the new parser. Both source and output editor instances are keyed by parser so Monaco uses a fresh .jsx or .tsx model.
+- If the selected parser still rejects the source, show the parse error and leave the input untouched. A parser switch is never a source conversion or destructive cleanup.
+- The desktop editor uses Monaco with JavaScript for .jsx and TypeScript for .tsx. On narrow/mobile screens the editor uses the accessible textarea fallback while keeping the selected parser and placeholder.
 
 ## 3. Core pipeline
 
 ~~~text
 Full source
-  -> request validation
-  -> Babel parse (jsx / tsx)
+  -> validate request shape, parser, option types, and size
+  -> Babel parse (JSX or TSX)
   -> inspect JSX class / className attributes
-  -> compact safe static class/template segments
-  -> optional Tailwind ordering and twMerge
-  -> Prettier (Babel / Babel TypeScript parser)
-  -> safe import declaration compaction
-  -> parse final source
-  -> return complete output, count, removed count, diagnostics
+  -> always compact safe static string/template whitespace
+  -> optionally resolve conflicting utilities with twMerge, then Tailwind-sort each static segment
+  -> Prettier with explicitly registered Babel parser and Estree printer plugins
+  -> compact safe class values again if Prettier reflowed a template literal
+  -> compact only safe import declarations
+  -> parse final output again
+  -> return complete output, class count, removed count, and change diagnostics
 ~~~
 
 Implementation files:
@@ -55,7 +59,9 @@ Implementation files:
 - src/app/lib/formatter/tailwind-service.js
 - src/app/api/format-component/route.js
 
-The current package includes Prettier and @babel/parser. Use the existing server-side formatter modules rather than adding another parser/printer without a demonstrated gap.
+The current package includes Prettier and @babel/parser. The formatter explicitly registers prettier/plugins/babel and prettier/plugins/estree when calling Prettier; do not remove these explicit plugin inputs without verifying the serverless deployment.
+
+The Tailwind v4 sorter reads src/app/globals.css. next.config.mjs must keep that stylesheet traced into /api/format-component through outputFileTracingIncludes. The formatter route runs on the Node.js runtime.
 
 ## 4. Formatting rules
 
@@ -165,14 +171,15 @@ Helper-aware cn/clsx extraction is not part of the MVP.
 
 Tailwind processing is part of the component pipeline, not a separate workspace.
 
-- Whitespace compaction is always part of formatting.
-- Tailwind order is optional.
-- Conflicting utility removal is optional and enabled only while sorting is enabled.
-- Sorting uses the existing Prettier Tailwind sorter with src/app/globals.css as the Tailwind v4 stylesheet.
-- Duplicate/conflict cleanup uses tailwind-merge.
-- Merge conflicts are resolved in source order before sorting so original last-wins behavior is preserved.
-- Each static template quasi is processed independently.
-- No class conflict is inferred across an interpolation boundary.
+- Safe static whitespace compaction is always part of formatting, even when Tailwind ordering is disabled.
+- The Tailwind order control is optional. Enabling it causes the full component to be formatted again with recommended Tailwind ordering applied to supported static class segments.
+- The Remove duplicates control appears only while Tailwind order is enabled. It is optional and uses tailwind-merge to remove duplicate/conflicting utilities while preserving the effective last-wins source-order result.
+- Turning Tailwind order off also turns duplicate removal off. Both preferences are sent with the same component-format request.
+- Sorting uses prettier-plugin-tailwindcss/sorter configured with src/app/globals.css as the Tailwind v4 stylesheet.
+- With duplicate removal enabled, each static segment is passed through twMerge before Tailwind sorting.
+- Each static template quasi is processed independently. No class conflict is inferred across a dynamic interpolation boundary.
+- Dynamic class expressions, variables, conditional expressions, and helper calls such as cn() or clsx() are preserved in this MVP rather than evaluated or rewritten.
+- If lazy sorter initialization fails, the rejected initialization promise is cleared so a later request can retry.
 
 The old /api/format-tailwind endpoint remains in the repository as a legacy compatibility endpoint until an explicit deprecation decision is made. It is not a separate formatter mode in the target UI.
 
@@ -217,6 +224,10 @@ Request:
 - Source maximum: 160,000 characters.
 - Request body maximum: 512 KiB.
 - User source is never executed.
+- The route is public; a signed-in user is not required to format source.
+- An empty/whitespace-only code value returns a successful empty result and zero counts.
+- Responses use Cache-Control: no-store.
+- The primary tool client sends the current selected parser and Tailwind options automatically after source or option changes; the client debounces for 300 ms.
 
 Success:
 
@@ -239,34 +250,35 @@ Success:
 }
 ~~~
 
-Error codes include:
+Error behavior:
 
-- INVALID_REQUEST
-- SOURCE_TOO_LARGE
-- UNSUPPORTED_PARSER
-- INVALID_COMPONENT_SYNTAX
-- COMPONENT_FORMAT_FAILED
+| HTTP | Code | Meaning / client behavior |
+|---|---|---|
+| 400 | INVALID_REQUEST | Invalid JSON, missing/non-string code, or a non-boolean option |
+| 400 | UNSUPPORTED_PARSER | Parser is not jsx or tsx |
+| 413 | SOURCE_TOO_LARGE | Source exceeds 160,000 characters or request body exceeds 512 KiB |
+| 422 | INVALID_COMPONENT_SYNTAX | Babel rejected the source for the selected parser; line and column are included when available |
+| 500 | COMPONENT_FORMAT_FAILED | Unexpected parser/normalizer/sorter/Prettier failure |
 
-Parse errors return line/column when available. Failed requests do not return partially transformed source.
+When JSX is selected but the source parses as TSX, the route retries parsing only to identify the likely mismatch and returns a specific instruction to switch to TSX. It does not silently switch parsers. The client preserves the source, and selecting TSX automatically retries formatting with the same source.
+
+Failed requests do not return partially transformed source. The client clears the formatted result and diagnostics for the failed attempt but does not clear or rewrite the source.
 
 ## 8. Frontend state contract
 
-Target single-workspace state:
+Current single-workspace state and request lifecycle:
 
-- source input
-- parser (jsx / tsx)
-- sortEnabled
-- removeDuplicates
-- formatted output
-- classCount
-- removedCount
-- formatting status/error
-- copy feedback
-- history save status/quota
+- The draft provider retains source input, selected parser, Tailwind-order preference, and duplicate-removal preference.
+- The formatter client owns formatted output, class count, removed count, formatting state/error, copy feedback, toast feedback, and history save/quota state.
+- Any source, parser, or Tailwind-option change triggers the component formatting effect. The client waits 300 ms before issuing POST /api/format-component.
+- Starting a new request clears the previous output and request-specific counts/error so the UI cannot present stale output as current.
+- Each request has an AbortController and monotonically increasing request identifier. Cleanup aborts the previous request; success, failure, and completion handlers update the UI only if their request is still current.
+- Parser switching additionally invalidates the active request immediately, clears stale output/counts/error and pending action feedback, retains source and Tailwind preferences, changes parser, and lets the normal effect issue a new request.
+- The source and output CodeEditor components use key={parser} so the editor model is remounted for the selected JSX/TSX language.
+- When source is cleared, the empty-input effect aborts active work and clears output, class count, removed count, error, and formatting state.
+- Do not couple formatting to authentication or database availability. Formatting remains available to guests; history Save is protected.
 
-Remove the mode selector and old plain Tailwind normalizer/sorting pipeline from the primary formatter client when the single-workspace implementation phase is complete.
-
-Do not couple formatting to authentication or database availability. Formatting remains available to guests; Save is protected.
+The primary /tool workspace must call only /api/format-component. The separate /api/format-tailwind route is legacy compatibility behavior, not an alternate mode in the current tool UI.
 
 ## 9. History compatibility
 
@@ -321,19 +333,19 @@ No eval, Function, dynamic import, source execution, or runtime rendering of pas
 
 Current component formatter tests are colocated under src/app/lib/formatter and src/app/api/format-component. Full regression commands are npm test, npx biome check src, and npm run build.
 
-## 12. Agreed workspace UX target
+## 12. Implemented workspace behavior
 
 - No Tailwind/Component mode switch.
-- JSX and TSX selector appears in the source editor header.
+- The compact JSX/TSX selector drives both editor models and the parser passed to the API.
 - No large, full-width formatter-mode toolbar.
 - Source and output editors use the available desktop height in two columns.
 - Mobile/tablet stacks source then output.
 - Grid rows must be explicit so the parser/editor header does not expand into an empty viewport-height area.
 - Output preserves source line breaks and indentation.
-- Keep Tailwind-aware sort, duplicate removal, copy, save, clear, loading, and error interactions.
+- Keep automatic formatting, Tailwind-aware sort, duplicate removal, copy, save, clear, loading, error, and parser-mismatch interactions.
 
 
-## 13. Compact formatter workspace and clear interaction
+## 13. Compact formatter workspace and clear interaction (implemented)
 
 - The formatter workspace must not repeat a large page title or explanatory subtitle above the editing surface. Keep only the compact animated formatter icon at the left and the JSX/TSX parser selector aligned to the top-right.
 - Keep the top control rail compact (about 40px) and let source/output editors consume the remaining desktop viewport height. Remove redundant outer vertical padding; retain a comfortable small gap between editor panels.
@@ -343,7 +355,7 @@ Current component formatter tests are colocated under src/app/lib/formatter and 
 - Keep the animated formatter icon, parser control, editor panel headers, output processing/actions and existing footer behavior. Do not change formatting requests, parser selection, ordering, duplicate removal, save/copy, history, or toast behavior while refining the workspace layout.
 
 
-### 13.1 Code-surface clear hint
+### 13.1 Code-surface clear hint (implemented)
 
 - The “Double-click source to clear” instruction sits as an absolute, top-layer cue inside the upper-left of the component source code surface, not beside the header Clear button.
 - Reserve the same small vertical inset in Monaco and mobile textarea while the cue is visible, so it never obscures the first source line.
