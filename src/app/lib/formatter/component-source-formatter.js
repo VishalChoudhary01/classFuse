@@ -1,5 +1,4 @@
 import * as prettier from "prettier";
-import * as babelPlugin from "prettier/plugins/babel";
 import { normalizeStaticClassWhitespace } from "./component-class-normalizer.js";
 import {
   countComponentClassUtilities,
@@ -207,7 +206,6 @@ export async function formatComponentSource(
   const formatted = await prettier.format(staticFormatting.output, {
     ...COMPONENT_FORMAT_OPTIONS,
     parser: prettierParser,
-    plugins: [babelPlugin],
   });
 
   // Prettier can reflow long template-literal class values after the initial
