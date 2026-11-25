@@ -1,7 +1,7 @@
 # ClassFuse — Landing Page Source of Truth
 
 **Status:** Approved product, content, experience and motion blueprint  
-**Working branch:** \`feature/landing-page\`  
+**Working branch:** `feature/main-landing-responsive-system` (based on `main`)
 **Product name:** ClassFuse  
 **Scope:** Public homepage, its sections, copy, visual system, interaction and motion engineering  
 **Last updated:** 24 November 2026
@@ -149,13 +149,13 @@ The homepage should move through a clear decision journey:
 | 02 | \`component-demo\` | Watch a component transform | What changes in my source? |
 | 03 | \`workflow\` | A clear four-step workflow | How do I use it? |
 | 04 | \`capabilities\` | Built for real component source | Which capabilities matter? |
-| 05 | \`use-cases\` | Fits the way frontend work happens | When is it useful? |
-| 06 | \`preservation\` | Format the source. Keep the behavior. | What stays untouched? |
-| 07 | \`testimonials\` | Developer feedback | What do real users say? |
-| 08 | \`faq\` | Practical questions | Are my concerns covered? |
-| 09 | \`final-cta\` | Put the component through ClassFuse | What should I do next? |
-| 10 | \`footer\` | Product and supporting links | Where can I go next? |
-
+| 05 | `use-cases` | Fits the way frontend work happens | When is it useful? |
+| 06 | `tailwind-syntax` | Tailwind stays Tailwind | Which syntax patterns remain intact? |
+| 07 | `preservation` | Format the source. Keep the behavior. | What stays untouched? |
+| 08 | `testimonials` | Developer feedback | What do real users say? |
+| 09 | `faq` | Practical questions | Are my concerns covered? |
+| 10 | `final-cta` | Put the component through ClassFuse | What should I do next? |
+| 11 | `footer` | Product and supporting links | Where can I go next? |
 Testimonials are conditional: render this section only when the public API returns approved, consented testimonials. Do not show placeholder quotes, fabricated people or empty testimonial cards.
 
 ### 3.2 Navigation and CTA contract
@@ -1428,7 +1428,7 @@ Do not keyword-stuff the visible page. Metadata must match the actual supported 
 | \`ScrollTransformation.js\` | Replaced in the homepage by \`ComponentDemo.js\`; retain the old source temporarily for safe migration, then remove after regression verification |
 | \`AICodingWorkflow.js\` | Reframe as one use case, not the core product definition |
 | \`BentoFeatures.js\` | Rebuild as the capability grid using the six defined capabilities |
-| \`TailwindSyntax.js\` | Remove redundant long standalone Tailwind-only marketing section; incorporate syntax support into the demo, capabilities and FAQ |
+| `TailwindSyntax.js` | Keep the live syntax lab as a distinct section after Use Cases; use the shared responsive shell, and describe duplicate/conflict cleanup as opt-in with Tailwind ordering |
 | \`TestimonialsSection.js\` | Keep the live approved/consented data behavior; refresh heading and visual treatment |
 | \`FinalCTA.js\` | Replace oversized repeated workflow copy with the focused final CTA defined above |
 | \`FAQ.js\` | Replace legacy class-only answers with the whole-component FAQ defined above |
