@@ -825,7 +825,10 @@ Implemented in `src/app/components/landing/sections/TailwindSyntax.js`.
 - Use `@animateicons/react` semantic Lucide icons with `useIconHover` on the category controls. Trigger the icon animation on interaction and let it settle; do not add automatic icon loops.
 - Respect `useReducedMotion` for entrances, category transitions, button feedback and the active indicator.
 - Keep native buttons, `aria-pressed`, visible keyboard focus and a labelled example region. Category changes must work with keyboard and pointer.
-- Keep the mobile layout compact: two category columns on narrow screens, three on medium screens and five on wide screens; the example content stacks below the category controls.
+- On mobile, the category rail scrolls horizontally rather than wrapping into a second row. Each tab is a fixed-width snap point with touch-friendly horizontal overflow; hide the visual scrollbar without disabling native touch/trackpad scrolling.
+- Whenever the active category changes, calculate the active button's position relative to the tab rail and smoothly center it within the visible rail. Clamp the target scroll position to the rail's scrollable range, and use immediate scrolling when reduced motion is enabled.
+- Keep the mobile horizontal rail behavior below the `sm` breakpoint only. Preserve the existing three-column `sm` grid and five-column `lg` desktop grid.
+- Keep category navigation breakpoint-specific: on mobile (below 640px), use a single horizontal, touch-scrollable tab rail with fixed-width snap-centered controls and a hidden scrollbar; on small/tablet screens use a three-column grid; on wide desktop use five columns. The example content stacks below the category controls.
 - Do not use Matter.js here. There is no physical object, drag interaction or spatial relationship that benefits from a physics simulation; it would add complexity and runtime work without improving syntax comprehension.
 
 **Product accuracy**
@@ -1752,3 +1755,12 @@ Update this document only when a deliberate product/content decision changes.
 - Treat the current `Navbar.js`, `Logo.js` and `BrandInfo.js` implementations as the source for the global navigation and shared brand lockup. The footer uses the same `Logo` and `BrandInfo` components rather than separate hard-coded logo/tagline markup.
 - `BrandInfo` supports `variant="inverse"`. This preserves the exact ClassFuse wordmark, JSX / TSX badge and “Complete components. Intact behavior.” tagline while switching to high-contrast colors for the dark footer. Default Navbar colors remain unchanged.
 - Navbar and Footer are both documented from implemented behavior, not the older design blueprint. Keep their actual routes, breakpoints, scroll behavior, menu interaction, brand treatment and footer physics lifecycle synchronized with this file.
+
+
+### Tailwind syntax mobile tab rail — 25 November 2026
+
+- `TailwindSyntax.js` uses a single horizontal, touch-scrollable category row below the `sm` breakpoint. The five existing categories remain in their current order and retain their current labels, icons, content, copy action and active-state behavior.
+- Mobile buttons use fixed width and center snap alignment to make horizontal swiping predictable. Hide only the scrollbar decoration; retain native horizontal scrolling for touch and trackpads.
+- On category change, center the selected button in the visible rail using the button and rail bounding rectangles plus the current scroll offset. Clamp the scroll target to the actual scrollable range so first and last tabs remain reachable without overscrolling.
+- Use smooth scrolling when motion is allowed and immediate scrolling under reduced-motion preference.
+- Tablet continues to use the three-column grid and large desktop continues to use the five-column grid. Do not alter the category content panel, clipboard behavior or formatter API.
