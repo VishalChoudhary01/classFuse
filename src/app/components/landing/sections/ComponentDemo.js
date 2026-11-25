@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useIconHover } from "@animateicons/react";
 import {
   ArrowRightIcon,
+  CheckIcon,
   CopyIcon,
   FileCodeIcon,
 } from "@animateicons/react/lucide";
@@ -103,25 +104,71 @@ function CodePaneHeader({ label, fileName, trailing }) {
   );
 }
 
-function OptionToggle({ checked, onChange, children, disabled = false }) {
+function OptionToggle({
+  checked,
+  onChange,
+  children,
+  disabled = false,
+}) {
   return (
-    <label
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label={children}
+      disabled={disabled}
+      onClick={() => onChange(!checked)}
       className={
-        "inline-flex items-center gap-2 text-[11px] font-medium transition-opacity " +
+        "group inline-flex min-h-9 items-center gap-2.5 rounded-[8px] text-left text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/70 dark:focus-visible:ring-brand-lime/70 " +
         (disabled
           ? "cursor-not-allowed opacity-40"
-          : "cursor-pointer text-foreground-muted dark:text-dark-foreground-muted")
+          : "text-foreground-muted hover:text-foreground dark:text-dark-foreground-muted dark:hover:text-dark-foreground")
       }
     >
-      <input
-        type="checkbox"
-        checked={checked}
-        onChange={(event) => onChange(event.target.checked)}
-        disabled={disabled}
-        className="size-3.5 accent-brand-green"
+      <span
+        className={
+          "relative inline-flex h-[19px] w-[34px] shrink-0 items-center rounded-full border p-[2px] transition-colors duration-200 " +
+          (checked
+            ? "border-brand-green bg-brand-green dark:border-brand-lime dark:bg-brand-lime"
+            : "border-border bg-surface-subtle dark:border-dark-border dark:bg-dark-surface-subtle")
+        }
+      >
+        <motion.span
+          aria-hidden="true"
+          animate={{ x: checked ? 15 : 0 }}
+          transition={{ type: "spring", stiffness: 520, damping: 34 }}
+          className={
+            "size-[13px] rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.18)] " +
+            (checked ? "dark:bg-dark-background" : "bg-foreground-subtle dark:bg-dark-foreground-subtle")
+          }
+        />
+      </span>
+      <span className="whitespace-nowrap">{children}</span>
+    </button>
+  );
+}
+
+function FeatureStatus({ active, children }) {
+  const icon = useIconHover();
+
+  return (
+    <span
+      className={
+        "inline-flex min-h-7 items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[9px] transition-colors " +
+        (active
+          ? "border-brand-green/25 bg-brand-green/[0.07] text-foreground dark:border-brand-lime/25 dark:bg-brand-lime/[0.07] dark:text-dark-foreground"
+          : "border-border/70 bg-surface-subtle/70 text-foreground-subtle dark:border-dark-border/70 dark:bg-dark-surface-subtle/70 dark:text-dark-foreground-subtle")
+      }
+    >
+      <CheckIcon
+        ref={icon.ref}
+        size={12}
+        duration={0.65}
+        aria-hidden="true"
+        className={active ? "text-brand-text-green dark:text-brand-lime" : "opacity-45"}
       />
-      <span>{children}</span>
-    </label>
+      {children}
+    </span>
   );
 }
 
@@ -402,12 +449,14 @@ export default function ComponentDemo() {
           </div>
         </div>
 
-        <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[9px] leading-5 text-foreground-subtle dark:text-dark-foreground-subtle">
-          <span>Whitespace normalization is always on</span>
-          <span className="hidden text-border dark:text-dark-border sm:inline">/</span>
-          <span>Tailwind ordering is optional</span>
-          <span className="hidden text-border dark:text-dark-border sm:inline">/</span>
-          <span>Duplicate cleanup requires ordering</span>
+        <div className="mb-4 flex flex-wrap items-center gap-2">
+          <FeatureStatus active>Whitespace normalized</FeatureStatus>
+          <FeatureStatus active={sortEnabled}>
+            Tailwind order {sortEnabled ? "enabled" : "optional"}
+          </FeatureStatus>
+          <FeatureStatus active={removeDuplicates}>
+            Conflict cleanup {removeDuplicates ? "enabled" : "optional"}
+          </FeatureStatus>
         </div>
 
         <div className="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1fr)_34px_minmax(0,1fr)] xl:items-stretch">
@@ -430,7 +479,7 @@ export default function ComponentDemo() {
               autoCorrect="off"
               value={source}
               onChange={handleSourceChange}
-              className="classfuse-scrollbar block min-h-[320px] w-full resize-y bg-transparent px-3.5 py-4 font-mono text-[10px] leading-[1.85] text-editor-text outline-none selection:bg-brand-lime/20 placeholder:text-editor-text-muted focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-brand-green dark:text-dark-editor-text sm:min-h-[420px] sm:px-4 sm:text-[11px]"
+              className="classfuse-scrollbar block min-h-[300px] w-full resize-y bg-transparent px-3 py-3.5 font-mono text-[10px] leading-[1.8] text-editor-text outline-none selection:bg-brand-lime/20 placeholder:text-editor-text-muted focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-brand-green dark:text-dark-editor-text sm:min-h-[420px] sm:px-4 sm:py-4 sm:text-[11px]"
             />
           </div>
 
@@ -468,7 +517,7 @@ export default function ComponentDemo() {
             />
 
             <div
-              className="classfuse-scrollbar min-h-[390px] max-h-[560px] overflow-auto px-3.5 py-4 sm:min-h-[450px] sm:px-4"
+              className="classfuse-scrollbar min-h-[340px] max-h-[560px] overflow-auto px-3 py-3.5 sm:min-h-[450px] sm:px-4 sm:py-4"
               aria-live="polite"
               aria-busy={formatStatus === "formatting"}
             >
