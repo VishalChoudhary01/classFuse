@@ -1819,9 +1819,9 @@ Update this document only when a deliberate product/content decision changes.
 - The Hero's “See the transformation” down arrow is explicitly rendered at 14px so its vertical silhouette has a similar perceived footprint to the primary “Format a component” arrow at 16px. Match optical size, not only numeric SVG dimensions; do not rely on the SVG component's default 24px size or font-size alone to scale it.
 - `CTALinkButton` accepts an optional `iconSize` prop for callers that need a deliberate icon scale. When omitted, existing call sites retain their prior icon sizing; do not globally resize shared CTA icons.
 
-### Final CTA container width refinement — 25 November 2026
+### Final CTA typography and width refinement — 25 November 2026
 
-- Keep the Final CTA heading on the shared `landing-heading` typography so its scale, weight and tracking match the other landing-page section headings. Do not introduce a separate oversized display treatment.
-- Constrain the complete CTA surface to a centered `960px` maximum width inside the standard landing container. It remains fluid and full-width on narrow screens; do not stretch the panel across the full desktop content width.
-- Constrain the headline to a `480px` measure and its supporting sentence to `440px`. Preserve the existing heading/copy hierarchy and their grouped layout, with the CTA in its own action column at medium and larger widths.
-- Do not change the section copy, CTA behavior, interaction, entrance motion, theme treatment or shared landing container system as part of this width refinement.
+- Match the two-tone headline treatment used by other landing sections: “Your next component,” on the primary foreground line, followed by “easier to read.” on a muted second line. Keep both lines in the shared `landing-heading` style; the second line is a color treatment, not a smaller subtitle.
+- Center the CTA surface inside the standard landing container with a fluid width and a `1120px` maximum. Avoid the previous `960px` cap, which made the panel feel too narrow beside the other section compositions.
+- Keep the heading measure generous (up to `640px`) and the supporting copy at `440px`, while preserving the grouped text column and separate 190px CTA action column at medium and larger widths.
+- Preserve the existing section copy, CTA behavior, interaction, entrance motion, theme treatment and standard outer landing-container gutters.
