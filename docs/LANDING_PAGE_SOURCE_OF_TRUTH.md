@@ -1547,3 +1547,11 @@ Update this document only when a deliberate product/content decision changes.
 10. Existing app, auth, formatter and admin functionality is preserved.
 11. Performance must be measured. A visually rich implementation that makes the page lag is not acceptable.
 12. This file is the one landing-page source of truth; do not create parallel overlapping landing-page plans or copy documents.
+
+
+### Workflow hover progress regression fix — 25 November 2026
+
+- Keep the active connector progress reactive to the hovered, focused or selected step. Drive the spring MotionValue with the current progress value whenever the active index changes; do not initialize a spring once and leave it disconnected from later hover state.
+- Preserve the brand accent across both themes: use the light-theme brand green and the dark-theme lime token for the active timeline trace and completed vertical segments.
+- Mobile and tablet keep the vertical progress segments aligned to the marker centers; desktop keeps the horizontal spring-smoothed trace. No card background fill is introduced.
+- Keep Animate Icons hover behavior on the step interaction; icons must animate on hover and settle when the pointer leaves. Respect reduced-motion preferences.

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   motion,
   useReducedMotion,
@@ -97,7 +97,7 @@ function WorkflowStep({
               duration: reduceMotion ? 0 : 0.36,
               ease: EASE,
             }}
-            className="absolute inset-0 origin-top bg-brand-lime/75"
+            className="absolute inset-0 origin-top bg-brand-text-green dark:bg-brand-lime"
           />
         </span>
       )}
@@ -207,11 +207,15 @@ export default function WorkflowSection() {
   const activeIndex = hoveredIndex ?? focusedIndex ?? selectedIndex ?? null;
   const progress =
     activeIndex === null ? 0 : activeIndex / (steps.length - 1);
-  const springProgress = useSpring(progress, {
+  const springProgress = useSpring(0, {
     stiffness: 180,
     damping: 30,
     mass: 0.35,
   });
+
+  useEffect(() => {
+    springProgress.set(progress);
+  }, [progress, springProgress]);
 
   return (
     <section
@@ -279,7 +283,7 @@ export default function WorkflowSection() {
             />
             <motion.span
               style={{ scaleX: reduceMotion ? progress : springProgress }}
-              className="absolute inset-0 origin-left bg-brand-lime/75"
+              className="absolute inset-0 origin-left bg-brand-text-green dark:bg-brand-lime"
             />
           </div>
 
