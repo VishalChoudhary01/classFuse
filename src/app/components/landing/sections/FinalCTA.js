@@ -132,7 +132,7 @@ export default function FinalCTA() {
           initial={reduceMotion ? false : "hidden"}
           whileInView="visible"
           viewport={{ once: true, amount: 0.35 }}
-          className="relative isolate overflow-hidden rounded-[12px] border border-border/80 bg-surface/80 shadow-[0_18px_60px_-42px_rgba(0,0,0,0.28)] dark:border-dark-border dark:bg-dark-surface/75 dark:shadow-[0_18px_64px_-38px_rgba(0,0,0,0.72)]"
+          className="relative mx-auto w-full max-w-[960px] isolate overflow-hidden rounded-[12px] border border-border/80 bg-surface/80 shadow-[0_18px_60px_-42px_rgba(0,0,0,0.28)] dark:border-dark-border dark:bg-dark-surface/75 dark:shadow-[0_18px_64px_-38px_rgba(0,0,0,0.72)]"
         >
           <motion.span
             aria-hidden="true"
@@ -161,7 +161,7 @@ export default function FinalCTA() {
                 id="final-cta-heading"
                 custom={reduceMotion}
                 variants={itemVariants}
-                className="landing-heading mt-5 max-w-[540px] text-foreground dark:text-dark-foreground"
+                className="landing-heading mt-5 max-w-[480px] text-foreground dark:text-dark-foreground"
               >
                 Your next component, easier to read.
               </motion.h2>
@@ -169,7 +169,7 @@ export default function FinalCTA() {
               <motion.p
                 custom={reduceMotion}
                 variants={itemVariants}
-                className="landing-copy mt-3 max-w-[500px] text-foreground-muted dark:text-dark-foreground-muted"
+                className="landing-copy mt-3 max-w-[440px] text-foreground-muted dark:text-dark-foreground-muted"
               >
                 Format a complete JSX or TSX component while keeping its logic,
                 props and dynamic expressions intact.
