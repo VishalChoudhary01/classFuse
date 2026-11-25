@@ -1105,6 +1105,7 @@ Supporting access note:
 - Keep the homepage main content above it at `z-10`. As the user scrolls through the transparent reveal space at the bottom, the fixed footer is exposed progressively. This scroll-reveal composition is intentional and must not be replaced with a normal-flow footer.
 - Keep the footer's original layered composition, ambient grid and low-opacity green atmosphere.
 - Keep the animated thread/line motif, central parser pulse and output-line reveal. These should remain understated and should not compete with the footer content.
+- Keep the tiny footer status indicator as one static dot. Do not use an absolutely positioned nested `animate-ping` layer there; the static marker avoids a client-mutated inline style on the element reported in the footer hydration warning.
 - Keep the server render and first client render deterministic: apply the browser's `prefers-reduced-motion` preference only after mount to prevent Motion props from diverging during hydration. Once mounted, render the same footer and reveal geometry but stop continuous opacity/scale loops and avoid animated hover movement.
 
 ### Brand statement
