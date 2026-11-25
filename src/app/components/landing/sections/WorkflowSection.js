@@ -32,7 +32,7 @@ const steps = [
     number: "03",
     title: "Format the component",
     description:
-      "Format the full JSX/TSX source. Optional Tailwind ordering and duplicate/conflict cleanup apply only to supported static class values.",
+      "Format the full JSX/TSX source. Optional Tailwind ordering and duplicate/conflict cleanup apply only to supported static class and className values.",
     Icon: SlidersHorizontalIcon,
   },
   {
