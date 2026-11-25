@@ -63,6 +63,27 @@ function WorkflowStep({
   const isComplete = activeIndex !== null && index < activeIndex;
   const descriptionId = `workflow-step-${step.number}-description`;
 
+  useEffect(() => {
+    const icon = ref.current;
+
+    if (!icon) return undefined;
+
+    if (!isActive || reduceMotion) {
+      icon.stopAnimation();
+      return undefined;
+    }
+
+    icon.startAnimation();
+    const animationLoop = window.setInterval(() => {
+      icon.startAnimation();
+    }, 1600);
+
+    return () => {
+      window.clearInterval(animationLoop);
+      icon.stopAnimation();
+    };
+  }, [isActive, reduceMotion, ref]);
+
   return (
     <motion.button
       type="button"
@@ -156,10 +177,10 @@ function WorkflowStep({
                 : { type: "spring", stiffness: 340, damping: 24, mass: 0.35 }
             }
             className={
-              "relative mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-[7px] text-foreground-muted transition-colors duration-200 dark:text-dark-foreground-muted " +
-              (isActive || isComplete
-                ? "text-brand-text-green dark:text-brand-lime"
-                : "group-hover:text-brand-text-green dark:group-hover:text-brand-lime")
+              "relative mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-[7px] transition-colors duration-200 " +
+              (isActive
+                ? "text-brand-text-green dark:text-brand-lime [--workflow-icon-color:var(--brand-text-green)] dark:[--workflow-icon-color:var(--brand-lime)]"
+                : "text-foreground group-hover:text-brand-text-green dark:text-dark-foreground dark:group-hover:text-brand-lime [--workflow-icon-color:var(--foreground)] dark:[--workflow-icon-color:var(--dark-foreground)] group-hover:[--workflow-icon-color:var(--brand-text-green)] dark:group-hover:[--workflow-icon-color:var(--brand-lime)]")
             }
           >
             <Icon
@@ -167,13 +188,8 @@ function WorkflowStep({
               size={18}
               duration={0.78}
               aria-hidden="true"
-              className={
-                "relative z-10 transition-colors duration-200 " +
-                (isActive
-                  ? "text-brand-text-green dark:text-brand-lime"
-                  : "text-foreground group-hover:text-brand-text-green dark:text-dark-foreground dark:group-hover:text-brand-lime")
-              }
-              color="currentColor"
+              className="relative z-10"
+              color="var(--workflow-icon-color)"
             />
           </motion.span>
 
