@@ -131,24 +131,24 @@ export default function PreservationSection() {
     <section
       id="preservation"
       aria-labelledby="preservation-heading"
-      className="relative isolate overflow-hidden border-t border-border bg-background py-16 dark:border-dark-border dark:bg-dark-background sm:py-20 lg:py-24"
+      className="landing-section relative isolate overflow-hidden border-t border-border bg-background dark:border-dark-border dark:bg-dark-background"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-48 top-[8%] size-[520px] rounded-full bg-brand-lime/[0.03] blur-[170px] dark:bg-brand-lime/[0.02]"
       />
 
-      <div className="relative mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-10 xl:px-14 2xl:px-16">
+      <div className="landing-container relative">
         <div className="mb-10 grid grid-cols-1 gap-6 lg:mb-14 lg:grid-cols-[0.82fr_1.18fr] lg:items-end lg:gap-16">
           <div className="max-w-[650px]">
-            <SectionTitle titleNum="06" title="Source preservation" />
+            <SectionTitle titleNum="07" title="Source preservation" />
             <motion.h2
               id="preservation-heading"
               initial={reduceMotion ? false : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.45 }}
               transition={{ duration: reduceMotion ? 0 : 0.58, ease: EASE }}
-              className="mt-6 text-balance text-[clamp(2.15rem,3.8vw,3.65rem)] font-semibold leading-[1.01] tracking-[-0.055em] text-foreground dark:text-dark-foreground"
+              className="landing-heading mt-6 text-foreground dark:text-dark-foreground"
             >
               Cleaner formatting.
               <span className="block text-foreground-muted dark:text-dark-foreground-muted">
@@ -166,7 +166,7 @@ export default function PreservationSection() {
               delay: reduceMotion ? 0 : 0.08,
               ease: EASE,
             }}
-            className="max-w-[620px] pb-1 text-[13px] leading-[1.9] text-foreground-muted dark:text-dark-foreground-muted sm:text-[14px]"
+            className="landing-copy max-w-[620px] pb-1 text-foreground-muted dark:text-dark-foreground-muted"
           >
             ClassFuse is a formatter, not a code generator. It improves source
             layout and applies the selected Tailwind-aware class processing

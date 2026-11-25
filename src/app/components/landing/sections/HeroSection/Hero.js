@@ -79,7 +79,7 @@ function HeroFormatButton() {
       transition={{ duration: 0.2, ease: "easeOut" }}
       className={`
         ${CTA_BUTTON_BASE_CLASSES}
-        h-11 px-5 text-[12px] sm:min-w-[178px]
+        landing-cta w-full sm:w-[190px] sm:min-w-[190px]
         ${CTA_BUTTON_PRIMARY_CLASSES}
         disabled:cursor-not-allowed disabled:opacity-70
       `}
@@ -105,7 +105,7 @@ export default function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-background via-background/65 to-transparent dark:from-dark-background dark:via-dark-background/65" />
       </div>
 
-      <div className="relative mx-auto w-full max-w-[1600px] px-5 pb-5 pt-8 sm:px-8 sm:pb-6 sm:pt-10 lg:px-10 lg:py-9 xl:px-14 2xl:px-16">
+      <div className="landing-container relative pb-5 pt-8 sm:pb-6 sm:pt-10 lg:py-9">
         <div className="relative flex w-full flex-col lg:min-h-[min(610px,calc(100svh-6rem))] lg:justify-center">
           <div className="pointer-events-none absolute inset-y-0 -right-[8%] z-0 hidden w-[80%] lg:block xl:-right-[10%] xl:w-[82%]">
             <HeroParserVisual
@@ -163,7 +163,7 @@ export default function Hero() {
                 variant="outline"
                 icon={ArrowDownIcon}
                 iconHover="down"
-                className="h-11 px-5 text-[12px] sm:min-w-[168px]"
+                className="landing-cta w-full sm:w-[190px] sm:min-w-[190px]"
               >
                 See the transformation
               </CTALinkButton>

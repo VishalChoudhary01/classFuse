@@ -67,7 +67,7 @@ function ProofPoint({ point, index, reduceMotion }) {
         delay: reduceMotion ? 0 : index * 0.085,
         ease: EASE,
       }}
-      className="group relative isolate flex min-w-0 flex-col overflow-hidden rounded-[12px] border-b border-border px-4 py-5 transition-colors duration-300 hover:bg-surface-subtle/40 dark:border-dark-border dark:hover:bg-dark-surface-subtle/35 sm:min-h-[205px] sm:px-5 sm:py-6 sm:odd:border-r sm:even:border-r-0 xl:min-h-[220px] xl:border-b-0 xl:border-r xl:px-5 xl:py-5 xl:last:border-r-0"
+      className="group relative isolate flex min-w-0 flex-col overflow-hidden rounded-[12px] border border-border/80 px-4 py-5 transition-colors duration-300 hover:bg-surface-subtle/40 dark:border-dark-border dark:hover:bg-dark-surface-subtle/35 sm:min-h-[205px] sm:px-5 sm:py-6 xl:min-h-[220px] xl:px-5 xl:py-5"
     >
       <div
         aria-hidden="true"
@@ -117,7 +117,7 @@ export default function ProductProof() {
     <section
       id="product-proof"
       aria-labelledby="product-proof-heading"
-      className="relative isolate overflow-hidden border-y border-border bg-background py-14 dark:border-dark-border dark:bg-dark-background sm:py-16 lg:py-[4.5rem]"
+      className="landing-section--compact relative isolate overflow-hidden border-y border-border bg-background dark:border-dark-border dark:bg-dark-background"
     >
       <div
         aria-hidden="true"
@@ -128,7 +128,7 @@ export default function ProductProof() {
         className="pointer-events-none absolute -bottom-[65%] left-[18%] size-[340px] rounded-full bg-brand-green/[0.025] blur-[130px] dark:bg-brand-green/[0.018]"
       />
 
-      <div className="relative mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-10 xl:px-14 2xl:px-16">
+      <div className="landing-container relative">
         <div className="grid grid-cols-1 gap-9 lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:gap-14 xl:gap-16">
           <div className="max-w-[560px]">
             <SectionTitle titleNum="01" title="Beyond class strings" />
@@ -142,7 +142,7 @@ export default function ProductProof() {
                 duration: reduceMotion ? 0 : 0.58,
                 ease: EASE,
               }}
-              className="mt-7 max-w-[590px] text-balance text-[clamp(2.35rem,4.1vw,4rem)] font-semibold leading-[0.99] tracking-[-0.06em] text-foreground dark:text-dark-foreground"
+              className="landing-heading mt-7 max-w-[590px] text-foreground dark:text-dark-foreground"
             >
               Not another
               <span className="mt-0.5 block text-foreground-muted dark:text-dark-foreground-muted">
@@ -159,7 +159,7 @@ export default function ProductProof() {
                 delay: reduceMotion ? 0 : 0.07,
                 ease: EASE,
               }}
-              className="mt-5 max-w-[470px] text-[13px] leading-[1.8] text-foreground-muted dark:text-dark-foreground-muted sm:text-[14px] sm:leading-[1.85]"
+              className="landing-copy mt-5 max-w-[470px] text-foreground-muted dark:text-dark-foreground-muted"
             >
               ClassFuse works with the component around the classes. Paste a
               complete JSX or TSX component, choose the parser, and format the
@@ -168,12 +168,7 @@ export default function ProductProof() {
           </div>
 
           <div className="relative">
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-px bg-border dark:bg-dark-border"
-            />
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {proofPoints.map((point, index) => (
                 <ProofPoint
                   key={point.number}
@@ -184,10 +179,6 @@ export default function ProductProof() {
               ))}
             </div>
 
-            <div
-              aria-hidden="true"
-              className="hidden h-px w-full bg-linear-to-r from-brand-lime/45 via-border to-transparent dark:via-dark-border xl:block"
-            />
           </div>
         </div>
       </div>

@@ -186,16 +186,16 @@ export default function FAQ() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative isolate overflow-hidden border-t border-border bg-background py-16 dark:border-dark-border dark:bg-dark-background sm:py-20 lg:py-24"
+      className="landing-section relative isolate overflow-hidden border-t border-border bg-background dark:border-dark-border dark:bg-dark-background"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-48 top-[8%] size-[460px] rounded-full bg-brand-lime/[0.025] blur-[160px] dark:bg-brand-lime/[0.018]"
       />
 
-      <div className="relative mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-9 px-5 sm:px-8 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16 lg:px-10 xl:gap-20 xl:px-14 2xl:px-16">
+      <div className="landing-container relative grid grid-cols-1 gap-9 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16 xl:gap-20">
         <div className="max-w-[560px]">
-          <SectionTitle title="Practical questions" titleNum="08" />
+          <SectionTitle title="Practical questions" titleNum="09" />
 
           <motion.h2
             id="faq-heading"
@@ -203,7 +203,7 @@ export default function FAQ() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: reduceMotion ? 0 : 0.56, ease: EASE }}
-            className="mt-6 text-balance text-[clamp(2.1rem,3.8vw,3.55rem)] font-semibold leading-[1.02] tracking-[-0.055em] text-foreground dark:text-dark-foreground"
+            className="landing-heading mt-6 text-foreground dark:text-dark-foreground"
           >
             Clear answers.
             <span className="block text-foreground-muted dark:text-dark-foreground-muted">
@@ -220,7 +220,7 @@ export default function FAQ() {
               delay: reduceMotion ? 0 : 0.07,
               ease: EASE,
             }}
-            className="mt-5 max-w-[430px] text-[13px] leading-[1.85] text-foreground-muted dark:text-dark-foreground-muted sm:text-[14px]"
+            className="landing-copy mt-5 max-w-[430px] text-foreground-muted dark:text-dark-foreground-muted"
           >
             Tailwind controls, source preservation, and saving your work.
           </motion.p>
