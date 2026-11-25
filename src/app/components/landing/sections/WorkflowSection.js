@@ -28,9 +28,9 @@ function WorkflowStep({ step, index, activeIndex, selectedIndex, reduceMotion, o
       aria-pressed={selectedIndex === index}
       aria-describedby={descriptionId}
       aria-label={`Step ${step.number}: ${step.title}. ${step.description}`}
-      initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      whileHover={reduceMotion ? undefined : { y: -2 }}
+      initial={reduceMotion ? false : { opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      whileHover={reduceMotion ? undefined : { scale: 1.005 }}
       whileTap={reduceMotion ? undefined : { scale: 0.99 }}
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: reduceMotion ? 0 : 0.42, delay: reduceMotion ? 0 : index * 0.06, ease: EASE }}
