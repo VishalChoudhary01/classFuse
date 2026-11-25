@@ -1812,5 +1812,5 @@ Update this document only when a deliberate product/content decision changes.
 
 ### Hero secondary CTA icon scale correction — 25 November 2026
 
-- The Hero's “See the transformation” down arrow is explicitly rendered at 16px, matching the primary “Format a component” arrow. Do not rely on the SVG component's default 24px size or font-size alone to scale it.
+- The Hero's “See the transformation” down arrow is explicitly rendered at 14px so its vertical silhouette has a similar perceived footprint to the primary “Format a component” arrow at 16px. Match optical size, not only numeric SVG dimensions; do not rely on the SVG component's default 24px size or font-size alone to scale it.
 - `CTALinkButton` accepts an optional `iconSize` prop for callers that need a deliberate icon scale. When omitted, existing call sites retain their prior icon sizing; do not globally resize shared CTA icons.
