@@ -250,14 +250,14 @@ export default function ComponentDemo() {
     <section
       id="component-demo"
       aria-labelledby="component-demo-heading"
-      className="relative isolate overflow-hidden border-y border-border bg-background py-16 dark:border-dark-border dark:bg-dark-background sm:py-20 lg:py-24"
+      className="landing-section relative isolate overflow-hidden border-y border-border bg-background dark:border-dark-border dark:bg-dark-background"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-40 top-[8%] size-[430px] rounded-full bg-brand-lime/[0.035] blur-[150px] dark:bg-brand-lime/[0.025]"
       />
 
-      <div className="relative mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-10 xl:px-14 2xl:px-16">
+      <div className="landing-container relative">
         <div className="mb-9 grid grid-cols-1 gap-6 lg:mb-11 lg:grid-cols-[1fr_0.72fr] lg:items-end lg:gap-16">
           <div className="max-w-[650px]">
             <SectionTitle titleNum="02" title="The transformation" />
@@ -270,7 +270,7 @@ export default function ComponentDemo() {
                 duration: shouldReduceMotion ? 0 : 0.58,
                 ease: EASE,
               }}
-              className="mt-6 text-balance text-[clamp(2.1rem,3.8vw,3.65rem)] font-semibold leading-[1.01] tracking-[-0.055em] text-foreground dark:text-dark-foreground"
+              className="landing-heading mt-6 text-foreground dark:text-dark-foreground"
             >
               One component.
               <span className="block text-foreground-muted dark:text-dark-foreground-muted">
@@ -288,7 +288,7 @@ export default function ComponentDemo() {
               delay: shouldReduceMotion ? 0 : 0.08,
               ease: EASE,
             }}
-            className="max-w-[500px] pb-1 text-[13px] leading-[1.8] text-foreground-muted dark:text-dark-foreground-muted sm:text-[14px] sm:leading-[1.85]"
+            className="landing-copy max-w-[500px] pb-1 text-foreground-muted dark:text-dark-foreground-muted"
           >
             This is the actual component formatter, not a pre-baked animation.
             Run the example to format the full source, normalize supported
@@ -360,7 +360,7 @@ export default function ComponentDemo() {
               }
               whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
               transition={{ duration: 0.18, ease: "easeOut" }}
-              className="group inline-flex h-9 items-center justify-center gap-2 rounded-[8px] border border-transparent bg-foreground px-3.5 text-[11px] font-semibold text-background transition-colors hover:bg-foreground/90 disabled:cursor-wait disabled:opacity-55 dark:bg-dark-foreground dark:text-dark-background dark:hover:bg-dark-foreground/90"
+              className="landing-cta w-full border border-transparent bg-foreground text-background transition-colors hover:bg-foreground/90 disabled:cursor-wait disabled:opacity-55 sm:w-auto sm:min-w-[178px] dark:bg-dark-foreground dark:text-dark-background dark:hover:bg-dark-foreground/90"
             >
               <span>
                 {formatStatus === "formatting" ? "Formatting…" : "Format component"}
@@ -402,7 +402,7 @@ export default function ComponentDemo() {
               autoCorrect="off"
               value={source}
               onChange={handleSourceChange}
-              className="classfuse-scrollbar block min-h-[390px] w-full resize-y bg-transparent px-3.5 py-4 font-mono text-[10px] leading-[1.85] text-editor-text outline-none selection:bg-brand-lime/20 placeholder:text-editor-text-muted focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-brand-green dark:text-dark-editor-text sm:min-h-[450px] sm:px-4 sm:text-[11px]"
+              className="classfuse-scrollbar block min-h-[320px] w-full resize-y bg-transparent px-3.5 py-4 font-mono text-[10px] leading-[1.85] text-editor-text outline-none selection:bg-brand-lime/20 placeholder:text-editor-text-muted focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-brand-green dark:text-dark-editor-text sm:min-h-[420px] sm:px-4 sm:text-[11px]"
             />
           </div>
 
