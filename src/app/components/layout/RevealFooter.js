@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 
 import { FiArrowUpRight } from "react-icons/fi";
+import { LuLinkedin } from "react-icons/lu";
 
 import logo from "../../../../public/images/classfuze-logo.png";
 
@@ -17,9 +18,9 @@ export default function RevealFooter() {
     setHasMounted(true);
   }, []);
 
-  // Keep Motion props identical on the server and during the first client render.
-  // Read the browser's reduced-motion preference only after hydration.
-  const reduceMotion = hasMounted && prefersReducedMotion;
+  // Keep Motion props static on the server and during the first client render.
+  // Enable animations only after hydration and respect the browser preference.
+  const reduceMotion = !hasMounted || prefersReducedMotion;
 
   return (
     <>
@@ -318,6 +319,7 @@ export default function RevealFooter() {
                 >
                   <FooterExternalLink
                     href="https://www.linkedin.com/in/vishal-kumar-choudhary-frontend-developer/"
+                    icon={<LuLinkedin />}
                     reduceMotion={reduceMotion}
                   >
                     LinkedIn
@@ -797,7 +799,7 @@ function FooterColumn({ title, links, reduceMotion }) {
    EXTERNAL LINK
 ============================================================= */
 
-function FooterExternalLink({ href, children, reduceMotion }) {
+function FooterExternalLink({ href, icon, children, reduceMotion }) {
   return (
     <motion.a
       href={href}
@@ -824,6 +826,20 @@ function FooterExternalLink({ href, children, reduceMotion }) {
                 hover:text-white
             "
     >
+      <span
+        className="
+                    text-[13px]
+
+                    text-white/30
+
+                    transition-colors
+
+                    group-hover:text-brand-lime
+                "
+      >
+        {icon}
+      </span>
+
       {children}
 
       <FiArrowUpRight
