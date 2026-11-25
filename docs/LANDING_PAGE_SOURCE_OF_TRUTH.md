@@ -1673,3 +1673,15 @@ Update this document only when a deliberate product/content decision changes.
 - Preserve the brand accent across both themes: use the light-theme brand green and the dark-theme lime token for the active timeline trace and completed vertical segments.
 - Mobile and tablet keep the vertical progress segments aligned to the marker centers; desktop keeps the horizontal spring-smoothed trace. No card background fill is introduced.
 - Keep Animate Icons hover behavior on the step interaction; icons must animate on hover and settle when the pointer leaves. Respect reduced-motion preferences.
+
+
+### Reveal footer rebuild — 25 November 2026
+
+- Preserve the fixed footer behind the document and its exact matching reveal spacer heights: 680px mobile, 560px small/tablet and 470px large desktop. The spacer is the scroll trigger; do not convert the footer to normal document flow.
+- Footer content closes the product story with the ClassFuse brand, the message “Make the next component easier to read.”, a concise whole-component JSX/TSX description, and the primary “Format a component” action linking to `/tool`.
+- Navigation is grouped under Explore (Formatter, How it works, Capabilities, Component demo, Source preservation and FAQ) and Connect (LinkedIn only). Do not add a GitHub social link.
+- The bottom line reads “Readable components. Intact behavior.” The prior animated workflow line, grid pattern and oversized `className` watermark are removed in favor of a restrained dark surface and low-contrast ambient light.
+- The component-fragment strip is decorative, not a formatter preview or interactive game. Its labels (JSX, props, hooks, expressions and className) remain distinct. Matter.js gives them one short gravity/collision settle when the reveal spacer enters view; the engine is dynamically imported only when needed, uses sleeping bodies, and is stopped after settling or a hard frame cap.
+- Matter.js owns only chip transforms; Motion owns the content entrance and CTA/link feedback. Do not animate the same transform with both systems. No cursor forces, drag behavior, scroll hijacking or perpetual physics loop.
+- Respect reduced motion with a static inline chip arrangement. Keep initial markup stable for hydration, observe the reveal spacer rather than the always-positioned footer, and clean up the observer, resize observer, visibility listener, animation frame and Matter world/engine on unmount.
+- Keep the scene contained within its strip at narrow widths; use deterministic chip ordering and responsive sizing. The scene must never be required for footer content or navigation to render.
