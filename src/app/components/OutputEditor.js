@@ -752,6 +752,7 @@ export default function OutputEditor({
         </AnimatePresence>
 
         <CodeEditor
+          key={parser}
           value={output}
           parser={parser}
           readOnly

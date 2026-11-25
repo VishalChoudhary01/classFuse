@@ -414,6 +414,7 @@ export default function InputEditor({
             </motion.div>
           )}
           <CodeEditor
+            key={parser}
             value={input}
             onChange={setInput}
             parser={parser}

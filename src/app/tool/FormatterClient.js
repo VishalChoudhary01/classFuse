@@ -188,10 +188,34 @@ export default function Formatter() {
   const [isHistorySaved, setIsHistorySaved] = useState(false);
   const [historyQuota, setHistoryQuota] = useState({ used: 0, limit: 5, remaining: 5 });
   const timeoutRef = useRef(null);
+  const activeFormatControllerRef = useRef(null);
+  const formatRequestIdRef = useRef(0);
   const isProcessing = isFormatting;
+
+  const handleParserChange = useCallback(
+    (nextParser) => {
+      if (nextParser === parser) return;
+
+      // Preserve the user's source, but discard results from the previous parser.
+      formatRequestIdRef.current += 1;
+      activeFormatControllerRef.current?.abort();
+      activeFormatControllerRef.current = null;
+      pendingProcessingActionRef.current = null;
+      setOutput("");
+      setClassCount(0);
+      setRemovedDuplicatesCount(0);
+      setFormatError("");
+      setIsFormatting(Boolean(input.trim()));
+      setParser(nextParser);
+    },
+    [input, parser, setParser],
+  );
 
   useEffect(() => {
     if (!input.trim()) {
+      formatRequestIdRef.current += 1;
+      activeFormatControllerRef.current?.abort();
+      activeFormatControllerRef.current = null;
       setOutput("");
       setClassCount(0);
       setRemovedDuplicatesCount(0);
@@ -199,8 +223,11 @@ export default function Formatter() {
       setIsFormatting(false);
       return undefined;
     }
+
     let cancelled = false;
+    const requestId = ++formatRequestIdRef.current;
     const controller = new AbortController();
+    activeFormatControllerRef.current = controller;
     setIsFormatting(true);
     setFormatError("");
     setOutput("");
@@ -224,14 +251,18 @@ export default function Formatter() {
         if (!response.ok) {
           throw new Error(result?.error || `Component formatting failed (HTTP ${response.status}).`);
         }
-        if (!cancelled) {
+        if (!cancelled && requestId === formatRequestIdRef.current) {
           setOutput(result.output || "");
           setClassCount(Number.isInteger(result.classCount) ? result.classCount : 0);
           setRemovedDuplicatesCount(result.removedCount || 0);
           notifyProcessingSuccess("component", result);
         }
       } catch (error) {
-        if (!cancelled && error?.name !== "AbortError") {
+        if (
+          !cancelled &&
+          requestId === formatRequestIdRef.current &&
+          error?.name !== "AbortError"
+        ) {
           setOutput("");
           setClassCount(0);
           setRemovedDuplicatesCount(0);
@@ -239,13 +270,21 @@ export default function Formatter() {
           notifyProcessingFailure("component", error);
         }
       } finally {
-        if (!cancelled) setIsFormatting(false);
+        if (!cancelled && requestId === formatRequestIdRef.current) {
+          setIsFormatting(false);
+          if (activeFormatControllerRef.current === controller) {
+            activeFormatControllerRef.current = null;
+          }
+        }
       }
     }, 300);
     return () => {
       cancelled = true;
       clearTimeout(timer);
       controller.abort();
+      if (activeFormatControllerRef.current === controller) {
+        activeFormatControllerRef.current = null;
+      }
     };
   }, [input, parser, componentSortEnabled, componentRemoveDuplicates, notifyProcessingSuccess, notifyProcessingFailure]);
 
@@ -439,7 +478,7 @@ export default function Formatter() {
       <main
         className="flex min-h-[calc(100vh-64px)] flex-col bg-background transition-colors duration-300 dark:bg-dark-background lg:h-[calc(100dvh-64px)] lg:min-h-0 lg:overflow-hidden"
       >
-        <FormatterHeader parser={parser} setParser={setParser} />
+        <FormatterHeader parser={parser} setParser={handleParserChange} />
         {formatError && (
           <output
             aria-live="polite"
