@@ -176,7 +176,7 @@ The homepage should move through a clear decision journey:
 4. **Trust the boundaries:** understand what formatting changes and what remains untouched.
 5. **Evaluate the workflow:** learn the parser choices and optional Tailwind controls.
 6. **Relate to real work:** see individual, AI-assisted, everyday React/Next.js and shared-codebase use cases.
-7. **Resolve concerns:** get accurate answers about dynamic values, CSS ordering, optional conflict cleanup, account/history and team-feature boundaries.
+7. **Resolve concerns:** get accurate answers about dynamic values, CSS ordering, optional conflict cleanup, account/history and execution boundaries.
 8. **Act:** open the formatter workspace.
 
 ### 3.1 Canonical section order
@@ -213,7 +213,7 @@ Keep each message in the section where a visitor naturally expects it. Do not re
 | **Tailwind Syntax** | Demonstrate supported syntax stays intact | Responsive variants, arbitrary values, modifiers, selectors and static/dynamic boundaries | Extension commands, workspace setup or generic roadmap announcements |
 | **Preservation** | Build trust about transformation boundaries | What formatting changes versus what remains untouched, including logic and dynamic expressions | New feature announcements, team collaboration language, broad guarantees beyond the formatter contract |
 | **Testimonials** | Show verified developer feedback | Only approved, consented feedback returned by the public endpoint | Placeholder quotes, extension claims, roadmap copy, fabricated team outcomes |
-| **FAQ** | Answer product questions and state boundaries | Parser, Tailwind options, dynamic values, CSS ordering, preservation, account/history, no-execution, no-team-collaboration, and the single VS Code extension status item | Repeated feature cards, a full roadmap, unverified release dates |
+| **FAQ** | Answer product questions and state boundaries | Parser, Tailwind options, dynamic values, CSS ordering, preservation, account/history, no-execution, and the single VS Code extension status item | Repeated feature cards, a full roadmap, unverified release dates |
 | **Final CTA** | Convert visitors to the current web formatter | One clear action to open `/tool` | VS Code extension as the primary action, multiple competing CTAs, “Coming soon” |
 | **Footer** | Provide product navigation and creator links | Current formatter destination, workflow, capabilities, demo, preservation and FAQ links | Repeated roadmap labels or an extension download link before a real release exists |
 
@@ -976,7 +976,7 @@ Do not replace the live data source with fixtures or alter moderation, consent, 
 
 ### Approved FAQ content
 
-The FAQ should follow the questions a developer is likely to ask while evaluating the actual formatter. Keep the sequence deliberate: scope → Tailwind behavior and CSS ordering → dynamic values → Motion and preservation → shared-codebase/team-feature boundary → account/history → execution boundary.
+The FAQ should follow the questions a developer is likely to ask while evaluating the actual formatter. Keep the sequence deliberate: scope → Tailwind behavior and CSS ordering → dynamic values → Motion and preservation → account/history → execution boundary.
 
 **What does ClassFuse format?**
 
@@ -1006,10 +1006,6 @@ The FAQ should follow the questions a developer is likely to ask while evaluatin
 
 > No. ClassFuse formats source; it is not a refactoring tool. It preserves functions, hook calls and order, dependency arrays, props, spread attributes, event handlers, expressions, control flow, and JSX children.
 
-**Does ClassFuse include team collaboration features?**
-
-> No. Each developer uses ClassFuse independently. It does not provide shared team workspaces, invitations, shared settings/history, role management or automatic team-wide formatting enforcement. The benefit for a shared codebase is more consistent, readable component source that teammates can review and maintain.
-
 **Is a VS Code extension available? — Coming soon**
 
 > The ClassFuse web formatter is available now. A VS Code extension is planned as a separate way to use ClassFuse; it is not part of the current web workspace yet. Extension availability and supported editor features will be announced separately.
@@ -1029,11 +1025,10 @@ The FAQ should follow the questions a developer is likely to ask while evaluatin
 - Be precise about dynamic values: normalize safe static template segments but do not claim to evaluate or rewrite runtime expressions, conditionals, cn(), or clsx().
 - Name Motion support as source preservation, not animation execution or preview.
 - Explain the workspace sign-in gate and the five-entry private history limit without claiming unlimited storage.
-- State that ClassFuse does not provide team collaboration features; explain only the shared-codebase readability benefit.
 - Keep the VS Code extension status in this FAQ answer only. Do not repeat “Coming soon” in the Hero, Product Proof, Demo, Workflow, Capabilities, Use Cases, Preservation, Testimonials, Final CTA or Footer.
 - Do not promise arbitrary JavaScript/TypeScript project formatting, semantic refactoring, import usage analysis, code generation, or runtime validation.
 - Keep answers concise enough to scan; place technical nuance in the answer rather than adding badges, diagrams, or another feature list.
-- Keep one accordion answer open at a time, retain the first item as the default open item, and preserve the existing keyboard, aria, reduced-motion, theme, and responsive behavior. The content plan contains eleven questions, including CSS-ordering, team-boundary and VS Code extension-status answers.
+- Keep one accordion answer open at a time, retain the first item as the default open item, and preserve the existing keyboard, aria, reduced-motion, theme, and responsive behavior. The content plan contains ten questions, including CSS-ordering and VS Code extension-status answers.
 
 ### Layout and visual treatment
 
@@ -1106,7 +1101,7 @@ Supporting access note:
 - Keep the homepage main content above it at `z-10`. As the user scrolls through the transparent reveal space at the bottom, the fixed footer is exposed progressively. This scroll-reveal composition is intentional and must not be replaced with a normal-flow footer.
 - Keep the footer's original layered composition, ambient grid and low-opacity green atmosphere.
 - Keep the animated thread/line motif, central parser pulse and output-line reveal. These should remain understated and should not compete with the footer content.
-- Honor `prefers-reduced-motion`: render the same footer and reveal geometry, but stop continuous opacity/scale loops and avoid animated hover movement.
+- Keep the server render and first client render deterministic: apply the browser's `prefers-reduced-motion` preference only after mount to prevent Motion props from diverging during hydration. Once mounted, render the same footer and reveal geometry but stop continuous opacity/scale loops and avoid animated hover movement.
 
 ### Brand statement
 
@@ -1581,10 +1576,10 @@ Do not delete existing section source until the new implementation is integrated
 ### Phase 4 — Testimonials, FAQ, final CTA and footer
 
 - Preserve live approved testimonial fetching and empty-state omission.
-- Keep the planned eleven-question FAQ content aligned in FAQ.js and cross-check every answer against the component formatter specification, CSS cascade distinction, independent-use team boundary, tool page auth guard, and history quota. Preserve the accordion interaction model.
+- Keep the planned ten-question FAQ content aligned in FAQ.js and cross-check every answer against the component formatter specification, CSS cascade distinction, tool page auth guard, and history quota. Preserve the accordion interaction model.
 - Update final conversion section and footer.
 
-**Gate:** Navigation destinations work, no fabricated proof/content is present, and the FAQ's eleven planned questions and answers match the live formatter capabilities, CSS ordering distinction, preservation behavior, independent-use team boundary, sign-in gate, five-entry history limit, and no-execution boundary.
+**Gate:** Navigation destinations work, no fabricated proof/content is present, and the FAQ's ten planned questions and answers match the live formatter capabilities, CSS ordering distinction, preservation behavior, sign-in gate, five-entry history limit, and no-execution boundary.
 
 ### Phase 5 — Responsive, theme and performance refinement
 
