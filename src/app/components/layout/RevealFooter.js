@@ -1,17 +1,25 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 
-import { FiArrowUpRight, FiGithub } from "react-icons/fi";
-
-import { LuLinkedin } from "react-icons/lu";
+import { FiArrowUpRight } from "react-icons/fi";
 
 import logo from "../../../../public/images/classfuze-logo.png";
 
 export default function RevealFooter() {
   const year = new Date().getFullYear();
-  const reduceMotion = useReducedMotion();
+  const prefersReducedMotion = useReducedMotion();
+  const [hasMounted, setHasMounted] = useState(false);
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
+
+  // Keep Motion props identical on the server and during the first client render.
+  // Read the browser's reduced-motion preference only after hydration.
+  const reduceMotion = hasMounted && prefersReducedMotion;
 
   return (
     <>
@@ -309,19 +317,10 @@ export default function RevealFooter() {
                                     "
                 >
                   <FooterExternalLink
-                    href="https://github.com/VishalChoudhary01"
-                    icon={<FiGithub />}
-                    reduceMotion={reduceMotion}
-                  >
-                    GitHub
-                  </FooterExternalLink>
-
-                  <FooterExternalLink
                     href="https://www.linkedin.com/in/vishal-kumar-choudhary-frontend-developer/"
-                    icon={<LuLinkedin />}
                     reduceMotion={reduceMotion}
                   >
-                    Linkedin
+                    LinkedIn
                   </FooterExternalLink>
                 </div>
               </div>
@@ -798,7 +797,7 @@ function FooterColumn({ title, links, reduceMotion }) {
    EXTERNAL LINK
 ============================================================= */
 
-function FooterExternalLink({ href, icon, children, reduceMotion }) {
+function FooterExternalLink({ href, children, reduceMotion }) {
   return (
     <motion.a
       href={href}
@@ -813,7 +812,7 @@ function FooterExternalLink({ href, icon, children, reduceMotion }) {
 
                 flex
                 items-center
-                gap-2
+                gap-1.5
 
                 text-[11px]
                 font-medium
@@ -825,20 +824,6 @@ function FooterExternalLink({ href, icon, children, reduceMotion }) {
                 hover:text-white
             "
     >
-      <span
-        className="
-                    text-[13px]
-
-                    text-white/30
-
-                    transition-colors
-
-                    group-hover:text-brand-lime
-                "
-      >
-        {icon}
-      </span>
-
       {children}
 
       <FiArrowUpRight
