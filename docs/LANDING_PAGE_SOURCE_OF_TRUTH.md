@@ -1,7 +1,7 @@
 # ClassFuse — Landing Page Source of Truth
 
-**Status:** Approved product, content, experience and motion blueprint  
-**Working branch:** `final`
+**Status:** Implemented homepage specification and ongoing maintenance source of truth  
+**Implementation branch:** `main`
 **Product name:** ClassFuse  
 **Scope:** Public homepage, its sections, copy, visual system, interaction and motion engineering  
 **Last updated:** 25 November 2026
@@ -9,6 +9,38 @@
 This is the single authoritative brief for the ClassFuse public landing page. It owns the landing page's information architecture, product messaging, section content, visual composition, layering, motion choreography, responsive behavior, theme behavior and performance acceptance criteria.
 
 It does not replace the application design system, formatter specification, API reference or backend architecture. When implementation details are needed, those domain documents remain authoritative.
+
+## Current implementation snapshot — main (25 November 2026)
+
+This inventory records the homepage that is actually composed by `src/app/page.js` on `main`. It is a code-alignment reference: the sections below are mounted in this order, while the detailed content, design and motion contracts later in this document remain authoritative.
+
+| Render order | Homepage section | Implemented source | Current responsibility |
+|---:|---|---|---|
+| 00 | Hero | `src/app/components/landing/sections/HeroSection/Hero.js` and its `HeroParserVisual` / `FeatureMicrocopy` children | Introduces whole-component JSX/TSX formatting, behavior preservation, parser visualization and the session-aware primary action. |
+| 01 | Product Proof | `src/app/components/landing/sections/ProductProof.js` | Four concise proof points: source-layout clarity, static class-value cleanup, optional Tailwind controls and behavior preservation. |
+| 02 | Component Demo | `src/app/components/landing/sections/ComponentDemo.js` | A curated local illustration of the transformation; it is not a live formatter API call or an executable React preview. |
+| 03 | Workflow | `src/app/components/landing/sections/WorkflowSection.js` | Four interactive steps with selection, hover/focus feedback, automatic in-view progression and a responsive progress connector. |
+| 04 | Capabilities | `src/app/components/landing/sections/CapabilitiesSection.js` | Explains the implemented formatter capabilities and their supported boundaries. |
+| 05 | Use Cases | `src/app/components/landing/sections/UseCasesSection.js` | Shows individual, AI-assisted and shared-codebase use cases without implying collaboration features. |
+| 06 | Tailwind Syntax | `src/app/components/landing/sections/TailwindSyntax.js` | Demonstrates supported Tailwind syntax patterns and responsive category navigation. |
+| 07 | Preservation | `src/app/components/landing/sections/PreservationSection.js` | Separates the formatting changes from component logic and dynamic source that must remain intact. |
+| 08 | Testimonials | `src/app/components/landing/sections/TestimonialsSection.js` | Displays approved API-backed feedback only; the section must not invent or substitute testimonial content. |
+| 09 | FAQ | `src/app/components/landing/sections/FAQ.js` | Answers practical product questions, including the distinction between the current web formatter and the planned VS Code extension. |
+| 10 | Final CTA | `src/app/components/landing/sections/FinalCTA.js` | Closes the page with the two-tone headline, concise supporting copy and the existing session-aware action to `/tool`. |
+| — | Reveal Footer | `src/app/components/layout/RevealFooter` | Appears as the page-ending reveal footer after the main homepage content. |
+
+The shared Navbar is provided by the application layout, not inserted as another section by `page.js`. Keep its shared brand, route, theme and scroll behavior documented in §3.2.
+
+### Implemented interaction details to preserve
+
+- **Hero CTA pair:** the primary action sends authenticated visitors to `/tool` and sends signed-out visitors through the existing login modal with `/tool` as the callback. The secondary action targets `#component-demo`. On mobile, the actions stack at full width; from `sm` to below `lg`, they share a centered row with equal flexible widths capped at 220px; from `lg`, each is 190px wide. The primary arrow renders at 16px and the secondary down arrow at 14px for similar perceived size.
+- **Workflow interaction:** the four steps can be selected and respond to hover and keyboard focus. The active progress state prioritizes hover, then focus, then explicit selection, then the in-view automatic progression. The connector is vertical below `xl` and horizontal at `xl` and above. Step icons use the Animate Icons hover hook; do not reintroduce imperative animation-control calls before mount.
+- **Final CTA:** the centered panel has a fluid width capped at 1120px. Its headline is split into the primary-color line “Your next component,” and muted line “easier to read.” The supporting sentence sits directly below the heading. The action fills the available width on mobile and uses the established 190px width from `md` upward. The panel entrance runs once when it enters view, with a short stagger; interaction and entrance motion respect reduced-motion preferences.
+- **Footer:** keep the fixed-footer/reveal-spacer relationship, Matter.js settle behavior, viewport handling and cleanup constraints in the footer implementation notes below. Do not move the footer into ordinary document flow as part of a visual refinement.
+
+### Homepage modules not currently mounted
+
+`src/app/components/landing/sections/ScrollTransformation.js` is exported from the landing-section barrel, but `src/app/page.js` does not render it. It is therefore not part of the current public homepage sequence. Do not describe it as a live homepage section unless the page composition is intentionally changed and this inventory is updated.
 
 ---
 
