@@ -11,6 +11,7 @@ import {
   CTA_BUTTON_PRIMARY_CLASSES,
 } from "@/app/components/UI/ctaButtonStyles.js";
 import usePageTransition from "@/app/hooks/usePageTransition";
+import SectionTitle from "../../presentation/SectionTitle";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -93,6 +94,7 @@ function FinalFormatButton({ reduceMotion }) {
         ${CTA_BUTTON_BASE_CLASSES}
         landing-cta w-full md:w-[190px] md:min-w-[190px]
         ${CTA_BUTTON_PRIMARY_CLASSES}
+        shadow-sm hover:shadow-md
         disabled:cursor-not-allowed disabled:opacity-70
       `}
     >
@@ -150,31 +152,27 @@ export default function FinalCTA() {
 
           <div className="relative z-10 grid min-w-0 grid-cols-1 items-center gap-7 px-5 py-7 sm:px-7 sm:py-8 md:grid-cols-[minmax(0,1fr)_190px] md:gap-8 md:px-9 md:py-10 lg:px-11 lg:py-12">
             <div className="min-w-0">
-              <motion.div
-                custom={reduceMotion}
-                variants={itemVariants}
-                className="mb-4 flex items-center gap-2.5"
-              >
-                <span className="font-mono text-[10px] font-semibold tracking-[0.12em] text-brand-text-green dark:text-brand-lime">
-                  10
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="h-px w-7 bg-brand-green/50 dark:bg-brand-lime/45"
-                />
-                <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-foreground-muted dark:text-dark-foreground-muted">
-                  Ready when you are
-                </span>
+              <motion.div custom={reduceMotion} variants={itemVariants}>
+                <SectionTitle title="Ready when you are" titleNum="10" />
               </motion.div>
 
               <motion.h2
                 id="final-cta-heading"
                 custom={reduceMotion}
                 variants={itemVariants}
-                className="max-w-[680px] text-balance text-[clamp(2rem,4vw,3.4rem)] font-semibold leading-[1.04] tracking-[-0.055em] text-foreground dark:text-dark-foreground"
+                className="landing-heading mt-6 max-w-[620px] text-foreground dark:text-dark-foreground"
               >
                 Your next component, easier to read.
               </motion.h2>
+
+              <motion.p
+                custom={reduceMotion}
+                variants={itemVariants}
+                className="landing-copy mt-4 max-w-[560px] text-foreground-muted dark:text-dark-foreground-muted"
+              >
+                Format a complete JSX or TSX component while keeping its logic,
+                props and dynamic expressions intact.
+              </motion.p>
             </div>
 
             <motion.div
