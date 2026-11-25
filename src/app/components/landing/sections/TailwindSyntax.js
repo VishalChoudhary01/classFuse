@@ -125,12 +125,14 @@ export default function TailwindSyntax() {
       return;
     }
 
+    const navRect = categoryNav.getBoundingClientRect();
+    const buttonRect = activeButton.getBoundingClientRect();
+    const buttonLeft = categoryNav.scrollLeft + buttonRect.left - navRect.left;
     const nextScrollLeft =
-      activeButton.offsetLeft -
-      (categoryNav.clientWidth - activeButton.offsetWidth) / 2;
+      buttonLeft - (categoryNav.clientWidth - activeButton.offsetWidth) / 2;
 
     categoryNav.scrollTo({
-      left: Math.max(0, nextScrollLeft),
+      left: Math.max(0, Math.min(nextScrollLeft, categoryNav.scrollWidth - categoryNav.clientWidth)),
       behavior: reduceMotion ? "auto" : "smooth",
     });
   }, [activeId, reduceMotion]);
