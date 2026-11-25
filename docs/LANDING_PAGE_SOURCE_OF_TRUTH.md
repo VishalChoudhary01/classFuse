@@ -1789,14 +1789,16 @@ Update this document only when a deliberate product/content decision changes.
 - Tablet continues to use the three-column grid and large desktop continues to use the five-column grid. Do not alter the category content panel, clipboard behavior or formatter API.
 
 
-### Final CTA section layout and one-time reveal — 25 November 2026
+### Final CTA section layout, typography and interaction — 25 November 2026
 
-- Use one contained CTA surface as the section's visual focal point. Keep the surrounding section open and quiet; do not add a second nested card, access note, extra feature list, testimonials, or supporting copy that repeats the Hero.
-- Keep the message lean: the small numbered “Ready when you are” overline, the headline “Your next component, easier to read.”, and the single “Format a component” action. Do not add a paragraph beneath the headline.
+- Use one contained CTA surface as the section's visual focal point. Keep the surrounding section open and quiet; do not add a second nested card, access note, extra feature list, testimonials, or filler copy that repeats the Hero.
+- Reuse the shared `SectionTitle` treatment for the numbered overline and the site's `landing-heading` / `landing-copy` typography for the heading and supporting sentence. Keep the headline measure constrained (about 540px maximum) so it reads as a deliberate two-line statement rather than stretching across the panel.
+- Keep one concise supporting sentence directly beneath the headline: “Format a complete JSX or TSX component while keeping its logic, props and dynamic expressions intact.” Maintain a close but distinct vertical rhythm between heading and supporting copy; the copy should explain the action, not repeat the headline.
 - The panel uses a restrained theme-aware surface, thin border, soft shadow, a single brand-gradient hairline at the top, and one low-contrast diffused brand glow behind the content. These layers establish depth without competing with the headline or CTA. Do not add a grid pattern, multiple floating ornaments, or continuous ambient animation.
-- At mobile widths, stack the heading and full-width action. From the medium breakpoint, place the heading and 190px action in two columns with vertical centering. Keep the panel padding and heading size fluid so the content never collides or overflows.
-- Reveal the panel once when it enters view (one Intersection/whileInView trigger with `once: true`): a small opacity/upward settle, followed by a short stagger for the overline, headline and action. The top accent line may sweep once as part of that entrance. Do not replay on re-entry, tie motion to scroll progress, or add perpetual animation.
-- Respect reduced-motion preferences for the panel entrance, child stagger, accent sweep, CTA lift/tap feedback and icon trigger. The static panel and action remain fully visible and usable.
+- At mobile widths, stack the text block and full-width action with clear spacing. From the medium breakpoint, place the text block and 190px action in two columns with vertical centering; keep the heading and paragraph grouped as one message unit. Keep panel padding fluid so content never collides or overflows.
+- Reveal the panel once when it enters view (`once: true`): a small opacity/upward settle, followed by a short stagger for the overline, headline, supporting sentence and action. The top accent line may sweep once as part of that entrance. Do not replay on re-entry, tie motion to scroll progress, or add perpetual animation.
+- Make the action feel intentional: a restrained 2px lift on pointer hover, a subtle focus lift for keyboard users, a brief press scale, and a one-shot arrow hover/focus animation. The existing glow becomes visible on hover and keyboard focus. Keep the motion quick and tactile, not bouncy or attention-seeking.
+- Respect reduced-motion preferences for the panel entrance, child stagger, accent sweep, CTA lift/tap/focus feedback and icon trigger. The static panel and action remain fully visible and usable.
 - The “Format a component” action keeps the existing session-aware behavior: authenticated users navigate to `/tool`; signed-out users go through the existing transition and login modal with `/tool` as callback; loading/transition states disable the action. Do not change authentication, route or formatter behavior.
 - Keep the shared CTA at 44px height, 8px radius, 20px horizontal padding and its existing typography. It spans the content width on mobile and uses a 190px width from tablet through desktop.
 
