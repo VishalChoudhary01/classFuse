@@ -23,8 +23,8 @@ export function FeatureCard({ active, onSelect, title }) {
       whileHover={{ y: -2 }}
       onClick={onSelect}
       className="
-        group relative flex flex-col gap-4 gap-4
-        items-start rounded-xl rounded-xl
+        group  relative flex flex-col gap-4   gap-4
+        items-start rounded-xl   rounded-xl
         border border-zinc-200 bg-white px-5 py-4
         dark:border-zinc-800 dark:bg-zinc-950
       "
@@ -137,6 +137,174 @@ function getDemoOutput(parser, sortEnabled, removeDuplicates) {
     parser === "tsx" ? TSX_OUTPUT_TEMPLATE : JSX_OUTPUT_TEMPLATE;
 
   return template.replace("__CLASS_NAMES__", classValue);
+}
+
+const SOURCE_DUPLICATE_CLASS =
+  "text-rose-700 bg-rose-500/10 underline decoration-dotted decoration-rose-500 underline-offset-2 dark:text-rose-300";
+const SOURCE_EXTRA_SPACE =
+  "rounded-[2px] bg-amber-400/25 text-amber-800 dark:bg-amber-300/15 dark:text-amber-200";
+const OUTPUT_CLASS = "text-brand-text-green dark:text-brand-lime";
+const CODE_KEYWORD = "font-semibold text-[#6B6ACB] dark:text-[#B5B1FF]";
+const CODE_STRING = "text-[#9A5D22] dark:text-[#E9C58A]";
+const CODE_TAG = "font-semibold text-[#39734B] dark:text-[#A8D99B]";
+
+function renderPlainCode(text) {
+  const pattern = /("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|<\/?[A-Za-z][\w.]*)|\b(import|export|function|return|type|const)\b/g;
+  const parts = [];
+  let cursor = 0;
+  let match;
+
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > cursor) {
+      parts.push(text.slice(cursor, match.index));
+    }
+
+    const token = match[0];
+    const className = token.startsWith("<")
+      ? CODE_TAG
+      : token.startsWith('"') || token.startsWith("'")
+        ? CODE_STRING
+        : CODE_KEYWORD;
+
+    parts.push(
+      <span key={match.index} className={className}>
+        {token}
+      </span>,
+    );
+    cursor = match.index + token.length;
+  }
+
+  if (cursor < text.length) {
+    parts.push(text.slice(cursor));
+  }
+
+  return parts;
+}
+
+function HighlightedCode({ source, variant = "source" }) {
+  const lines = source.split("\n");
+  const classTokens = [];
+  let isInsideClassValue = false;
+
+  for (const line of lines) {
+    let start = isInsideClassValue ? 0 : line.indexOf('className="');
+    if (start < 0) continue;
+    start = isInsideClassValue ? 0 : start + 'className="'.length;
+    const end = line.indexOf('"', start);
+    const value = line.slice(start, end < 0 ? line.length : end);
+    classTokens.push(...(value.match(/[^\s]+/g) || []));
+    isInsideClassValue = end < 0;
+  }
+
+  const totals = new Map();
+  for (const token of classTokens) {
+    totals.set(token, (totals.get(token) || 0) + 1);
+  }
+
+  const seen = new Map();
+  isInsideClassValue = false;
+
+  const renderClassValue = (value, lineKey) => {
+    const leadingLength = value.match(/^\s*/)?.[0].length || 0;
+    const pieces = value.match(/\s+|[^\s]+/g) || [];
+
+    return pieces.map((piece, index) => {
+      if (/^\s+$/.test(piece)) {
+        const pieceIndex = pieces.slice(0, index).join("").length;
+        const isExtraWhitespace = piece.length > 1 && pieceIndex >= leadingLength;
+
+        return isExtraWhitespace ? (
+          <span key={lineKey + "-space-" + index} className={SOURCE_EXTRA_SPACE}>
+            {piece}
+          </span>
+        ) : (
+          piece
+        );
+      }
+
+      const previousCount = seen.get(piece) || 0;
+      seen.set(piece, previousCount + 1);
+      const isDuplicate = (totals.get(piece) || 0) > 1 && previousCount > 0;
+
+      return (
+        <span
+          key={lineKey + "-class-" + index}
+          className={
+            isDuplicate
+              ? SOURCE_DUPLICATE_CLASS
+              : variant === "output"
+                ? OUTPUT_CLASS
+                : "text-[#526B4D] dark:text-[#C4DCA9]"
+          }
+        >
+          {piece}
+        </span>
+      );
+    });
+  };
+
+  return (
+    <code className="block">
+      {lines.map((line, lineIndex) => {
+        let prefix = "";
+        let start = 0;
+
+        if (!isInsideClassValue) {
+          const opening = line.indexOf('className="');
+
+          if (opening < 0) {
+            return (
+              <span key={lineIndex} className="block min-h-[1.8em]">
+                {renderPlainCode(line)}
+                {"\n"}
+              </span>
+            );
+          }
+
+          const valueStart = opening + 'className="'.length;
+          prefix = line.slice(0, valueStart);
+          start = valueStart;
+          isInsideClassValue = true;
+        }
+
+        const closing = line.indexOf('"', start);
+        const end = closing < 0 ? line.length : closing;
+        const classValue = line.slice(start, end);
+        const suffix = closing < 0 ? "" : line.slice(closing);
+
+        if (closing >= 0) {
+          isInsideClassValue = false;
+        }
+
+        return (
+          <span key={lineIndex} className="block min-h-[1.8em]">
+            {prefix ? renderPlainCode(prefix) : null}
+            {renderClassValue(classValue, lineIndex)}
+            {suffix ? renderPlainCode(suffix) : null}
+            {"\n"}
+          </span>
+        );
+      })}
+    </code>
+  );
+}
+
+function SourceLegend() {
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-editor-border px-3 py-2.5 font-mono text-[8px] text-editor-text dark:border-dark-editor-border dark:text-dark-editor-text sm:px-4">
+      <span className="inline-flex items-center gap-1.5">
+        <span className="size-2 rounded-[2px] bg-rose-500/75" />
+        Repeated utility
+      </span>
+      <span className="inline-flex items-center gap-1.5">
+        <span className="h-2 w-3 rounded-[2px] bg-amber-400/75" />
+        Extra whitespace
+      </span>
+      <span className="ml-auto text-editor-text-muted dark:text-dark-editor-text-muted">
+        Source issues highlighted
+      </span>
+    </div>
+  );
 }
 
 function CodePaneHeader({ label, fileName, trailing }) {
@@ -422,8 +590,9 @@ export default function ComponentDemo() {
                 </span>
               }
             />
-            <pre className="classfuse-scrollbar min-h-[310px] max-h-[520px] overflow-auto px-3 py-3.5 font-mono text-[10px] leading-[1.8] text-editor-text sm:min-h-[420px] sm:px-4 sm:py-4 sm:text-[11px]">
-              <code>{source}</code>
+            <SourceLegend />
+            <pre className="classfuse-scrollbar min-h-[310px] max-h-[520px] overflow-auto bg-[#FAFBF7] px-3 py-3.5 font-mono text-[10px] leading-[1.8] text-[#354132] selection:bg-brand-lime/20 dark:bg-[#171D17] dark:text-[#E8EEE3] sm:min-h-[420px] sm:px-4 sm:py-4 sm:text-[11px]">
+              <HighlightedCode source={source} />
             </pre>
           </div>
 
@@ -447,9 +616,9 @@ export default function ComponentDemo() {
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 5 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: shouldReduceMotion ? 0 : 0.28, ease: EASE }}
-                className="whitespace-pre font-mono text-[10px] leading-[1.8] text-editor-text dark:text-dark-editor-text sm:text-[11px]"
+                className="whitespace-pre font-mono text-[10px] leading-[1.8] text-[#354132] dark:text-[#E8EEE3] sm:text-[11px]"
               >
-                <code>{output}</code>
+                <HighlightedCode source={output} variant="output" />
               </motion.pre>
             </div>
             <div className="flex min-h-11 items-center justify-between gap-3 border-t border-editor-border px-3.5 dark:border-dark-editor-border sm:px-4">
