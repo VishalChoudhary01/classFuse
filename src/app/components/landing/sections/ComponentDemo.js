@@ -360,7 +360,7 @@ export default function ComponentDemo() {
               }
               whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
               transition={{ duration: 0.18, ease: "easeOut" }}
-              className="landing-cta w-full border border-transparent bg-foreground text-background transition-colors hover:bg-foreground/90 disabled:cursor-wait disabled:opacity-55 sm:w-auto sm:min-w-[178px] dark:bg-dark-foreground dark:text-dark-background dark:hover:bg-dark-foreground/90"
+              className="landing-cta w-full border border-transparent bg-foreground text-background transition-colors hover:bg-foreground/90 disabled:cursor-wait disabled:opacity-55 sm:w-[190px] sm:min-w-[190px] dark:bg-dark-foreground dark:text-dark-background dark:hover:bg-dark-foreground/90"
             >
               <span>
                 {formatStatus === "formatting" ? "Formatting…" : "Format component"}

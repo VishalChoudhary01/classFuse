@@ -61,7 +61,7 @@ export default function FinalCTA() {
               whileHover={reduceMotion ? undefined : { y: -1 }}
               whileTap={reduceMotion ? undefined : { scale: 0.99 }}
               transition={{ duration: 0.2, ease: EASE }}
-              className="landing-cta group relative z-10 w-full border border-brand-green/70 bg-brand-green text-[#0B1609] outline-none transition-[background-color,border-color,box-shadow] duration-300 hover:border-brand-lime hover:bg-brand-lime hover:shadow-[0_5px_22px_rgba(120,174,52,0.16)] focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-auto sm:min-w-[178px] dark:border-brand-green/60 dark:bg-brand-green dark:text-[#0B1609] dark:hover:border-brand-lime dark:hover:bg-brand-lime dark:focus-visible:ring-brand-lime"
+              className="landing-cta group relative z-10 w-full border border-brand-green/70 bg-brand-green text-[#0B1609] outline-none transition-[background-color,border-color,box-shadow] duration-300 hover:border-brand-lime hover:bg-brand-lime hover:shadow-[0_5px_22px_rgba(120,174,52,0.16)] focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-[190px] sm:min-w-[190px] dark:border-brand-green/60 dark:bg-brand-green dark:text-[#0B1609] dark:hover:border-brand-lime dark:hover:bg-brand-lime dark:focus-visible:ring-brand-lime"
             >
               <span>Format a component</span>
               <FiArrowRight aria-hidden="true" className="text-[14px] transition-transform duration-300 ease-out group-hover:translate-x-1" />

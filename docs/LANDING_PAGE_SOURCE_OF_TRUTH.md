@@ -1207,7 +1207,7 @@ Timing is a design target; tune against real rendering and reading speed.
 - Use the shared `.landing-container` for consistent max-width and gutters: 20px mobile, 32px sm, 40px lg, 56px xl and 64px 2xl.
 - Use `.landing-section` (64px mobile, 80px sm, 96px lg) and `.landing-section--compact` for the proof strip.
 - Use `.landing-heading` and `.landing-copy` for a shared section-title/body-copy scale. Allow local max-widths to shape line length, not create a different typographic system.
-- Use `.landing-cta` for prominent landing-page actions: 44px height, 8px radius, 20px horizontal padding and 12px label size. Hero primary/secondary, component-demo Format and final CTA actions share a 178px desktop minimum and stretch full width on narrow screens.
+- Use `.landing-cta` for prominent landing-page actions: 44px height, 8px radius, 20px horizontal padding and 12px label size. Hero primary/secondary, component-demo Format and final CTA actions share an exact 190px desktop width and stretch full width on narrow screens.
 - Keep small utility controls (parser selectors, category tabs, copy icons, carousel arrows) compact by intent; the standard size applies to primary/secondary conversion and format actions, not every button.
 - Do not hijack wheel input or lock the page for multi-viewport storytelling.
 - Avoid long sticky sections such as a 420svh pinned demo unless a measured usability reason justifies it.
@@ -1257,7 +1257,7 @@ Timing is a design target; tune against real rendering and reading speed.
 - Stack input and output panels.
 - Workflow becomes a vertical timeline with number boxes attached to the left rail; step text aligns in one clean content column.
 - Feature/proof cards use consistent grid gaps and borders without decorative divider lines crossing cards.
-- CTA pairs stack at equal full width and identical 44px height; retain a 178px minimum width when displayed side-by-side on larger screens.
+- CTA pairs stack at equal full width and identical 44px height; use an exact 190px width when displayed side-by-side on larger screens.
 - Keep tap targets and CTA spacing generous.
 - Reduce syntax-lab minimum height and panel padding so the category/workspace demo does not dominate the mobile viewport.
 - Reduce particle count, rendering resolution and animation amplitude.
@@ -1272,7 +1272,7 @@ The responsive layout system is now shared across the active landing page:
 - `.landing-container` provides one 1600px shell with consistent gutters at each breakpoint.
 - `.landing-section` and `.landing-section--compact` provide a common vertical rhythm.
 - `.landing-heading` and `.landing-copy` standardize section titles and lead paragraphs while retaining controlled local max-widths.
-- `.landing-cta` standardizes primary/secondary landing actions at 44px high, 8px radius, 20px horizontal padding and 12px labels. The hero actions, demo Format action and final CTA share a 178px desktop minimum and full-width mobile behavior.
+- `.landing-cta` standardizes primary/secondary landing actions at 44px high, 8px radius, 20px horizontal padding and 12px labels. The hero actions, demo Format action and final CTA share an exact 190px desktop width and full-width mobile behavior.
 - The Tailwind syntax lab uses the shared shell and typography, a narrower fluid desktop category sidebar and a shorter mobile workspace. Horizontal category/code scrolling stays inside its own surface.
 - Product proof cards use consistent gaps and self-contained borders rather than stacked top/bottom divider lines.
 - Testimonials navigation spacing is reduced on narrow screens. The FAQ and preservation sections use the same section/container/type scale.

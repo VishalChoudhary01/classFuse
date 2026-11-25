@@ -79,7 +79,7 @@ function HeroFormatButton() {
       transition={{ duration: 0.2, ease: "easeOut" }}
       className={`
         ${CTA_BUTTON_BASE_CLASSES}
-        landing-cta w-full sm:w-auto sm:min-w-[178px]
+        landing-cta w-full sm:w-[190px] sm:min-w-[190px]
         ${CTA_BUTTON_PRIMARY_CLASSES}
         disabled:cursor-not-allowed disabled:opacity-70
       `}
@@ -163,7 +163,7 @@ export default function Hero() {
                 variant="outline"
                 icon={ArrowDownIcon}
                 iconHover="down"
-                className="landing-cta w-full sm:w-auto sm:min-w-[178px]"
+                className="landing-cta w-full sm:w-[190px] sm:min-w-[190px]"
               >
                 See the transformation
               </CTALinkButton>
