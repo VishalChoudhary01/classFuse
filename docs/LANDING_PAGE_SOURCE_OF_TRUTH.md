@@ -220,21 +220,48 @@ Keep each message in the section where a visitor naturally expects it. Do not re
 The page should feel like one coherent story: **problem → product promise → illustrative proof → current workflow → implemented capabilities → relevant use cases → preservation and trust → questions → current web-tool action**. A future product surface is a small, clearly separated status note—not the theme of every section.
 
 
-### 3.2 Navigation and CTA contract
+### 3.2 Global Navbar and CTA contract — implemented behavior
 
-Keep the existing global Navbar and theme toggle. The landing page should not create a competing second navigation system.
+The landing page uses the shared application Navbar. Do not create a second sticky navigation layer inside the homepage.
 
-- Primary CTA label: **Format a component**
-- Primary CTA: signed-in visitors use the page transition to open `/tool`; signed-out visitors see the same cover/reveal transition followed by the existing login modal with `/tool` as the callback destination.
+**Implementation files**
+- `src/app/components/layout/Navbar.js`
+- `src/app/components/UI/Logo.js`
+- `src/app/components/UI/BrandInfo.js`
+- `src/app/components/UI/ThemeToggle.js`
+
+**Brand lockup**
+- Use the shared `Logo` component for the ClassFuse mark and `BrandInfo` for the wordmark, the **JSX / TSX** scope marker and the tagline **“Complete components. Intact behavior.”**
+- The scope marker and tagline are intentionally hidden at narrow/mobile widths to preserve space for account and theme controls; the ClassFuse wordmark remains visible.
+- Keep the logo hover response restrained: a small scale and rotation spring on hover, with a slight tap response.
+- The same shared brand lockup is used by the footer through `BrandInfo variant="inverse"`, so the footer gets the exact same text, marker and tagline with colors suitable for its dark background. Do not hand-code a separate footer version of the brand copy.
+
+**Placement and scroll state**
+- The Navbar is sticky at `top: 0`, full width, above page content at `z-40`.
+- It enters with a short opacity / vertical reveal.
+- When scroll position passes 20px, the inner shell animates from its wide, flat state to a centered compact surface with an 1180px maximum width, 12px top offset and 18px radius.
+- Preserve the theme-aware light/dark surfaces, fine border, restrained shadow and backdrop blur. Keep the theme toggle inside the shared right-side control group.
+- Keep the header's own horizontal and top spacing as implemented; do not introduce a negative sticky offset.
+
+**Navigation**
+- Desktop-only links: How it works (`/#workflow`), Capabilities (`/#capabilities`) and FAQ (`/#faq`). Hide this row below the large breakpoint so the brand, sign-in/account control and theme toggle retain space.
+- Keep the primary product CTA label **Format a component** and destination `/tool`. Signed-in visitors use the existing page transition; signed-out visitors are sent through the existing login modal and return to `/tool` after authentication.
+- The secondary landing CTA is **See the transformation**, targeting `/#component-demo`.
+- Footer links may point to the existing homepage anchors and workspace route; do not create a duplicate global navigation system.
+
+**Account and authentication behavior**
+- While session status is loading, render the compact neutral account placeholder.
+- Signed-out state exposes the **Sign In** action, which opens the existing login modal. Do not replace this with a separate auth page or independent form.
+- Signed-in state shows a compact initials/name trigger. The account menu can open on mouse hover and remains operable by click/tap; hover behavior must not be applied to touch pointers.
+- The menu closes on pointer down outside or Escape. Escape returns focus to the trigger.
+- Preserve active-route treatment for account destinations: workspace, formatting history, testimonial settings, account settings and the admin workspace for admin users.
+- Sign out clears the formatter draft and redirects to `/`. Do not alter these authentication, account or draft behaviors during visual refinements.
+
+**Navigation and CTA invariants**
+- Keep authentication, account destinations, sign-in behavior, theme switching and page-transition behavior unchanged.
 - Do not add a static sign-in reassurance line beneath the hero CTAs.
-- Secondary CTA label: **See the transformation**
-- Secondary CTA destination: \`/#component-demo\`
-- Workflow links may point to existing anchors.
-- Keep authentication, account destinations, sign-in behavior and theme switching unchanged.
-- The global Navbar uses a compact desktop link row for How it works (`/#workflow`), Capabilities (`/#capabilities`) and FAQ (`/#faq`). Keep this row out of narrow layouts so the brand and account controls remain uncluttered.
-- The signed-in account menu opens on mouse hover on desktop and remains operable by click/tap. Pointer exit closes the hover-open menu; Escape closes it and returns focus to the trigger. Do not apply hover-only behavior to touch pointers.
-- Keep the logo lockup product-accurate: a JSX/TSX scope marker and the tagline “Complete components. Intact behavior.” Avoid positioning the formatter as only a Tailwind class cleaner.
-- Preserve the compact floating navbar treatment on scroll, with a restrained theme-aware surface, subtle border and shadow. Keep its scroll threshold and sticky placement predictable.
+- Do not claim that a link or navigation element performs a workflow that is not implemented.
+- The brand tagline must remain “Complete components. Intact behavior.” and the product must not be positioned as only a Tailwind class cleaner.
 
 ---
 
@@ -1121,37 +1148,45 @@ Supporting access note:
 
 # 10 — Footer: Scroll-revealed finish
 
-**Component:** `src/app/components/layout/RevealFooter.js`  
+| `Navbar.js` / `Logo.js` / `BrandInfo.js` | Shared sticky global navigation, theme-aware compact shell, desktop anchor row, responsive brand lockup, authentication/account menu and theme toggle |
+| `RevealFooter.js` | Fixed behind-content reveal with paired responsive heights, shared inverse Navbar brand lockup, `/tool` CTA, Explore/Connect links and one-shot Matter.js fragment settle |
 **Section ID:** `footer`  
-**Objective:** Close the landing page with the original layered reveal interaction, product-accurate positioning and useful navigation.
+**Objective:** Close the landing page with a useful product action, a consistent brand lockup and a restrained Matter.js moment while preserving the fixed reveal architecture.
 
-### Reveal behavior — preserve this interaction
+### Reveal behavior — required architecture
 
-- Keep the reserved reveal spacer after the homepage content: `h-[680px]`, `sm:h-[560px]`, `lg:h-[470px]`.
-- Keep the footer fixed to the viewport bottom behind the main page content at `z-0`.
-- Keep the homepage main content above it at `z-10`. As the user scrolls through the transparent reveal space at the bottom, the fixed footer is exposed progressively. This scroll-reveal composition is intentional and must not be replaced with a normal-flow footer.
-- Keep the footer's original layered composition, ambient grid and low-opacity green atmosphere.
-- Keep the animated thread/line motif, central parser pulse and output-line reveal. These should remain understated and should not compete with the footer content.
-- Keep the tiny footer status indicator as one static dot. Do not use an absolutely positioned nested `animate-ping` layer there; the static marker avoids a client-mutated inline style on the element reported in the footer hydration warning.
-- Keep the server render and first client render deterministic: apply the browser's `prefers-reduced-motion` preference only after mount to prevent Motion props from diverging during hydration. Once mounted, render the same footer and reveal geometry but stop continuous opacity/scale loops and avoid animated hover movement.
+- Keep the reveal spacer immediately after homepage content and keep its dimensions exactly paired with the fixed footer: `h-[760px]`, `sm:h-[560px]`, `lg:h-[520px]`.
+- The footer is fixed to the viewport bottom at `z-0`; the homepage content remains above it at `z-10`. Scrolling through the transparent spacer progressively exposes the footer.
+- Do not replace this with a normal-flow footer, alter the z-index relationship or allow the spacer/footer heights to drift apart.
+- The footer is a dark brand surface in both application themes. Use restrained ambient green/yellow light only; there is no grid background, oversized `className` watermark, top reflection rule or horizontal separator around the physics strip.
+- Keep the bottom area inside the footer's own padding. At mobile, use 40px bottom padding; tablet and desktop retain their separately tuned spacing. Avoid clipping the copyright or closing tagline against the viewport edge.
 
-### Brand statement
+### Shared brand lockup
 
-> ClassFuse  
-> JSX / TSX component formatter
+- Reuse the exact Navbar components: `Logo` for the image mark and `BrandInfo variant="inverse"` for the wordmark and brand text.
+- Keep the JSX / TSX scope marker and exact tagline **“Complete components. Intact behavior.”** sourced from `BrandInfo`; do not reproduce these strings in a second handwritten footer lockup.
+- The inverse variant changes only the colors required for contrast on the dark footer. Brand copy, typography, badge treatment and responsive visibility remain shared with Navbar.
+- Keep the logo hover/tap response restrained and respect reduced-motion preferences.
+- The brand link returns to the home page and has the accessible name **ClassFuse home**.
+
+### Footer message and primary action
 
 Heading:
 
-> Format the component.  
-> Keep the behavior.
+> Make the next component easier to read.
 
 Supporting paragraph:
 
-> Format complete JSX and TSX component source. Clean supported Tailwind class values, choose ordering and conflict cleanup when useful, and keep your component logic intact. The result is easier for teammates to read and maintain in a shared codebase.
+> Format complete JSX and TSX components. Keep the logic, props and expressions that make them yours.
+
+Primary action:
+- **Format a component** — `/tool`
+
+The heading and copy describe the actual whole-component formatter. Do not position the product as an HTML-only formatter or claim it executes, previews or refactors pasted source.
 
 ### Navigation
 
-**Product**
+**Explore**
 - Formatter — `/tool`
 - How it works — `/#workflow`
 - Capabilities — `/#capabilities`
@@ -1159,29 +1194,38 @@ Supporting paragraph:
 - Source preservation — `/#preservation`
 - FAQ — `/#faq`
 
-**Elsewhere**
-- GitHub profile — `https://github.com/VishalChoudhary01`
+**Connect**
 - LinkedIn profile — `https://www.linkedin.com/in/vishal-kumar-choudhary-frontend-developer/`
 
-These external links point to the existing creator profiles, not official ClassFuse brand accounts. Do not add unverified contact, legal or social destinations.
+LinkedIn is the only social link in the current footer. Do not add a GitHub social icon/link or imply that the profile is an official ClassFuse brand account. The nav uses compact hover movement, opacity affordances and visible keyboard focus. All links remain real anchors with their existing destinations.
 
-### Footer workflow motif
+### Matter.js fragment scene
 
-The animated visual should read as a component-source transformation, not a standalone class-string cleaner:
+- The strip contains five distinct decorative chips: `JSX`, `props`, `hooks`, `expressions` and `className`. It is not a formatter preview, code execution surface or interactive game.
+- The scene starts only after the reveal spacer intersects. Wait 450ms after that trigger so the footer message becomes visible before the chips begin to settle.
+- Dynamically import `matter-js` when the scene is triggered; do not load or initialize its engine on initial page render.
+- Use a small group of rectangular capsule-like bodies, a static floor and side boundaries, low gravity, high friction, low restitution and engine sleeping. The pieces should settle once and remain still.
+- Pass `Engine.update` a delta no greater than 16.667ms. A delayed animation frame must not forward a 32ms or larger delta into Matter.
+- Run a single owned `requestAnimationFrame` loop. Stop when all bodies sleep after the minimum run or at the hard frame cap. Pause while the document is hidden and restart with a fresh timestamp when visible.
+- Keep the stage responsive with `ResizeObserver`; reposition boundaries and keep bodies within the resized stage.
+- Matter.js owns chip position/rotation transforms only. Motion owns the content entrance and link/CTA feedback. Never let both systems write the same transform.
+- No cursor force, dragging, perpetual bounce, hover-triggered physics or scroll hijacking.
 
-`component → format → preserve → optional Tailwind → ready source`
+### Reduced motion, fallback and cleanup
 
-The order and duplicate cleanup controls remain optional. Do not imply that duplicate removal runs automatically.
+- Respect `useReducedMotion`: keep the same five labels in a static inline arrangement; do not initialize Matter.js in this case.
+- Keep the server render and first client render deterministic. The physics scene is decorative and must not be required for navigation, copy or CTA content to render.
+- If dynamic import or scene setup fails, show the labels in their normal static layout.
+- On unmount, clear the reveal delay timeout, intersection observer, resize observer, visibility listener, animation frame, Matter composite and engine.
+- Keep all nonessential animation reduced or static when the user requests reduced motion.
 
-### Layout and styling
+### Responsive and visual composition
 
-- Retain the original responsive reveal dimensions and the layered dark footer composition.
-- Keep existing product brand glow, animated center motif, bottom rule and large low-opacity `className` watermark.
-- Preserve readable contrast and responsive spacing.
-- Keep compact link hover affordances and keyboard focus states.
-- Keep copyright year dynamic.
-- The reveal spacer and fixed footer are intentional architecture; do not remove or flatten them during a visual cleanup.
-
+- **Mobile:** footer/spacer height 760px; brand lockup, heading, copy and primary action appear first; Explore and Connect remain a readable two-column navigation group; all five Matter chips remain present and fit without horizontal page overflow; the physics strip stays visible above copyright; 40px bottom padding keeps the closing line clear of the viewport edge.
+- **Tablet:** footer/spacer height 560px; use the compact two-column content arrangement and maintain space between navigation and the physics strip.
+- **Desktop:** footer/spacer height 520px; use a wider brand/content column beside Explore and Connect; keep the chip stage and the copyright/tagline baseline clear of the lower viewport edge.
+- Do not add decorative horizontal rules to separate the footer content. Use whitespace and typography to define groups.
+- Keep the copyright year dynamic and the closing line **“Readable components. Intact behavior.”**
 
 ---
 
@@ -1701,3 +1745,10 @@ Update this document only when a deliberate product/content decision changes.
 - Remove the decorative top reflection rule and the border lines around the Matter.js fragment stage. Do not add replacement separators; the stage is defined by spacing and the chips themselves.
 - Set the mobile fixed footer and its reveal spacer to 760px together. Increase mobile bottom padding to 40px so the copyright and final tagline have clear space from the viewport edge.
 - Keep the small/tablet height at 560px and large desktop at 520px, with the reveal spacer always matching the fixed footer at every breakpoint.
+
+
+### Navbar and footer implementation alignment — 25 November 2026
+
+- Treat the current `Navbar.js`, `Logo.js` and `BrandInfo.js` implementations as the source for the global navigation and shared brand lockup. The footer uses the same `Logo` and `BrandInfo` components rather than separate hard-coded logo/tagline markup.
+- `BrandInfo` supports `variant="inverse"`. This preserves the exact ClassFuse wordmark, JSX / TSX badge and “Complete components. Intact behavior.” tagline while switching to high-contrast colors for the dark footer. Default Navbar colors remain unchanged.
+- Navbar and Footer are both documented from implemented behavior, not the older design blueprint. Keep their actual routes, breakpoints, scroll behavior, menu interaction, brand treatment and footer physics lifecycle synchronized with this file.
