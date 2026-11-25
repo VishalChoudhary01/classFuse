@@ -172,7 +172,7 @@ export default function Hero() {
                 href="#component-demo"
                 variant="outline"
                 icon={ArrowDownIcon}
-                iconSize={16}
+                iconSize={14}
                 iconHover="down"
                 className="landing-cta w-full sm:min-w-0 sm:max-w-[220px] sm:flex-1 lg:w-[190px] lg:min-w-[190px] lg:max-w-none lg:flex-none"
               >
