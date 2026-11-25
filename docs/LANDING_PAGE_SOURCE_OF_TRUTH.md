@@ -97,6 +97,17 @@ This positioning describes a code-quality benefit in a shared codebase. It does 
 
 Do not claim or imply that the product currently provides shared team workspaces, member invitations, shared history, shared settings, role/seat management, team billing, centralized policy enforcement, organization dashboards or collaboration workflows. Each developer uses ClassFuse independently; project conventions, code review and enforcement remain with the team's existing tools and process.
 
+### 1.6 Current product surface and upcoming VS Code extension
+
+**Available now:** the ClassFuse web application and its component formatter workspace at `/tool`. The landing page's Hero, Product Proof, Component Demo, Workflow, Capabilities, Use Cases, Tailwind Syntax, Preservation and primary CTA must describe this current web experience and its verified behavior.
+
+**Upcoming surface:** a VS Code extension is a separate planned way to access ClassFuse. It is not the current web formatter, and extension-specific commands, editor integrations, settings, shortcuts, language support, workspace behavior and compatibility must not be described as already implemented until they exist and are verified.
+
+Use the phrase **VS Code extension — Coming soon** in one location only: the FAQ section, as a single question about extension availability. The answer should make clear that the web formatter is available now and the extension is a separate upcoming surface. Do not add “Coming soon” labels to the existing product sections, current formatter capabilities, workflow steps, demo output, testimonials, or main CTA.
+
+Do not create a full “Coming soon” section for capabilities that already work. Do not imply that the entire ClassFuse product or website is upcoming. If the extension's status changes, update this one FAQ entry and the extension's own release notes; only describe it as in development, beta or available when that status is verifiable.
+
+
 ---
 
 ## 2. Positioning and audience
@@ -186,6 +197,28 @@ The homepage should move through a clear decision journey:
 | 11 | `footer` | Product and supporting links | Where can I go next? |
 
 Testimonials are conditional: render this section only when the public API returns approved, consented testimonials. Do not show placeholder quotes, fabricated people or empty testimonial cards.
+
+### 3.1.1 Content placement: what belongs in each section
+
+Keep each message in the section where a visitor naturally expects it. Do not repeat the same feature explanation across the whole page and do not turn every section into a roadmap placeholder.
+
+| Section | Its job | Put this content here | Keep out of this section |
+|---|---|---|---|
+| **Hero** | State the product promise immediately | Complete JSX/TSX formatting, readability, and preserved behavior; primary action to the web formatter | VS Code extension announcement, team-feature claims, detailed option explanations, “Coming soon” |
+| **Product Proof** | Make the developer problem recognizable | Formatting noise, long JSX attributes, multiline classes, imports, repeated utilities, and why consistent source is easier to review | Future roadmap items, detailed parser instructions, account/history details |
+| **Component Demo** | Make the transformation understandable | The fixed local JSX/TSX illustration, whitespace normalization, safe import compaction, repeated utilities, optional sorting/conflict-cleanup concepts, and a clear local-preview disclosure | Claims of a live API run, editable source workspace, executable preview, or a coming-soon feature |
+| **Workflow** | Explain how the current web formatter is used | Paste source, select JSX/TSX, choose optional Tailwind controls, review/copy/save; mention sign-in only where needed | Future extension workflow, collaboration, shared team steps, or features not in the current workspace |
+| **Capabilities** | List only implemented formatter behavior | Whole-source formatting, supported static class-value normalization, optional Tailwind ordering, opt-in conflict cleanup, preservation | VS Code-only capabilities, unimplemented integrations, pricing/team features, roadmap placeholders |
+| **Use Cases** | Show when developers benefit from the tool | AI-assisted output review, everyday React/Next.js work, reusable UI and readable shared codebases | Claims of shared workspaces or automatic team-wide enforcement; do not present the VS Code extension as an available use case |
+| **Tailwind Syntax** | Demonstrate supported syntax stays intact | Responsive variants, arbitrary values, modifiers, selectors and static/dynamic boundaries | Extension commands, workspace setup or generic roadmap announcements |
+| **Preservation** | Build trust about transformation boundaries | What formatting changes versus what remains untouched, including logic and dynamic expressions | New feature announcements, team collaboration language, broad guarantees beyond the formatter contract |
+| **Testimonials** | Show verified developer feedback | Only approved, consented feedback returned by the public endpoint | Placeholder quotes, extension claims, roadmap copy, fabricated team outcomes |
+| **FAQ** | Answer product questions and state boundaries | Parser, Tailwind options, dynamic values, CSS ordering, preservation, account/history, no-execution, no-team-collaboration, and the single VS Code extension status item | Repeated feature cards, a full roadmap, unverified release dates |
+| **Final CTA** | Convert visitors to the current web formatter | One clear action to open `/tool` | VS Code extension as the primary action, multiple competing CTAs, “Coming soon” |
+| **Footer** | Provide product navigation and creator links | Current formatter destination, workflow, capabilities, demo, preservation and FAQ links | Repeated roadmap labels or an extension download link before a real release exists |
+
+The page should feel like one coherent story: **problem → product promise → illustrative proof → current workflow → implemented capabilities → relevant use cases → preservation and trust → questions → current web-tool action**. A future product surface is a small, clearly separated status note—not the theme of every section.
+
 
 ### 3.2 Navigation and CTA contract
 
@@ -450,7 +483,7 @@ The four icons use Animate Icons `CodeIcon`, `GitBranchIcon`, `LayersIcon` and `
 
 ---
 
-# 02 — Component demo: Watch a component transform
+# 02 — Component demo: One component, shown as an illustration
 
 **Section ID:** \`component-demo\`  
 **Objective:** Prove the complete-source workflow with a credible before/after component example.
@@ -977,6 +1010,10 @@ The FAQ should follow the questions a developer is likely to ask while evaluatin
 
 > No. Each developer uses ClassFuse independently. It does not provide shared team workspaces, invitations, shared settings/history, role management or automatic team-wide formatting enforcement. The benefit for a shared codebase is more consistent, readable component source that teammates can review and maintain.
 
+**Is a VS Code extension available? — Coming soon**
+
+> The ClassFuse web formatter is available now. A VS Code extension is planned as a separate way to use ClassFuse; it is not part of the current web workspace yet. Extension availability and supported editor features will be announced separately.
+
 **Do I need an account, and can I save my formatted source?**
 
 > An active signed-in account is required to open the formatter workspace. After signing in, use Save to keep the original source, formatted output, parser, and formatting options in your private history. Each account can keep up to five saved entries; you can preview, restore, or delete them.
@@ -992,9 +1029,11 @@ The FAQ should follow the questions a developer is likely to ask while evaluatin
 - Be precise about dynamic values: normalize safe static template segments but do not claim to evaluate or rewrite runtime expressions, conditionals, cn(), or clsx().
 - Name Motion support as source preservation, not animation execution or preview.
 - Explain the workspace sign-in gate and the five-entry private history limit without claiming unlimited storage.
+- State that ClassFuse does not provide team collaboration features; explain only the shared-codebase readability benefit.
+- Keep the VS Code extension status in this FAQ answer only. Do not repeat “Coming soon” in the Hero, Product Proof, Demo, Workflow, Capabilities, Use Cases, Preservation, Testimonials, Final CTA or Footer.
 - Do not promise arbitrary JavaScript/TypeScript project formatting, semantic refactoring, import usage analysis, code generation, or runtime validation.
 - Keep answers concise enough to scan; place technical nuance in the answer rather than adding badges, diagrams, or another feature list.
-- Keep one accordion answer open at a time, retain the first item as the default open item, and preserve the existing keyboard, aria, reduced-motion, theme, and responsive behavior. The content plan contains ten questions, including the CSS-ordering and team-feature boundary answers.
+- Keep one accordion answer open at a time, retain the first item as the default open item, and preserve the existing keyboard, aria, reduced-motion, theme, and responsive behavior. The content plan contains eleven questions, including CSS-ordering, team-boundary and VS Code extension-status answers.
 
 ### Layout and visual treatment
 
@@ -1542,10 +1581,10 @@ Do not delete existing section source until the new implementation is integrated
 ### Phase 4 — Testimonials, FAQ, final CTA and footer
 
 - Preserve live approved testimonial fetching and empty-state omission.
-- Keep the current ten-question FAQ in FAQ.js and cross-check every answer against the component formatter specification, CSS cascade distinction, independent-use team boundary, tool page auth guard, and history quota. Preserve the accordion interaction model.
+- Keep the planned eleven-question FAQ content aligned in FAQ.js and cross-check every answer against the component formatter specification, CSS cascade distinction, independent-use team boundary, tool page auth guard, and history quota. Preserve the accordion interaction model.
 - Update final conversion section and footer.
 
-**Gate:** Navigation destinations work, no fabricated proof/content is present, and the FAQ's ten questions and answers match the live formatter capabilities, CSS ordering distinction, preservation behavior, independent-use team boundary, sign-in gate, five-entry history limit, and no-execution boundary.
+**Gate:** Navigation destinations work, no fabricated proof/content is present, and the FAQ's eleven planned questions and answers match the live formatter capabilities, CSS ordering distinction, preservation behavior, independent-use team boundary, sign-in gate, five-entry history limit, and no-execution boundary.
 
 ### Phase 5 — Responsive, theme and performance refinement
 
@@ -1597,6 +1636,8 @@ Update this document only when a deliberate product/content decision changes.
 10. Existing app, auth, formatter and admin functionality is preserved.
 11. Performance must be measured. A visually rich implementation that makes the page lag is not acceptable.
 12. This file is the one landing-page source of truth; do not create parallel overlapping landing-page plans or copy documents.
+13. The web formatter is the current product surface. A VS Code extension is a separate upcoming surface and must appear only in the dedicated FAQ status item until it is released.
+14. Do not label all landing-page sections or current capabilities “Coming soon”. Only the specifically planned VS Code extension receives that status, and only in the FAQ.
 
 
 ### Workflow hover progress regression fix — 25 November 2026
