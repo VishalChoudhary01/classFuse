@@ -36,6 +36,8 @@ export function FeatureCard({ active, onSelect, title }) {
   );
 }`;
 
+const EASE = [0.22, 1, 0.36, 1];
+
 const TSX_SAMPLE = `import { motion } from "motion/react";
 
 type FeatureCardProps = {
@@ -256,7 +258,7 @@ export default function ComponentDemo() {
   const sourceFileName = parser === "tsx" ? "FeatureCard.tsx" : "FeatureCard.jsx";
   const sourceLineCount = source.split("\n").length;
   const classCount = output.match(/className="([^"]+)"/)?.[1]?.trim().split(/\s+/).length ?? 0;
-  const removedCount = sortEnabled && removeDuplicates ? 4 : 0;
+  const removedCount = sortEnabled && removeDuplicates ? 2 : 0;
 
   const handleCopy = async () => {
     try {
