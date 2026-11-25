@@ -779,6 +779,33 @@ The shared-codebase scenario explains that consistently formatted components are
 
 ---
 
+### Tailwind Syntax section refinement — 25 November 2026
+
+Implemented in `src/app/components/landing/sections/TailwindSyntax.js`.
+
+**Purpose:** demonstrate that supported Tailwind syntax patterns remain intact during supported static class-value normalization. This section is a syntax-preservation explorer, not a second formatter workspace or code editor.
+
+**Visual structure**
+- Remove the decorative section grid, oversized bracket watermark and the workspace grid background. Keep the section on the normal theme-aware page surface with a simple top divider.
+- Remove the faux editor chrome, code-context panel, multiline “before” panel, transform divider, output panel and desktop-only trust sidebar.
+- Keep the editorial heading and supporting copy, then show five compact category controls: Responsive, Arbitrary values, Selectors, States and Dark mode.
+- Selecting a category reveals its short explanation, preservation note and readable utility-token chips. Highlight tokens containing a variant prefix so visitors can quickly recognize the syntax being discussed.
+- Provide one copy action for the active class-value example. It copies the exact joined sample tokens and reports copied/error state; it does not call the formatter API.
+- Keep the closing boundary explicit: only supported static `class`/`className` values are normalized; dynamic expressions and component behavior are outside this class-value cleanup.
+
+**Interaction and motion**
+- Use Motion for a shared active-category indicator, a short content crossfade and a small stagger on the utility chips. Do not animate continuously or pin the section during scroll.
+- Use `@animateicons/react` semantic Lucide icons with `useIconHover` on the category controls. Trigger the icon animation on interaction and let it settle; do not add automatic icon loops.
+- Respect `useReducedMotion` for entrances, category transitions, button feedback and the active indicator.
+- Keep native buttons, `aria-pressed`, visible keyboard focus and a labelled example region. Category changes must work with keyboard and pointer.
+- Keep the mobile layout compact: two category columns on narrow screens, three on medium screens and five on wide screens; the example content stacks below the category controls.
+- Do not use Matter.js here. There is no physical object, drag interaction or spatial relationship that benefits from a physics simulation; it would add complexity and runtime work without improving syntax comprehension.
+
+**Product accuracy**
+- These are curated illustrative Tailwind token examples, not formatter output, computed CSS or a live API response.
+- Do not imply that token order controls the CSS cascade. Ordering remains an optional readability convention, and duplicate/conflict cleanup remains a separate opt-in.
+- Keep the copy aligned with the actual supported static-value processing and preservation contract. Do not claim that arbitrary dynamic expressions are parsed or transformed.
+
 # 06 — Preservation: Format the source. Keep the behavior.
 
 **Section ID:** \`preservation\`  
