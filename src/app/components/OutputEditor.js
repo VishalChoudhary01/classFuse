@@ -25,7 +25,7 @@ export default function OutputEditor({
   removeDuplicates,
   setRemoveDuplicates,
 
-  isFormatting,
+  isSorting,
 
   removedDuplicatesCount = 0,
   onSaveHistory,
@@ -36,11 +36,12 @@ export default function OutputEditor({
   historyQuotaLimit = 5,
   parser = "jsx",
 }) {
+  const mode = "component";
   const hasOutput = Boolean(output?.trim());
   const sortIconRef = useRef(null);
   const [sortButtonHovered, setSortButtonHovered] = useState(false);
   const [sortButtonFocused, setSortButtonFocused] = useState(false);
-  const isOrderingRequest = Boolean(isFormatting);
+  const isOrderingRequest = Boolean(isSorting);
 
   useEffect(() => {
     const icon = sortIconRef.current;
@@ -225,7 +226,7 @@ export default function OutputEditor({
                 >
                   Copied to clipboard
                 </motion.span>
-              : isFormatting
+              : isSorting
                 ? <motion.span
                     key="sorting"
                     initial={{
@@ -245,7 +246,7 @@ export default function OutputEditor({
                     }}
                     className="hidden truncate text-[11px] font-medium text-editor-success sm:block dark:text-dark-editor-success"
                   >
-                    Formatting component...
+                    "Formatting component..."
                   </motion.span>
                 : sortEnabled
                   ? <motion.span
@@ -272,7 +273,7 @@ export default function OutputEditor({
                                 : "duplicates"
                             } removed`
                           : "Ordered · no duplicates found"
-                        : "Tailwind order applied"}
+                        : "Tailwind order enabled"}
                     </motion.span>
                   : <motion.span
                       key="hint"
@@ -359,7 +360,7 @@ export default function OutputEditor({
 
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
-                key={isFormatting ? "sorting" : "order"}
+                key={isSorting ? "sorting" : "order"}
                 initial={{
                   opacity: 0,
                   y: 2,
@@ -377,14 +378,14 @@ export default function OutputEditor({
                 }}
                 className="hidden sm:inline"
               >
-                {isFormatting ? "Formatting..." : "Tailwind order"}
+                {isSorting ? "Sorting..." : "Tailwind order"}
               </motion.span>
             </AnimatePresence>
 
             {/* ACTIVE DOT */}
 
             <AnimatePresence>
-              {sortEnabled && !isFormatting && (
+              {sortEnabled && !isSorting && (
                 <motion.span
                   initial={{
                     opacity: 0,
@@ -418,7 +419,7 @@ export default function OutputEditor({
               <motion.button
                 key="remove-duplicates"
                 type="button"
-                disabled={!hasOutput || isFormatting}
+                disabled={!hasOutput || isSorting}
                 onClick={handleDuplicateToggle}
                 initial={{
                   opacity: 0,
@@ -436,14 +437,14 @@ export default function OutputEditor({
                   x: -5,
                 }}
                 whileHover={
-                  hasOutput && !isFormatting
+                  hasOutput && !isSorting
                     ? {
                         y: -1,
                       }
                     : undefined
                 }
                 whileTap={
-                  hasOutput && !isFormatting
+                  hasOutput && !isSorting
                     ? {
                         scale: 0.96,
                       }
@@ -728,7 +729,7 @@ export default function OutputEditor({
                 ================================================= */}
 
         <AnimatePresence>
-          {isFormatting && (
+          {isSorting && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -751,7 +752,6 @@ export default function OutputEditor({
         </AnimatePresence>
 
         <CodeEditor
-          key={parser}
           value={output}
           parser={parser}
           readOnly

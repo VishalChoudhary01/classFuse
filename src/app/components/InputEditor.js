@@ -7,236 +7,13 @@ import { FiMousePointer, FiX } from "react-icons/fi";
 
 import CodeEditor from "./CodeEditor";
 
-const JSX_PLACEHOLDER = `import { motion } from "motion/react";
-
-const metrics = [
-  { label: "Projects shipped", value: "24", detail: "+12% this month" },
-  { label: "Team members", value: "08", detail: "Across 3 teams" },
-  { label: "Uptime", value: "99.9%", detail: "Last 30 days" },
-];
-
-export default function FeatureCard() {
-  return (
-    <motion.section
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -5 }}
-      transition={{ duration: 0.35, ease: "easeOut" }}
-      className="
-        group relative isolate overflow-hidden
-        rounded-2xl border border-slate-200/70
-        bg-white p-6 shadow-sm
-        transition-colors duration-300
-        hover:border-indigo-300
-        dark:border-slate-700 dark:bg-slate-950
-      "
-    >
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/60 to-transparent" />
-
-      <div className="
-        flex flex-col justify-between gap-5
-        sm:flex-row sm:items-start
-      ">
-        <div className="max-w-xl space-y-2">
-          <span className="
-            inline-flex items-center gap-2
-            rounded-full bg-indigo-50 px-3 py-1
-            text-xs font-semibold text-indigo-700
-            dark:bg-indigo-400/10 dark:text-indigo-300
-          ">
-            <span className="size-1.5 rounded-full bg-indigo-500" />
-            Overview
-          </span>
-
-          <h2 className="
-            text-2xl font-semibold tracking-tight
-            text-slate-950 dark:text-white
-          ">
-            Your workspace, at a glance
-          </h2>
-
-          <p className="
-            max-w-lg text-sm leading-6
-            text-slate-600 dark:text-slate-400
-          ">
-            Track progress, understand team activity, and keep every project moving.
-          </p>
-        </div>
-
-        <motion.button
-          whileHover={{ scale: 1.04 }}
-          whileTap={{ scale: 0.96 }}
-          transition={{ type: "spring", stiffness: 360, damping: 22 }}
-          className="
-            inline-flex shrink-0 items-center justify-center
-            rounded-lg bg-slate-950 px-4 py-2.5
-            text-sm font-medium text-white
-            hover:bg-indigo-700
-            dark:bg-white dark:text-slate-950
-          "
-        >
-          View report
-        </motion.button>
-      </div>
-
-      <div className="
-        mt-7 grid grid-cols-1 gap-3
-        sm:grid-cols-2 lg:grid-cols-3
-      ">
-        {metrics.map((metric, index) => (
-          <motion.article
-            key={metric.label}
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ delay: index * 0.08, duration: 0.3 }}
-            className="
-              rounded-xl border border-slate-200
-              bg-slate-50/80 p-4
-              dark:border-slate-800 dark:bg-slate-900/70
-            "
-          >
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              {metric.label}
-            </p>
-            <div className="mt-3 flex items-end justify-between gap-3">
-              <strong className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
-                {metric.value}
-              </strong>
-              <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-                {metric.detail}
-              </span>
-            </div>
-          </motion.article>
-        ))}
-      </div>
-    </motion.section>
-  );
-}`;
-
-const TSX_PLACEHOLDER = `import { motion } from "motion/react";
-
-type Metric = {
-  label: string;
-  value: string;
-  detail: string;
-};
-
-type FeatureCardProps = {
-  title: string;
-  description: string;
-  metrics: Metric[];
-};
-
-export default function FeatureCard({
-  title,
-  description,
-  metrics,
-}: FeatureCardProps) {
-  return (
-    <motion.section
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -5 }}
-      transition={{ duration: 0.35, ease: "easeOut" }}
-      className="
-        group relative isolate overflow-hidden
-        rounded-2xl border border-slate-200/70
-        bg-white p-6 shadow-sm
-        transition-colors duration-300
-        hover:border-indigo-300
-        dark:border-slate-700 dark:bg-slate-950
-      "
-    >
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/60 to-transparent" />
-
-      <div className="
-        flex flex-col justify-between gap-5
-        sm:flex-row sm:items-start
-      ">
-        <div className="max-w-xl space-y-2">
-          <span className="
-            inline-flex items-center gap-2
-            rounded-full bg-indigo-50 px-3 py-1
-            text-xs font-semibold text-indigo-700
-            dark:bg-indigo-400/10 dark:text-indigo-300
-          ">
-            <span className="size-1.5 rounded-full bg-indigo-500" />
-            Workspace
-          </span>
-
-          <h2 className="
-            text-2xl font-semibold tracking-tight
-            text-slate-950 dark:text-white
-          ">
-            {title}
-          </h2>
-
-          <p className="
-            max-w-lg text-sm leading-6
-            text-slate-600 dark:text-slate-400
-          ">
-            {description}
-          </p>
-        </div>
-
-        <motion.button
-          whileHover={{ scale: 1.04 }}
-          whileTap={{ scale: 0.96 }}
-          transition={{ type: "spring", stiffness: 360, damping: 22 }}
-          className="
-            inline-flex shrink-0 items-center justify-center
-            rounded-lg bg-slate-950 px-4 py-2.5
-            text-sm font-medium text-white
-            hover:bg-indigo-700
-            dark:bg-white dark:text-slate-950
-          "
-        >
-          View report
-        </motion.button>
-      </div>
-
-      <div className="
-        mt-7 grid grid-cols-1 gap-3
-        sm:grid-cols-2 lg:grid-cols-3
-      ">
-        {metrics.map((metric, index) => (
-          <motion.article
-            key={metric.label}
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ delay: index * 0.08, duration: 0.3 }}
-            className="
-              rounded-xl border border-slate-200
-              bg-slate-50/80 p-4
-              dark:border-slate-800 dark:bg-slate-900/70
-            "
-          >
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              {metric.label}
-            </p>
-            <div className="mt-3 flex items-end justify-between gap-3">
-              <strong className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
-                {metric.value}
-              </strong>
-              <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-                {metric.detail}
-              </span>
-            </div>
-          </motion.article>
-        ))}
-      </div>
-    </motion.section>
-  );
-}`;
+const SOURCE_PLACEHOLDER = "Paste a complete React component or source file...";
 
 export default function InputEditor({
   input,
   setInput,
   classCount,
   parser = "jsx",
-  onClearStart,
 }) {
   const [isClearing, setIsClearing] = useState(false);
 
@@ -252,7 +29,6 @@ export default function InputEditor({
     }
 
     setIsClearing(true);
-    onClearStart?.();
 
     if (clearTimeoutRef.current) {
       clearTimeout(clearTimeoutRef.current);
@@ -265,18 +41,13 @@ export default function InputEditor({
   };
 
   const handleSourceDoubleClick = (event) => {
-    const target = event.target;
-
     if (
-      target instanceof Element &&
-      target.closest(
+      event.target.closest(
         "button, [role='button'], .suggest-widget, .monaco-hover, .parameter-hints-widget, .monaco-menu",
       )
     ) {
       return;
     }
-
-    if (!input.trim()) return;
 
     event.preventDefault();
     handleClear();
@@ -615,9 +386,10 @@ export default function InputEditor({
 
                     lg:min-h-0
                 "
+        onDoubleClick={handleSourceDoubleClick}
+        title="Double-click the source code area to clear it"
       >
         <motion.div
-          onDoubleClick={handleSourceDoubleClick}
           animate={{
             opacity: isClearing ? 0 : 1,
             filter: isClearing ? "blur(2px)" : "blur(0px)",
@@ -640,14 +412,13 @@ export default function InputEditor({
             </motion.div>
           )}
           <CodeEditor
-            key={parser}
             value={input}
             onChange={setInput}
             parser={parser}
             topInset={input.trim() ? 30 : 0}
             autoFocus
             ariaLabel="Complete JSX or TSX component source"
-            placeholder={parser === "tsx" ? TSX_PLACEHOLDER : JSX_PLACEHOLDER}
+            placeholder={SOURCE_PLACEHOLDER}
           />
         </motion.div>
       </div>

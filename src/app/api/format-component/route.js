@@ -134,7 +134,7 @@ export async function POST(request) {
         try {
           parseComponentSource(code, "tsx");
           message =
-            "This source contains TypeScript syntax. Switch the parser to TSX; your source is preserved and will be formatted automatically.";
+            "This source contains TypeScript syntax. Select the TSX parser and try again.";
         } catch {
           // Keep the normal JSX syntax error when the source is not valid TSX.
         }
