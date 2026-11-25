@@ -1,19 +1,18 @@
 export default function BrandInfo() {
   return (
     <div className="min-w-0">
-      <div className="flex items-center gap-2">
-        <span className="font-brandLogo truncate text-[17px] font-semibold tracking-[-0.03em] text-[#182116] sm:text-[18px] dark:text-dark-foreground ">
+      <div className="flex items-center gap-2.5">
+        <span className="truncate font-brandLogo text-[16px] font-semibold tracking-[-0.035em] text-[#182116] sm:text-[18px] dark:text-dark-foreground">
           ClassFuse
         </span>
 
-        <span className="hidden items-center font-body gap-1.5 rounded-full border border-[#B7DDF0]/80 bg-[#EDF8FD]/80 px-2 py-[3px] text-[9px] font-semibold uppercase tracking-[0.08em] text-[#026288] dark:border-dark-primary/12 dark:bg-dark-primary-soft/50 dark:text-dark-primary sm:inline-flex ">
-          <span className="w-1 h-1 bg-[#32b1fa] rounded-full animate-pulse" />
-          Tailwind
+        <span className="hidden items-center rounded-full border border-brand-green/20 bg-brand-green/[0.07] px-2 py-[3px] font-mono text-[8px] font-semibold uppercase tracking-[0.09em] text-brand-text-green sm:inline-flex dark:border-brand-lime/20 dark:bg-brand-lime/[0.07] dark:text-brand-lime">
+          JSX / TSX
         </span>
       </div>
 
-      <p className="text-foreground-secondary dark:text-dark-foreground-secondary mt-0.5 hidden truncate text-[11px] font-normal tracking-[-0.01em] sm:block ">
-        Multiline in. One line Clean Tsilwind.
+      <p className="mt-0.5 hidden truncate text-[10px] font-medium tracking-[-0.01em] text-foreground-muted sm:block dark:text-dark-foreground-muted">
+        Complete components. Intact behavior.
       </p>
     </div>
   );
