@@ -150,8 +150,13 @@ export async function POST(request) {
     }
 
     console.error("[ClassFuse] Component formatting failed:", {
+      parser,
+      sortEnabled,
+      removeDuplicates,
       name: error?.name || "UnknownError",
       code: error?.code || null,
+      message: error?.message || "No error message provided.",
+      path: error?.path || error?.filePath || null,
     });
 
     return createErrorResponse({

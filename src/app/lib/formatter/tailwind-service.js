@@ -11,6 +11,10 @@ export function getTailwindSorter() {
       stylesheetPath: "./src/app/globals.css",
       preserveWhitespace: false,
       preserveDuplicates: true,
+    }).catch((error) => {
+      // Do not cache a rejected initialization promise in a warm serverless process.
+      sorterPromise = null;
+      throw error;
     });
   }
 

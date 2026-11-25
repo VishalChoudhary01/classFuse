@@ -230,3 +230,46 @@ test("preserves dynamic template expressions while sorting each static segment",
   assert.ok(result.output.includes("block rounded-xl"));
   assert.equal(result.changes.staticClassSegmentsSorted, 2);
 });
+
+
+test("formats TSX and sorts its Tailwind classes in the selected TSX mode", async () => {
+  const response = await POST(
+    createRequest({
+      parser: "tsx",
+      sortEnabled: true,
+      code: [
+        "type Props = { active: boolean };",
+        "export function Card({ active }: Props) {",
+        '  return <section className="gap-4 flex items-center" data-active={active} />;',
+        "}",
+      ].join("\\n"),
+    }),
+  );
+  const result = await response.json();
+
+  assert.equal(response.status, 200);
+  assert.equal(result.code, undefined);
+  assert.ok(result.output.includes('className="'));
+  assert.ok(!result.output.includes('className="gap-4 flex items-center"'));
+  assert.equal(result.changes.staticClassSegmentsSorted, 1);
+});
+
+test("formats JSX and sorts Tailwind classes without changing JSX syntax", async () => {
+  const response = await POST(
+    createRequest({
+      parser: "jsx",
+      sortEnabled: true,
+      code: [
+        "export function Card({ active }) {",
+        '  return <section className="gap-4 flex items-center" data-active={active} />;',
+        "}",
+      ].join("\\n"),
+    }),
+  );
+  const result = await response.json();
+
+  assert.equal(response.status, 200);
+  assert.ok(result.output.includes("<section"));
+  assert.ok(result.output.includes('data-active={active}'));
+  assert.equal(result.changes.staticClassSegmentsSorted, 1);
+});

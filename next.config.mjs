@@ -9,7 +9,7 @@ const nextConfig = {
   ],
 
   outputFileTracingIncludes: {
-    "/api/format-tailwind": [
+    "/api/format-component": [
       "./src/app/globals.css",
     ],
   },
