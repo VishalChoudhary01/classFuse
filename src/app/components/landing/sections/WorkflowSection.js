@@ -7,7 +7,6 @@ import {
   useSpring,
   useInView,
 } from "motion/react";
-import { useIconHover } from "@animateicons/react";
 import {
   CopyIcon,
   FileCodeIcon,
@@ -57,14 +56,14 @@ function WorkflowStep({
   onHover,
   onFocus,
 }) {
-  const { ref, triggerProps } = useIconHover();
+  const iconRef = useRef(null);
   const Icon = step.Icon;
   const isActive = activeIndex === index;
   const isComplete = activeIndex !== null && index < activeIndex;
   const descriptionId = `workflow-step-${step.number}-description`;
 
   useEffect(() => {
-    const icon = ref.current;
+    const icon = iconRef.current;
 
     if (!icon) return undefined;
 
@@ -73,21 +72,33 @@ function WorkflowStep({
       return undefined;
     }
 
-    icon.startAnimation();
-    const animationLoop = window.setInterval(() => {
+    let isCancelled = false;
+    let resetTimer;
+    let restartTimer;
+
+    const playAnimation = () => {
+      if (isCancelled) return;
+
       icon.startAnimation();
-    }, 1600);
+      resetTimer = window.setTimeout(() => {
+        icon.stopAnimation();
+        restartTimer = window.setTimeout(playAnimation, 220);
+      }, 820);
+    };
+
+    playAnimation();
 
     return () => {
-      window.clearInterval(animationLoop);
+      isCancelled = true;
+      window.clearTimeout(resetTimer);
+      window.clearTimeout(restartTimer);
       icon.stopAnimation();
     };
-  }, [isActive, reduceMotion, ref]);
+  }, [isActive, reduceMotion]);
 
   return (
     <motion.button
       type="button"
-      {...triggerProps}
       aria-pressed={selectedIndex === index}
       aria-describedby={descriptionId}
       aria-label={`Step ${step.number}: ${step.title}. ${step.description}`}
@@ -184,7 +195,7 @@ function WorkflowStep({
             }
           >
             <Icon
-              ref={ref}
+              ref={iconRef}
               size={18}
               duration={0.78}
               aria-hidden="true"
