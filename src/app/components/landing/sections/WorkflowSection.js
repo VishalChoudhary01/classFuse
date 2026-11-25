@@ -80,22 +80,10 @@ function WorkflowStep({
         ease: EASE,
       }}
       onClick={() => onSelect(index)}
-      onHoverStart={(event) => {
-        triggerProps.onHoverStart?.(event);
-        onHover(index);
-      }}
-      onHoverEnd={(event) => {
-        triggerProps.onHoverEnd?.(event);
-        onHover(null);
-      }}
-      onFocus={(event) => {
-        triggerProps.onFocus?.(event);
-        onFocus(index);
-      }}
-      onBlur={(event) => {
-        triggerProps.onBlur?.(event);
-        onFocus(null);
-      }}
+      onHoverStart={() => onHover(index)}
+      onHoverEnd={() => onHover(null)}
+      onFocus={() => onFocus(index)}
+      onBlur={() => onFocus(null)}
       className="group relative z-10 flex min-w-0 items-start gap-4 rounded-[10px] px-0 pb-6 pt-0 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-4 focus-visible:ring-offset-background dark:focus-visible:ring-brand-lime dark:focus-visible:ring-offset-dark-background xl:flex-col xl:items-center xl:gap-0 xl:px-5 xl:pb-0 xl:text-center"
     >
       {index < steps.length - 1 && (
