@@ -287,7 +287,7 @@ export default function RevealFooter() {
               <span className="font-mono text-[9px] text-white/25 sm:text-[10px]">A little structure. No lost behavior.</span>
             </div>
 
-            <div ref={stageRef} aria-label="Decorative component fragments settling into place" className="relative h-[76px] overflow-hidden border-y border-white/[0.08] sm:h-[82px]">
+            <div ref={stageRef} aria-hidden="true" className="relative h-[76px] overflow-hidden border-y border-white/[0.08] sm:h-[82px]">
               {fragments.map((fragment, index) => (
                 <span
                   key={fragment}
