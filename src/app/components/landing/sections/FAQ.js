@@ -48,12 +48,6 @@ const faqs = [
       "No. ClassFuse formats source; it is not a refactoring tool. It preserves functions, hook calls and order, dependency arrays, props, spread attributes, event handlers, expressions, control flow, and JSX children.",
   },
   {
-    id: "team-features",
-    question: "Does ClassFuse include team collaboration features?",
-    answer:
-      "No. Each developer uses ClassFuse independently. It does not provide shared workspaces, invitations, shared settings or shared history. The benefit for a shared codebase is more consistent, readable component source that teammates can review and maintain.",
-  },
-  {
     id: "vscode-extension",
     question: "Is a VS Code extension available? (Coming soon)",
     answer:
