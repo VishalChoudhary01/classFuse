@@ -1808,3 +1808,9 @@ Update this document only when a deliberate product/content decision changes.
 - Keep the shared landing CTA treatment: 44px height, 8px radius, 20px horizontal padding and 12px label size. The pair stacks with full-width actions below 640px; from 640px through tablet widths it becomes a centered row with two equal flexible actions capped at 220px each; from 1024px upward each action returns to the established fixed 190px width.
 - The tablet row is constrained to 460px so it remains visually grouped rather than stretching across the full content column. Retain the existing 10–12px inter-button gap and the current mobile stacking order.
 - Do not change the shared CTA component, authentication logic, page-transition behavior, formatter routes or CTA copy as part of this Hero-only refinement.
+
+
+### Hero secondary CTA icon scale correction — 25 November 2026
+
+- The Hero's “See the transformation” down arrow is explicitly rendered at 16px, matching the primary “Format a component” arrow. Do not rely on the SVG component's default 24px size or font-size alone to scale it.
+- `CTALinkButton` accepts an optional `iconSize` prop for callers that need a deliberate icon scale. When omitted, existing call sites retain their prior icon sizing; do not globally resize shared CTA icons.
