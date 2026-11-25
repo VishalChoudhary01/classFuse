@@ -63,27 +63,19 @@ export default function RevealFooter() {
           className="
                         relative z-10
 
-                        mx-auto
+                        landing-container
 
                         flex h-full
-                        w-full
-                        max-w-[1600px]
                         flex-col
 
-                        px-5
                         pb-5
                         pt-8
 
-                        sm:px-8
                         sm:pb-7
                         sm:pt-12
 
-                        lg:px-10
                         lg:pb-8
                         lg:pt-16
-
-                        xl:px-14
-                        2xl:px-16
                     "
         >
           {/* =================================================
