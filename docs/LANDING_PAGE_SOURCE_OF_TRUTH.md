@@ -1108,46 +1108,69 @@ The FAQ should follow the questions a developer is likely to ask while evaluatin
 - Collapse and expand answer height with a light opacity transition. Respect reduced-motion preferences and avoid blur-heavy movement.
 - Do not animate the whole section repeatedly on scroll.
 
-# 09 — Final CTA: Give your next component a cleaner finish
+# 09 — Final CTA: Your next component, easier to read
 
+| `FinalCTA.js` | Open editorial CTA with concise copy and one session-aware `/tool` action; responsive copy/action grid and reduced-motion entrance |
 **Section ID:** `get-started`  
-**Objective:** Close the page with one clear, low-friction action. This section is a conversion moment, not another workflow explanation.
+**Objective:** Give visitors one clear next step: open the existing ClassFuse formatter and try it with a component. This is a concise conversion moment, not another feature explanation.
 
-### Final content
+### Content
+
+Section marker: **READY WHEN YOU ARE** (number 10).
 
 Heading:
 
-> Give your next component a cleaner finish.
+> Your next component, easier to read.
 
 Supporting paragraph:
 
-> Format complete JSX or TSX with optional Tailwind controls. Your component logic stays intact.
+> Bring a JSX or TSX component into the formatter. Review the formatted source while keeping its behavior intact.
 
-Primary CTA: **Format a component** — link to `/tool`.
+Primary action:
 
-Supporting access note:
+- **Format a component**
 
-> Sign-in is handled when you need access to your workspace.
+Do not add a second CTA, access reassurance, sign-in explanation, feature list, repeated workflow steps, JSX/TSX badge, stats, trust badges or extra utility labels. The preceding sections already explain product capabilities, preservation and account behavior. The CTA should make the next action obvious without repeating that information.
 
-### Layout and visual treatment
+### Layout and responsive composition
 
-- Use one quiet, contained conversion surface with the 12px card radius.
-- Desktop: generous editorial copy on the left and one decisive CTA on the right, separated by a fine divider.
-- Mobile: stack the copy first and the action second; keep the CTA prominent without adding extra content blocks.
-- Remove the repeated four-step workflow, repeated JSX/TSX eyebrow and repeated Tailwind-option explanation. Those details already have dedicated sections above.
-- Keep only one primary action. Do not add a secondary CTA, feature list, badges, extra workflow labels, statistics or decorative UI cards.
-- Use the existing theme-aware surface, border and typography tokens. Reserve green for the primary action and a restrained accent edge.
-- Keep ambient light extremely subtle and static. Do not add a full-height stage, floating class confetti, constant pings or large moving background elements.
-- Keep the headline as the dominant element; the supporting paragraph should be short enough to scan in one breath.
+- Use the shared `.landing-section` vertical rhythm and `.landing-container` width/gutter system. Keep the theme-aware page background and one subtle top section boundary.
+- Use an open editorial composition, not a nested card or split bordered panel. Remove the old outer card surface, inner CTA panel, divider, decorative accent strip and local glow layers.
+- **Desktop (lg and above):** place the copy on the left and the CTA in a fixed 190px action column on the right, vertically centered. Keep the text column fluid with a max width around 760px and the supporting copy around 590px. Use a deliberate 14px column gap at wide breakpoints.
+- **Tablet:** keep the copy above the action with generous vertical separation; the button can remain at its natural 190px width.
+- **Mobile:** one column, left-aligned copy, a natural headline wrap, then a full-width CTA. Do not center the content or force headline line breaks.
+- Keep the component visually light. Whitespace and hierarchy define the group; do not add replacement cards, extra borders, decorative icons or background artwork.
 
-### Motion and interaction
+### Typography and spacing
 
-- Reveal the single conversion surface once with a small opacity/vertical entrance and restrained stagger between copy and action.
-- Keep hover movement on the CTA to a subtle 1px lift; the arrow may shift a few pixels. Avoid pulsing, repeated loops, large scale changes or attention-grabbing sheen sweeps.
-- Respect `prefers-reduced-motion`.
-- Keep the CTA as a normal accessible link to `/tool`; the existing authentication redirect handles signed-out visitors.
-- Keep a visible keyboard focus ring and follow the global radius tokens: 12px card and 8px button.
-- The section follows the FAQ and hands off directly to the existing footer.
+- Use a balanced heading with approximately 32px mobile sizing, scaling fluidly to a maximum near 54px on wide desktop. Keep tight leading (about 1.04) and negative tracking (about -0.055em).
+- Supporting text uses 13px on mobile and 14px from the small breakpoint upward, with approximately 1.8–1.85 line-height and a readable maximum width.
+- The heading and paragraph are separated by 16px on mobile and 20px on larger screens.
+- The content/action row begins 28px after the section marker on mobile, 36px on small/tablet and 44px on wide desktop.
+- Keep the shared primary CTA height at 44px, 8px button radius and 190px width on larger layouts. On mobile it fills the available content width.
+
+### CTA behavior and authentication
+
+- Use a session-aware button, consistent with the Hero's `HeroFormatButton` behavior.
+- If session status is loading, disable the CTA and expose `aria-busy`.
+- If authenticated, invoke the existing page-transition navigation to `/tool`.
+- If signed out, use the existing `transitionThen` flow and open the current login modal with `/tool` as the callback destination.
+- Do not add an independent login page, auth form or duplicate authentication state.
+- Keep the button keyboard-operable, with a visible focus ring and disabled feedback while session/navigation is busy.
+- Preserve the accessible name **Format a component**.
+
+### Motion
+
+- Reveal the copy group and CTA once in view with a short opacity and 10px vertical entrance; use a restrained 100ms stagger.
+- Keep the CTA hover response to a 2px lift and the tap response subtle. Use the existing Animate Icons `ArrowRightIcon` at the button end.
+- Respect `useReducedMotion`: disable the entrance displacement, hover lift and tap scaling.
+- No looping animation, pulse, glow sweep, floating object, physics or scroll pinning.
+
+### Implementation status
+
+Implemented in `FinalCTA.js` after the FAQ and immediately before `RevealFooter`. The previous nested bordered panel, inner divider, access note and local glow decorations are removed. The section now uses an open copy/action grid with the shared landing-page container, typography and CTA tokens.
+
+The action is now a session-aware button matching the Hero's behavior: authenticated users use `navigate("/tool")`; signed-out users pass through `transitionThen(() => openAuth("login", "/tool"))`; loading or active-transition states disable the button and expose `aria-busy`. It does not change the authentication provider, modal or formatter route.
 
 # 10 — Footer: Scroll-revealed finish
 
@@ -1764,3 +1787,13 @@ Update this document only when a deliberate product/content decision changes.
 - On category change, center the selected button in the visible rail using the button and rail bounding rectangles plus the current scroll offset. Clamp the scroll target to the actual scrollable range so first and last tabs remain reachable without overscrolling.
 - Use smooth scrolling when motion is allowed and immediate scrolling under reduced-motion preference.
 - Tablet continues to use the three-column grid and large desktop continues to use the five-column grid. Do not alter the category content panel, clipboard behavior or formatter API.
+
+
+### Final CTA implementation refinement — 25 November 2026
+
+- Replace the original nested CTA panel with an open editorial copy/action layout. No inner panel, separator, access note or decorative glow remains.
+- Current copy is “Your next component, easier to read.” followed by a single-sentence invitation to bring a JSX/TSX component into the formatter.
+- The single “Format a component” control now follows the same session-aware route as the Hero: authenticated users navigate to `/tool`; signed-out users go through the existing transition and login modal with `/tool` as callback; loading/transition states disable the action.
+- Desktop uses a left copy column and 190px right action column. Tablet and mobile stack the action below the copy; mobile action spans the content width.
+- Typography uses a fluid balanced 32px-to-54px heading, 13px/14px supporting copy, deliberate line-height and the shared 44px CTA / 8px radius treatment.
+- Reveal the copy and CTA once with a small opacity/y entrance and restrained stagger. Respect reduced motion and avoid looping/decorative motion.
