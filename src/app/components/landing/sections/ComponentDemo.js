@@ -12,7 +12,7 @@ import {
 
 import SectionTitle from "../../presentation/SectionTitle";
 
-const JSX_SAMPLE = `import { motion } from "motion/react";
+const JSX_SAMPLE = `import {\n  motion,\n} from "motion/react";
 
 export function FeatureCard({ active, onSelect, title }) {
   return (
@@ -25,7 +25,7 @@ export function FeatureCard({ active, onSelect, title }) {
       className="
         group  relative flex flex-col gap-4   gap-4
         items-start rounded-xl   rounded-xl
-        border border-zinc-200 bg-white px-5 py-4
+        border border-zinc-200 bg-white p-6 p-4
         dark:border-zinc-800 dark:bg-zinc-950
       "
     >
@@ -38,7 +38,7 @@ export function FeatureCard({ active, onSelect, title }) {
 
 const EASE = [0.22, 1, 0.36, 1];
 
-const TSX_SAMPLE = `import { motion } from "motion/react";
+const TSX_SAMPLE = `import {\n  motion,\n} from "motion/react";
 
 type FeatureCardProps = {
   active: boolean;
@@ -61,7 +61,7 @@ export function FeatureCard({
       className="
         group relative flex flex-col gap-4 gap-4
         items-start rounded-xl rounded-xl
-        border border-zinc-200 bg-white px-5 py-4
+        border border-zinc-200 bg-white p-6 p-4
         dark:border-zinc-800 dark:bg-zinc-950
       "
     >
@@ -73,11 +73,11 @@ export function FeatureCard({
 }`;
 
 const BASE_CLASS_VALUE =
-  "group relative flex flex-col gap-4 gap-4 items-start rounded-xl rounded-xl border border-zinc-200 bg-white px-5 py-4 dark:border-zinc-800 dark:bg-zinc-950";
+  "group relative flex flex-col gap-4 gap-4 items-start rounded-xl rounded-xl border border-zinc-200 bg-white p-6 p-4 dark:border-zinc-800 dark:bg-zinc-950";
 const SORTED_CLASS_VALUE =
-  "group relative flex flex-col items-start gap-4 gap-4 rounded-xl rounded-xl border border-zinc-200 bg-white px-5 py-4 dark:border-zinc-800 dark:bg-zinc-950";
+  "group relative flex flex-col items-start gap-4 gap-4 rounded-xl rounded-xl border border-zinc-200 bg-white p-6 p-4 dark:border-zinc-800 dark:bg-zinc-950";
 const DEDUPED_CLASS_VALUE =
-  "group relative flex flex-col items-start gap-4 rounded-xl border border-zinc-200 bg-white px-5 py-4 dark:border-zinc-800 dark:bg-zinc-950";
+  "group relative flex flex-col items-start gap-4 rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950";
 
 const JSX_OUTPUT_TEMPLATE = `import { motion } from "motion/react";
 
@@ -143,6 +143,8 @@ const SOURCE_DUPLICATE_CLASS =
   "text-rose-700 bg-rose-500/10 underline decoration-dotted decoration-rose-500 underline-offset-2 dark:text-rose-300";
 const SOURCE_EXTRA_SPACE =
   "rounded-[2px] bg-amber-400/25 text-amber-800 dark:bg-amber-300/15 dark:text-amber-200";
+const SOURCE_CONFLICT_CLASS =
+  "text-amber-800 underline decoration-amber-500 decoration-dotted dark:text-amber-200";
 const OUTPUT_CLASS = "text-brand-text-green dark:text-brand-lime";
 const CODE_KEYWORD = "font-semibold text-[#6B6ACB] dark:text-[#B5B1FF]";
 const CODE_STRING = "text-[#9A5D22] dark:text-[#E9C58A]";
@@ -196,6 +198,7 @@ function HighlightedCode({ source, variant = "source" }) {
     isInsideClassValue = end < 0;
   }
 
+  const hasPaddingConflict = classTokens.includes("p-6") && classTokens.includes("p-4");
   const totals = new Map();
   for (const token of classTokens) {
     totals.set(token, (totals.get(token) || 0) + 1);
@@ -225,16 +228,20 @@ function HighlightedCode({ source, variant = "source" }) {
       const previousCount = seen.get(piece) || 0;
       seen.set(piece, previousCount + 1);
       const isDuplicate = (totals.get(piece) || 0) > 1 && previousCount > 0;
+      const isPaddingConflict =
+        hasPaddingConflict && (piece === "p-6" || piece === "p-4");
 
       return (
         <span
           key={lineKey + "-class-" + index}
           className={
-            isDuplicate
-              ? SOURCE_DUPLICATE_CLASS
-              : variant === "output"
-                ? OUTPUT_CLASS
-                : "text-[#526B4D] dark:text-[#C4DCA9]"
+            isPaddingConflict
+              ? SOURCE_CONFLICT_CLASS
+              : isDuplicate
+                ? SOURCE_DUPLICATE_CLASS
+                : variant === "output"
+                  ? OUTPUT_CLASS
+                  : "text-[#526B4D] dark:text-[#C4DCA9]"
           }
         >
           {piece}
@@ -299,6 +306,10 @@ function SourceLegend() {
       <span className="inline-flex items-center gap-1.5">
         <span className="h-2 w-3 rounded-[2px] bg-amber-400/75" />
         Extra whitespace
+      </span>
+      <span className="inline-flex items-center gap-1.5">
+        <span className="h-2 w-3 rounded-[2px] border-b border-amber-500" />
+        Conflicting utilities
       </span>
       <span className="ml-auto text-editor-text-muted dark:text-dark-editor-text-muted">
         Source issues highlighted
@@ -426,7 +437,7 @@ export default function ComponentDemo() {
   const sourceFileName = parser === "tsx" ? "FeatureCard.tsx" : "FeatureCard.jsx";
   const sourceLineCount = source.split("\n").length;
   const classCount = output.match(/className="([^"]+)"/)?.[1]?.trim().split(/\s+/).length ?? 0;
-  const removedCount = sortEnabled && removeDuplicates ? 2 : 0;
+  const removedCount = sortEnabled && removeDuplicates ? 3 : 0;
 
   const handleCopy = async () => {
     try {
@@ -456,7 +467,7 @@ export default function ComponentDemo() {
       <div className="landing-container relative">
         <div className="mb-9 grid grid-cols-1 gap-6 lg:mb-11 lg:grid-cols-[1fr_0.72fr] lg:items-end lg:gap-16">
           <div className="max-w-[650px]">
-            <SectionTitle titleNum="02" title="The transformation" />
+            <SectionTitle titleNum="02" title="Illustrative demo" />
             <motion.h2
               id="component-demo-heading"
               initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
@@ -487,9 +498,8 @@ export default function ComponentDemo() {
             className="landing-copy max-w-[500px] pb-1 text-foreground-muted dark:text-dark-foreground-muted"
           >
             Explore a fixed JSX/TSX example. Switch the parser and formatting
-            options to see how the complete component is laid out while optional
-            Tailwind ordering and duplicate cleanup change only its static class
-            values.
+            options to see how source layout and supported static Tailwind values
+            can become easier to scan.
           </motion.p>
         </div>
 
@@ -598,12 +608,12 @@ export default function ComponentDemo() {
 
           <div className="min-w-0 overflow-hidden rounded-[10px] border border-editor-border bg-editor-surface dark:border-dark-editor-border dark:bg-dark-editor">
             <CodePaneHeader
-              label="02 / Formatted example"
+              label="02 / Illustrative result"
               fileName={sourceFileName.replace(".", ".formatted.")}
               trailing={
                 <span className="inline-flex items-center gap-1.5 font-mono text-[9px] text-editor-success dark:text-dark-editor-success">
                   <span className="size-1.5 rounded-full bg-brand-green dark:bg-brand-lime" />
-                  Preview
+                  Curated output
                 </span>
               }
             />
@@ -624,7 +634,7 @@ export default function ComponentDemo() {
             <div className="flex min-h-11 items-center justify-between gap-3 border-t border-editor-border px-3.5 dark:border-dark-editor-border sm:px-4">
               <p className="truncate font-mono text-[9px] text-editor-text-muted dark:text-dark-editor-text-muted">
                 {classCount} class tokens
-                {removedCount > 0 ? " · " + removedCount + " repeated tokens omitted" : ""}
+                {removedCount > 0 ? " · " + removedCount + " utilities removed in this example" : ""}
               </p>
 
               <button

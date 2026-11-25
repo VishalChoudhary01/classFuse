@@ -24,6 +24,12 @@ const faqs = [
       "Supported static class and className values have their whitespace normalized by default, while their utility order is kept. Tailwind ordering is optional. Duplicate or conflicting utility removal is also optional and only runs when ordering is enabled.",
   },
   {
+    id: "class-ordering",
+    question: "Does class attribute order decide which utility wins?",
+    answer:
+      "No. The order of class names in the HTML attribute does not decide the CSS cascade. Optional Tailwind ordering gives class strings a predictable, readable sequence. Duplicate/conflict cleanup is a separate opt-in step that removes exact duplicates and recognized conflicting utility groups; it does not inspect computed browser styles.",
+  },
+  {
     id: "dynamic-values",
     question: "What happens to dynamic class values?",
     answer:
@@ -40,6 +46,18 @@ const faqs = [
     question: "Will it change my component logic?",
     answer:
       "No. ClassFuse formats source; it is not a refactoring tool. It preserves functions, hook calls and order, dependency arrays, props, spread attributes, event handlers, expressions, control flow, and JSX children.",
+  },
+  {
+    id: "team-features",
+    question: "Does ClassFuse include team collaboration features?",
+    answer:
+      "No. Each developer uses ClassFuse independently. It does not provide shared workspaces, invitations, shared settings or shared history. The benefit for a shared codebase is more consistent, readable component source that teammates can review and maintain.",
+  },
+  {
+    id: "vscode-extension",
+    question: "Is a VS Code extension available? (Coming soon)",
+    answer:
+      "The ClassFuse web formatter is available now. A VS Code extension is planned as a separate way to use ClassFuse; it is not part of the current web workspace yet. Its availability and supported editor features will be announced separately.",
   },
   {
     id: "account-history",

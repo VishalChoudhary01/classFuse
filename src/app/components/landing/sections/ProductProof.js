@@ -14,23 +14,23 @@ import SectionTitle from "../../presentation/SectionTitle";
 const proofPoints = [
   {
     number: "01",
-    title: "Whole source",
+    title: "Less layout noise",
     description:
-      "Format imports, component layout and JSX structure together—not just a detached class string.",
+      "Format the complete source and compact safe import declarations so the structure is easier to scan.",
     Icon: CodeIcon,
   },
   {
     number: "02",
-    title: "JSX or TSX",
+    title: "Cleaner static class values",
     description:
-      "Choose the parser that matches the component you are formatting.",
+      "Normalize supported whitespace inside multiline class and className values.",
     Icon: GitBranchIcon,
   },
   {
     number: "03",
-    title: "Tailwind-aware",
+    title: "Intentional Tailwind controls",
     description:
-      "Normalize supported static class values and optionally apply Tailwind ordering.",
+      "Choose utility ordering, then opt into duplicate/conflict cleanup when it is useful.",
     Icon: LayersIcon,
   },
   {
@@ -131,7 +131,7 @@ export default function ProductProof() {
       <div className="landing-container relative">
         <div className="grid grid-cols-1 gap-9 lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:gap-14 xl:gap-16">
           <div className="max-w-[560px]">
-            <SectionTitle titleNum="01" title="Beyond class strings" />
+            <SectionTitle titleNum="01" title="The problem" />
 
             <motion.h2
               id="product-proof-heading"
@@ -144,9 +144,9 @@ export default function ProductProof() {
               }}
               className="landing-heading mt-7 max-w-[590px] text-foreground dark:text-dark-foreground"
             >
-              Not another
+              The component works.
               <span className="mt-0.5 block text-foreground-muted dark:text-dark-foreground-muted">
-                class-string cleaner.
+                The source is harder to review.
               </span>
             </motion.h2>
 
@@ -161,9 +161,9 @@ export default function ProductProof() {
               }}
               className="landing-copy mt-5 max-w-[470px] text-foreground-muted dark:text-dark-foreground-muted"
             >
-              ClassFuse works with the component around the classes. Paste a
-              complete JSX or TSX component, choose the parser, and format the
-              source in one pass.
+              Long JSX attributes, multiline class values, expanded imports
+              and repeated utilities add visual noise. ClassFuse gives complete
+              JSX/TSX source a consistent finish without rewriting the component.
             </motion.p>
           </div>
 

@@ -50,7 +50,7 @@ export default function FinalCTA() {
               Give your next component a cleaner finish.
             </motion.h2>
             <motion.p variants={itemVariants} className="landing-copy mt-5 max-w-[550px] text-foreground-muted dark:text-dark-foreground-muted">
-              Format complete JSX or TSX with optional Tailwind controls. Your component logic stays intact.
+              Format complete JSX or TSX, clean supported Tailwind values, and keep your component logic intact. Make the source easier to scan and review.
             </motion.p>
           </div>
 
