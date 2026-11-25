@@ -1,7 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import {
+  motion,
+  useReducedMotion,
+  useSpring,
+} from "motion/react";
 import { useIconHover } from "@animateicons/react";
 import {
   CopyIcon,
@@ -65,12 +69,13 @@ function WorkflowStep({
       aria-pressed={selectedIndex === index}
       aria-describedby={descriptionId}
       aria-label={`Step ${step.number}: ${step.title}. ${step.description}`}
-      initial={reduceMotion ? false : { opacity: 0 }}
-      whileInView={{ opacity: 1 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      whileTap={reduceMotion ? undefined : { scale: 0.995 }}
       viewport={{ once: true, amount: 0.25 }}
       transition={{
         duration: reduceMotion ? 0 : 0.42,
-        delay: reduceMotion ? 0 : index * 0.06,
+        delay: reduceMotion ? 0 : index * 0.065,
         ease: EASE,
       }}
       onClick={() => onSelect(index)}
@@ -78,7 +83,7 @@ function WorkflowStep({
       onHoverEnd={() => onHover(null)}
       onFocus={() => onFocus(index)}
       onBlur={() => onFocus(null)}
-      className="group relative z-10 flex min-w-0 items-start gap-4 rounded-[12px] px-0 pb-6 pt-0 text-left outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-4 focus-visible:ring-offset-background dark:focus-visible:ring-brand-lime dark:focus-visible:ring-offset-dark-background xl:flex-col xl:items-center xl:gap-0 xl:px-5 xl:pb-0 xl:text-center"
+      className="group relative z-10 flex min-w-0 items-start gap-4 rounded-[10px] px-0 pb-6 pt-0 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-4 focus-visible:ring-offset-background dark:focus-visible:ring-brand-lime dark:focus-visible:ring-offset-dark-background xl:flex-col xl:items-center xl:gap-0 xl:px-5 xl:pb-0 xl:text-center"
     >
       {index < steps.length - 1 && (
         <span
@@ -89,66 +94,85 @@ function WorkflowStep({
             initial={false}
             animate={{ scaleY: isComplete ? 1 : 0 }}
             transition={{
-              duration: reduceMotion ? 0 : 0.34,
+              duration: reduceMotion ? 0 : 0.36,
               ease: EASE,
             }}
-            className="absolute inset-0 origin-top bg-brand-lime/80"
+            className="absolute inset-0 origin-top bg-brand-lime/75"
           />
         </span>
       )}
 
-      <span
-        aria-hidden="true"
-        className={
-          "pointer-events-none absolute inset-y-0 -inset-x-2 z-0 rounded-[12px] opacity-0 transition-opacity duration-200 xl:-inset-x-3 " +
-          (isActive
-            ? "bg-brand-lime/[0.045] opacity-100 dark:bg-brand-lime/[0.035]"
-            : "")
-        }
-      />
-
-      <span
-        className={
-          "relative z-10 flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-[7px] border bg-background font-mono text-[10px] font-semibold tracking-[0.08em] transition-[border-color,background-color,color,box-shadow] duration-300 dark:bg-dark-background " +
-          (isActive
-            ? "border-brand-lime/75 bg-brand-lime/[0.11] text-brand-text-green shadow-[0_0_0_4px_rgba(145,200,38,0.055)] dark:border-brand-lime/65 dark:bg-brand-lime/[0.12] dark:text-brand-lime"
+      <motion.span
+        animate={{
+          scale: isActive ? 1.035 : 1,
+          borderColor: isActive
+            ? "rgba(168, 209, 67, 0.72)"
             : isComplete
-              ? "border-brand-lime/35 bg-brand-lime/[0.045] text-brand-text-green dark:border-brand-lime/30 dark:bg-brand-lime/[0.045] dark:text-brand-lime"
-              : "border-border text-foreground-muted group-hover:border-brand-lime/55 group-hover:text-brand-text-green dark:border-dark-border dark:text-dark-foreground-muted dark:group-hover:border-brand-lime/50 dark:group-hover:text-brand-lime")
+              ? "rgba(168, 209, 67, 0.38)"
+              : "var(--workflow-marker-border)",
+        }}
+        transition={
+          reduceMotion
+            ? { duration: 0 }
+            : { type: "spring", stiffness: 360, damping: 28, mass: 0.35 }
         }
+        className={
+          "relative z-10 flex size-12 shrink-0 items-center justify-center rounded-[7px] border bg-background font-mono text-[10px] font-semibold tracking-[0.08em] text-foreground-muted dark:bg-dark-background dark:text-dark-foreground-muted " +
+          (isActive
+            ? "text-brand-text-green shadow-[0_0_0_3px_rgba(145,200,38,0.07)] dark:text-brand-lime"
+            : isComplete
+              ? "text-brand-text-green dark:text-brand-lime"
+              : "border-border group-hover:text-brand-text-green dark:border-dark-border dark:group-hover:text-brand-lime")
+        }
+        style={{
+          "--workflow-marker-border": "var(--color-border, rgba(128,128,128,0.28))",
+        }}
       >
         <span className="relative z-10">{step.number}</span>
-        <span
+        <motion.span
           aria-hidden="true"
-          className={
-            "pointer-events-none absolute inset-0 bg-linear-to-br from-brand-lime/15 to-transparent transition-opacity duration-300 " +
-            (isActive ? "opacity-100" : "opacity-0")
+          initial={false}
+          animate={{ opacity: isActive ? 1 : 0, scale: isActive ? 1 : 0.82 }}
+          transition={
+            reduceMotion
+              ? { duration: 0 }
+              : { duration: 0.2, ease: EASE }
           }
+          className="pointer-events-none absolute inset-[-4px] rounded-[10px] border border-brand-lime/55"
         />
-      </span>
+      </motion.span>
 
       <span className="relative z-10 flex min-w-0 flex-1 flex-col pt-0.5 xl:w-full xl:flex-none xl:pt-5">
         <span className="flex min-w-0 items-start gap-3 xl:items-center xl:justify-center xl:gap-2.5">
-          <span
+          <motion.span
+            animate={{
+              y: isActive ? -1 : 0,
+              scale: isActive ? 1.045 : 1,
+            }}
+            transition={
+              reduceMotion
+                ? { duration: 0 }
+                : { type: "spring", stiffness: 340, damping: 24, mass: 0.35 }
+            }
             className={
-              "relative mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-[7px] text-brand-text-green transition-[background-color,color] duration-300 dark:text-brand-lime " +
-              (isActive
-                ? "bg-brand-lime/[0.09]"
-                : "bg-transparent group-hover:bg-brand-lime/[0.07]")
+              "relative mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-[7px] text-foreground-muted transition-colors duration-200 dark:text-dark-foreground-muted " +
+              (isActive || isComplete
+                ? "text-brand-text-green dark:text-brand-lime"
+                : "group-hover:text-brand-text-green dark:group-hover:text-brand-lime")
             }
           >
             <Icon
               ref={ref}
               size={18}
-              duration={0.8}
+              duration={0.78}
               aria-hidden="true"
               className="relative z-10"
             />
-          </span>
+          </motion.span>
 
           <span
             className={
-              "min-w-0 pt-1 text-[14px] font-semibold leading-[1.35] tracking-[-0.025em] transition-colors duration-300 sm:text-[15px] xl:pt-0 xl:text-center " +
+              "min-w-0 pt-1 text-[14px] font-semibold leading-[1.35] tracking-[-0.025em] transition-colors duration-200 sm:text-[15px] xl:pt-0 xl:text-center " +
               (isActive
                 ? "text-brand-text-green dark:text-brand-lime"
                 : "text-foreground group-hover:text-brand-text-green dark:text-dark-foreground dark:group-hover:text-brand-lime")
@@ -161,7 +185,7 @@ function WorkflowStep({
         <span
           id={descriptionId}
           className={
-            "mt-2 block max-w-[420px] pl-11 text-[12px] leading-[1.8] transition-colors duration-300 sm:text-[12.5px] xl:mx-auto xl:max-w-[230px] xl:pl-0 xl:text-center " +
+            "mt-2 block max-w-[420px] pl-11 text-[12px] leading-[1.8] transition-colors duration-200 sm:text-[12.5px] xl:mx-auto xl:max-w-[230px] xl:pl-0 xl:text-center " +
             (isActive
               ? "text-foreground dark:text-dark-foreground"
               : "text-foreground-muted dark:text-dark-foreground-muted")
@@ -183,6 +207,11 @@ export default function WorkflowSection() {
   const activeIndex = hoveredIndex ?? focusedIndex ?? selectedIndex ?? null;
   const progress =
     activeIndex === null ? 0 : activeIndex / (steps.length - 1);
+  const springProgress = useSpring(progress, {
+    stiffness: 180,
+    damping: 30,
+    mass: 0.35,
+  });
 
   return (
     <section
@@ -201,11 +230,11 @@ export default function WorkflowSection() {
             <SectionTitle titleNum="03" title="The workflow" />
             <motion.h2
               id="workflow-heading"
-              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.55 }}
               transition={{
-                duration: reduceMotion ? 0 : 0.58,
+                duration: reduceMotion ? 0 : 0.56,
                 ease: EASE,
               }}
               className="landing-heading mt-6"
@@ -218,12 +247,12 @@ export default function WorkflowSection() {
           </div>
 
           <motion.p
-            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.55 }}
             transition={{
-              duration: reduceMotion ? 0 : 0.54,
-              delay: reduceMotion ? 0 : 0.08,
+              duration: reduceMotion ? 0 : 0.5,
+              delay: reduceMotion ? 0 : 0.07,
               ease: EASE,
             }}
             className="landing-copy max-w-[470px] pb-1 text-foreground-muted dark:text-dark-foreground-muted"
@@ -243,18 +272,14 @@ export default function WorkflowSection() {
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{
-                duration: reduceMotion ? 0 : 0.9,
+                duration: reduceMotion ? 0 : 0.85,
                 ease: EASE,
               }}
               className="absolute inset-0 origin-left bg-border dark:bg-dark-border"
             />
             <motion.span
-              animate={{ scaleX: progress }}
-              transition={{
-                duration: reduceMotion ? 0 : 0.38,
-                ease: EASE,
-              }}
-              className="absolute inset-0 origin-left bg-brand-lime/80"
+              style={{ scaleX: reduceMotion ? progress : springProgress }}
+              className="absolute inset-0 origin-left bg-brand-lime/75"
             />
           </div>
 
@@ -275,7 +300,17 @@ export default function WorkflowSection() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-2 sm:mt-10 sm:flex-row sm:items-center sm:justify-between">
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 6 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.65 }}
+          transition={{
+            duration: reduceMotion ? 0 : 0.42,
+            delay: reduceMotion ? 0 : 0.16,
+            ease: EASE,
+          }}
+          className="mt-8 flex flex-col gap-2 border-t border-border/70 pt-5 sm:mt-10 sm:flex-row sm:items-center sm:justify-between dark:border-dark-border/70"
+        >
           <p className="text-[12px] font-medium text-foreground dark:text-dark-foreground">
             Your source stays yours. ClassFuse formats it for review.
           </p>
@@ -283,7 +318,7 @@ export default function WorkflowSection() {
             JSX / TSX <span className="px-1 opacity-50">·</span> Tailwind-aware
             <span className="px-1 opacity-50">·</span> Behavior preserved
           </p>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

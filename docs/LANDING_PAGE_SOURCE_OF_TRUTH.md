@@ -553,9 +553,9 @@ Steps:
 
 Implemented as `WorkflowSection.js`, replacing the former AI-handoff story in the homepage sequence. The section uses the approved four-step content and is anchored at `#workflow`. The copy now describes the actual path: paste complete source, choose JSX/TSX, configure optional Tailwind ordering and duplicate cleanup, then review and copy from the signed-in formatter workspace. Private history is described only as an account feature.
 
-The responsive timeline now uses one clear connector system: a vertical rail on mobile and tablet, aligned to the center of each 48px number marker, and one horizontal rail through the four marker centers on wide desktop screens. The connector is not offset from the numbered boxes. The decorative background grid and redundant per-step divider rules are removed, so no horizontal/vertical line layers overlap. Steps use open editorial spacing, a restrained active tint and 7px marker corners; there are no oversized cards.
+The responsive timeline uses one connector system: a vertical rail on mobile and tablet, aligned to the center of each 48px number marker, and one horizontal rail through the four marker centers on wide desktop screens. The connector is not offset from the numbered boxes. The decorative background grid and redundant per-step divider rules are removed, so no horizontal/vertical line layers overlap. Step rows use open editorial spacing and 7px marker corners; they do not gain a colored card background on hover or selection.
 
-Step cards are keyboard-focusable selection controls with `aria-pressed`. Pointer hover and keyboard focus temporarily activate a step; click/tap pins the selected step until another is selected. The active state coordinates the number marker, icon tint/halo, heading contrast, short underline and a lime progress trace on the connector. Previous steps receive a quieter completed treatment. Animate Icons components (File Code, Git Branch, Sliders Horizontal and Copy) respond to the relevant step hover and settle on pointer leave.
+Step rows are keyboard-focusable selection controls with `aria-pressed`, not filled cards. Pointer hover and keyboard focus temporarily activate a step; click/tap pins the selected step until another is selected. The active state is communicated by a crisp number-marker outline, a small marker scale, title/icon color and the connector progress trace. No card background wash, active row panel, icon tile fill, large glow or persistent underline is used. Previous steps receive a quieter completed marker/icon treatment. Animate Icons components (File Code, Git Branch, Sliders Horizontal and Copy) are triggered from the full step row and settle on pointer leave.
 
 The responsive connector draws once on entry. On wide desktop, active progress responds to hover, focus or selection along the horizontal rail. On mobile/tablet, the connector segments align from marker center to marker center and previous steps receive the completed tint. No connector movement changes layout. Step content reveals with a short stagger, hover lift remains low-amplitude, and every automatic transition respects reduced-motion preferences. Native button keyboard behavior supports Enter and Space. The closing note reinforces that ClassFuse formats the source for review rather than executing or changing its behavior. The legacy `AICodingWorkflow.js` and its old visual subcomponents remain in the repository but are no longer imported by the landing page.
 
@@ -565,7 +565,8 @@ The responsive connector draws once on entry. On wide desktop, active progress r
 - Reveal the four steps in sequence with a short stagger and low-distance opacity/y transitions.
 - Bring in each short description with its step; avoid animating every word separately.
 - Use Animate Icons for the component input, parser choice, formatting options and copy/review cues. Trigger their hand-crafted motion on hover of the relevant step, then let them settle on pointer leave.
-- Use a restrained step-marker and underline hover response, not a persistent pulsing or autoplay effect.
+- Use a restrained number-marker outline/scale response and a small icon transform; do not fill the step row or animate an underlying card background.
+- Keep the full step row as the Animate Icons trigger region. The icon should animate once on hover/focus and settle on pointer leave; do not add a persistent pulse or autoplay loop.
 - Respect reduced motion by presenting the complete static workflow with the connector already visible.
 
 ---
@@ -1279,6 +1280,17 @@ The responsive layout system is now shared across the active landing page:
 - The reveal footer continues to use its fixed behind-content reveal behavior; only its content container now shares the same 1600px gutter system.
 
 The workflow timeline is intentionally breakpoint-specific: a connected vertical rail aligned through the center of each 48px marker on mobile/tablet, and one horizontal rail through all four marker centers on wide desktop screens. The decorative background grid and redundant horizontal rules are removed. The marker boxes are visually attached to the connector instead of sitting offset beside it.
+
+
+### Workflow interaction refinement — 25 November 2026
+
+- Keep step rows visually open. Hover, focus and selection must not introduce a colored row/card background.
+- Use only a restrained active marker outline/scale, title/icon color change and a progress segment along the desktop connector.
+- Keep the number marker physically centered on the connector at every breakpoint; do not translate the entire row or card on hover.
+- Keep icon animation attached to the full row through `useIconHover`; one short motion then settle on pointer leave.
+- Align mobile descriptions under the title text (after the 32px icon and 12px gap), while the marker/rail remains in its own left column.
+- On wide desktop, center the marker, icon/title group and description on the same column axis. Use spring-smoothed connector progress and short staggered entrance reveals.
+- Tablet and mobile retain the vertical sequence; horizontal timeline mode starts only at the wide desktop breakpoint. Preserve reduced-motion and keyboard focus/selection behavior.
 
 ## 8. Technical architecture and integration
 
