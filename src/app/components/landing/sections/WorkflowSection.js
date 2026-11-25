@@ -84,7 +84,7 @@ function WorkflowStep({
       onHoverEnd={() => onHover(null)}
       onFocus={() => onFocus(index)}
       onBlur={() => onFocus(null)}
-      className="group relative z-10 flex min-w-0 items-start gap-4 rounded-[10px] px-0 pb-6 pt-0 text-left outline-none transition-shadow duration-300 hover:shadow-[0_8px_24px_rgba(145,200,38,0.08)] focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-4 focus-visible:ring-offset-background dark:focus-visible:ring-brand-lime dark:focus-visible:ring-offset-dark-background xl:flex-col xl:items-center xl:gap-0 xl:px-5 xl:pb-0 xl:text-center"
+      className="group relative z-10 flex min-w-0 items-start gap-4 rounded-[10px] px-0 pb-6 pt-0 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-4 focus-visible:ring-offset-background dark:focus-visible:ring-brand-lime dark:focus-visible:ring-offset-dark-background xl:flex-col xl:items-center xl:gap-0 xl:px-5 xl:pb-0 xl:text-center"
     >
       {index < steps.length - 1 && (
         <span
@@ -169,9 +169,9 @@ function WorkflowStep({
               aria-hidden="true"
               className={
                 "relative z-10 transition-colors duration-200 " +
-                (isActive || isComplete
+                (isActive
                   ? "text-brand-text-green dark:text-brand-lime"
-                  : "text-foreground-muted group-hover:text-brand-text-green dark:text-dark-foreground-muted dark:group-hover:text-brand-lime")
+                  : "text-foreground group-hover:text-brand-text-green dark:text-dark-foreground dark:group-hover:text-brand-lime")
               }
               color="currentColor"
             />
