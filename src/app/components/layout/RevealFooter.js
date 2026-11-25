@@ -239,7 +239,7 @@ export default function RevealFooter() {
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-1 rounded-full bg-brand-lime/8 opacity-0 blur-lg transition-opacity duration-300 group-hover:opacity-100"
                   />
-                  <Logo className="h-6 w-12" />
+                  <Logo className="h-5 w-10 md:h-5 md:w-12" />
                 </motion.span>
 
                 <BrandInfo variant="inverse" />
