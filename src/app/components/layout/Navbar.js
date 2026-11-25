@@ -106,7 +106,7 @@ export default function Navbar() {
         duration: 0.55,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="sticky -top-2.5 z-40 w-full px-0 pt-0 sm:px-4 md:top-0"
+      className="sticky top-0 z-40 w-full px-0 pt-0 sm:px-4"
     >
       <motion.div
         initial={{
@@ -126,8 +126,8 @@ export default function Navbar() {
         className={clsx(
           "relative mx-auto w-full border backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300",
           scrolled
-            ? "border-[#DDE3D9]/80 bg-white/75 shadow-[0_2px_10px_rgba(24,33,22,0.05)] dark:border-dark-border/80 dark:bg-[#090B09]/75 dark:shadow-[0_8px_30px_rgba(0,0,0,0.28)]"
-            : "border-x-transparent border-t-transparent border-b-[#E7EAE4] bg-white/95 shadow-[0_1px_0_rgba(24,33,22,0.02)] dark:border-b-dark-border dark:bg-[#090B09]/92",
+            ? "border-[#DCE5D7]/90 bg-[#FBFCF9]/90 shadow-[0_8px_28px_rgba(24,33,22,0.09)] ring-1 ring-black/[0.02] dark:border-[#343D33]/90 dark:bg-[#111611]/88 dark:shadow-[0_12px_36px_rgba(0,0,0,0.38)]"
+            : "border-x-transparent border-t-transparent border-b-[#DDE4D8]/85 bg-[#F1F3EF]/96 shadow-[0_1px_0_rgba(24,33,22,0.02)] dark:border-b-[#292F29] dark:bg-[#0B0B0C]/94",
         )}
       >
         <div
@@ -135,7 +135,10 @@ export default function Navbar() {
           className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-brand-lime/25 to-transparent opacity-60 dark:opacity-30"
         />
 
-        <nav className="mx-auto flex h-16 w-full items-center justify-between px-4 sm:px-6">
+        <nav
+          aria-label="Primary navigation"
+          className="mx-auto flex h-16 w-full items-center justify-between gap-4 px-4 sm:px-6"
+        >
           <Link
             href="/"
             onClick={handleHomeNavigation}
@@ -162,9 +165,39 @@ export default function Navbar() {
             <BrandInfo />
           </Link>
 
+          <div className="hidden items-center gap-1 lg:flex">
+            <Link
+              href="/#workflow"
+              className="rounded-[8px] px-3 py-2 text-[11px] font-medium text-foreground-secondary transition-colors hover:bg-surface-subtle hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/40 dark:text-dark-foreground-muted dark:hover:bg-dark-surface-subtle dark:hover:text-dark-foreground"
+            >
+              How it works
+            </Link>
+            <Link
+              href="/#capabilities"
+              className="rounded-[8px] px-3 py-2 text-[11px] font-medium text-foreground-secondary transition-colors hover:bg-surface-subtle hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/40 dark:text-dark-foreground-muted dark:hover:bg-dark-surface-subtle dark:hover:text-dark-foreground"
+            >
+              Capabilities
+            </Link>
+            <Link
+              href="/#faq"
+              className="rounded-[8px] px-3 py-2 text-[11px] font-medium text-foreground-secondary transition-colors hover:bg-surface-subtle hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/40 dark:text-dark-foreground-muted dark:hover:bg-dark-surface-subtle dark:hover:text-dark-foreground"
+            >
+              FAQ
+            </Link>
+          </div>
+
           <div className="flex items-center gap-2">
             {status === "authenticated"
-              ? <div ref={profileMenuRef} className="relative shrink-0">
+              ? <div
+                  ref={profileMenuRef}
+                  className="relative shrink-0"
+                  onPointerEnter={(event) => {
+                    if (event.pointerType === "mouse") setProfileMenuOpen(true);
+                  }}
+                  onPointerLeave={(event) => {
+                    if (event.pointerType === "mouse") setProfileMenuOpen(false);
+                  }}
+                >
                   <motion.button
                     ref={profileMenuTriggerRef}
                     type="button"
@@ -173,7 +206,7 @@ export default function Navbar() {
                     aria-haspopup="menu"
                     aria-expanded={profileMenuOpen}
                     aria-controls="profile-menu"
-                    className="flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-[#DCE3D7] bg-white/80 py-1 pl-1 pr-2.5 text-[11px] font-medium text-[#394235] transition-colors hover:border-[#B8C8AE] dark:border-[#303A30] dark:bg-[#151A15] dark:text-[#DDE6D7] dark:hover:border-[#52624F]"
+                    className="flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-[#DCE3D7] bg-white/80 py-1 pl-1 pr-2.5 text-[11px] font-medium text-[#394235] transition-colors hover:border-[#B8C8AE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/40 dark:border-[#303A30] dark:bg-[#151A15] dark:text-[#DDE6D7] dark:hover:border-[#52624F] dark:focus-visible:ring-brand-lime/35"
                   >
                     <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#BBD18E] bg-[#EAF2DF] font-mono text-[9px] font-semibold text-[#54752E] dark:border-[#536B3E] dark:bg-[#26351F] dark:text-[#C4E39A]">
                       {initials || "CF"}

@@ -9,19 +9,25 @@ const faqs = [
     id: "what-formats",
     question: "What does ClassFuse format?",
     answer:
-      "ClassFuse formats complete React component source written in JavaScript with JSX or TypeScript with JSX (TSX). It formats the whole source and applies Tailwind-aware processing to supported static class and className values inside the component.",
+      "ClassFuse formats the complete React component source written in JavaScript with JSX or TypeScript with JSX (TSX). Tailwind-specific processing is scoped to supported static class and className values inside that source.",
   },
   {
     id: "not-only-classes",
-    question: "Is ClassFuse just a Tailwind class sorter?",
+    question: "Does Tailwind cleanup apply to the whole source module?",
     answer:
-      "No. You paste a complete component or source module, not a detached class string. ClassFuse formats the component source; Tailwind cleanup happens inside supported class and className values.",
+      "No. ClassFuse formats the complete component source. Tailwind normalization, ordering and duplicate/conflict removal are limited to supported static class and className values inside it; the rest of the module is formatted structurally, not rewritten by Tailwind cleanup.",
   },
   {
     id: "tailwind-controls",
     question: "Are Tailwind sorting and duplicate cleanup automatic?",
     answer:
-      "Supported static class values have their whitespace normalized by default, but their utility order is kept. You can turn on Tailwind ordering when you want classes sorted. Duplicate or conflicting utility cleanup is a separate option that works only while ordering is enabled.",
+      "Supported static class and className values have their whitespace normalized by default, while their utility order is kept. Tailwind ordering is optional. Duplicate or conflicting utility removal is also optional and only runs when ordering is enabled.",
+  },
+  {
+    id: "class-ordering",
+    question: "Does class attribute order decide which utility wins?",
+    answer:
+      "No. The order of class names in the HTML attribute does not decide the CSS cascade. Optional Tailwind ordering gives class strings a predictable, readable sequence. Duplicate/conflict cleanup is a separate opt-in step that removes exact duplicates and recognized conflicting utility groups; it does not inspect computed browser styles.",
   },
   {
     id: "dynamic-values",
@@ -40,6 +46,12 @@ const faqs = [
     question: "Will it change my component logic?",
     answer:
       "No. ClassFuse formats source; it is not a refactoring tool. It preserves functions, hook calls and order, dependency arrays, props, spread attributes, event handlers, expressions, control flow, and JSX children.",
+  },
+  {
+    id: "vscode-extension",
+    question: "Is a VS Code extension available? (Coming soon)",
+    answer:
+      "The ClassFuse web formatter is available now. A VS Code extension is planned as a separate way to use ClassFuse; it is not part of the current web workspace yet. Its availability and supported editor features will be announced separately.",
   },
   {
     id: "account-history",
@@ -186,16 +198,16 @@ export default function FAQ() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative isolate overflow-hidden border-t border-border bg-background py-16 dark:border-dark-border dark:bg-dark-background sm:py-20 lg:py-24"
+      className="landing-section relative isolate overflow-hidden border-t border-border bg-background dark:border-dark-border dark:bg-dark-background"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-48 top-[8%] size-[460px] rounded-full bg-brand-lime/[0.025] blur-[160px] dark:bg-brand-lime/[0.018]"
       />
 
-      <div className="relative mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-9 px-5 sm:px-8 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16 lg:px-10 xl:gap-20 xl:px-14 2xl:px-16">
+      <div className="landing-container relative grid grid-cols-1 gap-9 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16 xl:gap-20">
         <div className="max-w-[560px]">
-          <SectionTitle title="Practical questions" titleNum="08" />
+          <SectionTitle title="Practical questions" titleNum="09" />
 
           <motion.h2
             id="faq-heading"
@@ -203,7 +215,7 @@ export default function FAQ() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: reduceMotion ? 0 : 0.56, ease: EASE }}
-            className="mt-6 text-balance text-[clamp(2.1rem,3.8vw,3.55rem)] font-semibold leading-[1.02] tracking-[-0.055em] text-foreground dark:text-dark-foreground"
+            className="landing-heading mt-6 text-foreground dark:text-dark-foreground"
           >
             Clear answers.
             <span className="block text-foreground-muted dark:text-dark-foreground-muted">
@@ -220,7 +232,7 @@ export default function FAQ() {
               delay: reduceMotion ? 0 : 0.07,
               ease: EASE,
             }}
-            className="mt-5 max-w-[430px] text-[13px] leading-[1.85] text-foreground-muted dark:text-dark-foreground-muted sm:text-[14px]"
+            className="landing-copy mt-5 max-w-[430px] text-foreground-muted dark:text-dark-foreground-muted"
           >
             Tailwind controls, source preservation, and saving your work.
           </motion.p>
@@ -230,7 +242,7 @@ export default function FAQ() {
               The short version
             </p>
             <p className="mt-2 text-[12px] leading-[1.8] text-foreground-muted dark:text-dark-foreground-muted">
-              Complete JSX/TSX source formatting. Tailwind order and conflict cleanup are optional. Your source is formatted, never executed.
+              The complete JSX/TSX source is formatted. Tailwind normalization is scoped to supported static class and className values; ordering and conflict cleanup are optional. Your code is formatted, never executed.
             </p>
           </div>
         </div>

@@ -13,7 +13,6 @@ export default function Formatter() {
     input, setInput, parser, setParser,
     componentSortEnabled, setComponentSortEnabled,
     componentRemoveDuplicates, setComponentRemoveDuplicates,
-    restoreNotice, setRestoreNotice,
   } = useFormatterDraft();
   const previousDraftRef = useRef({
     input, parser,
@@ -100,12 +99,6 @@ export default function Formatter() {
     [],
   );
 
-  useEffect(() => {
-    if (!restoreNotice) return;
-    showToast({ type: "info", title: "Legacy history converted", description: restoreNotice, duration: 6000 });
-    setRestoreNotice("");
-  }, [restoreNotice, setRestoreNotice, showToast]);
-
   const handleProcessingAction = useCallback((action) => {
     pendingProcessingActionRef.current = { ...action };
   }, []);
@@ -126,7 +119,7 @@ export default function Formatter() {
           title:
             currentMode === "component"
               ? "Original component class order preserved"
-              : "Original component class order restored",
+              : "Original class order restored",
           description: "Your source order has been preserved.",
         });
         return;
@@ -138,7 +131,7 @@ export default function Formatter() {
           title:
             currentMode === "component"
               ? "Component source formatted"
-              : "Component Tailwind classes ordered",
+              : "Tailwind classes ordered",
           description: pending.removeDuplicates
             ? result.removedCount > 0
               ? `${result.removedCount} duplicate ${result.removedCount === 1 ? "class" : "classes"} removed.`
@@ -179,7 +172,7 @@ export default function Formatter() {
         title:
           currentMode === "component"
             ? "Component formatting failed"
-            : "Component formatting failed",
+            : "Tailwind ordering failed",
         description: error?.message || "Please try again.",
       });
     },
@@ -203,10 +196,11 @@ export default function Formatter() {
     (nextParser) => {
       if (nextParser === parser) return;
 
-      // Invalidate the previous parser result without discarding the source.
+      // Preserve the user's source, but discard results from the previous parser.
       formatRequestIdRef.current += 1;
       activeFormatControllerRef.current?.abort();
       activeFormatControllerRef.current = null;
+      pendingProcessingActionRef.current = null;
       setOutput("");
       setClassCount(0);
       setRemovedDuplicatesCount(0);
@@ -217,28 +211,11 @@ export default function Formatter() {
     [input, parser, setParser],
   );
 
-  const handleSourceClearStart = useCallback(() => {
-    // Stop in-flight requests before the editor's short clear animation runs.
-    formatRequestIdRef.current += 1;
-    activeFormatControllerRef.current?.abort();
-    activeFormatControllerRef.current = null;
-    setOutput("");
-    setClassCount(0);
-    setRemovedDuplicatesCount(0);
-    setFormatError("");
-    setIsFormatting(false);
-    setIsHistorySaved(false);
-    setCopied(false);
-
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-    }
-  }, []);
-
   useEffect(() => {
     if (!input.trim()) {
       formatRequestIdRef.current += 1;
+      activeFormatControllerRef.current?.abort();
+      activeFormatControllerRef.current = null;
       setOutput("");
       setClassCount(0);
       setRemovedDuplicatesCount(0);
@@ -251,7 +228,6 @@ export default function Formatter() {
     const requestId = ++formatRequestIdRef.current;
     const controller = new AbortController();
     activeFormatControllerRef.current = controller;
-
     setIsFormatting(true);
     setFormatError("");
     setOutput("");
@@ -268,33 +244,17 @@ export default function Formatter() {
             code: input,
             parser,
             sortEnabled: componentSortEnabled,
-            removeDuplicates:
-              componentSortEnabled && componentRemoveDuplicates,
+            removeDuplicates: componentSortEnabled && componentRemoveDuplicates,
           }),
         });
         const result = await response.json().catch(() => null);
-
         if (!response.ok) {
-          const message =
-            result?.error ||
-            `Component formatting failed (HTTP ${response.status}).`;
-          const location = Number.isInteger(result?.line)
-            ? ` (line ${result.line}${Number.isInteger(result.column) ? `, column ${result.column}` : ""})`
-            : "";
-          const formatError = new Error(`${message}${location}`);
-          formatError.code = result?.code;
-          formatError.line = result?.line;
-          formatError.column = result?.column;
-          throw formatError;
+          throw new Error(result?.error || `Component formatting failed (HTTP ${response.status}).`);
         }
-
         if (!cancelled && requestId === formatRequestIdRef.current) {
           setOutput(result.output || "");
-          setClassCount(
-            Number.isInteger(result.classCount) ? result.classCount : 0,
-          );
+          setClassCount(Number.isInteger(result.classCount) ? result.classCount : 0);
           setRemovedDuplicatesCount(result.removedCount || 0);
-          setFormatError("");
           notifyProcessingSuccess("component", result);
         }
       } catch (error) {
@@ -306,9 +266,7 @@ export default function Formatter() {
           setOutput("");
           setClassCount(0);
           setRemovedDuplicatesCount(0);
-          setFormatError(
-            error?.message || "The component could not be formatted.",
-          );
+          setFormatError(error?.message || "The component could not be formatted.");
           notifyProcessingFailure("component", error);
         }
       } finally {
@@ -320,7 +278,6 @@ export default function Formatter() {
         }
       }
     }, 300);
-
     return () => {
       cancelled = true;
       clearTimeout(timer);
@@ -329,14 +286,7 @@ export default function Formatter() {
         activeFormatControllerRef.current = null;
       }
     };
-  }, [
-    input,
-    parser,
-    componentSortEnabled,
-    componentRemoveDuplicates,
-    notifyProcessingSuccess,
-    notifyProcessingFailure,
-  ]);
+  }, [input, parser, componentSortEnabled, componentRemoveDuplicates, notifyProcessingSuccess, notifyProcessingFailure]);
 
   /* =========================================================
      HISTORY QUOTA
@@ -552,7 +502,6 @@ export default function Formatter() {
             setInput={setInput}
             classCount={classCount}
             parser={parser}
-            onClearStart={handleSourceClearStart}
           />
 
           {/* =================================================
@@ -574,7 +523,7 @@ export default function Formatter() {
               setSortEnabled={setComponentSortEnabled}
               removeDuplicates={componentRemoveDuplicates}
               setRemoveDuplicates={setComponentRemoveDuplicates}
-              isFormatting={isProcessing}
+              isSorting={isProcessing}
               removedDuplicatesCount={removedDuplicatesCount}
               parser={parser}
               onSaveHistory={handleSaveHistory}

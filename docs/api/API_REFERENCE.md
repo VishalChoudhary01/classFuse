@@ -2,7 +2,7 @@
 
 **Base URL:** current Next.js application origin  
 **Implementation:** src/app/api  
-**Last reviewed:** 23 November 2026
+**Last reviewed:** 25 November 2026
 
 This reference lists routes currently present in the branch. Request details are authoritative only where the route and client code implement them. The formatter single-workspace UI refactor does not remove the existing legacy Tailwind endpoint unless a separate deprecation is approved.
 
@@ -19,33 +19,39 @@ Errors should use an appropriate HTTP status. Do not return passwords, token has
 
 ### POST /api/format-component
 
-**Access:** Public  
-**Runtime:** Node.js
+**Access:** Public; formatting does not require an authenticated user.  
+**Runtime:** Node.js  
+**Primary client:** src/app/tool/FormatterClient.js
+
+This is the only formatting endpoint called by the current /tool workspace. Source edits and changes to the parser or Tailwind options automatically trigger this endpoint after the client-side 300 ms debounce.
 
 Request:
 
 ~~~json
 {
-  "code": "complete component source",
+  "code": "complete JSX or TSX component source",
   "parser": "jsx",
   "sortEnabled": false,
   "removeDuplicates": false
 }
 ~~~
 
-Validation:
+Request validation:
 
-- code: string, up to 160,000 characters.
-- Request body: up to 512 KiB.
-- parser: jsx or tsx; default jsx.
-- sortEnabled: optional boolean.
-- removeDuplicates: optional boolean; effective only while sorting is enabled.
+| Field | Type | Rule |
+|---|---|---|
+| code | string | Required; maximum 160,000 characters |
+| parser | string | jsx or tsx; defaults to jsx |
+| sortEnabled | boolean | Optional; defaults to false |
+| removeDuplicates | boolean | Optional; defaults to false and is effective only when sortEnabled is true |
+
+The full JSON request body is limited to 512 KiB. The route returns an empty successful result for empty/whitespace-only source. Responses use Cache-Control: no-store.
 
 Success response:
 
 ~~~json
 {
-  "output": "formatted source",
+  "output": "complete formatted source",
   "classCount": 12,
   "removedCount": 0,
   "changes": {
@@ -62,17 +68,55 @@ Success response:
 }
 ~~~
 
-Error codes:
+classCount is computed from supported AST-discovered class/className values in the final output. removedCount reports Tailwind conflicts/duplicates removed by the optional tailwind-merge pass. The changes object reports which safe formatting operations were applied or skipped.
+
+Error responses:
 
 | HTTP | Code | Meaning |
 |---|---|---|
-| 400 | INVALID_REQUEST | Invalid JSON shape or option type |
-| 400 | UNSUPPORTED_PARSER | Parser is not JSX or TSX |
-| 413 | SOURCE_TOO_LARGE | Source/body exceeds limit |
-| 422 | INVALID_COMPONENT_SYNTAX | Babel parser rejected source; line/column may be provided |
-| 500 | COMPONENT_FORMAT_FAILED | Unexpected formatting failure |
+| 400 | INVALID_REQUEST | Malformed JSON, missing/non-string code, or invalid option type |
+| 400 | UNSUPPORTED_PARSER | Parser value is not jsx or tsx |
+| 413 | SOURCE_TOO_LARGE | Source exceeds 160,000 characters or raw body exceeds 512 KiB |
+| 422 | INVALID_COMPONENT_SYNTAX | Source is invalid for the selected JSX/TSX parser; line/column are included when available |
+| 500 | COMPONENT_FORMAT_FAILED | Unexpected formatting pipeline failure |
 
-No partial output is returned after a formatting failure.
+**JSX/TSX mismatch behavior:** If JSX parsing fails but the same source parses as TSX, the API returns 422 with a message telling the user to select TSX. It does not change the parser automatically and does not return partial output. The browser keeps the original source. When the user switches to TSX, the client invalidates/aborts prior work, clears stale formatted output and diagnostics, keeps the source and current Tailwind preferences, and submits a new request using parser=tsx. Switching back to JSX follows the same non-destructive behavior.
+
+**Failure boundary:** Formatting never executes pasted source. On a failure, the API does not return partial transformed source; the client retains the source input and shows the returned error.
+
+### Formatter pipeline notes
+
+- JSX is parsed using Babel's JSX plugin; TSX uses Babel's JSX and TypeScript plugins.
+- Safe static whitespace inside supported class/className values is normalized on every format request.
+- Tailwind sorting is optional and processes safe static values/template quasis only.
+- Duplicate/conflict cleanup is optional and requires sorting. The twMerge pass resolves conflicts in source order before each segment is sorted.
+- Prettier formats the complete source using the Babel parser for JSX and Babel TypeScript parser for TSX. The Babel and Estree Prettier plugins are explicitly registered for serverless execution.
+- The Tailwind v4 sorter reads src/app/globals.css; next.config.mjs traces this stylesheet into the /api/format-component function bundle.
+
+### POST /api/format-tailwind
+
+**Access:** Public  
+**Status:** Legacy compatibility route; not called by the current /tool workspace.
+
+Request:
+
+~~~json
+{
+  "classes": "multiline classes or supported markup",
+  "removeDuplicates": false
+}
+~~~
+
+Success:
+
+~~~json
+{
+  "output": "formatted result",
+  "removedCount": 0
+}
+~~~
+
+Keep this route's compatibility contract separate from the primary complete-component formatter. Do not wire it back into the current /tool client as a second formatter mode without an explicit product decision.
 
 ## 3. Authentication
 
@@ -156,7 +200,7 @@ Accepts:
 }
 ~~~
 
-New workspace saves use options.mode = component and record the selected parser (jsx or tsx) plus Tailwind options. Older records without options.mode remain interpreted as legacy Tailwind records. When restoring those records, the client wraps class-only values in a JSX className example or restores saved markup as source; the original history record is unchanged. The server validates metadata and computes component class counts using the AST parser. The five-record limit is enforced by a unique user/slot index and insert retry, not count-then-insert.
+Compatibility: records without options.mode are treated as legacy Tailwind records. The server validates mode/parser and computes component class counts using the AST parser. The five-record limit is enforced by a unique user/slot index and insert retry, not count-then-insert.
 
 ### GET /api/history/:id
 
@@ -265,6 +309,7 @@ Deletes a testimonial and records an audit event.
 | Route | Methods |
 |---|---|
 | /api/format-component | POST |
+| /api/format-tailwind | POST (legacy) |
 | /api/auth/config | GET |
 | /api/auth/register | POST |
 | /api/auth/forgot-password | POST |
@@ -284,10 +329,3 @@ Deletes a testimonial and records an audit event.
 | /api/admin/history/:id | GET, DELETE |
 | /api/admin/testimonials | GET |
 | /api/admin/testimonials/:id | PATCH, DELETE |
-
-
-## Formatter endpoint
-
-- `POST /api/format-component` accepts a complete JSX or TSX source string, parser selection, and optional Tailwind ordering/duplicate-resolution flags.
-- The response contains the formatted complete source, class utility count, removed duplicate count, and AST-safe change metrics.
-- The standalone `POST /api/format-tailwind` endpoint has been retired. Tailwind ordering is available only as part of whole-component formatting.

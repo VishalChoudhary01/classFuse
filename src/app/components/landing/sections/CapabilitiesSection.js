@@ -28,8 +28,8 @@ const capabilities = [
   {
     number: "02",
     label: "TAILWIND",
-    title: "Tailwind-aware class cleanup",
-    description: "Compact supported multiline static class values while preserving responsive variants, arbitrary values, selectors and dark-mode utilities.",
+    title: "Static class-value cleanup",
+    description: "Normalize supported whitespace in static class and className values while preserving responsive variants, arbitrary values, selectors and dark-mode utilities.",
     Icon: LayersIcon,
     kind: "tailwind",
     className: "md:col-span-1 xl:col-span-5",
@@ -38,7 +38,7 @@ const capabilities = [
     number: "03",
     label: "ORDER",
     title: "Optional Tailwind ordering",
-    description: "Apply the Tailwind-aware ordering pass when you want a predictable class sequence. Leave the original order in place when you prefer.",
+    description: "Apply Tailwind-aware utility ordering when you want a predictable, readable sequence. Leave the original order when you prefer.",
     Icon: ListOrderedIcon,
     kind: "order",
     className: "md:col-span-1 xl:col-span-3",
@@ -47,7 +47,7 @@ const capabilities = [
     number: "04",
     label: "CONTROL",
     title: "Duplicate and conflict cleanup",
-    description: "Enable duplicate/conflict cleanup with Tailwind ordering. Classes are not silently removed when the option is off.",
+    description: "Remove exact duplicates and recognized conflicting utilities only when cleanup is enabled with Tailwind ordering.",
     Icon: CopyCheckIcon,
     kind: "duplicates",
     className: "md:col-span-1 xl:col-span-2",
@@ -64,8 +64,8 @@ const capabilities = [
   {
     number: "06",
     label: "HISTORY",
-    title: "Copy now. Return later.",
-    description: "Copy the formatted result immediately. Sign in to save and revisit your recent formatting work in your account.",
+    title: "Copy and private history",
+    description: "Copy the formatted result immediately. Sign in to save up to five recent entries in your private account history.",
     Icon: HistoryIcon,
     kind: "history",
     className: "md:col-span-2 xl:col-span-6",
@@ -234,11 +234,11 @@ export default function CapabilitiesSection() {
     <section
       id="capabilities"
       aria-labelledby="capabilities-heading"
-      className="relative isolate overflow-hidden border-t border-border bg-background py-16 dark:border-dark-border dark:bg-dark-background sm:py-20 lg:py-24"
+      className="landing-section relative isolate overflow-hidden border-t border-border bg-background dark:border-dark-border dark:bg-dark-background"
     >
       <div aria-hidden="true" className="pointer-events-none absolute -right-44 top-[4%] size-[520px] rounded-full bg-brand-lime/[0.035] blur-[170px] dark:bg-brand-lime/[0.022]" />
 
-      <div className="relative mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-10 xl:px-14 2xl:px-16">
+      <div className="landing-container relative">
         <div className="mb-10 grid grid-cols-1 gap-6 lg:mb-14 lg:grid-cols-[0.72fr_1.28fr] lg:items-end lg:gap-16">
           <SectionTitle titleNum="04" title="The details" />
           <div>
@@ -248,7 +248,7 @@ export default function CapabilitiesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.45 }}
               transition={{ duration: reduceMotion ? 0 : 0.58, ease: EASE }}
-              className="max-w-[820px] text-balance text-[clamp(2.1rem,3.9vw,3.75rem)] font-semibold leading-[1.01] tracking-[-0.055em] text-foreground dark:text-dark-foreground"
+              className="landing-heading max-w-[820px] text-foreground dark:text-dark-foreground"
             >
               The details matter.
               <span className="block text-foreground-muted dark:text-dark-foreground-muted">So does the code around them.</span>
@@ -258,7 +258,7 @@ export default function CapabilitiesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.45 }}
               transition={{ duration: reduceMotion ? 0 : 0.52, delay: reduceMotion ? 0 : 0.08, ease: EASE }}
-              className="mt-5 max-w-[700px] text-[13px] leading-[1.85] text-foreground-muted dark:text-dark-foreground-muted sm:text-[14px]"
+              className="landing-copy mt-5 max-w-[700px] text-foreground-muted dark:text-dark-foreground-muted"
             >
               ClassFuse combines whole-source formatting with focused Tailwind-aware processing, so you can improve readability without turning formatting into a refactor.
             </motion.p>
