@@ -128,6 +128,7 @@ function OptionToggle({ checked, onChange, children, disabled = false }) {
 export default function ComponentDemo() {
   const [parser, setParser] = useState("jsx");
   const [source, setSource] = useState(JSX_SAMPLE);
+  const [isCustomSource, setIsCustomSource] = useState(false);
   const [sortEnabled, setSortEnabled] = useState(false);
   const [removeDuplicates, setRemoveDuplicates] = useState(false);
   const [result, setResult] = useState(null);
@@ -155,13 +156,20 @@ export default function ComponentDemo() {
 
   const handleParserChange = (nextParser) => {
     if (nextParser === parser) return;
+
     invalidateResult();
     setParser(nextParser);
-    setSource(nextParser === "tsx" ? TSX_SAMPLE : JSX_SAMPLE);
+
+    // Keep the quick-start experience useful without ever replacing source
+    // a visitor has edited or pasted into the demo.
+    if (!isCustomSource) {
+      setSource(nextParser === "tsx" ? TSX_SAMPLE : JSX_SAMPLE);
+    }
   };
 
   const handleSourceChange = (event) => {
     invalidateResult();
+    setIsCustomSource(true);
     setSource(event.target.value);
   };
 
@@ -207,8 +215,14 @@ export default function ComponentDemo() {
 
       if (controller.signal.aborted) return;
 
+      if (typeof payload?.output !== "string" || !payload.output.trim()) {
+        throw new Error(
+          "The formatter returned an empty result. Check the source and selected parser, then try again.",
+        );
+      }
+
       setResult({
-        output: payload?.output || "",
+        output: payload.output,
         classCount: Number.isInteger(payload?.classCount)
           ? payload.classCount
           : 0,
@@ -302,15 +316,21 @@ export default function ComponentDemo() {
             <span className="mr-1 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-foreground-subtle dark:text-dark-foreground-subtle">
               Parser
             </span>
-            <div className="inline-flex items-center rounded-[7px] border border-border bg-surface-subtle p-0.5 dark:border-dark-border dark:bg-dark-surface-subtle">
+            <div
+              role="group"
+              aria-label="Component source parser"
+              className="inline-flex items-center rounded-[7px] border border-border bg-surface-subtle p-0.5 dark:border-dark-border dark:bg-dark-surface-subtle"
+            >
               {["jsx", "tsx"].map((option) => (
                 <button
                   key={option}
                   type="button"
                   aria-pressed={parser === option}
+                  aria-controls="component-source-editor"
+                  aria-label={`Use ${option.toUpperCase()} parser`}
                   onClick={() => handleParserChange(option)}
                   className={
-                    "min-w-14 rounded-[7px] px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] transition-colors " +
+                    "min-w-14 rounded-[7px] px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/70 dark:focus-visible:ring-brand-lime/70 " +
                     (parser === option
                       ? "bg-foreground text-background dark:bg-dark-foreground dark:text-dark-background"
                       : "text-foreground-muted hover:text-foreground dark:text-dark-foreground-muted dark:hover:text-dark-foreground")
@@ -320,9 +340,16 @@ export default function ComponentDemo() {
                 </button>
               ))}
             </div>
-            <span className="font-mono text-[9px] text-foreground-subtle dark:text-dark-foreground-subtle">
-              {sourceFileName}
-            </span>
+            <div className="min-w-0">
+              <p className="font-mono text-[9px] text-foreground-subtle dark:text-dark-foreground-subtle">
+                {sourceFileName}
+              </p>
+              <p className="mt-1 text-[10px] leading-4 text-foreground-subtle dark:text-dark-foreground-subtle">
+                {isCustomSource
+                  ? "Your edited source stays intact when you switch parsers."
+                  : "Starter source follows the selected parser."}
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
@@ -395,6 +422,7 @@ export default function ComponentDemo() {
               }
             />
             <textarea
+              id="component-source-editor"
               aria-label="Editable original component source"
               spellCheck={false}
               autoCapitalize="off"
