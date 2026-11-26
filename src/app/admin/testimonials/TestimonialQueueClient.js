@@ -158,7 +158,7 @@ function QueueFilterButton({ filter, active, onClick }) {
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={"inline-flex h-8 w-fit shrink-0 items-center justify-center rounded-md border px-2.5 text-[10px] font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/30 focus-visible:ring-offset-2 focus-visible:ring-offset-editor dark:focus-visible:ring-offset-dark-editor motion-reduce:transition-none " + (active ? "workspace-action-primary" : "workspace-action-neutral")}
+      className={"inline-flex h-8 w-fit shrink-0 items-center justify-center rounded-md border px-2.5 text-[10px] font-medium transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/30 focus-visible:ring-offset-2 focus-visible:ring-offset-editor dark:focus-visible:ring-offset-dark-editor motion-reduce:transform-none motion-reduce:transition-none " + (active ? "workspace-action-primary" : "workspace-action-neutral")}
     >
       {filter.label}
     </button>
