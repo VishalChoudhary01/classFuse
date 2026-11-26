@@ -96,7 +96,7 @@ Use:
 | Application page title | Compact sans-serif, clear hierarchy |
 | Editor title | 12–14px semibold |
 | Body/helper text | 11–14px muted |
-| Technical metadata | 9–11px uppercase monospace with tracking |
+| Technical metadata | 9–11px uppercase monospace |
 | Source/output | Monospace, preserve source whitespace |
 
 Do not use marketing-heading sizes for editor panels. The primary work area is code, not a hero section.
@@ -109,12 +109,10 @@ Do not use marketing-heading sizes for editor panels. The primary work area is c
 - Show only the animated formatter icon at the left of the compact top rail and the JSX/TSX parser control at the right; do not add a large page title or subtitle.
 - The source and output panels share the remaining available desktop height.
 - Keep the top formatter rail compact: animated formatter icon at the left, JSX/TSX parser control at the right; do not show a large Formatter title or explanatory subtitle.
-- Desktop: two columns, input first and output second. Use a single constrained grid row with `min-height: 0` so Monaco fills available height rather than pushing the page taller.
+- Desktop: two columns, input first and output second. Use a single constrained grid row with min-height: 0 so Monaco fills available height rather than pushing the page taller.
 - Keep outer vertical spacing minimal while retaining a small gap between source and output panels.
-- Mobile/tablet: stacked panels, source before output.
-- Use explicit grid rows and min-height constraints to prevent implicit rows from consuming the viewport with empty space.
-- Keep each editor header compact; controls should wrap naturally on narrow screens.
-- Show a small “Double-click source to clear” cue as an absolute top-layer overlay at the upper-left of the component source code surface. Reserve matching editor top inset while visible so the cue does not cover code. Keep the cue pointer-events disabled; clearing is bound to a double-click anywhere in the editable source code area or the visible Clear button. The panel header is not a shortcut target. Ignore buttons and interactive Monaco popups; double-clicking code intentionally clears instead of selecting a word.
+- Each editor header stays compact; controls wrap naturally on narrow screens.
+- Show the small “Double-click source to clear” cue as an absolute top-layer overlay at the upper-left of the component source code surface. Reserve matching editor top inset while visible so the cue does not cover code. Keep the cue pointer-events disabled; clearing is bound to a double-click anywhere in the editable source code area or the visible Clear button. The panel header is not a shortcut target. Ignore buttons and interactive Monaco popups; double-clicking code intentionally clears instead of selecting a word.
 - Internal editor scrolling must not break page scrolling or Lenis behavior.
 
 ### Panel surfaces
@@ -133,6 +131,7 @@ Do not use marketing-heading sizes for editor panels. The primary work area is c
 - Destructive actions: muted danger treatment, confirmation for irreversible actions.
 - Disabled controls must visually and functionally communicate disabled state.
 - Keyboard focus must remain visible.
+- A responsive layout change is not a reason to make every button full-width. Preserve intrinsic button width, height, padding, and typography when a button wraps onto its own line. Use full-width buttons only when the action hierarchy and interaction pattern explicitly call for it.
 
 Avoid oversized toolbar buttons and duplicated labels.
 
@@ -141,13 +140,6 @@ Avoid oversized toolbar buttons and duplicated labels.
 - In dark mode, the enabled Save action must have a clearly perceptible but restrained hover response: brighter success border/surface, a soft green shadow and a faint success ring.
 - Keep the saved and saving states visually stable and disabled; do not apply hover lift or hover styling while either state is active.
 - Preserve the existing save handler, quota gating, loading feedback and saved confirmation.
-
-## Feedback invitation
-
-- Authenticated users (including administrators) who have not submitted an active testimonial receive a single, non-modal feedback invitation anchored to the bottom-right after a short 15-second delay, but only on the public landing page (`/`), formatter workspace (`/tool`), and personal Formatting History page (`/history`).
-- The invitation links to the existing `/settings/testimonial` submission flow. It explains that submissions are reviewed and public attribution is optional.
-- Show at most once per signed-in account in that browser. Persist the shown/dismissed state in local storage; the invitation remains visible until the user chooses “Share feedback”, “Not now”, or closes it.
-- Do not show on account settings, testimonial submission, or admin pages, or when an active testimonial already exists. Admin history (`/admin/history`) remains excluded. The only eligible display surfaces are `/`, `/tool`, and personal history (`/history`). A direct visit to the testimonial page also counts as having reached the feedback flow and suppresses a later invitation. Respect reduced-motion preferences and preserve the existing toast/modal stacking order.
 
 ## 6. Motion language
 
@@ -175,46 +167,56 @@ Guidance:
 ### Animated breadcrumbs
 
 - The formatter workspace uses a compact animated icon in its top rail rather than a text breadcrumb or page-title block. Keep the parser selector independent from the icon's hover animation.
-- A breadcrumb without a valid destination is treated as the current page automatically. Mark current items with `active: true` explicitly for clarity; never render a Next.js link with an undefined or empty `href`.
-
-
-- Roll out the shared breadcrumb component to the admin overview, user directory, testimonial moderation, account settings, and community testimonial pages. Keep the current page as the active final crumb and link ancestor crumbs to their existing destinations.
-
-
-- Use the shared `AnimatedBreadcrumbs` component for nested workspace and admin pages that expose breadcrumb navigation.
-- Each breadcrumb uses a semantic animated icon, a restrained hover/focus surface, and a one-shot animation when the current page mounts. The current crumb remains visually active after pointer exit and exposes `aria-current="page"`.
+- A breadcrumb without a valid destination is treated as the current page automatically. Mark current items with active: true explicitly for clarity; never render a Next.js link with an undefined or empty href.
+- Roll out the shared AnimatedBreadcrumbs component to the admin overview, user directory, testimonial moderation, account settings, and community testimonial pages. Keep the current page as the active final crumb and link ancestor crumbs to their existing destinations.
+- Use the shared AnimatedBreadcrumbs component for nested workspace and admin pages that expose breadcrumb navigation.
+- Each breadcrumb uses a semantic animated icon, a restrained hover/focus surface, and a one-shot animation when the current page mounts. The current crumb remains visually active after pointer exit and exposes aria-current="page".
 - Ancestor crumbs remain real Next.js links. Keep separators decorative and hidden from assistive technology.
 - Breadcrumbs must wrap safely on narrow screens, preserve the page's existing heading hierarchy, and respect reduced-motion preferences.
 
 ### Animated icon interaction system
 
-Use `@animateicons/react/lucide` for semantic UI icons in the landing page, formatter tool, account menu and admin workspace when a matching icon exists. Do not replace functional controls, labels or accessible names with icons.
+Use @animateicons/react/lucide for semantic UI icons in the landing page, formatter tool, account menu and admin workspace when a matching icon exists. Do not replace functional controls, labels or accessible names with icons.
 
 **Default interaction contract**
+
 - Idle icons remain still.
 - Pointer hover and keyboard focus trigger one short, hand-crafted animation; pointer exit/blur returns the icon to its resting pose.
 - Active navigation items retain a visible selected treatment (accent icon/text and a restrained row surface/indicator). Play the icon's animation once when the active route becomes active; do not loop it just because the route remains selected.
 - Processing icons are driven by the real operation state, not a guessed or duplicated local loading flag. They remain animated for the complete request, including when the pointer leaves, and settle when the request finishes.
 - If hover/focus overlaps processing, processing owns the animation lifecycle; leaving the control must not stop an in-flight processing animation.
-- Use the component's imperative `startAnimation()` / `stopAnimation()` handle when animation must be coordinated with asynchronous state. The stock hover helper alone is not sufficient for an icon whose animation must persist during processing.
+- Use the component's imperative startAnimation()/stopAnimation() handle when animation must be coordinated with asynchronous state. The stock hover helper alone is not sufficient for an icon whose animation must persist during processing.
 - Keep animation decorative: buttons/links retain semantic text, accessible names, focus rings, disabled state and original handlers.
 
 **Tailwind ordering control**
-- The Tailwind ordering control uses `SlidersHorizontalIcon` from `@animateicons/react/lucide`.
+
+- The Tailwind ordering control uses SlidersHorizontalIcon from @animateicons/react/lucide.
 - Animate it on hover/focus while idle, and keep its motion engaged for the actual ordering API request. The existing formatter request lifecycle remains the source of truth.
 - Do not change request payloads, debounce behavior, duplicate-removal dependencies, result handling or error fallback just to animate the icon.
 
 **Admin testimonial moderation**
+
 - Use Animate Icons for moderation status badges, approve/reject/hide/delete actions, refresh, search, consent indicators and pagination controls.
 - Status icons retain text labels. Action icons animate on their interactive hover state; the refresh icon follows the existing queue-loading state.
 - Keep action labels, disabled states, delete confirmation, moderation API requests, search behavior and pagination unchanged.
 
 **Account menu and admin navigation**
+
 - Use the matching animated icon for each existing menu destination/action.
-- Detect the current route and expose it with `aria-current="page"`; preserve a persistent active row treatment after pointer exit.
+- Detect the current route and expose it with aria-current="page"; preserve a persistent active row treatment after pointer exit.
 - Hover/focus animates only the item being interacted with. Do not animate every menu icon when the dropdown opens.
 - Preserve existing route destinations, role-based visibility, sign-out behavior, outside-click close and Escape handling.
-- Respect reduced-motion behavior provided by the animated icon components. Do not add perpetual icon loops or animate large code/editor content.
+
+### Account settings
+
+- Present this as a personal account page: show the user's display name and email, then the sign-in methods available for that account.
+- Do not expose deployment/provider configuration states or OAuth environment terminology in user-facing copy.
+- Hide unlinked providers that are unavailable; retain already-linked providers in the list even if a provider cannot currently be newly connected.
+- Show the email/password method only when the account has a password credential.
+- Keep provider connection callbacks and authentication safeguards unchanged. Do not add profile editing, password changes, unlinking or account deletion without their own complete backend and security flows.
+- Use subtle entrance/stagger motion and animated inline feedback. Respect reduced-motion preferences and keep content readable when motion is disabled.
+- Provider action buttons remain compact at every breakpoint. If they wrap to a new line on mobile, keep their natural width and align them to the content edge; do not stretch them to fill the row.
+- On small screens, stack account identity and provider content without horizontal overflow. Keep provider descriptions readable and action targets accessible.
 
 ## 7. Responsive behavior
 
