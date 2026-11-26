@@ -263,3 +263,16 @@ When adding a new color or token:
 5. Update this document.
 
 This avoids hard-coded color drift.
+
+### Formatting history
+
+- Treat History as a personal formatting library, not an analytics dashboard.
+- Keep a compact overview derived from the existing list response: saved records, component records, and classes removed. Show neutral placeholders while loading and real zero values when the list is empty.
+- Derive the storage progress from the current five-record quota; do not add a second quota source or fabricate activity.
+- Render saved records as a newest-first vertical list. Keep source previews bounded and fetch complete source/output only through the existing detail action.
+- The empty state explains that saving is manual and links to the formatter. Never render sample or fabricated history entries.
+- Use animated icons for Preview, Restore, Delete, Retry, and dialog close. Trigger a short animation on hover/focus; processing animation follows the actual request state. Respect reduced motion.
+- Use the existing `workspace-action-primary`, `workspace-action-neutral`, and `workspace-action-danger` variants. Their light/dark hover surfaces must remain theme-specific and sufficiently contrasted.
+- Keep action buttons compact and intrinsic-width at every breakpoint. When actions wrap on mobile, they remain compact; do not stretch them to fill the row.
+- Preserve authenticated history APIs, the five-record cap, optimistic delete/rollback, preview detail fetch, restore parser/options behavior, and unsaved-source confirmation.
+
