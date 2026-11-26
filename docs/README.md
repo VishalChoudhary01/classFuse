@@ -16,6 +16,7 @@ This folder contains the maintained product and engineering documentation. Start
 ## Implementation plans
 
 - **[Single-workspace formatter implementation plan](./plans/FORMATTER_SINGLE_WORKSPACE_IMPLEMENTATION_PLAN.md)** — the next UI/state/history simplification, with phase gates.
+- **[Static class-value formatting and deduplication plan](./plans/STATIC_CLASS_VALUE_FORMATTING_PLAN.md)** — expected outputs, template-literal and quoted-string coverage, regression tests, implementation phases, and non-breaking acceptance criteria.
 - **[Authentication, history, and admin implementation plan](./AUTHENTICATION-HISTORY-ADMIN-IMPLEMENTATION-PLAN.md)** — the dedicated plan for those platform features.
 
 ## Documentation rules
