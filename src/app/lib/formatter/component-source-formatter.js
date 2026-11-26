@@ -217,17 +217,33 @@ export async function formatComponentSource(
   const compactedClassValues = normalizeStaticClassWhitespace(formatted, {
     parser,
   }).output;
-  const parsedFormatted = parseComponentSource(compactedClassValues, parser);
+
+  // Run a final AST-based pass against Prettier's actual output. This protects
+  // static class values if formatting changes template-literal source ranges,
+  // while keeping every dynamic interpolation isolated and untouched.
+  const finalStaticFormatting = sortEnabled
+    ? await sortStaticClassSegments(compactedClassValues, {
+        parser,
+        sorter,
+        removeDuplicates: removeDuplicates === true,
+      })
+    : {
+        output: compactedClassValues,
+        changes: {
+          staticClassSegmentsSorted: 0,
+          duplicatesRemoved: 0,
+          skippedUnsafeSegments: 0,
+        },
+      };
+  const finalOutput = finalStaticFormatting.output;
+  const parsedFormatted = parseComponentSource(finalOutput, parser);
   const importsCompactedByPrettier = countImportsCompactedByPrettier(
     source,
     originalAst,
-    compactedClassValues,
+    finalOutput,
     parsedFormatted,
   );
-  const compacted = compactImportDeclarations(
-    compactedClassValues,
-    parsedFormatted,
-  );
+  const compacted = compactImportDeclarations(finalOutput, parsedFormatted);
   const output = compacted.output;
 
   parseComponentSource(output, parser);
@@ -235,10 +251,21 @@ export async function formatComponentSource(
   return {
     output,
     classCount: countComponentClassUtilities(output, { parser }),
-    removedCount: staticFormatting.changes.duplicatesRemoved,
+    removedCount:
+      staticFormatting.changes.duplicatesRemoved +
+      finalStaticFormatting.changes.duplicatesRemoved,
     changes: {
       ...normalized.changes,
       ...staticFormatting.changes,
+      staticClassSegmentsSorted:
+        staticFormatting.changes.staticClassSegmentsSorted +
+        finalStaticFormatting.changes.staticClassSegmentsSorted,
+      duplicatesRemoved:
+        staticFormatting.changes.duplicatesRemoved +
+        finalStaticFormatting.changes.duplicatesRemoved,
+      skippedUnsafeSegments:
+        staticFormatting.changes.skippedUnsafeSegments +
+        finalStaticFormatting.changes.skippedUnsafeSegments,
       importsCompacted: importsCompactedByPrettier + compacted.importsCompacted,
     },
   };
