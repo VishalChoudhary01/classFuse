@@ -1,7 +1,17 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
-import { HistoryIcon, LayersIcon } from "@animateicons/react/lucide";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import {
+  ArrowLeftIcon,
+  ArrowUpRightIcon,
+  EyeIcon,
+  HistoryIcon,
+  LayersIcon,
+  RefreshCwIcon,
+  RotateCcwIcon,
+  Trash2Icon,
+  XIcon,
+} from "@animateicons/react/lucide";
 import AnimatedBreadcrumbs from "@/app/components/layout/AnimatedBreadcrumbs";
 
 import Link from "next/link";
@@ -10,20 +20,11 @@ import {
   useCallback,
   useEffect,
   useOptimistic,
+  useRef,
   useState,
   useTransition,
 } from "react";
-import {
-  FiArrowLeft,
-  FiArrowUpRight,
-  FiCheck,
-  FiClock,
-  FiEye,
-  FiRefreshCw,
-  FiRotateCcw,
-  FiTrash2,
-  FiX,
-} from "react-icons/fi";
+import { FiCheck, FiClock } from "react-icons/fi";
 
 import { useFormatterDraft } from "@/app/Provider/FormatterDraftProvider";
 
@@ -38,50 +39,65 @@ function formatDate(value) {
   }
 }
 
+function AnimatedButtonIcon({ Icon, active }) {
+  const iconRef = useRef(null);
+
+  useEffect(() => {
+    const icon = iconRef.current;
+    if (!icon) return;
+
+    if (active) icon.startAnimation();
+    else icon.stopAnimation();
+  }, [active]);
+
+  return (
+    <Icon
+      ref={iconRef}
+      size={14}
+      duration={0.72}
+      aria-hidden="true"
+      className="shrink-0"
+    />
+  );
+}
+
 function ActionButton({
   children,
+  icon: Icon,
   onClick,
   disabled = false,
+  busy = false,
   tone = "neutral",
+  iconOnly = false,
+  className = "",
+  ariaLabel,
 }) {
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
   const toneClass =
     tone === "danger"
-      ? "border-[#E7D1CD] bg-[#FCF5F3] text-[#9D5B51] hover:border-[#D9B8B2] hover:bg-[#F9ECE9] dark:border-[#553B37] dark:bg-[#251917] dark:text-[#DCA39A] dark:hover:border-[#72504A] dark:hover:bg-[#2E1D1A] workspace-action-danger"
+      ? "workspace-action-danger"
       : tone === "primary"
-        ? "border-[#AFC48B] bg-[#F1F6E9] text-[#4D6534] hover:border-[#94AF68] hover:bg-[#EAF2DE] dark:border-[#526640] dark:bg-[#1C2819] dark:text-[#C0D69D] dark:hover:border-[#6B8652] dark:hover:bg-[#22311D] workspace-action-primary"
-        : "border-editor-border bg-editor-surface-subtle text-editor-text-muted hover:border-editor-border-success hover:bg-editor-surface dark:border-dark-editor-border dark:bg-dark-editor-surface-subtle dark:text-dark-editor-text-muted dark:hover:border-dark-editor-border-success dark:hover:bg-dark-editor-surface workspace-action-neutral";
+        ? "workspace-action-primary"
+        : "workspace-action-neutral";
 
   return (
     <button
       type="button"
+      aria-label={ariaLabel}
       disabled={disabled}
       onClick={onClick}
-      className={`
-                inline-flex
-                h-8
-                items-center
-                justify-center
-                gap-1.5
-                rounded-md
-                border
-                px-2.5
-                text-[10.5px]
-                font-medium
-                transition-colors
-                duration-150
-                focus-visible:outline-none
-                focus-visible:ring-2
-                focus-visible:ring-brand-green/30
-                disabled:cursor-not-allowed
-                disabled:opacity-50
-                ${toneClass}
-            `}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+      className={"group inline-flex h-8 w-fit shrink-0 items-center justify-center gap-1.5 rounded-md border px-2.5 text-[10.5px] font-medium transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/30 focus-visible:ring-offset-2 focus-visible:ring-offset-editor disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transform-none motion-reduce:transition-none dark:focus-visible:ring-offset-dark-editor " + toneClass + " " + (iconOnly ? "h-8 w-8 px-0 " : "") + className}
     >
+      {Icon && <AnimatedButtonIcon Icon={Icon} active={hovered || focused || busy} />}
       {children}
     </button>
   );
 }
-
 function DialogFrame({ children, onClose, labelledBy }) {
   return (
     <AnimatePresence>
@@ -131,14 +147,12 @@ function DialogHeader({ title, id, onClose }) {
         </h2>
       </div>
 
-      <button
-        type="button"
+      <ActionButton
+        icon={XIcon}
+        iconOnly
+        ariaLabel="Close dialog"
         onClick={onClose}
-        aria-label="Close dialog"
-        className="flex h-8 w-8 items-center justify-center rounded-md border border-editor-border bg-editor-surface text-editor-text-muted transition-colors hover:border-editor-border-success hover:bg-editor-surface-subtle dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted dark:hover:border-dark-editor-border-success dark:hover:bg-dark-editor-surface-subtle workspace-action-neutral"
-      >
-        <FiX aria-hidden="true" />
-      </button>
+      />
     </div>
   );
 }
@@ -165,6 +179,7 @@ export default function HistoryClient() {
   const [feedback, setFeedback] = useState("");
   const [previewItem, setPreviewItem] = useState(null);
   const [isPreviewLoading, setIsPreviewLoading] = useState(false);
+  const [restoringId, setRestoringId] = useState("");
   const [restoreTarget, setRestoreTarget] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
 
@@ -245,7 +260,10 @@ export default function HistoryClient() {
   };
 
   const handleRestoreRequest = async (id) => {
+    if (restoringId) return;
+
     setFeedback("");
+    setRestoringId(id);
 
     try {
       const item = await fetchHistoryItem(id);
@@ -260,6 +278,8 @@ export default function HistoryClient() {
       setFeedback(
         restoreError?.message || "This history item could not be restored.",
       );
+    } finally {
+      setRestoringId("");
     }
   };
 
