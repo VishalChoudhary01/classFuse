@@ -286,3 +286,13 @@ This avoids hard-coded color drift.
 - Maintain distinct, high-contrast hover surfaces in light and dark themes. Destructive hover should remain restrained and must not visually compete with the primary approval action.
 - Keep the existing confirmation before permanent deletion and preserve all moderation API requests and status transition rules.
 
+### Admin action-button consistency
+
+- Use the shared `workspace-action-primary`, `workspace-action-neutral`, and `workspace-action-danger` treatments for dashboard shortcuts, account management, global history, and testimonial moderation.
+- Primary actions use a restrained green surface and maintain readable foreground contrast in both themes. In dark mode, primary hover stays on a dark green surface with a light foreground; never let a utility hover class introduce a white background with a pale foreground.
+- Neutral actions use a charcoal/green-tinted surface in dark mode and a muted sage surface in light mode. Hover foreground contrast must increase, not fade.
+- Destructive actions retain a muted red surface and readable red foreground; do not reuse destructive styling for safe retry or refresh actions.
+- All action buttons share compact intrinsic sizing, consistent 32px height, focus-visible ring, pressed feedback, disabled state, and reduced-motion behavior. When wrapping, buttons remain content-width rather than stretching.
+- Search, filter, refresh, pagination, detail close, retry, and record actions should follow the same interaction contract. Status labels are informational and must not inherit button hover behavior.
+- Keep primary approval/entry actions visually dominant; keep destructive actions subordinate unless the action itself is the page's primary intent.
+
