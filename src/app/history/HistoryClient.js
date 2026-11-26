@@ -457,7 +457,7 @@ export default function HistoryClient() {
               </div>
               <div className="min-w-0 rounded-lg border border-editor-border bg-editor-surface px-3 py-2.5 dark:border-dark-editor-border dark:bg-dark-editor-surface">
                 <p className="font-mono text-[9px] uppercase tracking-[0.1em] text-editor-text-muted dark:text-dark-editor-text-muted">
-                  Utilities removed
+                  Classes removed
                 </p>
                 <p className="mt-1 text-[19px] font-semibold leading-none tabular-nums text-editor-text dark:text-dark-editor-text">
                   {isLoading ? "—" : removedUtilities}
@@ -818,10 +818,10 @@ export default function HistoryClient() {
               Keep current source
             </ActionButton>
             <ActionButton
+              icon={RotateCcwIcon}
               tone="primary"
               onClick={() => applyRestore(restoreTarget)}
             >
-              <RotateCcwIcon size={14} aria-hidden="true" />
               Replace and open
             </ActionButton>
           </div>
