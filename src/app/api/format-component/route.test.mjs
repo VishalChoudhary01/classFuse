@@ -234,11 +234,7 @@ test("preserves dynamic template expressions while sorting each static segment",
 
 
 test("removes duplicate utilities from static template literals through the API", async () => {
-  const source = [
-    "export function Card() {",
-    "  return <div className={`flex flex gap-4 gap-4 px-4 px-2 rounded-xl rounded-xl`} />;",
-    "}",
-  ].join("\\n");
+  const source = 'export function Card() { return <div className={`flex flex gap-4 gap-4 px-4 px-2 rounded-xl rounded-xl`} />; }';
   const response = await POST(
     createRequest({
       code: source,
