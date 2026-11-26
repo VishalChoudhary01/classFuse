@@ -179,6 +179,7 @@ export default function HistoryClient() {
   const [feedback, setFeedback] = useState("");
   const [previewItem, setPreviewItem] = useState(null);
   const [isPreviewLoading, setIsPreviewLoading] = useState(false);
+  const [previewingId, setPreviewingId] = useState("");
   const [restoringId, setRestoringId] = useState("");
   const [restoreTarget, setRestoreTarget] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
@@ -245,6 +246,7 @@ export default function HistoryClient() {
 
   const handlePreview = async (id) => {
     setIsPreviewLoading(true);
+    setPreviewingId(id);
     setFeedback("");
 
     try {
@@ -256,6 +258,7 @@ export default function HistoryClient() {
       );
     } finally {
       setIsPreviewLoading(false);
+      setPreviewingId("");
     }
   };
 
@@ -403,7 +406,7 @@ export default function HistoryClient() {
 
               <Link
                 href="/tool"
-                className="workspace-action-primary inline-flex h-9 w-fit shrink-0 items-center gap-1.5 rounded-lg border px-3 text-[11px] font-semibold transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none"
+                className="workspace-action-primary inline-flex h-9 w-fit shrink-0 items-center gap-1.5 rounded-lg border px-3 text-[11px] font-semibold transition-all duration-150 hover:-translate-y-px hover:border-[#6f9256] hover:bg-[#c9ddbb] active:translate-y-0 active:scale-[0.98] dark:hover:border-[#6b8652] dark:hover:bg-[#22311d] motion-reduce:transform-none motion-reduce:transition-none"
               >
                 <ArrowLeftIcon size={14} aria-hidden="true" />
                 Back to formatter
@@ -581,7 +584,7 @@ export default function HistoryClient() {
                   className="rounded-xl border border-dashed border-editor-border bg-editor px-5 py-12 text-center dark:border-dark-editor-border dark:bg-dark-editor"
                 >
                   <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-editor-border bg-editor-surface text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted">
-                    <HistoryIcon size={20} duration={0.8} aria-hidden="true" />
+                    <AnimatedButtonIcon Icon={HistoryIcon} active />
                   </div>
                   <h3 className="mt-4 text-[15px] font-semibold tracking-[-0.02em] text-editor-text dark:text-dark-editor-text">
                     Your history starts here
@@ -592,7 +595,7 @@ export default function HistoryClient() {
                   </p>
                   <Link
                     href="/tool"
-                    className="workspace-action-primary mt-5 inline-flex h-9 w-fit items-center gap-2 rounded-lg border px-3 text-[11px] font-semibold transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none"
+                    className="workspace-action-primary mt-5 inline-flex h-9 w-fit items-center gap-2 rounded-lg border px-3 text-[11px] font-semibold transition-all duration-150 hover:-translate-y-px hover:border-[#6f9256] hover:bg-[#c9ddbb] active:translate-y-0 active:scale-[0.98] dark:hover:border-[#6b8652] dark:hover:bg-[#22311d] motion-reduce:transform-none motion-reduce:transition-none"
                   >
                     Open formatter
                     <ArrowUpRightIcon size={14} aria-hidden="true" />
@@ -673,9 +676,9 @@ export default function HistoryClient() {
                               icon={EyeIcon}
                               onClick={() => handlePreview(item.id)}
                               disabled={isPreviewLoading}
-                              busy={isPreviewLoading}
+                              busy={previewingId === item.id}
                             >
-                              {isPreviewLoading ? "Loading..." : "Preview"}
+                              {previewingId === item.id ? "Loading..." : "Preview"}
                             </ActionButton>
                             <ActionButton
                               icon={RotateCcwIcon}
@@ -818,7 +821,7 @@ export default function HistoryClient() {
               tone="primary"
               onClick={() => applyRestore(restoreTarget)}
             >
-              <FiRotateCcw aria-hidden="true" />
+              <RotateCcwIcon size={14} aria-hidden="true" />
               Replace and open
             </ActionButton>
           </div>
