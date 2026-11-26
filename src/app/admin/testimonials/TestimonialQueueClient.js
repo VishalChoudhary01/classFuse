@@ -17,8 +17,8 @@ import {
 } from "@animateicons/react/lucide";
 import AnimatedBreadcrumbs from "@/app/components/layout/AnimatedBreadcrumbs";
 
-import { motion } from "motion/react";
-import { useCallback, useEffect, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 
 const FILTERS = [
@@ -75,31 +75,95 @@ function StatusBadge({ status }) {
   );
 }
 
+function QueueActionIcon({ Icon, active }) {
+  const iconRef = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    const icon = iconRef.current;
+    if (!icon) return;
+
+    if (active && !prefersReducedMotion) icon.startAnimation();
+    else icon.stopAnimation();
+  }, [active, prefersReducedMotion]);
+
+  return (
+    <Icon
+      ref={iconRef}
+      aria-hidden="true"
+      size={14}
+      duration={0.72}
+      className="shrink-0"
+    />
+  );
+}
+
 function QueueAction({
   children,
+  icon: Icon,
   onClick,
   disabled = false,
-  tone = "neutral",
+  busy = false,
+  tone = "secondary",
+  size = "compact",
+  type = "button",
+  iconOnly = false,
+  ariaLabel,
+  className = "",
 }) {
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+
   const toneClass =
-    tone === "success"
-      ? "border-[#BDD2A8] bg-[#F0F6E9] text-[#52723A] hover:bg-[#E7F0DC] dark:border-[#405638] dark:bg-[#182516] dark:text-[#B9D69A] dark:hover:bg-[#20311C] workspace-action-primary"
+    tone === "primary"
+      ? "workspace-action-primary"
       : tone === "danger"
-        ? "border-[#E5C7C2] bg-[#FBF0EE] text-[#9E5D54] hover:bg-[#F6E5E2] dark:border-[#573A35] dark:bg-[#271815] dark:text-[#DCA49B] dark:hover:bg-[#321F1B] workspace-action-danger"
-        : "border-editor-border bg-editor-surface text-editor-text-muted hover:border-[#AFC48B] dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted workspace-action-neutral";
+        ? "workspace-action-danger"
+        : tone === "dangerQuiet"
+          ? "border-transparent bg-transparent text-[#946058] hover:border-[#E7D1CD] hover:bg-[#FCF5F3] hover:text-[#9D5B51] dark:text-[#C58B82] dark:hover:border-[#573B37] dark:hover:bg-[#2A1D1A] dark:hover:text-[#E2A49B]"
+          : "workspace-action-neutral";
+
+  const sizeClass =
+    size === "regular"
+      ? "h-9 px-3 text-[10.5px]"
+      : "h-8 px-2.5 text-[10px]";
 
   return (
     <button
-      type="button"
-      onClick={onClick}
+      type={type}
+      aria-label={ariaLabel}
+      aria-busy={busy ? "true" : undefined}
       disabled={disabled}
-      className={`inline-flex h-8 items-center justify-center gap-1.5 rounded-md border px-2.5 text-[10px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${toneClass}`}
+      onClick={onClick}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+      className={"inline-flex w-fit shrink-0 items-center justify-center gap-1.5 rounded-md border font-medium transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/30 focus-visible:ring-offset-2 focus-visible:ring-offset-editor disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transform-none motion-reduce:transition-none dark:focus-visible:ring-offset-dark-editor " + sizeClass + " " + (iconOnly ? "h-8 w-8 px-0 " : "") + toneClass + " " + className}
     >
+      {Icon && (
+        <QueueActionIcon
+          Icon={Icon}
+          active={hovered || focused || busy}
+        />
+      )}
       {children}
     </button>
   );
 }
 
+function QueueFilterButton({ filter, active, onClick }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={"inline-flex h-8 w-fit shrink-0 items-center justify-center rounded-md border px-2.5 text-[10px] font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/30 focus-visible:ring-offset-2 focus-visible:ring-offset-editor dark:focus-visible:ring-offset-dark-editor motion-reduce:transition-none " + (active ? "workspace-action-primary" : "workspace-action-neutral")}
+    >
+      {filter.label}
+    </button>
+  );
+}
 export default function TestimonialQueueClient() {
   const [items, setItems] = useState([]);
   const [status, setStatus] = useState("pending");
@@ -294,20 +358,16 @@ export default function TestimonialQueueClient() {
               </p>
             </div>
 
-            <button
-              type="button"
+            <QueueAction
+              icon={RefreshCwIcon}
               onClick={loadQueue}
               disabled={isLoading}
-              className="inline-flex h-9 items-center gap-2 rounded-lg border border-editor-border bg-editor-surface px-3 text-[10.5px] font-medium text-editor-text-muted transition-colors hover:border-[#AFC48B] dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted workspace-action-neutral"
+              busy={isLoading}
+              size="regular"
+              className="rounded-lg"
             >
-              <RefreshCwIcon
-                aria-hidden="true"
-                size={14}
-                duration={0.75}
-                className={isLoading ? "animate-spin" : ""}
-              />
               Refresh
-            </button>
+            </QueueAction>
           </div>
         </div>
 
@@ -334,19 +394,12 @@ export default function TestimonialQueueClient() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-1.5">
                 {FILTERS.map((filter) => (
-                  <button
+                  <QueueFilterButton
                     key={filter.value}
-                    type="button"
+                    filter={filter}
+                    active={status === filter.value}
                     onClick={() => handleFilter(filter.value)}
-                    aria-pressed={status === filter.value}
-                    className={`h-8 rounded-md border px-2.5 text-[10px] font-medium transition-colors ${
-                      status === filter.value
-                        ? "border-[#AFC48B] bg-[#F1F6E9] text-[#4D6534] dark:border-[#526640] dark:bg-[#1C2819] dark:text-[#C0D69D] workspace-action-primary"
-                        : "border-transparent text-editor-text-muted hover:border-editor-border hover:bg-editor dark:text-dark-editor-text-muted dark:hover:border-dark-editor-border dark:hover:bg-dark-editor workspace-action-neutral"
-                    }`}
-                  >
-                    {filter.label}
-                  </button>
+                  />
                 ))}
               </div>
 
@@ -371,12 +424,13 @@ export default function TestimonialQueueClient() {
                   />
                 </label>
 
-                <button
+                <QueueAction
                   type="submit"
-                  className="inline-flex h-8 items-center justify-center rounded-md border border-editor-border bg-editor-surface px-2.5 text-[10px] font-medium text-editor-text-muted transition-colors hover:border-[#AFC48B] dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted workspace-action-neutral"
+                  icon={SearchIcon}
+                  tone="secondary"
                 >
                   Search
-                </button>
+                </QueueAction>
               </form>
             </div>
           </div>
@@ -529,13 +583,14 @@ export default function TestimonialQueueClient() {
                             {item.status !== "approved" &&
                               item.status !== "withdrawn" && (
                                 <QueueAction
+                                  icon={CheckIcon}
                                   disabled={pendingId === item.id}
+                                  busy={pendingId === item.id}
                                   onClick={() =>
                                     handleModeration(item, "approved")
                                   }
-                                  tone="success"
+                                  tone="primary"
                                 >
-                                  <CheckIcon aria-hidden="true" size={13} duration={0.75} />
                                   Approve
                                 </QueueAction>
                               )}
@@ -543,13 +598,14 @@ export default function TestimonialQueueClient() {
                             {item.status !== "rejected" &&
                               item.status !== "withdrawn" && (
                                 <QueueAction
+                                  icon={XIcon}
                                   disabled={pendingId === item.id}
+                                  busy={pendingId === item.id}
                                   onClick={() =>
                                     handleModeration(item, "rejected")
                                   }
                                   tone="danger"
                                 >
-                                  <XIcon aria-hidden="true" size={13} duration={0.75} />
                                   Reject
                                 </QueueAction>
                               )}
@@ -557,22 +613,26 @@ export default function TestimonialQueueClient() {
                             {item.status !== "hidden" &&
                               item.status !== "withdrawn" && (
                                 <QueueAction
+                                  icon={EyeOffIcon}
                                   disabled={pendingId === item.id}
+                                  busy={pendingId === item.id}
                                   onClick={() =>
                                     handleModeration(item, "hidden")
                                   }
+                                  tone="secondary"
                                 >
-                                  <EyeOffIcon aria-hidden="true" size={13} duration={0.75} />
                                   Hide
                                 </QueueAction>
                               )}
 
                             <QueueAction
+                              icon={Trash2Icon}
                               disabled={pendingId === item.id}
+                              busy={pendingId === item.id}
                               onClick={() => handleDelete(item)}
-                              tone="danger"
+                              tone="dangerQuiet"
+                              className="sm:ml-1"
                             >
-                              <Trash2Icon aria-hidden="true" size={13} duration={0.75} />
                               Delete
                             </QueueAction>
                           </div>
@@ -590,31 +650,27 @@ export default function TestimonialQueueClient() {
             </p>
 
             <div className="flex items-center gap-1.5">
-              <button
-                type="button"
+              <QueueAction
+                icon={ChevronLeftIcon}
+                iconOnly
+                ariaLabel="Previous page"
                 disabled={page <= 1 || isLoading}
                 onClick={() =>
                   setPage((currentPage) => Math.max(1, currentPage - 1))
                 }
-                aria-label="Previous page"
-                className="flex h-8 w-8 items-center justify-center rounded-md border border-editor-border bg-editor text-editor-text-muted transition-colors hover:border-[#AFC48B] disabled:cursor-not-allowed disabled:opacity-40 dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted workspace-action-neutral"
-              >
-                <ChevronLeftIcon aria-hidden="true" size={15} duration={0.75} />
-              </button>
+              />
 
               <span className="min-w-[70px] text-center font-mono text-[9px] tabular-nums text-editor-text-muted dark:text-dark-editor-text-muted">
                 {page} / {Math.max(1, pagination.totalPages)}
               </span>
 
-              <button
-                type="button"
+              <QueueAction
+                icon={ChevronRightIcon}
+                iconOnly
+                ariaLabel="Next page"
                 disabled={page >= pagination.totalPages || isLoading}
                 onClick={() => setPage((currentPage) => currentPage + 1)}
-                aria-label="Next page"
-                className="flex h-8 w-8 items-center justify-center rounded-md border border-editor-border bg-editor text-editor-text-muted transition-colors hover:border-[#AFC48B] disabled:cursor-not-allowed disabled:opacity-40 dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted workspace-action-neutral"
-              >
-                <ChevronRightIcon aria-hidden="true" size={15} duration={0.75} />
-              </button>
+              />
             </div>
           </div>
         </section>
