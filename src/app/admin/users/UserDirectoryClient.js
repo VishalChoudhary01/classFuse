@@ -69,6 +69,7 @@ function ActionButton({
   onClick,
   disabled = false,
   tone = "neutral",
+  busy = false,
 }) {
   const toneClass =
     tone === "danger"
@@ -82,7 +83,8 @@ function ActionButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`inline-flex h-8 items-center justify-center gap-1.5 rounded-md border px-2.5 text-[10px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${toneClass}`}
+      aria-busy={busy ? "true" : undefined}
+      className={`inline-flex h-8 w-fit shrink-0 items-center justify-center gap-1.5 rounded-md border px-2.5 text-[10px] font-medium transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/30 focus-visible:ring-offset-2 focus-visible:ring-offset-editor disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transform-none motion-reduce:transition-none dark:focus-visible:ring-offset-dark-editor ${toneClass}`}
     >
       {children}
     </button>
@@ -356,7 +358,7 @@ export default function UserDirectoryClient() {
               type="button"
               onClick={loadUsers}
               disabled={isLoading}
-              className="h-8 shrink-0 rounded-md border border-[#D9B8B2] px-3 text-[10px] font-semibold text-[#8D4D44] transition-colors hover:bg-[#F5E5E2] disabled:opacity-50 dark:border-[#704A44] dark:bg-[#271815] dark:text-[#E2A49B] dark:hover:bg-[#321F1B] workspace-action-danger"
+              className="workspace-action-neutral inline-flex h-8 w-fit shrink-0 items-center justify-center rounded-md border px-3 text-[10px] font-medium transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/30 focus-visible:ring-offset-2 focus-visible:ring-offset-editor disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transform-none motion-reduce:transition-none dark:focus-visible:ring-offset-dark-editor"
             >
               Try again
             </button>

@@ -337,7 +337,7 @@ export default function AdminDashboardClient() {
                       </div>
                       <Link
                         href="/admin/testimonials"
-                        className="inline-flex h-8 items-center gap-2 rounded-md border border-[#AFC48B] bg-[#F1F6E9] px-2.5 text-[10px] font-semibold text-[#4D6534] transition-colors hover:border-[#94AF68] hover:bg-[#EAF2DE] dark:border-[#526640] dark:bg-[#1C2819] dark:text-[#C0D69D] dark:hover:border-[#6B8652] workspace-action-primary"
+                        className="workspace-action-primary inline-flex h-8 w-fit shrink-0 items-center gap-2 rounded-md border px-2.5 text-[10px] font-semibold transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/30 focus-visible:ring-offset-2 focus-visible:ring-offset-editor motion-reduce:transform-none motion-reduce:transition-none dark:focus-visible:ring-offset-dark-editor"
                       >
                         Open moderation
                         <FiArrowUpRight aria-hidden="true" />

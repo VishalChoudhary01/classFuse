@@ -660,6 +660,7 @@ html.dark::-webkit-scrollbar-thumb:hover {
   .workspace-action-primary:hover:not(:disabled) {
   border-color: #6f9256;
   background-color: var(--workspace-action-primary-hover);
+  color: #2d5625;
 }
 
 :root:not(.dark) .workspace-page .workspace-action-neutral {
@@ -739,11 +740,41 @@ html.dark::-webkit-scrollbar-thumb:hover {
   outline-offset: 2px;
 }
 
+/* Shared admin/workspace action interaction contract */
+.workspace-page .workspace-action-primary,
+.workspace-page .workspace-action-neutral,
+.workspace-page .workspace-action-danger {
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+.workspace-page button.workspace-action-primary:active:not(:disabled),
+.workspace-page button.workspace-action-neutral:active:not(:disabled),
+.workspace-page button.workspace-action-danger:active:not(:disabled),
+.workspace-page a.workspace-action-primary:active,
+.workspace-page a.workspace-action-neutral:active,
+.workspace-page a.workspace-action-danger:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.workspace-page button.workspace-action-primary:disabled,
+.workspace-page button.workspace-action-neutral:disabled,
+.workspace-page button.workspace-action-danger:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+  box-shadow: none;
+  transform: none;
+}
+
 /* ============================================================
    WORKSPACE ACTION STATES — DARK
 ============================================================ */
 
-:root.dark .workspace-page button.workspace-action-primary {
+:root.dark .workspace-page .workspace-action-primary {
   border-color: #526640;
   background-color: #1c2819;
   color: #c0d69d;
@@ -752,14 +783,14 @@ html.dark::-webkit-scrollbar-thumb:hover {
 
 :root.dark
   .workspace-page
-  button.workspace-action-primary:hover:not(:disabled) {
+  .workspace-action-primary:hover:not(:disabled) {
   border-color: #6b8652;
   background-color: #22311d;
-  color: #d1e6b0;
-  box-shadow: 0 2px 8px rgb(96 135 55 / 12%);
+  color: #e0efc7;
+  box-shadow: 0 2px 8px rgb(96 135 55 / 14%);
 }
 
-:root.dark .workspace-page button.workspace-action-neutral {
+:root.dark .workspace-page .workspace-action-neutral {
   border-color: #303a30;
   background-color: #171d17;
   color: #d1dccb;
@@ -767,23 +798,23 @@ html.dark::-webkit-scrollbar-thumb:hover {
 
 :root.dark
   .workspace-page
-  button.workspace-action-neutral:hover:not(:disabled) {
+  .workspace-action-neutral:hover:not(:disabled) {
   border-color: #52624f;
   background-color: #202a20;
-  color: #e5ece1;
+  color: #f0f5eb;
   box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
 }
 
-:root.dark .workspace-page button.workspace-action-danger {
+:root.dark .workspace-page .workspace-action-danger {
   border-color: #573a35;
   background-color: #271815;
   color: #dca49b;
 }
 
-:root.dark .workspace-page button.workspace-action-danger:hover:not(:disabled) {
+:root.dark .workspace-page .workspace-action-danger:hover:not(:disabled) {
   border-color: #87584f;
   background-color: #321f1b;
-  color: #e8b0a7;
+  color: #f2c0b7;
 }
 
 :root.dark .workspace-page button[aria-pressed="true"] {
