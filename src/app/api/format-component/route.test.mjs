@@ -232,6 +232,60 @@ test("preserves dynamic template expressions while sorting each static segment",
 });
 
 
+
+test("removes duplicate utilities from static template literals through the API", async () => {
+  const source = [
+    "export function Card() {",
+    "  return <div className={`flex flex gap-4 gap-4 px-4 px-2 rounded-xl rounded-xl`} />;",
+    "}",
+  ].join("\\n");
+  const response = await POST(
+    createRequest({
+      code: source,
+      sortEnabled: true,
+      removeDuplicates: true,
+    }),
+  );
+  const result = await response.json();
+
+  assert.equal(response.status, 200);
+  assert.equal(result.removedCount, 4);
+  assert.match(result.output, /className=\{\`[^\`]*flex[^\`]*gap-4[^\`]*px-2[^\`]*rounded-xl[^\`]*\`\}/);
+  assert.doesNotMatch(result.output, /flex flex|gap-4 gap-4|px-4 px-2|rounded-xl rounded-xl/);
+});
+
+test("removes duplicate utilities from JSX expression string literals through the API", async () => {
+  const response = await POST(
+    createRequest({
+      code: 'export function Card() { return <div className={"flex flex gap-4 gap-4 px-4 px-2"} />; }',
+      sortEnabled: true,
+      removeDuplicates: true,
+    }),
+  );
+  const result = await response.json();
+
+  assert.equal(response.status, 200);
+  assert.equal(result.removedCount, 3);
+  assert.match(result.output, /className=\{"[^"]*flex[^"]*gap-4[^"]*px-2[^"]*"\}/);
+  assert.doesNotMatch(result.output, /flex flex|gap-4 gap-4|px-4 px-2/);
+});
+
+test("preserves duplicate utilities in static template literals when removal is disabled", async () => {
+  const response = await POST(
+    createRequest({
+      code: "const view = <div className={`flex flex gap-4 gap-4`} />;",
+      sortEnabled: true,
+      removeDuplicates: false,
+    }),
+  );
+  const result = await response.json();
+
+  assert.equal(response.status, 200);
+  assert.equal(result.removedCount, 0);
+  assert.match(result.output, /flex flex/);
+  assert.match(result.output, /gap-4 gap-4/);
+});
+
 test("formats TSX and sorts its Tailwind classes in the selected TSX mode", async () => {
   const response = await POST(
     createRequest({
