@@ -361,3 +361,15 @@ Current component formatter tests are colocated under src/app/lib/formatter and 
 - Reserve the same small vertical inset in Monaco and mobile textarea while the cue is visible, so it never obscures the first source line.
 - Keep the cue pointer-events disabled: it is instructional only. Clearing is bound to a double-click anywhere in the editable source code area and to the existing Clear button; the panel header is not a shortcut target.
 - The output editor and Tailwind text mode do not receive this inset or cue.
+
+### 13.2 Formatter header and responsive placeholder typography
+
+- Keep the animated formatter icon at the left of the compact workspace header and place a restrained “Formatter” label immediately beside it. The JSX/TSX parser selector remains aligned to the right.
+- Keep the label compact and truncation-safe so the header does not crowd the parser control on narrow screens.
+- Responsive placeholder typography applies only to the empty-editor example text, not to source text entered by the user:
+  - Mobile: 11px with a compact 24px line height.
+  - Tablet: 12px with a proportional line height.
+  - Desktop: 13.5px with the existing 28px line height.
+- Apply the same responsive scale to the mobile textarea placeholder and the desktop Monaco placeholder overlay. Preserve the editor's actual input font size and Monaco configuration.
+- Do not change formatter behavior, editor language models, parser switching, source content, or request lifecycle.
+
