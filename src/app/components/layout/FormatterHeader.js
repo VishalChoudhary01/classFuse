@@ -35,25 +35,30 @@ export default function FormatterHeader({ parser, setParser }) {
       transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
       className="mx-auto flex h-10 w-full max-w-[1900px] shrink-0 items-center justify-between gap-3 px-3 sm:px-4"
     >
-      <span
-        role="img"
-        aria-label="Formatter workspace"
-        title="Formatter workspace"
-        onMouseEnter={() => setIsInteracting(true)}
-        onMouseLeave={() => setIsInteracting(false)}
-        onFocus={() => setIsInteracting(true)}
-        onBlur={() => setIsInteracting(false)}
-        tabIndex={0}
-        className="inline-flex h-8 w-8 shrink-0 cursor-default items-center justify-center rounded-[6px] border border-transparent text-[#54752E] outline-none transition-colors hover:border-editor-border hover:bg-editor-surface dark:text-[#C4E39A] dark:hover:border-dark-editor-border dark:hover:bg-dark-editor-surface focus-visible:ring-2 focus-visible:ring-brand-lime/30"
-      >
-        <SlidersHorizontalIcon
-          ref={iconRef}
-          size={16}
-          duration={0.8}
-          aria-hidden="true"
-          className="shrink-0"
-        />
-      </span>
+      <div className="flex min-w-0 items-center gap-2">
+        <span
+          role="img"
+          aria-label="Formatter workspace"
+          title="Formatter workspace"
+          onMouseEnter={() => setIsInteracting(true)}
+          onMouseLeave={() => setIsInteracting(false)}
+          onFocus={() => setIsInteracting(true)}
+          onBlur={() => setIsInteracting(false)}
+          tabIndex={0}
+          className="inline-flex h-8 w-8 shrink-0 cursor-default items-center justify-center rounded-[6px] border border-transparent text-[#54752E] outline-none transition-colors hover:border-editor-border hover:bg-editor-surface dark:text-[#C4E39A] dark:hover:border-dark-editor-border dark:hover:bg-dark-editor-surface focus-visible:ring-2 focus-visible:ring-brand-lime/30"
+        >
+          <SlidersHorizontalIcon
+            ref={iconRef}
+            size={16}
+            duration={0.8}
+            aria-hidden="true"
+            className="shrink-0"
+          />
+        </span>
+        <span className="truncate text-[12px] font-semibold tracking-[-0.01em] text-editor-text dark:text-dark-editor-text">
+          Formatter
+        </span>
+      </div>
 
       <div className="flex h-8 shrink-0 items-center gap-2 rounded-[7px] border border-editor-border bg-editor-surface/90 px-2 dark:border-dark-editor-border dark:bg-dark-editor-surface/90">
         <span className="font-mono text-[9px] font-medium uppercase tracking-[0.1em] text-editor-text-muted dark:text-dark-editor-text-muted">
