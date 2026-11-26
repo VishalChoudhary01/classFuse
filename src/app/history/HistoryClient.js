@@ -359,218 +359,357 @@ export default function HistoryClient() {
     });
   };
 
+  const savedCount = optimisticItems.length;
+  const componentCount = optimisticItems.filter(
+    (item) => item.options?.mode === "component",
+  ).length;
+  const removedUtilities = optimisticItems.reduce(
+    (total, item) =>
+      total + (Number.isFinite(item.removedCount) ? item.removedCount : 0),
+    0,
+  );
+  const historyLimit =
+    Number.isFinite(quota.limit) && quota.limit > 0 ? quota.limit : 5;
+  const remainingSlots = Math.max(0, historyLimit - savedCount);
+  const capacityPercent = Math.min(100, (savedCount / historyLimit) * 100);
+
   return (
-    <main className="workspace-page min-h-[calc(100vh-64px)] bg-background px-3 pb-12 pt-8 transition-colors duration-300 dark:bg-dark-background sm:px-5 sm:pt-10">
-      <div className="mx-auto w-full max-w-[1180px]">
-        <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <AnimatedBreadcrumbs
-              className="mb-2"
-              items={[
-                { href: "/tool", label: "Workspace", Icon: LayersIcon },
-                { label: "History", Icon: HistoryIcon, active: true },
-              ]}
-            />
-
-            <h1 className="text-[25px] font-semibold leading-tight tracking-[-0.045em] text-foreground dark:text-dark-foreground sm:text-[30px]">
-              Formatting history
-            </h1>
-
-            <p className="mt-2 max-w-[470px] text-[12px] leading-5 text-editor-text-muted dark:text-dark-editor-text-muted">
-              Keep the original source, formatted result, and settings together.
-              Saved items stay private to your account.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2.5">
-            <div className="rounded-lg border border-editor-border bg-editor-surface px-3 py-2 dark:border-dark-editor-border dark:bg-dark-editor-surface">
-              <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-editor-text-muted dark:text-dark-editor-text-muted">
-                SAVED
-              </p>
-              <p className="mt-0.5 text-[14px] font-semibold tabular-nums text-editor-text dark:text-dark-editor-text">
-                {quota.used}
-                <span className="px-1 text-editor-text-muted dark:text-dark-editor-text-muted">
-                  /
-                </span>
-                {quota.limit}
-              </p>
-            </div>
-
-            <Link
-              href="/tool"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#B7CB90] bg-[#F3F8EA] px-3 text-[11px] font-semibold text-[#465F2D] transition-colors hover:border-[#9DBB68] hover:bg-[#EAF3DB] dark:border-[#40533A] dark:bg-[#172117] dark:text-[#C5DCA9] dark:hover:border-[#5A744E] dark:hover:bg-[#1D2A1C] workspace-action-primary"
-            >
-              <FiArrowLeft aria-hidden="true" />
-              Formatter
-            </Link>
-          </div>
-        </div>
-
-        {feedback && (
-          <output
-            aria-live="polite"
-            className="mb-4 flex items-center justify-between gap-3 rounded-lg border border-editor-border bg-editor-surface px-3.5 py-2.5 text-[11px] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted"
+    <MotionConfig reducedMotion="user">
+      <main className="workspace-page min-h-[calc(100vh-64px)] bg-background px-3 pb-12 pt-8 transition-colors duration-300 dark:bg-dark-background sm:px-5 sm:pt-10">
+        <div className="mx-auto w-full max-w-[1040px]">
+          <motion.header
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="mb-6"
           >
-            <span>{feedback}</span>
-            {feedback.toLowerCase().includes("delete") &&
-              quota.remaining > 0 && (
-                <FiCheck
-                  aria-hidden="true"
-                  className="shrink-0 text-editor-success dark:text-dark-editor-success"
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="min-w-0">
+                <AnimatedBreadcrumbs
+                  className="mb-2"
+                  items={[
+                    { href: "/tool", label: "Workspace", Icon: LayersIcon },
+                    { label: "History", Icon: HistoryIcon, active: true },
+                  ]}
                 />
-              )}
-          </output>
-        )}
+                <h1 className="text-[25px] font-semibold leading-tight tracking-[-0.045em] text-foreground dark:text-dark-foreground sm:text-[30px]">
+                  Formatting history
+                </h1>
+                <p className="mt-2 max-w-[540px] text-[12px] leading-5 text-editor-text-muted dark:text-dark-editor-text-muted">
+                  Your saved components and Tailwind formatting work, ready to
+                  pick up whenever you need them.
+                </p>
+              </div>
 
-        {isLoading
-          ? <div className="grid gap-3 md:grid-cols-2">
-              {[0, 1, 2, 3].map((item) => (
-                <div
-                  key={item}
-                  className="h-[210px] animate-pulse rounded-xl border border-editor-border bg-editor dark:border-dark-editor-border dark:bg-dark-editor"
-                />
-              ))}
+              <Link
+                href="/tool"
+                className="workspace-action-primary inline-flex h-9 w-fit shrink-0 items-center gap-1.5 rounded-lg border px-3 text-[11px] font-semibold transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none"
+              >
+                <ArrowLeftIcon size={14} aria-hidden="true" />
+                Back to formatter
+              </Link>
             </div>
-          : error
-            ? <section className="rounded-xl border border-editor-border bg-editor p-8 text-center dark:border-dark-editor-border dark:bg-dark-editor">
-                <p className="text-[13px] font-semibold text-editor-text dark:text-dark-editor-text">
-                  History is unavailable
+          </motion.header>
+
+          <motion.section
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+            aria-label="History overview"
+            className="mb-6 rounded-xl border border-editor-border bg-editor p-3.5 dark:border-dark-editor-border dark:bg-dark-editor sm:p-4"
+          >
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-[12px] font-semibold text-editor-text dark:text-dark-editor-text">
+                  Your history
+                </h2>
+                <p className="mt-0.5 text-[10px] text-editor-text-muted dark:text-dark-editor-text-muted">
+                  A quick overview of your saved formatting work.
                 </p>
-                <p className="mx-auto mt-2 max-w-sm text-[11px] leading-5 text-editor-text-muted dark:text-dark-editor-text-muted">
-                  {error}
+              </div>
+              <p className="font-mono text-[10px] tabular-nums text-editor-text-muted dark:text-dark-editor-text-muted">
+                {isLoading ? "—" : savedCount} / {historyLimit} saved
+              </p>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
+              <div className="min-w-0 rounded-lg border border-editor-border bg-editor-surface px-3 py-2.5 dark:border-dark-editor-border dark:bg-dark-editor-surface">
+                <p className="font-mono text-[9px] uppercase tracking-[0.1em] text-editor-text-muted dark:text-dark-editor-text-muted">
+                  Saved formats
                 </p>
-                <button
-                  type="button"
-                  onClick={loadHistory}
-                  className="mt-5 inline-flex h-9 items-center gap-2 rounded-lg border border-editor-border bg-editor-surface px-3 text-[11px] font-medium text-editor-text transition-colors hover:border-editor-border-success dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text workspace-action-neutral"
+                <p className="mt-1 text-[19px] font-semibold leading-none tabular-nums text-editor-text dark:text-dark-editor-text">
+                  {isLoading ? "—" : savedCount}
+                  <span className="ml-1 text-[11px] font-medium text-editor-text-muted dark:text-dark-editor-text-muted">
+                    / {historyLimit}
+                  </span>
+                </p>
+              </div>
+              <div className="min-w-0 rounded-lg border border-editor-border bg-editor-surface px-3 py-2.5 dark:border-dark-editor-border dark:bg-dark-editor-surface">
+                <p className="font-mono text-[9px] uppercase tracking-[0.1em] text-editor-text-muted dark:text-dark-editor-text-muted">
+                  Components
+                </p>
+                <p className="mt-1 text-[19px] font-semibold leading-none tabular-nums text-editor-text dark:text-dark-editor-text">
+                  {isLoading ? "—" : componentCount}
+                </p>
+              </div>
+              <div className="min-w-0 rounded-lg border border-editor-border bg-editor-surface px-3 py-2.5 dark:border-dark-editor-border dark:bg-dark-editor-surface">
+                <p className="font-mono text-[9px] uppercase tracking-[0.1em] text-editor-text-muted dark:text-dark-editor-text-muted">
+                  Utilities removed
+                </p>
+                <p className="mt-1 text-[19px] font-semibold leading-none tabular-nums text-editor-text dark:text-dark-editor-text">
+                  {isLoading ? "—" : removedUtilities}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-3.5">
+              <div
+                className="h-1.5 overflow-hidden rounded-full bg-editor-surface-subtle dark:bg-dark-editor-surface-subtle"
+                role="progressbar"
+                aria-label="History storage used"
+                aria-valuemin={0}
+                aria-valuemax={historyLimit}
+                aria-valuenow={isLoading ? 0 : savedCount}
+              >
+                <motion.div
+                  initial={false}
+                  animate={{ width: isLoading ? "0%" : capacityPercent + "%" }}
+                  transition={{ duration: 0.35, ease: "easeOut" }}
+                  className="h-full rounded-full bg-[#83AB52] dark:bg-[#91C826]"
+                />
+              </div>
+              <p className="mt-1.5 text-right text-[9.5px] text-editor-text-muted dark:text-dark-editor-text-muted">
+                {isLoading
+                  ? "Checking your saved items..."
+                  : remainingSlots > 0
+                    ? remainingSlots + (remainingSlots === 1 ? " save slot available" : " save slots available")
+                    : "Storage is full"}
+              </p>
+            </div>
+          </motion.section>
+
+          <AnimatePresence mode="wait" initial={false}>
+            {feedback && (
+              <motion.output
+                key={feedback}
+                initial={{ opacity: 0, y: 5, height: 0 }}
+                animate={{ opacity: 1, y: 0, height: "auto" }}
+                exit={{ opacity: 0, y: -4, height: 0 }}
+                transition={{ duration: 0.18 }}
+                aria-live="polite"
+                className="mb-4 block overflow-hidden rounded-lg border border-editor-border bg-editor-surface px-3.5 py-2.5 text-[11px] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted"
+              >
+                <span className="flex items-center justify-between gap-3">
+                  {feedback}
+                  {feedback.toLowerCase().includes("delete") &&
+                    quota.remaining > 0 && (
+                      <FiCheck
+                        aria-hidden="true"
+                        className="shrink-0 text-editor-success dark:text-dark-editor-success"
+                      />
+                    )}
+                </span>
+              </motion.output>
+            )}
+          </AnimatePresence>
+
+          <section aria-labelledby="saved-work-heading">
+            <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <h2
+                  id="saved-work-heading"
+                  className="text-[13px] font-semibold text-editor-text dark:text-dark-editor-text"
                 >
-                  <FiRefreshCw aria-hidden="true" />
-                  Try again
-                </button>
-              </section>
-            : optimisticItems.length === 0
-              ? <section className="rounded-xl border border-dashed border-editor-border bg-editor/70 px-5 py-14 text-center dark:border-dark-editor-border dark:bg-dark-editor/60">
-                  <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-editor-border bg-editor-surface text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted">
-                    <FiClock aria-hidden="true" className="text-[18px]" />
+                  Saved work
+                </h2>
+                <p className="mt-1 text-[10px] text-editor-text-muted dark:text-dark-editor-text-muted">
+                  Open a preview, restore your source, or remove an item.
+                </p>
+              </div>
+              {!isLoading && !error && optimisticItems.length > 0 && (
+                <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-editor-text-muted dark:text-dark-editor-text-muted">
+                  Newest first
+                </span>
+              )}
+            </div>
+
+            <AnimatePresence mode="wait" initial={false}>
+              {isLoading ? (
+                <motion.div
+                  key="history-loading"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="space-y-3"
+                  aria-label="Loading saved history"
+                >
+                  {[0, 1, 2].map((item) => (
+                    <div
+                      key={item}
+                      className="h-[174px] animate-pulse rounded-xl border border-editor-border bg-editor dark:border-dark-editor-border dark:bg-dark-editor"
+                    />
+                  ))}
+                </motion.div>
+              ) : error ? (
+                <motion.section
+                  key="history-error"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="rounded-xl border border-editor-border bg-editor px-5 py-10 text-center dark:border-dark-editor-border dark:bg-dark-editor"
+                >
+                  <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg border border-editor-border bg-editor-surface text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted">
+                    <HistoryIcon size={18} aria-hidden="true" />
                   </div>
-
-                  <h2 className="mt-4 text-[15px] font-semibold tracking-[-0.02em] text-editor-text dark:text-dark-editor-text">
-                    No saved formatting yet
-                  </h2>
-
-                  <p className="mx-auto mt-2 max-w-sm text-[11px] leading-5 text-editor-text-muted dark:text-dark-editor-text-muted">
-                    Save a result from the formatter to keep its original
-                    source, output, and options here.
+                  <h3 className="mt-3 text-[13px] font-semibold text-editor-text dark:text-dark-editor-text">
+                    History is unavailable
+                  </h3>
+                  <p className="mx-auto mt-1.5 max-w-sm text-[11px] leading-5 text-editor-text-muted dark:text-dark-editor-text-muted">
+                    {error}
                   </p>
-
+                  <ActionButton icon={RefreshCwIcon} onClick={loadHistory} className="mt-4">
+                    Try again
+                  </ActionButton>
+                </motion.section>
+              ) : optimisticItems.length === 0 ? (
+                <motion.section
+                  key="history-empty"
+                  initial={{ opacity: 0, y: 7 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -5 }}
+                  transition={{ duration: 0.22 }}
+                  className="rounded-xl border border-dashed border-editor-border bg-editor px-5 py-12 text-center dark:border-dark-editor-border dark:bg-dark-editor"
+                >
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-editor-border bg-editor-surface text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted">
+                    <HistoryIcon size={20} duration={0.8} aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-4 text-[15px] font-semibold tracking-[-0.02em] text-editor-text dark:text-dark-editor-text">
+                    Your history starts here
+                  </h3>
+                  <p className="mx-auto mt-2 max-w-sm text-[11px] leading-5 text-editor-text-muted dark:text-dark-editor-text-muted">
+                    Save a formatting result to keep its original source,
+                    formatted output, and options together in one place.
+                  </p>
                   <Link
                     href="/tool"
-                    className="mt-5 inline-flex h-9 items-center gap-2 rounded-lg border border-[#AFC48B] bg-[#F1F6E9] px-3 text-[11px] font-semibold text-[#4D6534] transition-colors hover:border-[#94AF68] hover:bg-[#EAF2DE] dark:border-[#526640] dark:bg-[#1C2819] dark:text-[#C0D69D] workspace-action-primary"
+                    className="workspace-action-primary mt-5 inline-flex h-9 w-fit items-center gap-2 rounded-lg border px-3 text-[11px] font-semibold transition-all duration-150 hover:-translate-y-px active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none"
                   >
                     Open formatter
-                    <FiArrowUpRight aria-hidden="true" />
+                    <ArrowUpRightIcon size={14} aria-hidden="true" />
                   </Link>
-                </section>
-              : <div className="grid gap-3 md:grid-cols-2">
+                  <p className="mt-3 text-[9.5px] text-editor-text-muted dark:text-dark-editor-text-muted">
+                    Your work is not added to history automatically.
+                  </p>
+                </motion.section>
+              ) : (
+                <motion.div
+                  key="history-list"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="space-y-3"
+                >
                   <AnimatePresence initial={false}>
                     {optimisticItems.map((item) => (
                       <motion.article
                         key={item.id}
                         layout
-                        initial={{ opacity: 0, y: 8 }}
+                        initial={{ opacity: 0, y: 9 }}
                         animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -6, scale: 0.985 }}
-                        transition={{ duration: 0.18, ease: "easeOut" }}
-                        className="group overflow-hidden rounded-xl border border-editor-border bg-editor transition-colors duration-200 hover:border-[#C7D4BB] dark:border-dark-editor-border dark:bg-dark-editor dark:hover:border-[#4A5C43]"
+                        exit={{ opacity: 0, y: -6, scale: 0.99 }}
+                        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                        className="group overflow-hidden rounded-xl border border-editor-border bg-editor transition-colors duration-200 hover:border-[#BFCDB5] dark:border-dark-editor-border dark:bg-dark-editor dark:hover:border-[#465640]"
                       >
-                        <div className="flex items-start justify-between gap-3 border-b border-editor-border bg-editor-surface px-4 py-3 dark:border-dark-editor-border dark:bg-dark-editor-surface">
-                          <div className="min-w-0">
-                            <h2 className="truncate text-[12px] font-semibold text-editor-text dark:text-dark-editor-text">
-                              {item.title || "Saved format"}
-                            </h2>
-                            <p className="mt-1 flex items-center gap-1.5 font-mono text-[9px] text-editor-text-muted dark:text-dark-editor-text-muted">
-                              <FiClock aria-hidden="true" />
-                              {formatDate(item.createdAt)}
-                            </p>
+                        <div className="flex min-w-0 flex-col gap-3.5 p-3.5 sm:flex-row sm:items-stretch sm:gap-4 sm:p-4">
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
+                              <div className="min-w-0">
+                                <h3 className="truncate text-[12px] font-semibold text-editor-text dark:text-dark-editor-text">
+                                  {item.title || "Saved format"}
+                                </h3>
+                                <p className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 font-mono text-[9px] text-editor-text-muted dark:text-dark-editor-text-muted">
+                                  <FiClock aria-hidden="true" />
+                                  {formatDate(item.createdAt)}
+                                </p>
+                              </div>
+                              <span className="shrink-0 rounded-md border border-editor-border bg-editor-surface px-2 py-1 font-mono text-[9px] uppercase tracking-[0.06em] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted">
+                                {item.options?.mode === "component"
+                                  ? "Component · " + (item.options?.parser === "tsx" ? "TSX" : "JSX")
+                                  : "Tailwind"}
+                              </span>
+                            </div>
+
+                            <pre className="classfuse-scrollbar mt-3 max-h-[76px] overflow-auto whitespace-pre-wrap break-words rounded-lg border border-editor-border bg-editor-surface-subtle px-3 py-2.5 font-mono text-[10px] leading-[1.65] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface-subtle dark:text-dark-editor-text-muted">
+                              {item.preview || "Source preview unavailable"}
+                            </pre>
+
+                            <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                              <span className="rounded-md border border-editor-border bg-editor-surface px-2 py-1 font-mono text-[9px] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted">
+                                {item.inputClassCount} input
+                              </span>
+                              <span className="rounded-md border border-editor-border bg-editor-surface px-2 py-1 font-mono text-[9px] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted">
+                                {item.outputClassCount} output
+                              </span>
+                              {item.removedCount > 0 && (
+                                <span className="rounded-md border border-editor-border-success/40 bg-editor-surface-success px-2 py-1 font-mono text-[9px] text-editor-success dark:border-dark-editor-border-success/40 dark:bg-dark-editor-surface-success dark:text-dark-editor-success">
+                                  {item.removedCount} removed
+                                </span>
+                              )}
+                              {item.options?.sortEnabled && (
+                                <span className="rounded-md border border-editor-border bg-editor-surface px-2 py-1 font-mono text-[9px] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted">
+                                  Sorted
+                                </span>
+                              )}
+                              {item.options?.removeDuplicates && (
+                                <span className="rounded-md border border-editor-border bg-editor-surface px-2 py-1 font-mono text-[9px] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted">
+                                  Deduplicated
+                                </span>
+                              )}
+                            </div>
                           </div>
 
-                          <span className="shrink-0 rounded-md border border-editor-border bg-editor px-2 py-1 font-mono text-[9px] tabular-nums text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor dark:text-dark-editor-text-muted">
-                            SLOT {item.slot + 1}/5
-                          </span>
-                        </div>
-
-                        <div className="px-4 py-3.5">
-                          <pre className="classfuse-scrollbar max-h-[78px] overflow-auto whitespace-pre-wrap break-words rounded-lg border border-editor-border bg-editor-surface-subtle px-3 py-2.5 font-mono text-[10px] leading-[1.65] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface-subtle dark:text-dark-editor-text-muted">
-                            {item.preview || "Source preview unavailable"}
-                          </pre>
-
-                          <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                            <span className="rounded-md border border-editor-border bg-editor-surface px-2 py-1 font-mono text-[9px] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted">
-                              {item.inputClassCount} input
-                            </span>
-                            <span className="rounded-md border border-editor-border bg-editor-surface px-2 py-1 font-mono text-[9px] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted">
-                              {item.outputClassCount} output
-                            </span>
-                            {item.removedCount > 0 && (
-                              <span className="rounded-md border border-editor-border-success/40 bg-editor-surface-success px-2 py-1 font-mono text-[9px] text-editor-success dark:border-dark-editor-border-success/40 dark:bg-dark-editor-surface-success dark:text-dark-editor-success">
-                                {item.removedCount} removed
-                              </span>
-                            )}
-                            <span className="rounded-md border border-editor-border bg-editor-surface px-2 py-1 font-mono text-[9px] uppercase tracking-[0.06em] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted">
-                              {item.options?.mode === "component"
-                                ? `Component · ${item.options?.parser === "tsx" ? "TSX" : "JSX"}`
-                                : "Tailwind"}
-                            </span>
-                            {item.options?.sortEnabled && (
-                              <span className="rounded-md border border-editor-border bg-editor-surface px-2 py-1 font-mono text-[9px] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted">
-                                Sorted
-                              </span>
-                            )}
-                            {item.options?.removeDuplicates && (
-                              <span className="rounded-md border border-editor-border bg-editor-surface px-2 py-1 font-mono text-[9px] text-editor-text-muted dark:border-dark-editor-border dark:bg-dark-editor-surface dark:text-dark-editor-text-muted">
-                                Deduplicated
-                              </span>
-                            )}
-                          </div>
-
-                          <div className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-editor-border pt-3 dark:border-dark-editor-border">
+                          <div className="flex min-w-0 flex-wrap items-center gap-1.5 border-t border-editor-border pt-3 dark:border-dark-editor-border sm:w-[148px] sm:shrink-0 sm:flex-col sm:items-start sm:justify-center sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0">
                             <ActionButton
+                              icon={EyeIcon}
                               onClick={() => handlePreview(item.id)}
                               disabled={isPreviewLoading}
+                              busy={isPreviewLoading}
                             >
-                              <FiEye aria-hidden="true" />
-                              Preview
+                              {isPreviewLoading ? "Loading..." : "Preview"}
                             </ActionButton>
-
                             <ActionButton
+                              icon={RotateCcwIcon}
                               tone="primary"
                               onClick={() => handleRestoreRequest(item.id)}
+                              disabled={Boolean(restoringId)}
+                              busy={restoringId === item.id}
                             >
-                              <FiRotateCcw aria-hidden="true" />
-                              Restore
+                              {restoringId === item.id ? "Restoring..." : "Restore"}
                             </ActionButton>
-
-                            <button
-                              type="button"
-                              disabled={isPending}
+                            <ActionButton
+                              icon={Trash2Icon}
+                              tone="danger"
                               onClick={() => setDeleteTarget(item)}
-                              className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-[10.5px] font-medium text-[#946058] transition-colors hover:bg-[#F8EEEB] hover:text-[#A14E43] disabled:opacity-50 dark:text-[#C58B82] dark:hover:bg-[#2A1D1A] dark:hover:text-[#E2A49B] workspace-action-danger"
+                              disabled={isPending}
+                              className="ml-auto sm:ml-0"
                             >
-                              <FiTrash2 aria-hidden="true" />
                               Delete
-                            </button>
+                            </ActionButton>
                           </div>
                         </div>
                       </motion.article>
                     ))}
                   </AnimatePresence>
-                </div>}
-
-        <p className="mt-4 text-right font-mono text-[9px] text-editor-text-muted dark:text-dark-editor-text-muted">
-          {quota.remaining} {quota.remaining === 1 ? "save" : "saves"} remaining
-        </p>
-      </div>
-
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </section>
+          <p className="mt-4 text-right font-mono text-[9px] text-editor-text-muted dark:text-dark-editor-text-muted">
+            {isLoading
+              ? "Loading saved history"
+              : remainingSlots + (remainingSlots === 1 ? " save remaining" : " saves remaining")}
+          </p>
+        </div>
       {previewItem && (
         <DialogFrame
           onClose={() => setPreviewItem(null)}
@@ -634,13 +773,15 @@ export default function HistoryClient() {
               Close
             </ActionButton>
             <ActionButton
+              icon={RotateCcwIcon}
               tone="primary"
               onClick={() => {
                 setPreviewItem(null);
                 handleRestoreRequest(previewItem.id);
               }}
+              disabled={Boolean(restoringId)}
+              busy={restoringId === previewItem.id}
             >
-              <FiRotateCcw aria-hidden="true" />
               Restore this source
             </ActionButton>
           </div>
@@ -710,16 +851,18 @@ export default function HistoryClient() {
               Cancel
             </ActionButton>
             <ActionButton
+              icon={Trash2Icon}
               tone="danger"
               onClick={handleDelete}
               disabled={isPending}
+              busy={isPending}
             >
-              <FiTrash2 aria-hidden="true" />
               Delete history
             </ActionButton>
           </div>
         </DialogFrame>
       )}
-    </main>
+      </main>
+    </MotionConfig>
   );
 }
