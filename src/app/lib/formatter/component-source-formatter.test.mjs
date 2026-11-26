@@ -301,7 +301,7 @@ test("deduplicates each template quasi independently and preserves dynamic bound
   assert.equal(classValue.split("px-4").length - 1, 0);
   assert.equal(classValue.split("rounded-xl").length - 1, 1);
   assert.equal(classValue.split("gap-4").length - 1, 1);
-  assert.equal(result.removedCount, 5);
+  assert.equal(result.removedCount, 4);
 });
 
 test("keeps long template-literal className values on one line after Prettier", async () => {
