@@ -276,3 +276,13 @@ This avoids hard-coded color drift.
 - Keep action buttons compact and intrinsic-width at every breakpoint. When actions wrap on mobile, they remain compact; do not stretch them to fill the row.
 - Preserve authenticated history APIs, the five-record cap, optimistic delete/rollback, preview detail fetch, restore parser/options behavior, and unsaved-source confirmation.
 
+### Admin community moderation actions
+
+- Keep moderation actions visually ordered by consequence: **Approve** uses the primary positive action treatment; **Reject** uses the outlined destructive treatment; **Hide** remains neutral; **Delete** is a quiet destructive action and remains visually subordinate to Reject.
+- Use one shared compact action component for moderation, search, refresh, and pagination so height, horizontal padding, icon alignment, focus ring, disabled state, and press feedback remain consistent.
+- Keep action buttons intrinsic-width when they wrap on narrow screens. Never stretch every moderation action to full width just because the row wraps.
+- Active queue filters use the primary selected treatment; inactive filters use neutral secondary styling. Status badges communicate record state and must not resemble action buttons.
+- Animated icons respond to hover and keyboard focus, and only reflect real pending work. Respect reduced-motion preferences.
+- Maintain distinct, high-contrast hover surfaces in light and dark themes. Destructive hover should remain restrained and must not visually compete with the primary approval action.
+- Keep the existing confirmation before permanent deletion and preserve all moderation API requests and status transition rules.
+
