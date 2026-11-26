@@ -264,7 +264,7 @@ export default function CodeEditor({
             aria-label={ariaLabel}
             placeholder={placeholder}
             style={topInset > 0 ? { paddingTop: 12 + topInset } : undefined}
-            className="classfuse-scrollbar h-full min-h-[350px] w-full resize-none bg-transparent px-5 py-3 font-mono text-[13.5px] leading-7 tracking-[-0.01em] text-editor-text outline-none selection:bg-brand-lime/20 placeholder:text-editor-text-muted dark:text-dark-editor-text dark:selection:bg-brand-lime/15 dark:placeholder:text-dark-editor-text-muted"
+            className="classfuse-scrollbar h-full min-h-[350px] w-full resize-none bg-transparent px-5 py-3 font-mono text-[13.5px] leading-7 tracking-[-0.01em] text-editor-text outline-none selection:bg-brand-lime/20 placeholder:text-[11px] placeholder:leading-6 placeholder:text-editor-text-muted sm:placeholder:text-[12px] sm:placeholder:leading-[1.65] lg:placeholder:text-[13.5px] lg:placeholder:leading-7 dark:text-dark-editor-text dark:selection:bg-brand-lime/15 dark:placeholder:text-dark-editor-text-muted"
           />
         : showDesktopMonaco
           ? <MonacoEditor
@@ -290,7 +290,7 @@ export default function CodeEditor({
       {showDesktopMonaco && !value && placeholder && (
         <pre
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 m-0 overflow-hidden whitespace-pre-wrap break-words p-5 font-mono text-[13.5px] leading-7 tracking-[-0.01em] text-editor-text-muted/80 select-none dark:text-dark-editor-text-muted/80"
+          className="pointer-events-none absolute inset-0 z-10 m-0 overflow-hidden whitespace-pre-wrap break-words p-5 font-mono text-[11px] leading-6 tracking-[-0.01em] text-editor-text-muted/80 select-none sm:text-[12px] sm:leading-[1.65] lg:text-[13.5px] lg:leading-7 dark:text-dark-editor-text-muted/80"
         >
           {placeholder}
         </pre>
