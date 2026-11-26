@@ -1,6 +1,6 @@
 # Static class-value formatting and deduplication implementation plan
 
-**Status:** Planned — investigation and implementation not started  
+**Status:** In progress — regression coverage and a post-Prettier verification pass added; automated checks pending  
 **Target branch:** `develop`  
 **Baseline commit reviewed:** `c79b6160518c3e255095ea9326a12c4575176008`  
 **Scope:** AST-safe Tailwind ordering and duplicate/conflict cleanup for static JSX class values and template-literal sections  
@@ -387,6 +387,8 @@ For the API route:
 
 ### Phase 3 — Diagnose and make the smallest production correction
 
+**Current implementation on the feature branch:** a second AST-based static-class sorting/deduplication pass now runs against Prettier's actual output when Tailwind sorting is enabled. This is intentionally limited to recognized static `class` / `className` strings and independent template quasis. Dynamic expressions remain separate. Removal and sorting diagnostics aggregate both passes. This is a defensive post-format verification layer; it does not change the API contract or evaluate dynamic expressions. The new tests exercise the complete service and API paths. The original reported browser reproduction still needs confirmation against a live request/response.
+
 Use the failing test to identify the earliest stage where the duplicate survives.
 
 Investigate in this order:
@@ -538,10 +540,10 @@ Acceptance checklist:
 | Phase | Status | Evidence |
 |---|---|---|
 | Source audit | Completed | Reviewed parser, normalizer, sorter, complete formatter, API, frontend request/options and existing tests on the recorded `develop` baseline |
-| Reproduction fixture | Pending | |
-| Unit-test expansion | Pending | |
-| Complete-pipeline/API regression | Pending | |
-| Root-cause correction | Pending | |
+| Reproduction fixture | In progress | Added full-pipeline fixtures for repeated static template utilities, expression string literals and dynamic quasi boundaries; browser reproduction still pending | |
+| Unit-test expansion | In progress | Added complete formatter regression tests for static template, expression string, independent quasis, duplicate counts and idempotency | |
+| Complete-pipeline/API regression | In progress | Added API tests for template literal and expression-string removal, plus removal-disabled preservation | |
+| Root-cause correction | In progress | Added a final AST-based sorting/deduplication pass after Prettier; CI and exact live reproduction remain to be verified | |
 | UI request/response verification | Pending | |
 | Specification and closeout | Pending | |
 
