@@ -246,7 +246,7 @@ test("removes duplicate utilities from static template literals through the API"
 
   assert.equal(response.status, 200);
   assert.equal(result.removedCount, 4);
-  assert.match(result.output, /className=\{\`[^\`]*flex[^\`]*gap-4[^\`]*px-2[^\`]*rounded-xl[^\`]*\`\}/);
+  assert.ok(result.output.includes("className={`flex gap-4 rounded-xl px-2`}"));
   assert.doesNotMatch(result.output, /flex flex|gap-4 gap-4|px-4 px-2|rounded-xl rounded-xl/);
 });
 
@@ -292,7 +292,7 @@ test("formats TSX and sorts its Tailwind classes in the selected TSX mode", asyn
         "export function Card({ active }: Props) {",
         '  return <section className="gap-4 flex items-center" data-active={active} />;',
         "}",
-      ].join("\\n"),
+      ].join("\n"),
     }),
   );
   const result = await response.json();
@@ -313,7 +313,7 @@ test("formats JSX and sorts Tailwind classes without changing JSX syntax", async
         "export function Card({ active }) {",
         '  return <section className="gap-4 flex items-center" data-active={active} />;',
         "}",
-      ].join("\\n"),
+      ].join("\n"),
     }),
   );
   const result = await response.json();
