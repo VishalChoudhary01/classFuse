@@ -1393,6 +1393,8 @@ The actual password minimum is **8 characters**, consistent with the supplied ex
 
 The UI shows the first unmet check only. Passing all five displays “All strength checks passed”. Only the eight-character minimum blocks form submission. The other four checks are advisory.
 
+**Actionable guidance copy:** the minimum-length message calculates the exact remaining character count (for example, “Add 3 more characters” or “Add 1 more character”). After the minimum is met, guidance advances one requirement at a time using “Add a capital letter”, “Add a lowercase letter”, “Add a number”, then “Add a special character”. The completion message appears only after all five segments are filled.
+
 **Guidance-to-meter synchronization:** `getPasswordStrength()` evaluates each rule once and returns ordered `checks` plus `nextRequirement` (the first failed check's ID and exact message). The meter renders those `checks`; the guidance renders `nextRequirement`. Both therefore use the same computed result and priority order rather than maintaining separate validation logic. When every segment is filled, guidance switches to “All strength checks passed”.
 
 The registration route, reset-password route, and Argon2 password-hashing helper all enforce the same 8-character minimum. The existing 1024-byte upper bound remains unchanged. Confirm-password matching remains separate.
