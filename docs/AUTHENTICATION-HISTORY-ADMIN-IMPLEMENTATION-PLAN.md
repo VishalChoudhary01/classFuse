@@ -1237,3 +1237,106 @@ Status reflects the repository implementation reviewed on 23 November 2026. It i
 The authentication/history/admin feature is implemented in the current branch. The next planned formatter work is to simplify the transitional dual-mode formatter workspace into the single component formatter. Track that separately in docs/plans/FORMATTER_SINGLE_WORKSPACE_IMPLEMENTATION_PLAN.md.
 
 Do not use the original historical repository audit sections as the current package/file baseline if they conflict with the live source tree. The current package manifest and domain references linked from docs/README.md are authoritative.
+
+---
+
+## 16. Focused follow-up plan — account-existence feedback and compact auth motion
+
+**Review baseline:** `main`, 27 November 2026  
+**Scope:** email/password registration and login modal only. This is a documentation-first plan; no runtime behavior is changed by this section.
+
+### 16.1 Main-branch audit findings
+
+The current implementation already has duplicate-account and failed-login handling, but deliberately uses non-enumerating responses:
+
+- `src/app/api/auth/register/route.js` normalizes the submitted email, looks up an existing user, and returns the same generic `202` response for an existing account and a newly accepted registration. A duplicate-key race also returns that same response.
+- A successful new registration creates the user/profile/password records, issues an email-verification token, and sends the verification email. The response text is intentionally indistinguishable from the existing-account response.
+- `src/app/components/auth/AuthModal.js` displays the same generic registration confirmation after any accepted registration request. It does not tell the visitor that the email is already registered or directly prompt them to sign in.
+- Credential login in `src/auth.js` returns `null` for unknown email, unverified email, inactive/missing profile, missing credential, rate-limited attempt, and invalid password. The modal consequently displays one generic “Email or password is incorrect” message. This avoids exposing which part of the identity check failed.
+- The login modal already offers “Create an account”; the registration modal already offers “Sign in”. Those links are always available and do not require a feedback message.
+- Error and success feedback in the modal is conditional: no feedback element is rendered before an action produces a response. However, when present, feedback currently uses padded bordered message panels that increase the modal's content height.
+
+**Conclusion:** account-existence handling is implemented at the API/security layer, but the requested explicit “email already exists” and “account does not exist” messages are not present. That omission is intentional security behavior, not a missing database lookup.
+
+### 16.2 Security decision: do not reveal whether an email is registered
+
+Do not change registration or login into an account-enumeration oracle.
+
+- Keep the registration response identical for an existing email and a newly accepted registration, including status code and user-visible wording.
+- Do not show “This email already exists”, “No account found”, or a different response time/status for those cases. Such messages let an unauthenticated visitor test a list of email addresses against ClassFuse.
+- Keep login failures generic for unknown email and wrong password. Do not reveal whether the email exists or whether the account is merely unverified/inactive in the credential error message.
+- Preserve rate limiting, normalized email lookup, unique indexes, duplicate-key race handling, and verification requirements.
+- A safe, helpful alternative is to keep the existing “Already have an account? Sign in” action visible on the registration form and “New to ClassFuse? Create an account” on login. After a generic registration response, show a short neutral next-step message and keep the sign-in action accessible.
+- If a user requests account recovery, direct them to the existing forgot-password flow. Its response must remain generic as well.
+
+The desired user experience is clear navigation without confirming private account existence. Do not weaken this security property merely to make the message more explicit.
+
+### 16.3 Feedback copy and state behavior
+
+Use concise, action-specific copy without disclosing account existence:
+
+| Context | Required behavior and copy direction |
+|---|---|
+| Registration accepted | “If this email can be registered, we’ll send a verification link. Check your inbox.” |
+| Login rejected | Keep one generic message: “Email or password is incorrect. Check your details and try again.” Preserve a separate, intentional verification-resend action. |
+| Forgot-password accepted | Keep the generic “If an account matches that email…” response. |
+| Network/server failure | Show a short actionable error; never imply that registration or login succeeded. |
+| Rate limit | Show the server-provided safe retry guidance without exposing account state. |
+| Existing account | Do not identify it. The always-visible “Already have an account? Sign in” action is the safe route. |
+
+Only show feedback after an actual submit/action response. Initial render, switching between Login and Create account, typing, focusing, and blurring must not render an empty message container, placeholder panel, reserved feedback height, or stale message from the previous mode.
+
+Clear old feedback when the user switches auth mode or begins a new submission. Do not clear feedback on every keystroke if that causes flicker or removes useful server guidance prematurely.
+
+### 16.4 Motion and modal-height direction
+
+Treat the auth modal as a compact interaction surface, not a content card that grows for decorative status panels.
+
+- Keep the existing modal-first flow, field order, input heights, password-strength guidance, password visibility controls, OAuth providers, verification resend, forgot-password link, and callback behavior.
+- Do not add persistent explanatory paragraphs beneath normal fields or buttons.
+- Do not reserve vertical space for feedback when there is no feedback state.
+- Replace the current large bordered/padded feedback panels with a compact inline status row: small status icon, concise text, restrained color, and tight vertical spacing. Use semantic `role="alert"` for errors and `aria-live="polite"` for success/informational responses.
+- Animate feedback presence with Motion using a short opacity + small vertical reveal and a restrained height/layout transition. Animate only when a real response appears or is dismissed; do not animate the whole form or repeatedly reflow it while the user types.
+- Use `AnimatePresence` with a stable feedback key and a small duration (approximately 140–180ms). Avoid spring overshoot, large y offsets, scale bounce, or decorative glow that draws attention away from the form.
+- Let the modal content grow only by the compact feedback row when necessary. Do not set a large min-height to prevent layout movement; do not absolutely position feedback over fields or controls.
+- On message exit, collapse its space smoothly. Respect `prefers-reduced-motion` by removing movement and using an immediate or near-immediate opacity change.
+- Keep the submit button and mode-switch links reachable without scrolling on common mobile viewport heights. The modal itself may scroll on short screens; the page behind it must remain locked as it is today.
+- Preserve current focus management, Escape handling, focus restoration, keyboard navigation, and screen-reader announcements.
+
+### 16.5 Implementation boundaries
+
+Expected primary files:
+
+- `src/app/components/auth/AuthModal.js` — compact feedback presentation, mode/submission state cleanup, Motion presence behavior, and copy alignment.
+- `src/app/api/auth/register/route.js` — inspect and preserve generic duplicate/new-registration response semantics; change only if a regression is discovered.
+- `src/auth.js` — preserve generic Credentials authorization failures; no account-existence response should be added here.
+- `docs/AUTHENTICATION-HISTORY-ADMIN-IMPLEMENTATION-PLAN.md` — update this plan with actual implementation details and verification results after the UI work.
+
+Do not redesign the entire authentication modal, alter password validation/strength rules, change email delivery, change OAuth linking policy, add new routes, or modify account persistence as part of this focused UI task.
+
+### 16.6 Acceptance criteria
+
+- Existing email registration and newly accepted registration remain indistinguishable to an unauthenticated client by status, response shape, and message.
+- Concurrent duplicate registration remains safe through the unique-index/duplicate-key path.
+- Unknown email and incorrect password produce the same login failure message.
+- No message panel or reserved feedback gap is visible on initial login/register render or after switching modes.
+- Registration/login feedback appears only after a real response and is compact, accessible, and theme-correct.
+- Feedback enters/exits with subtle Motion; no bounce, large layout jump, or overlay over form controls.
+- Normal typing does not trigger feedback animation or unexpected modal-height changes.
+- The existing password-strength guidance remains conditional and compact; this work must not reintroduce its previous excessive height.
+- OAuth, verification resend, forgot/reset password, focus handling, reduced-motion behavior, and protected-route callback behavior remain unchanged.
+- Verify with targeted tests for API response equivalence and UI state transitions, then run `npm test`, `npm run lint`, and `npm run build`. Record actual results; do not mark checks complete unless they were run.
+
+### 16.7 Current status
+
+| Area | Main-branch finding | Follow-up |
+|---|---|---|
+| Duplicate email detection | Present; response is intentionally generic | Preserve |
+| Duplicate registration UX | Generic accepted message; no explicit “already exists” disclosure | Keep neutral copy and sign-in path visible |
+| Login unknown-email handling | Generic Credentials failure | Preserve generic error |
+| Normal-state feedback | No feedback element rendered until response | Preserve; ensure no reserved height |
+| Feedback visual treatment | Padded bordered panels add modal height | Replace with compact inline Motion row |
+| Form/modal architecture | Modal-based, existing focus and scroll behavior | Preserve |
+
+**Implementation status:** planned only. No authentication runtime files are changed by this documentation update.
+
