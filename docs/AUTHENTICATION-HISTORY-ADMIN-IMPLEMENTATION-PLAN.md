@@ -1433,3 +1433,56 @@ Unit tests cover empty input, the 8-character minimum, each ordered guidance sta
 
 Automated repository tests, Biome lint, production build, and browser/device checks must be run before merge. Do not claim those checks passed unless executed.
 
+
+
+---
+
+## 18. Verification email delivery follow-up — 27 November 2026
+
+**Baseline:** merged `main` commit `eadd2da`  
+**Working branch:** `fix/verification-email-delivery`
+
+### Audit findings
+
+- `src/app/lib/email/gmail.js` constructs verification links at `/api/auth/verify-email?token=...` from `APP_BASE_URL`. It sends both plain-text and HTML bodies through Gmail SMTP over port 465/TLS.
+- `src/app/api/auth/verify-email/route.js` consumes a 30-minute `verify-email` action token, updates the Auth.js user and application profile verification timestamps, then redirects to `/?auth=login&verified=1`. Missing/invalid/expired tokens redirect with `verified=0`.
+- A newly created email/password account receives a token and verification email during registration.
+- **Confirmed gap:** if registration is retried for an existing unverified user, the registration route returned the generic 202 response without sending a fresh verification email. The explicit resend endpoint was the only resend route.
+- The resend endpoint previously deleted all still-valid unconsumed verification tokens *before* attempting SMTP delivery. If sending failed, it could invalidate the user's previously delivered link without successfully delivering a replacement.
+- The production environment listing contains the required keys `GMAIL_SMTP_USER`, `GMAIL_SMTP_APP_PASSWORD`, `APP_BASE_URL`, and optional `AUTH_EMAIL_FROM` for Production. The Vercel API returns these as encrypted/sensitive values; the values were not exposed or independently validated. Presence of a variable does not prove its value is correct or Gmail accepts it.
+- At audit time, production deployment was still on `481f0e9`, before merged `main` commit `eadd2da`. The current feature branch preview builds successfully, but an SMTP delivery was not performed as part of this audit.
+
+### Implemented follow-up
+
+- When a registration retry finds an existing **unverified password account**, the route now attempts to issue and send a fresh verification link while returning the same generic response as all registration submissions. It does not resend to verified users or accounts without a matching password credential.
+- A resend attempt no longer deletes the previously issued, unconsumed tokens before SMTP succeeds. Existing links therefore remain usable if Gmail rejects the replacement email.
+- Gmail App Password whitespace normalization now removes all whitespace.
+- The cached SMTP transport is rebuilt when either the configured Gmail user or App Password changes, preventing a warm process from continuing to use a transporter authenticated with an older password.
+- SMTP send operations now log accepted recipient count/message ID on success and a sanitized error record (error name/code/response code/command and scrubbed message) on failure. No recipient email, token, password or connection credential is logged.
+- The SMTP helper treats a response with no accepted recipients as a delivery failure.
+
+### Verification status
+
+- Vercel preview for `fix/verification-email-delivery` reached **READY** at commit `0e8abdf`.
+- The verification route and email URL construction were inspected in source. A live valid-token click was not attempted because no test verification token/account was generated.
+- No live Gmail delivery test was performed. SMTP success must be confirmed by a real registration/resend and the sanitized Vercel runtime log entry; inbox delivery additionally depends on Gmail/mailbox filtering.
+- Production deployment must be updated to the merged `main` commit before production behavior can reflect the merged authentication work.
+- Run `npm test`, `npm run lint`, and `npm run build` from the checked-out branch before merging. Do not mark these checks as passed until they are actually run.
+
+
+### Resend verification follow-up — UI and diagnostics
+
+- The login and registration-confirmation resend actions both call `POST /api/auth/resend-verification` with the current email field value. After the verification redirect, users must enter their email address again before requesting a resend because the auth modal's local state is recreated on page load.
+- The endpoint intentionally returns a generic message for unknown, already-verified, OAuth-only, or otherwise ineligible addresses so it does not disclose account state.
+- A rate-limited resend previously returned the same generic 202 result without a visible indication that no send was attempted. The endpoint now includes a `retryAfter` value and `Retry-After` header for throttled requests; the modal displays the remaining wait in minutes.
+- The resend control now displays a sending state while the request is pending.
+- Server logs record only eligibility booleans (unverified user found, password credential found, credential/user IDs match) and SMTP send outcome. They do not include the email address or verification token.
+- A successful HTTP response still does not guarantee mailbox delivery. Confirm with the SMTP accepted log and then check Inbox/Spam. Preview branch behavior should be tested using an account that is pending verification.
+
+
+### Preserve pending registrations when SMTP is unavailable
+
+- The registration API previously treated an SMTP delivery failure like a database-creation failure and deleted the new user, profile, password credential, and verification token.
+- That rollback meant the resend endpoint had no pending unverified password account to find after an initial email failure.
+- The registration flow now isolates email delivery from database setup. MongoDB/setup failures still roll back incomplete account records; SMTP failures are logged but retain the unverified account and its 30-minute token so the user can retry through the resend action.
+- The registration response remains generic, and credential login continues to reject unverified users.

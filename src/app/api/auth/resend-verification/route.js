@@ -57,7 +57,22 @@ export async function POST(request) {
     });
 
     if (!limit.allowed) {
-      return NextResponse.json({ message: GENERIC_MESSAGE }, { status: 202 });
+      console.info("[ClassFuse] Verification resend throttled.", {
+        retryAfter: limit.retryAfter,
+      });
+
+      return NextResponse.json(
+        {
+          message: GENERIC_MESSAGE,
+          retryAfter: limit.retryAfter,
+        },
+        {
+          status: 202,
+          headers: {
+            "Retry-After": String(limit.retryAfter),
+          },
+        },
+      );
     }
 
     await ensureAuthIndexes();
@@ -75,12 +90,19 @@ export async function POST(request) {
         .findOne({ emailNormalized: email }, { projection: { authUserId: 1 } }),
     ]);
 
-    if (user && credential && String(user._id) === credential.authUserId) {
-      await db.collection(AUTH_COLLECTIONS.actionTokens).deleteMany({
-        authUserId: credential.authUserId,
-        purpose: "verify-email",
-        consumedAt: null,
-      });
+    const credentialMatchesUser =
+      Boolean(user && credential) &&
+      String(user._id) === credential.authUserId;
+
+    console.info("[ClassFuse] Verification resend eligibility checked.", {
+      hasUnverifiedUser: Boolean(user),
+      hasPasswordCredential: Boolean(credential),
+      credentialMatchesUser,
+    });
+
+    if (credentialMatchesUser) {
+      // Keep previously delivered links valid until expiry. If SMTP fails
+      // while sending this replacement, users must not lose their old link.
 
       const token = await issueAuthActionToken({
         authUserId: credential.authUserId,

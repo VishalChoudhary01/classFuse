@@ -374,10 +374,14 @@ export default function AuthModal({
           result.error ||
             "Verification email could not be sent. Try again later.",
         );
+      } else if (Number.isFinite(result.retryAfter) && result.retryAfter > 0) {
+        const waitMinutes = Math.max(1, Math.ceil(result.retryAfter / 60));
+        setMessage(
+          `Please wait ${waitMinutes} minute${waitMinutes === 1 ? "" : "s"} before requesting another link. If this address still needs verification, try again after that.`,
+        );
       } else {
         setMessage(
-          result.message ||
-            "If the account needs verification, a new link will be sent.",
+          "If this address still needs verification, a fresh link will be sent. Check your inbox and Spam folder.",
         );
       }
     } catch {
@@ -855,7 +859,7 @@ export default function AuthModal({
                   disabled={isSubmitting}
                   className="text-[#728067] underline decoration-[#BCC8B4] underline-offset-4 transition-colors hover:text-[#405C32] disabled:opacity-50 dark:text-[#A3B197] dark:decoration-[#46533F] dark:hover:text-[#C5D7B6]"
                 >
-                  Resend verification
+                  {isSubmitting ? "Sending..." : "Resend verification"}
                 </button>
               </div>
             )}
