@@ -1243,7 +1243,7 @@ Do not use the original historical repository audit sections as the current pack
 ## 16. Focused follow-up plan — account-existence feedback and compact auth motion
 
 **Review baseline:** `main`, 27 November 2026  
-**Scope:** email/password registration and login modal only. This is a documentation-first plan; no runtime behavior is changed by this section.
+**Scope:** email/password registration and login modal only. Implementation is on `feature/auth-feedback-motion`, created from `main`.
 
 ### 16.1 Main-branch audit findings
 
@@ -1251,10 +1251,10 @@ The current implementation already has duplicate-account and failed-login handli
 
 - `src/app/api/auth/register/route.js` normalizes the submitted email, looks up an existing user, and returns the same generic `202` response for an existing account and a newly accepted registration. A duplicate-key race also returns that same response.
 - A successful new registration creates the user/profile/password records, issues an email-verification token, and sends the verification email. The response text is intentionally indistinguishable from the existing-account response.
-- `src/app/components/auth/AuthModal.js` displays the same generic registration confirmation after any accepted registration request. It does not tell the visitor that the email is already registered or directly prompt them to sign in.
+- `src/app/components/auth/AuthModal.js` displays the same generic registration confirmation after any accepted registration request. The sign-in mode switch remains visible beneath the form; the UI does not disclose whether the email is already registered.
 - Credential login in `src/auth.js` returns `null` for unknown email, unverified email, inactive/missing profile, missing credential, rate-limited attempt, and invalid password. The modal consequently displays one generic “Email or password is incorrect” message. This avoids exposing which part of the identity check failed.
 - The login modal already offers “Create an account”; the registration modal already offers “Sign in”. Those links are always available and do not require a feedback message.
-- Error and success feedback in the modal is conditional: no feedback element is rendered before an action produces a response. However, when present, feedback currently uses padded bordered message panels that increase the modal's content height.
+- Before this follow-up, error and success feedback was conditional but used padded bordered message panels that increased the modal's content height. The implementation below replaces those panels with a compact animated inline status row.
 
 **Conclusion:** account-existence handling is implemented at the API/security layer, but the requested explicit “email already exists” and “account does not exist” messages are not present. That omission is intentional security behavior, not a missing database lookup.
 
@@ -1327,16 +1327,33 @@ Do not redesign the entire authentication modal, alter password validation/stren
 - OAuth, verification resend, forgot/reset password, focus handling, reduced-motion behavior, and protected-route callback behavior remain unchanged.
 - Verify with targeted tests for API response equivalence and UI state transitions, then run `npm test`, `npm run lint`, and `npm run build`. Record actual results; do not mark checks complete unless they were run.
 
-### 16.7 Current status
+### 16.7 Implementation completed on feature branch
 
-| Area | Main-branch finding | Follow-up |
-|---|---|---|
-| Duplicate email detection | Present; response is intentionally generic | Preserve |
-| Duplicate registration UX | Generic accepted message; no explicit “already exists” disclosure | Keep neutral copy and sign-in path visible |
-| Login unknown-email handling | Generic Credentials failure | Preserve generic error |
-| Normal-state feedback | No feedback element rendered until response | Preserve; ensure no reserved height |
-| Feedback visual treatment | Padded bordered panels add modal height | Replace with compact inline Motion row |
-| Form/modal architecture | Modal-based, existing focus and scroll behavior | Preserve |
+**Branch:** `feature/auth-feedback-motion`  
+**Base:** `main`  
+**Runtime commit:** `77a68a1` — `feat(auth): animate compact inline form feedback`
 
-**Implementation status:** planned only. No authentication runtime files are changed by this documentation update.
+Implemented in `src/app/components/auth/AuthModal.js`:
+
+- Replaced the padded bordered error/success panels with one conditional inline feedback row. It renders only when a real response sets `error` or `message`; there is no empty placeholder or reserved feedback container.
+- Added a small status icon, compact 11px copy, restrained light/dark semantic colors, and accessible `role="alert"` / `role="status"` announcements.
+- Added `AnimatePresence` and a keyed `motion.div` with opacity, a 3px reveal, and height collapse. The transition is 160ms with no spring or scale bounce.
+- Added Motion's `useReducedMotion` so reduced-motion users receive an opacity-only transition.
+- Kept the feedback state mutually exclusive through the existing `clearFeedback` behavior and retained the existing mode-change cleanup.
+- Updated the registration accepted copy to a shorter neutral verification instruction and changed login failure copy to the same generic message for unknown-email and incorrect-password cases.
+- Preserved the visible “Already have an account? Sign in” / “New to ClassFuse? Create an account” links.
+
+**Security files intentionally unchanged:** `src/app/api/auth/register/route.js` and `src/auth.js`. Existing-account and newly accepted registration continue to use the same generic `202` response; credential authorization still returns the same generic failure path. Rate limiting, unique-index handling, verification email, password-strength rules, OAuth, and account persistence were not changed.
+
+| Area | Result |
+|---|---|
+| Duplicate email detection | Preserved; response remains intentionally generic |
+| Registration accepted copy | Short neutral verification message |
+| Login failure copy | Generic; does not disclose whether the email exists |
+| Normal-state feedback | No rendered message and no reserved message panel |
+| Feedback visual treatment | Compact inline icon + text, 160ms opacity/height transition |
+| Reduced motion | Opacity-only feedback transition |
+| Form/modal architecture | Existing modal, focus, keyboard, and scroll behavior preserved |
+
+**Verification status:** source changes and documentation were committed to the feature branch. Automated tests, Biome lint, production build, and browser/device checks have not been run in this environment. Do not treat the acceptance criteria as fully verified until those checks pass.
 
