@@ -30,26 +30,37 @@ const PASSWORD_CHECKS = [
 
 export function getPasswordStrength(password) {
   const value = typeof password === "string" ? password : "";
-  const checks = PASSWORD_CHECKS.map((check) => ({
-    id: check.id,
-    passed: check.test(value),
+
+  // Evaluate every rule once. The meter and guidance both consume this
+  // exact result, so the next message always matches the first empty segment.
+  const checks = PASSWORD_CHECKS.map(({ id, message, test: validate }) => ({
+    id,
+    message,
+    passed: validate(value),
   }));
+
   const requirements = Object.fromEntries(
-    checks.map((check) => [check.id, check.passed]),
+    checks.map(({ id, passed }) => [id, passed]),
   );
-  const score = checks.filter((check) => check.passed).length;
-  const firstUnmet = PASSWORD_CHECKS.find(
-    (check) => value.length > 0 && !check.test(value),
-  );
-  const isStrong = score === PASSWORD_CHECKS.length;
+  const score = checks.filter(({ passed }) => passed).length;
+  const nextRequirement =
+    value.length > 0
+      ? checks.find(({ passed }) => !passed) ?? null
+      : null;
+  const isStrong = checks.length > 0 && score === checks.length;
+
+  const guidance = !value
+    ? null
+    : nextRequirement
+      ? { id: nextRequirement.id, message: nextRequirement.message }
+      : { id: "complete", message: "All strength checks passed" };
 
   return {
     requirements,
     checks,
     score,
-    message: value.length === 0
-      ? ""
-      : firstUnmet?.message || "All strength checks passed",
+    nextRequirement: guidance,
+    message: guidance?.message ?? "",
     isStrong,
   };
 }
