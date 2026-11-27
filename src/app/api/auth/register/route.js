@@ -105,10 +105,54 @@ export async function POST(request) {
     const users = db.collection(AUTH_COLLECTIONS.users);
     const existingUser = await users.findOne(
       { email },
-      { projection: { _id: 1 } },
+      {
+        projection: {
+          _id: 1,
+          name: 1,
+          email: 1,
+          emailVerified: 1,
+        },
+      },
     );
 
     if (existingUser) {
+      // A retry for an unverified password account should be able to deliver
+      // another link. Keep the response identical so account existence is not
+      // exposed to unauthenticated callers.
+      if (!existingUser.emailVerified) {
+        const existingAuthUserId = String(existingUser._id);
+        const existingCredential = await db
+          .collection(AUTH_COLLECTIONS.passwords)
+          .findOne(
+            {
+              authUserId: existingAuthUserId,
+              emailNormalized: email,
+            },
+            { projection: { authUserId: 1 } },
+          );
+
+        if (existingCredential) {
+          try {
+            const token = await issueAuthActionToken({
+              authUserId: existingAuthUserId,
+              purpose: "verify-email",
+              expiresInMs: 30 * 60 * 1000,
+            });
+
+            await sendVerificationEmail({
+              email: existingUser.email || email,
+              name: existingUser.name || name,
+              token,
+            });
+          } catch (error) {
+            logRegistrationFailure(
+              "Verification email resend failed:",
+              error,
+            );
+          }
+        }
+      }
+
       return NextResponse.json(
         { message: GENERIC_ACCEPTED_MESSAGE },
         { status: 202 },
