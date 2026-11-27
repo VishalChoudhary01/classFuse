@@ -58,7 +58,7 @@ test("requirements update independently and score the passed checks", () => {
   assert.equal(result.requirements.uppercase, false);
   assert.equal(result.requirements.number, true);
   assert.equal(result.requirements.specialCharacter, false);
-  assert.equal(result.message, "Missing a capital letter");
+  assert.equal(result.message, "Add a capital letter");
 });
 
 test("non-string input is handled as an empty password", () => {
@@ -68,9 +68,9 @@ test("non-string input is handled as an empty password", () => {
 test("guidance identifies the exact first unmet meter segment", () => {
   const cases = [
     ["abc", "minLength", "Add 5 more characters"],
-    ["abcdefgh", "uppercase", "Missing a capital letter"],
-    ["Abcdefgh", "number", "Missing a number"],
-    ["Abcdefg1", "specialCharacter", "Missing a special character"],
+    ["abcdefgh", "uppercase", "Add a capital letter"],
+    ["Abcdefgh", "number", "Add a number"],
+    ["Abcdefg1", "specialCharacter", "Add a special character"],
     ["Abcdefg1!", "complete", "All strength checks passed"],
   ];
 
