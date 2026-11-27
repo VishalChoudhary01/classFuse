@@ -18,25 +18,25 @@ test("passwords shorter than eight characters show the minimum guidance first", 
   const result = getPasswordStrength("abc");
 
   assert.equal(MIN_PASSWORD_LENGTH, 8);
-  assert.equal(result.message, "Use at least 8 characters");
+  assert.equal(result.message, "Add 5 more characters");
   assert.equal(result.requirements.minLength, false);
 });
 
 test("eight lowercase characters request an uppercase letter", () => {
   assert.equal(
     getPasswordStrength("abcdefgh").message,
-    "Missing a capital letter",
+    "Add a capital letter",
   );
 });
 
 test("eight characters with uppercase and lowercase request a number", () => {
-  assert.equal(getPasswordStrength("Abcdefgh").message, "Missing a number");
+  assert.equal(getPasswordStrength("Abcdefgh").message, "Add a number");
 });
 
 test("eight characters with a number request a special character", () => {
   assert.equal(
     getPasswordStrength("Abcdefg1").message,
-    "Missing a special character",
+    "Add a special character",
   );
 });
 
@@ -67,7 +67,7 @@ test("non-string input is handled as an empty password", () => {
 
 test("guidance identifies the exact first unmet meter segment", () => {
   const cases = [
-    ["abc", "minLength", "Use at least 8 characters"],
+    ["abc", "minLength", "Add 5 more characters"],
     ["abcdefgh", "uppercase", "Missing a capital letter"],
     ["Abcdefgh", "number", "Missing a number"],
     ["Abcdefg1", "specialCharacter", "Missing a special character"],
@@ -98,4 +98,26 @@ test("message priority advances only after the matching requirement passes", () 
   assert.equal(result.nextRequirement.id, result.checks[firstUnmetIndex].id);
   assert.equal(result.message, result.checks[firstUnmetIndex].message);
   assert.equal(result.score, 3);
+});
+
+test("minimum-length guidance reports the exact number of characters still needed", () => {
+  assert.equal(getPasswordStrength("1234567").message, "Add 1 more character");
+  assert.equal(getPasswordStrength("123456").message, "Add 2 more characters");
+  assert.equal(getPasswordStrength("abc").message, "Add 5 more characters");
+  assert.equal(getPasswordStrength("abcdefgh").message, "Add a capital letter");
+});
+
+test("guidance advances one unmet requirement at a time in priority order", () => {
+  const cases = [
+    ["abc", "Add 5 more characters"],
+    ["abcdefgh", "Add a capital letter"],
+    ["ABCDEFGH1", "Add a lowercase letter"],
+    ["Abcdefgh", "Add a number"],
+    ["Abcdefg1", "Add a special character"],
+    ["Abcdefg1!", "All strength checks passed"],
+  ];
+
+  for (const [password, message] of cases) {
+    assert.equal(getPasswordStrength(password).message, message);
+  }
 });
