@@ -1410,6 +1410,14 @@ The registration route, reset-password route, and Argon2 password-hashing helper
 - The message row reserves a small consistent 16px height; no checklist/card is rendered and no input or toggle is covered.
 - Login continues using the normal password field with no strength guidance. Registration and reset use the shared component. A future change-password or set-password form should import this same component.
 
+### 17.4 Runtime regression fix
+
+- Restored the derived `passwordsMatch` boolean in `AuthModal.js`. The prior extraction of the shared strength component had removed this derived value while the submit handler and disabled state still referenced it, causing a render-time `ReferenceError`.
+- The shared `PasswordField` is used for both registration (`Create password`) and reset (`New password`). It renders the same five-segment meter and synchronized inline guidance in both modes.
+- Login deliberately retains the existing password field with no strength meter.
+- Confirm-password visibility and equality validation remain in the modal. Submit is disabled until the password is at least 8 characters and the confirmation matches; both APIs and the Argon2 helper enforce the same minimum.
+- Regression review verified one `passwordsMatch` declaration and all its references, both shared-field integrations, and 8-character validation in registration, reset, and hashing source files.
+
 ### 17.4 Tests and verification
 
 Unit tests cover empty input, the 8-character minimum, each ordered guidance state, all five checks passing, independent score updates, and non-string input.
