@@ -24,7 +24,7 @@ import {
   CTA_BUTTON_PRIMARY_CLASSES,
 } from "@/app/components/UI/ctaButtonStyles.js";
 import Logo from "@/app/components/UI/Logo";
-import { getPasswordStrength } from "@/app/lib/auth/password-strength.mjs";
+import PasswordField from "@/app/components/auth/PasswordField";
 
 function getProviderErrorMessage(error) {
   if (error === "OAuthAccountNotLinked") {
@@ -112,7 +112,6 @@ export default function AuthModal({
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [passwordVisible, setPasswordVisible] = useState(false);
   const [confirmPasswordVisible, setConfirmPasswordVisible] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -171,7 +170,6 @@ export default function AuthModal({
     clearFeedback();
     setPassword("");
     setConfirmPassword("");
-    setPasswordVisible(false);
     setConfirmPasswordVisible(false);
     setIsResetComplete(false);
   }, [mode, clearFeedback]);
@@ -394,23 +392,7 @@ export default function AuthModal({
   const isRegister = mode === "register";
   const isForgot = mode === "forgot";
   const isReset = mode === "reset";
-  const passwordFeedback = getPasswordStrength(password);
-  const passwordsMatch =
-    confirmPassword.length > 0 && password === confirmPassword;
-  const passwordStrengthFill =
-    passwordFeedback.label === "Strong"
-      ? "bg-[#84B547]"
-      : passwordFeedback.label === "Good"
-        ? "bg-[#A6C63B]"
-        : passwordFeedback.label === "Fair"
-          ? "bg-[#D4AB4E]"
-          : "bg-[#C97366]";
-  const passwordStrengthText =
-    passwordFeedback.label === "Strong" || passwordFeedback.label === "Good"
-      ? "text-[#6F9841] dark:text-[#B4D28D]"
-      : passwordFeedback.label === "Fair"
-        ? "text-[#A17D34] dark:text-[#D8BB75]"
-        : "text-[#B96558] dark:text-[#DB958A]";
+
 
   const title = isRegister
     ? "Create your workspace"
@@ -598,86 +580,28 @@ export default function AuthModal({
                     />
                   )}
 
-                  {(isLogin || isRegister || isReset) && (
-                    <Field
-                      label={isLogin ? "Password" : "Create password"}
-                      icon={FiLock}
-                      type={passwordVisible ? "text" : "password"}
-                      name="password"
-                      autoComplete={
-                        isLogin ? "current-password" : "new-password"
-                      }
-                      placeholder={
-                        isLogin ? "Your password" : "At least 12 characters"
-                      }
-                      value={password}
-                      onChange={(event) => setPassword(event.target.value)}
-                      trailing={
-                        <PasswordVisibilityToggle
-                          visible={passwordVisible}
-                          onToggle={() =>
-                            setPasswordVisible((visible) => !visible)
-                          }
-                          label="password"
-                        />
-                      }
-                      required
-                      minLength={12}
-                      maxLength={128}
-                    />
-                  )}
-
-                  {(isRegister || isReset) && password.length > 0 && (
-                    <div
-                      className="space-y-2 rounded-lg border border-[#E5EAE1] bg-[#F5F7F2] px-3 py-2.5 dark:border-[#293329] dark:bg-[#151C15]"
-                      aria-live="polite"
-                    >
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="text-[10px] font-medium text-[#788273] dark:text-[#A1AC9A]">
-                          Password strength
-                        </span>
-                        <span
-                          className={`text-[10px] font-semibold ${passwordStrengthText}`}
-                        >
-                          {passwordFeedback.label}
-                        </span>
-                      </div>
-
-                      <div className="grid grid-cols-5 gap-1">
-                        {passwordFeedback.checks.map((check, index) => (
-                          <span
-                            key={check.id}
-                            className={[
-                              "h-1 rounded-full transition-colors duration-150",
-                              index < passwordFeedback.score
-                                ? passwordStrengthFill
-                                : "bg-[#DDE3D8] dark:bg-[#303A30]",
-                            ].join(" ")}
-                          />
-                        ))}
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
-                        {passwordFeedback.checks.map((check) => (
-                          <span
-                            key={check.id}
-                            className={[
-                              "flex items-center gap-1.5 text-[9.5px]",
-                              check.passed
-                                ? "text-[#648443] dark:text-[#B5D18D]"
-                                : "text-[#929B8B] dark:text-[#788475]",
-                            ].join(" ")}
-                          >
-                            <FiCheckCircle
-                              aria-hidden="true"
-                              className="shrink-0 text-[10px]"
-                            />
-                            {check.label}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                  {(isLogin || isRegister || isReset) &&
+                    (isLogin ? (
+                      <Field
+                        label="Password"
+                        icon={FiLock}
+                        type="password"
+                        name="password"
+                        autoComplete="current-password"
+                        placeholder="Your password"
+                        value={password}
+                        onChange={(event) => setPassword(event.target.value)}
+                        required
+                        maxLength={128}
+                      />
+                    ) : (
+                      <PasswordField
+                        label={isReset ? "New password" : "Create password"}
+                        value={password}
+                        onChange={(event) => setPassword(event.target.value)}
+                        disabled={isSubmitting || isResetComplete}
+                      />
+                    ))}
 
                   {(isRegister || isReset) && (
                     <>
@@ -702,7 +626,7 @@ export default function AuthModal({
                           />
                         }
                         required
-                        minLength={12}
+                        minLength={8}
                         maxLength={128}
                       />
 
@@ -786,7 +710,7 @@ export default function AuthModal({
                     disabled={
                       isSubmitting ||
                       ((isRegister || isReset) &&
-                        (password.length < 12 || !passwordsMatch))
+                        (password.length < 8 || !passwordsMatch))
                     }
                     className={`${CTA_BUTTON_BASE_CLASSES} h-11 w-full px-4 text-[12px] ${CTA_BUTTON_PRIMARY_CLASSES} disabled:cursor-not-allowed disabled:opacity-60`}
                   >
