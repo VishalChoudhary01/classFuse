@@ -3,7 +3,10 @@
 import { useId, useState } from "react";
 import { FiEye, FiEyeOff, FiLock } from "react-icons/fi";
 
-import { getPasswordStrength, MIN_PASSWORD_LENGTH } from "@/app/lib/auth/password-strength.mjs";
+import {
+  getPasswordStrength,
+  MIN_PASSWORD_LENGTH,
+} from "@/app/lib/auth/password-strength.mjs";
 import PasswordStrengthIndicator, {
   PasswordStrengthGuidance,
 } from "./PasswordStrengthIndicator";
