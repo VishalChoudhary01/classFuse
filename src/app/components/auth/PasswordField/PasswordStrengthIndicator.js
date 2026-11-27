@@ -2,6 +2,11 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
+const SEGMENT_TRANSITION = {
+  duration: 0.18,
+  ease: [0.22, 1, 0.36, 1],
+};
+
 export function PasswordStrengthMeter({ strength, visible }) {
   const shouldReduceMotion = useReducedMotion();
 
@@ -13,9 +18,12 @@ export function PasswordStrengthMeter({ strength, visible }) {
           initial={{ opacity: 0, y: shouldReduceMotion ? 0 : -2 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: shouldReduceMotion ? 0 : -2 }}
-          transition={{ duration: shouldReduceMotion ? 0.08 : 0.16, ease: "easeOut" }}
+          transition={{
+            duration: shouldReduceMotion ? 0.08 : 0.16,
+            ease: "easeOut",
+          }}
           role="img"
-          aria-label={`Password strength: ${strength.score} of 5 checks passed`}
+          aria-label={`Password strength: ${strength.score} of 5 requirements met`}
           className="flex shrink-0 items-center gap-[3px]"
         >
           {strength.checks.map((check) => (
@@ -27,10 +35,11 @@ export function PasswordStrengthMeter({ strength, visible }) {
               <motion.span
                 initial={false}
                 animate={{ scaleX: check.passed ? 1 : 0 }}
-                transition={{
-                  duration: shouldReduceMotion ? 0 : 0.18,
-                  ease: "easeOut",
-                }}
+                transition={
+                  shouldReduceMotion
+                    ? { duration: 0 }
+                    : SEGMENT_TRANSITION
+                }
                 className="absolute inset-0 origin-left rounded-full bg-[#84B547] dark:bg-[#91C826]"
               />
             </span>
@@ -43,13 +52,14 @@ export function PasswordStrengthMeter({ strength, visible }) {
 
 export function PasswordStrengthGuidance({ strength, visible }) {
   const shouldReduceMotion = useReducedMotion();
+  const guidance = strength.nextRequirement;
 
   return (
-    <div className="flex min-h-[15px] items-start" aria-live="polite" aria-atomic="true">
+    <div className="relative min-h-[16px]" aria-live="polite" aria-atomic="true">
       <AnimatePresence initial={false} mode="wait">
-        {visible && strength.message && (
+        {visible && guidance && (
           <motion.p
-            key={strength.message}
+            key={guidance.id}
             initial={{
               opacity: 0,
               y: shouldReduceMotion ? 0 : 4,
@@ -61,16 +71,16 @@ export function PasswordStrengthGuidance({ strength, visible }) {
             }}
             transition={{
               duration: shouldReduceMotion ? 0.08 : 0.18,
-              ease: "easeOut",
+              ease: [0.22, 1, 0.36, 1],
             }}
             className={[
-              "text-[10px] leading-[15px] sm:text-[10.5px]",
+              "text-[10px] leading-4 sm:text-[10.5px]",
               strength.isStrong
                 ? "text-[#648443] dark:text-[#B5D18D]"
                 : "text-[#929B8B] dark:text-[#A0AA9B]",
             ].join(" ")}
           >
-            {strength.message}
+            {guidance.message}
           </motion.p>
         )}
       </AnimatePresence>
