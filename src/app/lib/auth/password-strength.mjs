@@ -3,27 +3,28 @@ export const MIN_PASSWORD_LENGTH = 8;
 const PASSWORD_CHECKS = [
   {
     id: "minLength",
-    message: `Use at least ${MIN_PASSWORD_LENGTH} characters`,
+    getMessage: (value) =>
+      `Add ${MIN_PASSWORD_LENGTH - value.length} more ${MIN_PASSWORD_LENGTH - value.length === 1 ? "character" : "characters"}`,
     test: (value) => value.length >= MIN_PASSWORD_LENGTH,
   },
   {
     id: "uppercase",
-    message: "Missing a capital letter",
+    message: "Add a capital letter",
     test: (value) => /[A-Z]/.test(value),
   },
   {
     id: "lowercase",
-    message: "Missing a lowercase letter",
+    message: "Add a lowercase letter",
     test: (value) => /[a-z]/.test(value),
   },
   {
     id: "number",
-    message: "Missing a number",
+    message: "Add a number",
     test: (value) => /[0-9]/.test(value),
   },
   {
     id: "specialCharacter",
-    message: "Missing a special character",
+    message: "Add a special character",
     test: (value) => /[^A-Za-z0-9]/.test(value),
   },
 ];
@@ -33,9 +34,9 @@ export function getPasswordStrength(password) {
 
   // Evaluate every rule once. The meter and guidance both consume this
   // exact result, so the next message always matches the first empty segment.
-  const checks = PASSWORD_CHECKS.map(({ id, message, test: validate }) => ({
+  const checks = PASSWORD_CHECKS.map(({ id, message, getMessage, test: validate }) => ({
     id,
-    message,
+    message: getMessage ? getMessage(value) : message,
     passed: validate(value),
   }));
 
