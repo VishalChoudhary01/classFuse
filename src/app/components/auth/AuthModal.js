@@ -117,6 +117,7 @@ export default function AuthModal({
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [isResetComplete, setIsResetComplete] = useState(false);
+  const [isRegistrationAccepted, setIsRegistrationAccepted] = useState(false);
   const [oauthProviders, setOAuthProviders] = useState({
     github: false,
     google: false,
@@ -172,6 +173,7 @@ export default function AuthModal({
     setConfirmPassword("");
     setConfirmPasswordVisible(false);
     setIsResetComplete(false);
+    setIsRegistrationAccepted(false);
   }, [mode, clearFeedback]);
   useEffect(() => {
     if (!mode) {
@@ -321,11 +323,10 @@ export default function AuthModal({
       }
 
       if (mode === "register") {
-        setMessage(
-          "If this email can be registered, we’ll send a verification link. Check your inbox.",
-        );
+        setMessage("");
         setPassword("");
         setConfirmPassword("");
+        setIsRegistrationAccepted(true);
         setIsSubmitting(false);
       } else if (mode === "forgot") {
         setMessage(
@@ -542,7 +543,105 @@ export default function AuthModal({
               </>
             )}
 
-            {isReset && isResetComplete
+            {isRegister && isRegistrationAccepted ? (
+              <motion.div
+                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 5 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: shouldReduceMotion ? 0.08 : 0.18, ease: "easeOut" }}
+                className="space-y-4"
+              >
+                <div className="flex items-start gap-2.5">
+                  <FiMail
+                    aria-hidden="true"
+                    className="mt-0.5 shrink-0 text-[16px] text-[#648443] dark:text-[#B5D18D]"
+                  />
+                  <div className="min-w-0 space-y-1">
+                    <p className="text-[13px] font-semibold text-[#30382D] dark:text-[#E0E9DA]">
+                      Continue with your email
+                    </p>
+                    <p className="text-[11px] leading-[1.6] text-[#788273] dark:text-[#A1AC9A]">
+                      Your request has been received. For a new account, check your inbox for the verification link. If you already have a ClassFuse account, sign in instead.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <button
+                    type="button"
+                    onClick={() => onModeChange("login")}
+                    className="group relative inline-flex h-10 flex-1 items-center justify-center gap-2 overflow-hidden rounded-lg bg-brand-lime px-4 text-[11.5px] font-semibold text-[#202816] transition-colors hover:bg-[#C0E34C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91C826] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#101510]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={CTA_BUTTON_GLOW_CLASS}
+                    />
+                    <span className="relative z-10">Sign in</span>
+                    <FiArrowRight
+                      aria-hidden="true"
+                      className="relative z-10 text-[13px]"
+                    />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleResendVerification}
+                    disabled={isSubmitting}
+                    className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg border border-[#DCE2D8] bg-white px-3 text-[11px] font-semibold text-[#45533D] transition-colors hover:border-[#BBC7B4] hover:bg-[#F6F8F4] disabled:cursor-wait disabled:opacity-50 dark:border-[#303B30] dark:bg-[#171D17] dark:text-[#D8E6CF] dark:hover:border-[#4B5A49] dark:hover:bg-[#1D271D]"
+                  >
+                    <FiMail aria-hidden="true" className="text-[13px]" />
+                    {isSubmitting ? "Sending..." : "Resend verification"}
+                  </button>
+                </div>
+
+                <AnimatePresence initial={false} mode="wait">
+                  {(error || message) && (
+                    <motion.div
+                      key={error ? "registration-error" : "registration-message"}
+                      initial={{
+                        opacity: 0,
+                        height: 0,
+                        y: shouldReduceMotion ? 0 : 3,
+                      }}
+                      animate={{ opacity: 1, height: "auto", y: 0 }}
+                      exit={{
+                        opacity: 0,
+                        height: 0,
+                        y: shouldReduceMotion ? 0 : -2,
+                      }}
+                      transition={{
+                        duration: shouldReduceMotion ? 0.08 : 0.16,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="flex min-w-0 items-start gap-2 overflow-hidden text-[11px] leading-[1.5]"
+                    >
+                      {error ? (
+                        <>
+                          <FiAlertCircle
+                            aria-hidden="true"
+                            className="mt-0.5 shrink-0 text-[13px] text-[#B96558] dark:text-[#E2A49B]"
+                          />
+                          <p role="alert" className="min-w-0 text-[#A04D42] dark:text-[#E2A49B]">
+                            {error}
+                          </p>
+                        </>
+                      ) : (
+                        <>
+                          <FiCheckCircle
+                            aria-hidden="true"
+                            className="mt-0.5 shrink-0 text-[13px] text-[#648443] dark:text-[#B9D5A8]"
+                          />
+                          <p role="status" aria-live="polite" className="min-w-0 text-[#49663C] dark:text-[#B9D5A8]">
+                            {message}
+                          </p>
+                        </>
+                      )}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+                <p className="text-[10px] leading-4 text-[#929B8B] dark:text-[#879483]">
+                  Open the verification email to confirm your address. The link will return you to sign in.
+                </p>
+              </motion.div>
+            ) : isReset && isResetComplete
               ? <output
                   aria-live="polite"
                   className="block rounded-lg border border-[#CFE0C6] bg-[#F0F7EB] px-3.5 py-3 text-[12px] leading-5 text-[#49663C] dark:border-[#365336] dark:bg-[#162216] dark:text-[#B9D5A8]"
