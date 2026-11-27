@@ -79,10 +79,5 @@ export function PasswordStrengthGuidance({ strength, visible }) {
 }
 
 export default function PasswordStrengthIndicator({ strength, visible }) {
-  return (
-    <>
-      <PasswordStrengthMeter strength={strength} visible={visible} />
-      <PasswordStrengthGuidance strength={strength} visible={visible} />
-    </>
-  );
+  return <PasswordStrengthMeter strength={strength} visible={visible} />;
 }
