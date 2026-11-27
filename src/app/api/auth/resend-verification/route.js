@@ -76,11 +76,8 @@ export async function POST(request) {
     ]);
 
     if (user && credential && String(user._id) === credential.authUserId) {
-      await db.collection(AUTH_COLLECTIONS.actionTokens).deleteMany({
-        authUserId: credential.authUserId,
-        purpose: "verify-email",
-        consumedAt: null,
-      });
+      // Keep previously delivered links valid until expiry. If SMTP fails
+      // while sending this replacement, users must not lose their old link.
 
       const token = await issueAuthActionToken({
         authUserId: credential.authUserId,
