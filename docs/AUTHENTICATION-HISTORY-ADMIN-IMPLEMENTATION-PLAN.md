@@ -1468,3 +1468,13 @@ Automated repository tests, Biome lint, production build, and browser/device che
 - No live Gmail delivery test was performed. SMTP success must be confirmed by a real registration/resend and the sanitized Vercel runtime log entry; inbox delivery additionally depends on Gmail/mailbox filtering.
 - Production deployment must be updated to the merged `main` commit before production behavior can reflect the merged authentication work.
 - Run `npm test`, `npm run lint`, and `npm run build` from the checked-out branch before merging. Do not mark these checks as passed until they are actually run.
+
+
+### Resend verification follow-up — UI and diagnostics
+
+- The login and registration-confirmation resend actions both call `POST /api/auth/resend-verification` with the current email field value. After the verification redirect, users must enter their email address again before requesting a resend because the auth modal's local state is recreated on page load.
+- The endpoint intentionally returns a generic message for unknown, already-verified, OAuth-only, or otherwise ineligible addresses so it does not disclose account state.
+- A rate-limited resend previously returned the same generic 202 result without a visible indication that no send was attempted. The endpoint now includes a `retryAfter` value and `Retry-After` header for throttled requests; the modal displays the remaining wait in minutes.
+- The resend control now displays a sending state while the request is pending.
+- Server logs record only eligibility booleans (unverified user found, password credential found, credential/user IDs match) and SMTP send outcome. They do not include the email address or verification token.
+- A successful HTTP response still does not guarantee mailbox delivery. Confirm with the SMTP accepted log and then check Inbox/Spam. Preview branch behavior should be tested using an account that is pending verification.
