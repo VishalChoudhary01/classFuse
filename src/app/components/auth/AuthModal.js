@@ -1,12 +1,13 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FaGithub } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
 import {
+  FiAlertCircle,
   FiArrowRight,
   FiCheckCircle,
   FiEye,
@@ -105,6 +106,7 @@ export default function AuthModal({
   onModeChange,
 }) {
   const router = useRouter();
+  const shouldReduceMotion = useReducedMotion();
   const dialogRef = useRef(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -278,7 +280,7 @@ export default function AuthModal({
 
         if (!result?.ok || result.error) {
           setError(
-            "Email or password is incorrect. Verify your email address or request a new verification link.",
+            "Email or password is incorrect. Check your details and try again.",
           );
           setIsSubmitting(false);
           return;
@@ -322,7 +324,7 @@ export default function AuthModal({
 
       if (mode === "register") {
         setMessage(
-          "If this email can be registered, a verification link will be sent. Check your inbox to continue.",
+          "If this email can be registered, we’ll send a verification link. Check your inbox.",
         );
         setPassword("");
         setConfirmPassword("");
@@ -722,23 +724,62 @@ export default function AuthModal({
                     </>
                   )}
 
-                  {error && (
-                    <p
-                      role="alert"
-                      className="rounded-lg border border-[#E8CFCB] bg-[#FBF1EF] px-3 py-2.5 text-[11.5px] leading-5 text-[#A04D42] dark:border-[#57342F] dark:bg-[#261714] dark:text-[#E2A49B]"
-                    >
-                      {error}
-                    </p>
-                  )}
-
-                  {message && (
-                    <output
-                      aria-live="polite"
-                      className="block rounded-lg border border-[#CFE0C6] bg-[#F0F7EB] px-3 py-2.5 text-[11.5px] leading-5 text-[#49663C] dark:border-[#365336] dark:bg-[#162216] dark:text-[#B9D5A8]"
-                    >
-                      {message}
-                    </output>
-                  )}
+                  <AnimatePresence initial={false} mode="wait">
+                    {(error || message) && (
+                      <motion.div
+                        key={error ? "auth-error" : "auth-message"}
+                        initial={
+                          shouldReduceMotion
+                            ? { opacity: 0 }
+                            : { opacity: 0, height: 0, y: 3 }
+                        }
+                        animate={
+                          shouldReduceMotion
+                            ? { opacity: 1 }
+                            : { opacity: 1, height: "auto", y: 0 }
+                        }
+                        exit={
+                          shouldReduceMotion
+                            ? { opacity: 0 }
+                            : { opacity: 0, height: 0, y: -2 }
+                        }
+                        transition={{
+                          duration: shouldReduceMotion ? 0.08 : 0.16,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="flex min-w-0 items-start gap-2 overflow-hidden text-[11px] leading-[1.5]"
+                      >
+                        {error ? (
+                          <>
+                            <FiAlertCircle
+                              aria-hidden="true"
+                              className="mt-0.5 shrink-0 text-[13px] text-[#B96558] dark:text-[#E2A49B]"
+                            />
+                            <p
+                              role="alert"
+                              className="min-w-0 text-[#A04D42] dark:text-[#E2A49B]"
+                            >
+                              {error}
+                            </p>
+                          </>
+                        ) : (
+                          <>
+                            <FiCheckCircle
+                              aria-hidden="true"
+                              className="mt-0.5 shrink-0 text-[13px] text-[#648443] dark:text-[#B9D5A8]"
+                            />
+                            <p
+                              role="status"
+                              aria-live="polite"
+                              className="min-w-0 text-[#49663C] dark:text-[#B9D5A8]"
+                            >
+                              {message}
+                            </p>
+                          </>
+                        )}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
 
                   <button
                     type="submit"
