@@ -1,36 +1,66 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { getPasswordStrength } from "./password-strength.mjs";
+import {
+  getPasswordStrength,
+  MIN_PASSWORD_LENGTH,
+} from "./password-strength.mjs";
 
-test("empty values do not show a password strength", () => {
+test("empty values have no guidance and no passed checks", () => {
   const result = getPasswordStrength("");
 
   assert.equal(result.score, 0);
-  assert.equal(result.label, "Not set");
+  assert.equal(result.message, "");
+  assert.equal(result.isStrong, false);
 });
 
-test("a password below the minimum length cannot pass the length check", () => {
-  const result = getPasswordStrength("Short1!");
+test("passwords shorter than eight characters show the minimum guidance first", () => {
+  const result = getPasswordStrength("abc");
 
-  assert.equal(result.checks[0].passed, false);
-  assert.notEqual(result.label, "Good");
-  assert.notEqual(result.label, "Strong");
+  assert.equal(MIN_PASSWORD_LENGTH, 8);
+  assert.equal(result.message, "Use at least 8 characters");
+  assert.equal(result.requirements.minLength, false);
 });
 
-test("a 12-character password with all character groups is strong", () => {
-  const result = getPasswordStrength("ClassFuse123!");
+test("eight lowercase characters request an uppercase letter", () => {
+  assert.equal(
+    getPasswordStrength("abcdefgh").message,
+    "Missing a capital letter",
+  );
+});
+
+test("eight characters with uppercase and lowercase request a number", () => {
+  assert.equal(getPasswordStrength("Abcdefgh").message, "Missing a number");
+});
+
+test("eight characters with a number request a special character", () => {
+  assert.equal(
+    getPasswordStrength("Abcdefg1").message,
+    "Missing a special character",
+  );
+});
+
+test("all five checks pass independently at eight characters", () => {
+  const result = getPasswordStrength("Abcdefg1!");
 
   assert.equal(result.score, 5);
-  assert.equal(result.label, "Strong");
-  assert.ok(result.checks.every((check) => check.passed));
+  assert.equal(result.message, "All strength checks passed");
+  assert.equal(result.isStrong, true);
+  assert.ok(Object.values(result.requirements).every(Boolean));
 });
 
-test("a 12-character password with four checks is good", () => {
-  const result = getPasswordStrength("ClassFuse1234");
+test("requirements update independently and score the passed checks", () => {
+  const result = getPasswordStrength("abcdefgh1");
 
-  assert.equal(result.score, 4);
-  assert.equal(result.label, "Good");
-  assert.equal(result.checks[0].passed, true);
-  assert.equal(result.checks[4].passed, false);
+  assert.equal(result.score, 3);
+  assert.equal(result.requirements.minLength, true);
+  assert.equal(result.requirements.lowercase, true);
+  assert.equal(result.requirements.uppercase, false);
+  assert.equal(result.requirements.number, true);
+  assert.equal(result.requirements.specialCharacter, false);
+  assert.equal(result.message, "Missing a capital letter");
+});
+
+test("non-string input is handled as an empty password", () => {
+  assert.equal(getPasswordStrength(null).message, "");
 });
