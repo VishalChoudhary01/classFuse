@@ -53,37 +53,38 @@ export function PasswordStrengthMeter({ strength, visible }) {
 export function PasswordStrengthGuidance({ strength, visible }) {
   const shouldReduceMotion = useReducedMotion();
   const guidance = strength.nextRequirement;
+  const hasMessage = visible && Boolean(guidance?.message);
 
   return (
-    <div className="relative min-h-[16px]" aria-live="polite" aria-atomic="true">
-      <AnimatePresence initial={false} mode="wait">
-        {visible && guidance && (
-          <motion.p
-            key={guidance.id}
-            initial={{
-              opacity: 0,
-              y: shouldReduceMotion ? 0 : 4,
-            }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{
-              opacity: 0,
-              y: shouldReduceMotion ? 0 : -4,
-            }}
-            transition={{
-              duration: shouldReduceMotion ? 0.08 : 0.18,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className={[
-              "text-[10px] leading-4 sm:text-[10.5px]",
-              strength.isStrong
-                ? "text-[#648443] dark:text-[#B5D18D]"
-                : "text-[#929B8B] dark:text-[#A0AA9B]",
-            ].join(" ")}
-          >
-            {guidance.message}
-          </motion.p>
-        )}
-      </AnimatePresence>
+    <div
+      className="min-h-[16px]"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      <motion.p
+        key={hasMessage ? guidance.id : "password-guidance-hidden"}
+        initial={{
+          opacity: 0,
+          y: shouldReduceMotion ? 0 : 4,
+        }}
+        animate={{
+          opacity: hasMessage ? 1 : 0,
+          y: hasMessage || shouldReduceMotion ? 0 : -4,
+        }}
+        transition={{
+          duration: shouldReduceMotion ? 0.08 : 0.18,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        aria-hidden={!hasMessage}
+        className={[
+          "min-h-[16px] text-[10.5px] font-medium leading-4",
+          strength.isStrong
+            ? "text-[#587A38] dark:text-[#B5D18D]"
+            : "text-[#68795D] dark:text-[#B6C2A9]",
+        ].join(" ")}
+      >
+        {hasMessage ? guidance.message : "\u00a0"}
+      </motion.p>
     </div>
   );
 }
