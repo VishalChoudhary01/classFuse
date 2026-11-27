@@ -1478,3 +1478,11 @@ Automated repository tests, Biome lint, production build, and browser/device che
 - The resend control now displays a sending state while the request is pending.
 - Server logs record only eligibility booleans (unverified user found, password credential found, credential/user IDs match) and SMTP send outcome. They do not include the email address or verification token.
 - A successful HTTP response still does not guarantee mailbox delivery. Confirm with the SMTP accepted log and then check Inbox/Spam. Preview branch behavior should be tested using an account that is pending verification.
+
+
+### Preserve pending registrations when SMTP is unavailable
+
+- The registration API previously treated an SMTP delivery failure like a database-creation failure and deleted the new user, profile, password credential, and verification token.
+- That rollback meant the resend endpoint had no pending unverified password account to find after an initial email failure.
+- The registration flow now isolates email delivery from database setup. MongoDB/setup failures still roll back incomplete account records; SMTP failures are logged but retain the unverified account and its 30-minute token so the user can retry through the resend action.
+- The registration response remains generic, and credential login continues to reject unverified users.
