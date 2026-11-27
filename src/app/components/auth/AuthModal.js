@@ -392,7 +392,8 @@ export default function AuthModal({
   const isRegister = mode === "register";
   const isForgot = mode === "forgot";
   const isReset = mode === "reset";
-
+  const passwordsMatch =
+    confirmPassword.length > 0 && password === confirmPassword;
 
   const title = isRegister
     ? "Create your workspace"
