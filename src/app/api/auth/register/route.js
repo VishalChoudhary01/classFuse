@@ -202,11 +202,21 @@ export async function POST(request) {
         expiresInMs: 30 * 60 * 1000,
       });
 
-      await sendVerificationEmail({
-        email,
-        name,
-        token,
-      });
+      try {
+        await sendVerificationEmail({
+          email,
+          name,
+          token,
+        });
+      } catch (error) {
+        // Keep the unverified account and token so the user can retry from
+        // the resend-verification action. Only database/setup failures should
+        // roll back the partially-created account records.
+        logRegistrationFailure(
+          "Verification email could not be delivered; pending account retained:",
+          error,
+        );
+      }
     } catch (error) {
       if (authUserId) {
         await Promise.allSettled([
