@@ -36,11 +36,11 @@ export async function POST(request) {
 
     if (
       typeof password !== "string" ||
-      password.length < 12 ||
+      password.length < 8 ||
       Buffer.byteLength(password, "utf8") > 1024
     ) {
       return NextResponse.json(
-        { error: "Use a password with at least 12 characters." },
+        { error: "Use a password with at least 8 characters." },
         { status: 400 },
       );
     }

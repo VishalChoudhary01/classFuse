@@ -132,7 +132,7 @@ Returns provider availability booleans for GitHub and Google based on the server
 
 Creates an email/password account, application profile, Argon2id credential record, and email-verification action token. Sends a verification email. Responses intentionally avoid confirming whether an address already exists.
 
-Input includes name, email, and password. Validation currently requires a valid email, name length 2–80, password minimum 12 characters and maximum 1024 UTF-8 bytes. Request body maximum is 8 KiB.
+Input includes name, email, and password. Validation currently requires a valid email, name length 2–80, password minimum 8 characters and maximum 1024 UTF-8 bytes. Request body maximum is 8 KiB.
 
 ### POST /api/auth/forgot-password
 
@@ -150,7 +150,7 @@ Accepts an email address and may issue a new verification link for an unverified
 
 **Access:** Public with a valid action token; rate-limited.
 
-Accepts token and new password. Password must be at least 12 characters and within the configured UTF-8 byte limit. Token is purpose-scoped, unexpired, and single-use. A successful reset increments the profile sessionVersion, invalidating existing sessions.
+Accepts token and new password. Password must be at least 8 characters and within the configured UTF-8 byte limit. Token is purpose-scoped, unexpired, and single-use. A successful reset increments the profile sessionVersion, invalidating existing sessions.
 
 ### GET /api/auth/verify-email
 

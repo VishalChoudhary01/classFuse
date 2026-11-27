@@ -8,7 +8,7 @@ const ARGON2_OPTIONS = {
 };
 
 export async function hashPassword(password) {
-  if (typeof password !== "string" || password.length < 12) {
+  if (typeof password !== "string" || password.length < 8) {
     throw new Error("Password does not meet the minimum length.");
   }
 

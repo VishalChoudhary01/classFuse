@@ -1,57 +1,67 @@
+export const MIN_PASSWORD_LENGTH = 8;
+
 const PASSWORD_CHECKS = [
   {
-    id: "length",
-    label: "At least 12 characters",
-    test: (value) => value.length >= 12,
-  },
-  {
-    id: "lowercase",
-    label: "Lowercase letter",
-    test: (value) => /[a-z]/.test(value),
+    id: "minLength",
+    getMessage: (value) =>
+      `Add ${MIN_PASSWORD_LENGTH - value.length} more ${MIN_PASSWORD_LENGTH - value.length === 1 ? "character" : "characters"}`,
+    test: (value) => value.length >= MIN_PASSWORD_LENGTH,
   },
   {
     id: "uppercase",
-    label: "Uppercase letter",
+    message: "Add a capital letter",
     test: (value) => /[A-Z]/.test(value),
   },
   {
+    id: "lowercase",
+    message: "Add a lowercase letter",
+    test: (value) => /[a-z]/.test(value),
+  },
+  {
     id: "number",
-    label: "At least one number",
+    message: "Add a number",
     test: (value) => /[0-9]/.test(value),
   },
   {
-    id: "symbol",
-    label: "A symbol",
+    id: "specialCharacter",
+    message: "Add a special character",
     test: (value) => /[^A-Za-z0-9]/.test(value),
   },
 ];
 
 export function getPasswordStrength(password) {
   const value = typeof password === "string" ? password : "";
-  const checks = PASSWORD_CHECKS.map((check) => ({
-    id: check.id,
-    label: check.label,
-    passed: check.test(value),
+
+  // Evaluate every rule once. The meter and guidance both consume this
+  // exact result, so the next message always matches the first empty segment.
+  const checks = PASSWORD_CHECKS.map(({ id, message, getMessage, test: validate }) => ({
+    id,
+    message: getMessage ? getMessage(value) : message,
+    passed: validate(value),
   }));
-  const score = checks.filter((check) => check.passed).length;
 
-  let label = "Not set";
+  const requirements = Object.fromEntries(
+    checks.map(({ id, passed }) => [id, passed]),
+  );
+  const score = checks.filter(({ passed }) => passed).length;
+  const nextRequirement =
+    value.length > 0
+      ? checks.find(({ passed }) => !passed) ?? null
+      : null;
+  const isStrong = checks.length > 0 && score === checks.length;
 
-  if (value.length > 0) {
-    if (score === 5) {
-      label = "Strong";
-    } else if (score === 4 && checks[0].passed) {
-      label = "Good";
-    } else if (score >= 3) {
-      label = "Fair";
-    } else {
-      label = "Weak";
-    }
-  }
+  const guidance = !value
+    ? null
+    : nextRequirement
+      ? { id: nextRequirement.id, message: nextRequirement.message }
+      : { id: "complete", message: "All strength checks passed" };
 
   return {
-    score,
-    label,
+    requirements,
     checks,
+    score,
+    nextRequirement: guidance,
+    message: guidance?.message ?? "",
+    isStrong,
   };
 }
