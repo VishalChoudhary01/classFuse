@@ -1357,3 +1357,58 @@ Implemented in `src/app/components/auth/AuthModal.js`:
 
 **Verification status:** source changes and documentation were committed to the feature branch. Automated tests, Biome lint, production build, and browser/device checks have not been run in this environment. Do not treat the acceptance criteria as fully verified until those checks pass.
 
+---
+
+## 17. Reusable password strength field
+
+**Implementation branch:** `feature/auth-feedback-motion`  
+**Scope:** new-password entry only (registration and password reset). Login intentionally has no strength indicator.
+
+### 17.1 Shared architecture
+
+```text
+src/app/components/auth/PasswordField/
+  PasswordField.js
+  PasswordStrengthIndicator.js
+  index.js
+src/app/lib/auth/
+  password-strength.mjs
+  password-strength.test.mjs
+```
+
+- `password-strength.mjs` is framework-independent and returns the five individual requirement booleans, score, first unmet guidance, and `isStrong`.
+- `PasswordField` owns focus/blur and visibility state, retains the existing input dimensions and theme tokens, and accepts controlled `value` / `onChange` props.
+- `PasswordStrengthIndicator` renders five independent animated segments in the label row. `PasswordStrengthGuidance` renders exactly one priority message in a reserved 15px guidance row.
+- The reusable component is exported through `components/auth/PasswordField/index.js`.
+
+### 17.2 Validation contract
+
+The actual password minimum is **8 characters**, consistent with the supplied examples and the requested distinction between registration requirements and strength recommendations. The five checks, in priority order, are:
+
+1. Minimum 8 characters — actual requirement.
+2. Uppercase letter — recommendation.
+3. Lowercase letter — recommendation.
+4. Number — recommendation.
+5. Special character — recommendation.
+
+The UI shows the first unmet check only. Passing all five displays “All strength checks passed”. Only the eight-character minimum blocks form submission. The other four checks are advisory.
+
+The registration route, reset-password route, and Argon2 password-hashing helper all enforce the same 8-character minimum. The existing 1024-byte upper bound remains unchanged. Confirm-password matching remains separate.
+
+### 17.3 Interaction and visual behavior
+
+- Meter and label share one compact row; guidance is directly below the input.
+- The indicator is visible only while the password field or its visibility control is focused and the password has a value.
+- Empty focused input has no misleading message.
+- Focus/blur and keyed guidance transitions use restrained opacity and approximately 4px translation with 160–180ms timing.
+- Five meter segments animate independently as their matching checks pass.
+- Reduced-motion preference removes translation and segment animation.
+- The message row reserves a small consistent 15px height; no checklist/card is rendered and no input or toggle is covered.
+- Login continues using the normal password field with no strength guidance. Registration and reset use the shared component. A future change-password or set-password form should import this same component.
+
+### 17.4 Tests and verification
+
+Unit tests cover empty input, the 8-character minimum, each ordered guidance state, all five checks passing, independent score updates, and non-string input.
+
+Automated repository tests, Biome lint, production build, and browser/device checks must be run before merge. Do not claim those checks passed unless executed.
+
