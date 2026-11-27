@@ -64,3 +64,38 @@ test("requirements update independently and score the passed checks", () => {
 test("non-string input is handled as an empty password", () => {
   assert.equal(getPasswordStrength(null).message, "");
 });
+
+test("guidance identifies the exact first unmet meter segment", () => {
+  const cases = [
+    ["abc", "minLength", "Use at least 8 characters"],
+    ["abcdefgh", "uppercase", "Missing a capital letter"],
+    ["Abcdefgh", "number", "Missing a number"],
+    ["Abcdefg1", "specialCharacter", "Missing a special character"],
+    ["Abcdefg1!", "complete", "All strength checks passed"],
+  ];
+
+  for (const [password, expectedId, expectedMessage] of cases) {
+    const result = getPasswordStrength(password);
+
+    assert.equal(result.nextRequirement.id, expectedId);
+    assert.equal(result.message, expectedMessage);
+
+    if (expectedId !== "complete") {
+      const firstUnmetSegment = result.checks.find((check) => !check.passed);
+      assert.equal(firstUnmetSegment.id, result.nextRequirement.id);
+      assert.equal(firstUnmetSegment.message, result.nextRequirement.message);
+    } else {
+      assert.ok(result.checks.every((check) => check.passed));
+      assert.equal(result.score, 5);
+    }
+  }
+});
+
+test("message priority advances only after the matching requirement passes", () => {
+  const result = getPasswordStrength("abcdefgh1");
+  const firstUnmetIndex = result.checks.findIndex((check) => !check.passed);
+
+  assert.equal(result.nextRequirement.id, result.checks[firstUnmetIndex].id);
+  assert.equal(result.message, result.checks[firstUnmetIndex].message);
+  assert.equal(result.score, 3);
+});
