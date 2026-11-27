@@ -1410,6 +1410,15 @@ The registration route, reset-password route, and Argon2 password-hashing helper
 - The message row reserves a small consistent 16px height; no checklist/card is rendered and no input or toggle is covered.
 - Login continues using the normal password field with no strength guidance. Registration and reset use the shared component. A future change-password or set-password form should import this same component.
 
+### 17.5 Registration confirmation and existing-account next steps
+
+- Registration API responses intentionally remain generic for both newly accepted and previously registered email addresses. The UI must not reveal whether a particular email exists.
+- After a successful registration request, replace the form with a compact confirmation state: check the inbox for a new-account verification link, or sign in if the user already has an account.
+- Provide two explicit actions: **Sign in** (switches the modal to login) and **Resend verification** (calls the existing resend-verification endpoint using the entered email).
+- The resend endpoint remains generic: it sends a fresh verification link only when the matching account is eligible and unverified; verified or unknown addresses receive the same outward response.
+- The verification email link continues to redirect to the login modal with a success/invalid status. The user can then sign in.
+- Keep resend feedback inside the confirmation state, preserve rate limiting, and do not expose whether the address is registered or verified.
+
 ### 17.4 Runtime regression fix
 
 - Restored the derived `passwordsMatch` boolean in `AuthModal.js`. The prior extraction of the shared strength component had removed this derived value while the submit handler and disabled state still referenced it, causing a render-time `ReferenceError`.
