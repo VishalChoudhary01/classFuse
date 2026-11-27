@@ -1378,7 +1378,7 @@ src/app/lib/auth/
 
 - `password-strength.mjs` is framework-independent and returns the five individual requirement booleans, score, first unmet guidance, and `isStrong`.
 - `PasswordField` owns focus/blur and visibility state, retains the existing input dimensions and theme tokens, and accepts controlled `value` / `onChange` props.
-- `PasswordStrengthIndicator` renders five independent animated segments in the label row. `PasswordStrengthGuidance` renders exactly one priority message in a reserved 15px guidance row.
+- `PasswordStrengthIndicator` renders five independent animated segments in the label row. `PasswordStrengthGuidance` renders exactly one priority message in a reserved 16px guidance row.
 - The reusable component is exported through `components/auth/PasswordField/index.js`.
 
 ### 17.2 Validation contract
@@ -1393,6 +1393,8 @@ The actual password minimum is **8 characters**, consistent with the supplied ex
 
 The UI shows the first unmet check only. Passing all five displays “All strength checks passed”. Only the eight-character minimum blocks form submission. The other four checks are advisory.
 
+**Guidance-to-meter synchronization:** `getPasswordStrength()` evaluates each rule once and returns ordered `checks` plus `nextRequirement` (the first failed check's ID and exact message). The meter renders those `checks`; the guidance renders `nextRequirement`. Both therefore use the same computed result and priority order rather than maintaining separate validation logic. When every segment is filled, guidance switches to “All strength checks passed”.
+
 The registration route, reset-password route, and Argon2 password-hashing helper all enforce the same 8-character minimum. The existing 1024-byte upper bound remains unchanged. Confirm-password matching remains separate.
 
 ### 17.3 Interaction and visual behavior
@@ -1403,7 +1405,7 @@ The registration route, reset-password route, and Argon2 password-hashing helper
 - Focus/blur and keyed guidance transitions use restrained opacity and approximately 4px translation with 160–180ms timing.
 - Five meter segments animate independently as their matching checks pass.
 - Reduced-motion preference removes translation and segment animation.
-- The message row reserves a small consistent 15px height; no checklist/card is rendered and no input or toggle is covered.
+- The message row reserves a small consistent 16px height; no checklist/card is rendered and no input or toggle is covered.
 - Login continues using the normal password field with no strength guidance. Registration and reset use the shared component. A future change-password or set-password form should import this same component.
 
 ### 17.4 Tests and verification
