@@ -1859,3 +1859,16 @@ Update this document only when a deliberate product/content decision changes.
 - Center the CTA surface inside the standard landing container with a fluid width and a `1120px` maximum. Avoid the previous `960px` cap, which made the panel feel too narrow beside the other section compositions.
 - Keep the heading measure generous (up to `640px`) and the supporting copy at `440px`, while preserving the grouped text column and separate 190px CTA action column at medium and larger widths.
 - Preserve the existing section copy, CTA behavior, interaction, entrance motion, theme treatment and standard outer landing-container gutters.
+
+### Mobile reveal footer compaction — 28 November 2026
+
+This section supersedes the earlier mobile footer height and bottom-padding values above. The fixed footer and reveal spacer must continue to share the same responsive height utility so the reveal geometry cannot drift.
+
+- Mobile uses `clamp(520px, 82svh, 640px)`; small/tablet remains 560px and large desktop remains 520px. The same responsive height class is applied to both the spacer and fixed footer.
+- Keep the fixed-behind-content architecture. The footer remains mounted after the homepage main content, and the spacer remains the IntersectionObserver trigger. Do not move the footer into normal document flow.
+- Compact the mobile content rhythm: reduce the top and inter-column gaps, tighten heading/copy/CTA spacing, and keep Explore and Connect in two columns. Preserve all six Explore destinations and LinkedIn as the only external social destination.
+- Remove the redundant secondary microcopy beside “Every part stays yours.” Keep the single caption, reduce the mobile chip stage to 52px, and use a compact wrapping bottom row for copyright and “Readable components. Intact behavior.”
+- Mobile bottom padding uses the device safe-area inset plus a small base inset instead of a fixed 40px. Tablet and desktop spacing remain unchanged.
+- Keep Matter.js dynamically imported after the 450ms reveal delay, sleeping bodies, capped 16.667ms updates, the 180-frame hard stop, hidden-tab pause/resume, reduced-motion static chips and complete cleanup. On stage resize, recenter the five fragments inside the available width; never add a second animation system or a perpetual simulation.
+- Matter.js remains the sole owner of fragment transforms. Motion remains responsible for the content entrance and CTA/link interaction. The physics scene is decorative and must never gate footer content or navigation.
+- Recheck narrow widths, short mobile viewports, orientation changes, safe-area devices, reduced motion and the final CTA/footer reveal boundary before merging.
