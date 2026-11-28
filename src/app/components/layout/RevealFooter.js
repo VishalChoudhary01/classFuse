@@ -37,7 +37,6 @@ export default function RevealFooter() {
     let visibilityHandler;
     let started = false;
     let startTimeout = null;
-    let previousWidth = 0;
 
     const restoreStaticChips = () => {
       chipRefs.current.forEach((node) => {
@@ -81,7 +80,6 @@ export default function RevealFooter() {
           restoreStaticChips();
           return;
         }
-        previousWidth = width;
 
         engine = Engine.create({ enableSleeping: true });
         engine.gravity.x = 0;
@@ -204,7 +202,6 @@ export default function RevealFooter() {
               y: Math.min(body.position.y, nextHeight - chipHeight / 2 - 7),
             });
           });
-          previousWidth = nextWidth;
           renderPositions();
         });
         resizeObserver.observe(stage);
