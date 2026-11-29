@@ -382,7 +382,7 @@ export default function CapabilitiesSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:auto-rows-[250px] xl:grid-cols-12">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:auto-rows-[minmax(250px,auto)] xl:grid-cols-12">
           {capabilities.map((capability, index) => (
             <CapabilityCard
               key={capability.number}
