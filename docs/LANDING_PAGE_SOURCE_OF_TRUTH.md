@@ -4,13 +4,13 @@
 **Implementation branch:** `main`
 **Product name:** ClassFuse  
 **Scope:** Public homepage, its sections, copy, visual system, interaction and motion engineering  
-**Last updated:** 25 November 2026
+**Last updated:** 29 November 2026
 
 This is the single authoritative brief for the ClassFuse public landing page. It owns the landing page's information architecture, product messaging, section content, visual composition, layering, motion choreography, responsive behavior, theme behavior and performance acceptance criteria.
 
 It does not replace the application design system, formatter specification, API reference or backend architecture. When implementation details are needed, those domain documents remain authoritative.
 
-## Current implementation snapshot — main (25 November 2026)
+## Current implementation snapshot — main (29 November 2026)
 
 This inventory records the homepage that is actually composed by `src/app/page.js` on `main`. It is a code-alignment reference: the sections below are mounted in this order, while the detailed content, design and motion contracts later in this document remain authoritative.
 
@@ -714,7 +714,7 @@ The responsive connector draws once on entry. On wide desktop, active progress r
 
 # 04 — Capabilities: Built for real component source
 
-**Section ID:** \`capabilities\`  
+**Section ID:** `capabilities`  
 **Objective:** Explain the specific capabilities without bloated marketing language.
 
 ### Final content
@@ -758,29 +758,29 @@ Capability cards:
 
 ### Implemented status
 
-Implemented as `CapabilitiesSection.js` and rendered immediately after the four-step workflow. The existing six-card bento composition and interaction remain the presentation system. The next content pass should use the six distinct messages above, avoiding repeated versions of the same whole-source and preservation claims. No visual, hover, animation or layout change is implied by this content update.
+Implemented in `CapabilitiesSection.js` and rendered immediately after the four-step workflow. The six cards use the six distinct capability messages above. Automatic source formatting remains separate from optional Tailwind ordering and opt-in duplicate/conflict cleanup. Account history is not presented as a core formatting capability.
 
-The copy must keep automatic source formatting separate from optional Tailwind ordering and opt-in duplicate/conflict cleanup. Account history belongs in the workflow and FAQ rather than being used as a core formatting capability.
+The visual composition follows the Stageshow bento and framing principles: one dominant lead card, supporting tiles with different visual kinds, a single editor-like source scene, and no repeated miniature dashboard/window treatment. The illustrations are authored as lightweight React/CSS visuals using the app's existing design tokens and animated icon package; the Stageshow TypeScript kit is not bundled into this JavaScript application and adds no runtime dependency.
 
 ### Layout and visual layering
 
-- Use a deliberately asymmetrical bento grid; not every card should have identical dimensions.
-- Lead with the complete-component capability as the largest card.
-- Pair the Tailwind and ordering cards as medium cards.
-- Use smaller cards for dynamic values and history.
-- Each card gets one visual artifact: component outline, class-token rail, ordering sequence, duplicate marker, interpolation bracket or history stack.
-- Keep illustrations abstract and minimal; do not create mini dashboards with tiny unreadable text.
+- Preserve the six-tile asymmetric composition: the complete-component source card leads at seven of twelve desktop columns and spans two rows; the source-layout card spans the remaining five columns in the first row; static-value and ordering cards share the next row; cleanup and preservation share the final row.
+- At the large desktop breakpoint, use content-driven implicit grid rows with a 250px minimum (`minmax(250px, auto)`). Supporting tiles must be allowed to grow when their descriptions wrap; never clip a card's artwork to preserve a rigid row height. The lead tile spans two rows.
+- Use the same card radius, measured inner gutter, understated surface and restrained border family throughout the set. Do not add heavy shadows, thick outlines or an extra panel behind the grid.
+- The lead tile contains the only editor/window-like scene. Keep its code text readable and crop only decorative/filler details; supporting tiles use distinct diagrams, tokens or statements rather than repeating window chrome.
+- Static class normalization shows a before/after static-value example. Ordering shows a small sequence of utility categories. Cleanup shows duplicate utilities converging to one only under opt-in cleanup. Preservation uses a concise typographic list of protected component parts.
+- Keep important words at page scale and scene labels at a readable size. Do not use dense fake rows, decorative dashboard metrics, generic filler, or invented feature data.
+- Tablet uses two columns with the lead card first. Narrow layouts stack the lead first and recompose the art within each card; do not shrink desktop artwork into a phone column or allow horizontal overflow.
 
 ### Motion
 
 - Cards reveal once with a gentle stagger as the grid enters the viewport.
 - Use low-distance y translation and opacity.
 - Match the hover language used by Product Proof and the Workflow cards: a restrained lime gradient wash from the upper-left, a clearer lime border, and a short 2px underline that draws in from the left.
-- Raise a hovered card by only 2px. Animate the heading/eyebrow accent and a soft icon halo; the icon itself uses its matching Animate Icon motion and settles on pointer leave.
-- Keep the gradient and halo subtle in both themes. Do not add heavy shadows, full-card tilt, layout shifts, or simultaneous always-on highlights across the grid.
-- Hover effects must be isolated to the card under the pointer and must not change the bento grid dimensions or the artwork layout.
-- Internal visual artifacts remain static, concise and readable; they support the claim rather than simulating a complete app.
-- Respect reduced-motion preferences by removing the lift and keeping visual state changes immediate/subtle; avoid infinite particle or icon loops inside every card.
+- Raise a hovered card by only 2px. Animate the heading/eyebrow accent and soft icon halo; each animated icon settles on pointer leave.
+- Hover effects must be isolated to the card under the pointer and must not change bento dimensions or artwork layout.
+- Internal visual artifacts remain still; the grid's stagger and card interaction supply the motion. Do not add a cursor story, continuous loop, full-card tilt, layout shift, particle effect or a second animation library.
+- Respect reduced-motion preferences by removing the lift and keeping content visible with no entrance offset.
 
 ---
 
