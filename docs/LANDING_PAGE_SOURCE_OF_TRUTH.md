@@ -714,14 +714,51 @@ The responsive connector draws once on entry. On wide desktop, active progress r
 
 # 04 — Capabilities: Built for real component source
 
-**Section ID:** \`capabilities\`  
+**Section ID:** `capabilities`  
 **Objective:** Explain the specific capabilities without bloated marketing language.
 
 ### Final content
 
+Eyebrow: **THE DETAILS**
+
+Heading:
+
+> Clear source. Intentional styling.  
+> Your logic, unchanged.
+
+Supporting paragraph:
+
+> ClassFuse combines whole-source formatting with focused Tailwind-aware processing, giving components a more consistent read without turning formatting into a refactor.
+
+Capability cards:
+
+**1. Complete component formatting**
+
+> Format complete JSX and TSX component source—not only a detached class attribute. Keep imports, JSX structure and expressions in context.
+
+**2. Consistent source layout**
+
+> Use consistent indentation and source formatting. Safe import declarations with specifiers are compacted without reordering imports or removing unused ones.
+
+**3. Static class-value normalization**
+
+> Normalize supported whitespace in static class and className values while preserving dynamic expressions and template interpolations.
+
+**4. Optional Tailwind ordering**
+
+> Apply Tailwind-aware utility ordering when you want a predictable, readable sequence. Leave the original order when you prefer.
+
+**5. Opt-in duplicate/conflict cleanup**
+
+> Remove exact duplicates and recognized conflicting utilities only when the cleanup option is enabled with Tailwind ordering.
+
+**6. Component behavior preserved**
+
+> Keep hooks, props, handlers, Motion settings, expressions and JSX children intact. ClassFuse formats source; it does not execute or refactor the component.
+
 ### Implemented status
 
-Implemented in `CapabilitiesSection.js` and rendered immediately after the four-step workflow. The six cards use the exact six distinct capability messages above. The content keeps automatic source formatting separate from optional Tailwind ordering and opt-in duplicate/conflict cleanup. Account history is not presented as a core formatting capability.
+Implemented in `CapabilitiesSection.js` and rendered immediately after the four-step workflow. The six cards use the six distinct capability messages above. Automatic source formatting remains separate from optional Tailwind ordering and opt-in duplicate/conflict cleanup. Account history is not presented as a core formatting capability.
 
 The visual composition follows the Stageshow bento and framing principles: one dominant lead card, supporting tiles with different visual kinds, a single editor-like source scene, and no repeated miniature dashboard/window treatment. The illustrations are authored as lightweight React/CSS visuals using the app's existing design tokens and animated icon package; the Stageshow TypeScript kit is not bundled into this JavaScript application and adds no runtime dependency.
 
@@ -743,32 +780,6 @@ The visual composition follows the Stageshow bento and framing principles: one d
 - Hover effects must be isolated to the card under the pointer and must not change bento dimensions or artwork layout.
 - Internal visual artifacts remain still; the grid's stagger and card interaction supply the motion. Do not add a cursor story, continuous loop, full-card tilt, layout shift, particle effect or a second animation library.
 - Respect reduced-motion preferences by removing the lift and keeping content visible with no entrance offset.
-
-### Implemented status
-
-Implemented as `CapabilitiesSection.js` and rendered immediately after the four-step workflow. The existing six-card bento composition and interaction remain the presentation system. The next content pass should use the six distinct messages above, avoiding repeated versions of the same whole-source and preservation claims. No visual, hover, animation or layout change is implied by this content update.
-
-The copy must keep automatic source formatting separate from optional Tailwind ordering and opt-in duplicate/conflict cleanup. Account history belongs in the workflow and FAQ rather than being used as a core formatting capability.
-
-### Layout and visual layering
-
-- Use a deliberately asymmetrical bento grid; not every card should have identical dimensions.
-- Lead with the complete-component capability as the largest card.
-- Pair the Tailwind and ordering cards as medium cards.
-- Use smaller cards for dynamic values and history.
-- Each card gets one visual artifact: component outline, class-token rail, ordering sequence, duplicate marker, interpolation bracket or history stack.
-- Keep illustrations abstract and minimal; do not create mini dashboards with tiny unreadable text.
-
-### Motion
-
-- Cards reveal once with a gentle stagger as the grid enters the viewport.
-- Use low-distance y translation and opacity.
-- Match the hover language used by Product Proof and the Workflow cards: a restrained lime gradient wash from the upper-left, a clearer lime border, and a short 2px underline that draws in from the left.
-- Raise a hovered card by only 2px. Animate the heading/eyebrow accent and a soft icon halo; the icon itself uses its matching Animate Icon motion and settles on pointer leave.
-- Keep the gradient and halo subtle in both themes. Do not add heavy shadows, full-card tilt, layout shifts, or simultaneous always-on highlights across the grid.
-- Hover effects must be isolated to the card under the pointer and must not change the bento grid dimensions or the artwork layout.
-- Internal visual artifacts remain static, concise and readable; they support the claim rather than simulating a complete app.
-- Respect reduced-motion preferences by removing the lift and keeping visual state changes immediate/subtle; avoid infinite particle or icon loops inside every card.
 
 ---
 
