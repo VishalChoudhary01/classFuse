@@ -765,6 +765,7 @@ The visual composition follows the Stageshow bento and framing principles: one d
 ### Layout and visual layering
 
 - Preserve the six-tile asymmetric composition: the complete-component source card leads at seven of twelve desktop columns and spans two rows; the source-layout card spans the remaining five columns in the first row; static-value and ordering cards share the next row; cleanup and preservation share the final row.
+- At the large desktop breakpoint, use 250px implicit grid rows so the supporting Structure tile can show its eyebrow, heading, full description and three-step artwork without clipping. The lead tile spans two of these rows. Do not reduce the row height to force the art tighter; content must remain inside each tile.
 - Use the same card radius, measured inner gutter, understated surface and restrained border family throughout the set. Do not add heavy shadows, thick outlines or an extra panel behind the grid.
 - The lead tile contains the only editor/window-like scene. Keep its code text readable and crop only decorative/filler details; supporting tiles use distinct diagrams, tokens or statements rather than repeating window chrome.
 - Static class normalization shows a before/after static-value example. Ordering shows a small sequence of utility categories. Cleanup shows duplicate utilities converging to one only under opt-in cleanup. Preservation uses a concise typographic list of protected component parts.
