@@ -4,13 +4,13 @@
 **Implementation branch:** `main`
 **Product name:** ClassFuse  
 **Scope:** Public homepage, its sections, copy, visual system, interaction and motion engineering  
-**Last updated:** 25 November 2026
+**Last updated:** 29 November 2026
 
 This is the single authoritative brief for the ClassFuse public landing page. It owns the landing page's information architecture, product messaging, section content, visual composition, layering, motion choreography, responsive behavior, theme behavior and performance acceptance criteria.
 
 It does not replace the application design system, formatter specification, API reference or backend architecture. When implementation details are needed, those domain documents remain authoritative.
 
-## Current implementation snapshot — main (25 November 2026)
+## Current implementation snapshot — main (29 November 2026)
 
 This inventory records the homepage that is actually composed by `src/app/page.js` on `main`. It is a code-alignment reference: the sections below are mounted in this order, while the detailed content, design and motion contracts later in this document remain authoritative.
 
@@ -719,42 +719,30 @@ The responsive connector draws once on entry. On wide desktop, active progress r
 
 ### Final content
 
-Eyebrow: **THE DETAILS**
+### Implemented status
 
-Heading:
+Implemented in `CapabilitiesSection.js` and rendered immediately after the four-step workflow. The six cards use the exact six distinct capability messages above. The content keeps automatic source formatting separate from optional Tailwind ordering and opt-in duplicate/conflict cleanup. Account history is not presented as a core formatting capability.
 
-> Clear source. Intentional styling.  
-> Your logic, unchanged.
+The visual composition follows the Stageshow bento and framing principles: one dominant lead card, supporting tiles with different visual kinds, a single editor-like source scene, and no repeated miniature dashboard/window treatment. The illustrations are authored as lightweight React/CSS visuals using the app's existing design tokens and animated icon package; the Stageshow TypeScript kit is not bundled into this JavaScript application and adds no runtime dependency.
 
-Supporting paragraph:
+### Layout and visual layering
 
-> ClassFuse combines whole-source formatting with focused Tailwind-aware processing, giving components a more consistent read without turning formatting into a refactor.
+- Preserve the six-tile asymmetric composition: the complete-component source card leads at seven of twelve desktop columns and spans two rows; the source-layout card spans the remaining five columns in the first row; static-value and ordering cards share the next row; cleanup and preservation share the final row.
+- Use the same card radius, measured inner gutter, understated surface and restrained border family throughout the set. Do not add heavy shadows, thick outlines or an extra panel behind the grid.
+- The lead tile contains the only editor/window-like scene. Keep its code text readable and crop only decorative/filler details; supporting tiles use distinct diagrams, tokens or statements rather than repeating window chrome.
+- Static class normalization shows a before/after static-value example. Ordering shows a small sequence of utility categories. Cleanup shows duplicate utilities converging to one only under opt-in cleanup. Preservation uses a concise typographic list of protected component parts.
+- Keep important words at page scale and scene labels at a readable size. Do not use dense fake rows, decorative dashboard metrics, generic filler, or invented feature data.
+- Tablet uses two columns with the lead card first. Narrow layouts stack the lead first and recompose the art within each card; do not shrink desktop artwork into a phone column or allow horizontal overflow.
 
-Capability cards:
+### Motion
 
-**1. Complete component formatting**
-
-> Format complete JSX and TSX component source—not only a detached class attribute. Keep imports, JSX structure and expressions in context.
-
-**2. Consistent source layout**
-
-> Use consistent indentation and source formatting. Safe import declarations with specifiers are compacted without reordering imports or removing unused ones.
-
-**3. Static class-value normalization**
-
-> Normalize supported whitespace in static class and className values while preserving dynamic expressions and template interpolations.
-
-**4. Optional Tailwind ordering**
-
-> Apply Tailwind-aware utility ordering when you want a predictable, readable sequence. Leave the original order when you prefer.
-
-**5. Opt-in duplicate/conflict cleanup**
-
-> Remove exact duplicates and recognized conflicting utilities only when the cleanup option is enabled with Tailwind ordering.
-
-**6. Component behavior preserved**
-
-> Keep hooks, props, handlers, Motion settings, expressions and JSX children intact. ClassFuse formats source; it does not execute or refactor the component.
+- Cards reveal once with a gentle stagger as the grid enters the viewport.
+- Use low-distance y translation and opacity.
+- Match the hover language used by Product Proof and the Workflow cards: a restrained lime gradient wash from the upper-left, a clearer lime border, and a short 2px underline that draws in from the left.
+- Raise a hovered card by only 2px. Animate the heading/eyebrow accent and soft icon halo; each animated icon settles on pointer leave.
+- Hover effects must be isolated to the card under the pointer and must not change bento dimensions or artwork layout.
+- Internal visual artifacts remain still; the grid's stagger and card interaction supply the motion. Do not add a cursor story, continuous loop, full-card tilt, layout shift, particle effect or a second animation library.
+- Respect reduced-motion preferences by removing the lift and keeping content visible with no entrance offset.
 
 ### Implemented status
 
